@@ -86,6 +86,16 @@ describe('Integration Configuration', () => {
     expect(typeof (await rf.getFavicon())).toBe('string');
   });
 
+  it('should have BridgeToFI registered', async () => {
+    const btf = INTEGRATIONS['bridgetofi.com'];
+    expect(btf).toBeDefined();
+    expect(btf.id).toBe('bridgetofi.com');
+    expect(btf.displayName).toBe('BridgeToFI');
+    expect(btf.reportEndLabel).toBe('BridgeToFI');
+    expect(btf.maxHouseholdMembers).toBeUndefined();
+    expect(typeof (await btf.getFavicon())).toBe('string');
+  });
+
   it('should have Owl Retirement Planner registered', async () => {
     expect(INTEGRATIONS['owlplanner.streamlit.app']).toBeDefined();
     expect(INTEGRATIONS['owlplanner.streamlit.app'].id).toBe(
