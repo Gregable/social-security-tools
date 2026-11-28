@@ -6,7 +6,9 @@ export type OutboundDestination =
   | 'kofi'
   | 'socialsecurityadvisors'
   | 'tpawplanner'
-  | 'retirementscenario';
+  | 'retirementscenario'
+  | 'retirementchartplotter'
+  | 'retirementfigures';
 
 export function trackOutboundClick(
   destination: OutboundDestination,
