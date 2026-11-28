@@ -341,20 +341,25 @@ warning.
     its default for a numeric 0. BridgeToFI has no `#` prefill, so the values
     are in the query string and reach its host when the link is opened; the
     report says what the link includes.
-  - A new visitor's linked plan is saved, over BridgeToFI's sample accounts
-    and spending. A visitor with a saved plan sees a temporary shared plan
-    over those same samples, and "Keep this plan" would replace theirs, so the
-    report says not to select it.
+  - The link sets no accounts, spending or retirement age, so BridgeToFI's
+    sample values stay in place. A new visitor's result is saved. A visitor
+    with a saved plan sees a temporary shared plan, and "Keep this plan" would
+    replace theirs with it, so the report says not to select it.
   - The first person in SSA.tools is "you". BridgeToFI uses 67 as everyone's
     full retirement age, takes claim ages in whole years, and works out
     spousal and survivor benefits itself.
-  - It reads a claim age that the current age has reached as already being
-    paid, and then applies no early or late adjustment to the amount. So:
+  - BridgeToFI reads a claim age that the current age has reached as already
+    being paid, and then applies no early or late adjustment to the amount (as
+    of November 2026). So:
     - claim age still ahead: the benefit for filing at SSA age 67, and the
       filing age rounded to the nearest year;
-    - claim age reached: the benefit at the chosen filing date;
-    - filed before this month: the current benefit, with the rounded claim age
-      lowered to the current age if needed.
+    - claim age reached: the benefit for filing on the chosen date;
+    - filed before this month: the same, with the rounded claim age lowered to
+      the current age if needed.
+  - Benefits for a filing date are computed a year after filing, so they
+    include delayed credits that may not be paid until January. When the
+    amount depends on BridgeToFI's age field, the report says what it should
+    be.
   - Current age is counted from the calendar birth month.
   - Code: `src/lib/integrations/bridgetofi.ts`. Clicks on the link are
     recorded as `Outbound: Clicked` with `destination: 'bridgetofi'` and

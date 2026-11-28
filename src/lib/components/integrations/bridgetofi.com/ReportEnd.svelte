@@ -6,6 +6,7 @@ import {
   type BtfHousehold,
   type BtfPerson,
   bridgeToFiUrl,
+  btfClaimAge,
   buildBtfHousehold,
 } from '$lib/integrations/bridgetofi';
 import { MonthDate } from '$lib/month-time';
@@ -28,6 +29,10 @@ $: household = buildBtfHousehold({
 $: people = householdPeople(household);
 $: isCouple = context.spouse !== null;
 $: url = household === null ? '' : bridgeToFiUrl(household);
+// BridgeToFI adjusts an amount only while its claim age is still ahead.
+$: hasAdjustedClaim = people.some(
+  (p) => p.basis === 'age-67' && !hasZeroPia(p.recipient)
+);
 // With every PIA at $0 there is nothing to enter, at any filing date.
 $: hasNoBenefit =
   hasZeroPia(context.recipient) &&
@@ -40,6 +45,11 @@ function householdPeople(h: BtfHousehold | null): BtfPerson[] {
 
 function hasZeroPia(r: Recipient): boolean {
   return r.pia().primaryInsuranceAmount().cents() <= 0;
+}
+
+/** True when a claim already paid was lowered to the current age. */
+function isLowered(p: BtfPerson): boolean {
+  return p.claimAge < btfClaimAge(p.filingAge);
 }
 
 /** True when the claim age differs from the exact filing age. */
@@ -56,9 +66,17 @@ function hasEarlierFra(p: BtfPerson): boolean {
   );
 }
 
-/** True when the amount is the filing-date benefit of an unpaid claim. */
-function isReachedClaim(p: BtfPerson): boolean {
-  return p.basis === 'filing-date' && !hasZeroPia(p.recipient);
+/**
+ * True when the amount is right only if BridgeToFI's age for the person has
+ * reached the claim age, so that it reads the amount as the payment.
+ */
+function needsAge(p: BtfPerson): boolean {
+  return p.basis !== 'age-67' && !hasZeroPia(p.recipient);
+}
+
+/** BridgeToFI's label for a person's age field. */
+function ageField(p: BtfPerson): string {
+  return p.role === 'you' ? 'Current Age' : "the partner's Age";
 }
 </script>
 
@@ -75,10 +93,17 @@ function isReachedClaim(p: BtfPerson): boolean {
     {:else}
       <p>
         This link opens BridgeToFI with your Social Security filled in for the
-        filing {isCouple ? 'dates' : 'date'} you selected above. BridgeToFI
-        itself applies the early or late claiming adjustment{isCouple
-          ? ' and works out spousal and survivor benefits'
-          : ''}. Add your accounts and spending there to complete the plan.
+        filing {isCouple ? 'dates' : 'date'} you selected above.
+        {#if hasAdjustedClaim}
+          For a claim age still ahead, BridgeToFI applies the early or late
+          claiming adjustment itself.
+        {/if}
+        {#if isCouple}
+          BridgeToFI {hasAdjustedClaim ? 'also' : ''} works out spousal and
+          survivor benefits.
+        {/if}
+        It starts with sample accounts, spending and a retirement age; replace
+        them with yours.
       </p>
       <div class="visit-link">
         <a
@@ -120,10 +145,12 @@ function isReachedClaim(p: BtfPerson): boolean {
         Select <strong>Back to my plan</strong> instead.
       </p>
       <p>
-        Then select <strong>Switch to Advanced</strong> and, under
+        If BridgeToFI is in Simple mode, select
+        <strong>Switch to Advanced</strong>. Then, under
         <strong>Income Sources</strong>, turn on
-        {#if isCouple}
-          <strong>Add Partner/Spouse</strong> (with your partner's age) and
+        {#if household.partner !== null}
+          <strong>Add Partner/Spouse</strong> (with Age
+          {household.partner.currentAge}) and
         {/if}
         <strong>Social Security (SS)</strong>. Enter:
       </p>
@@ -141,7 +168,13 @@ function isReachedClaim(p: BtfPerson): boolean {
               person={p}
               owner={isCouple ? p.recipient.name : null}
             />
-            {#if isRounded(p)}
+            {#if isLowered(p)}
+              <p class="note">
+                BridgeToFI treats a claim age above the current age as not yet
+                claimed, so a filing age of
+                {p.filingAge.toFullAgeString()} is entered as {p.claimAge}.
+              </p>
+            {:else if isRounded(p)}
               <p class="note">
                 BridgeToFI takes claim ages in whole years, so a filing age of
                 {p.filingAge.toFullAgeString()} is entered as {p.claimAge}.
@@ -156,11 +189,17 @@ function isReachedClaim(p: BtfPerson): boolean {
                 amount above is the benefit for filing at 67.
               </p>
             {/if}
-            {#if isReachedClaim(p)}
+            {#if needsAge(p)}
               <p class="note">
-                BridgeToFI treats a claim age that has been reached as a benefit
-                being received, so the amount above is the benefit for filing in
-                {p.filingDate.toFullString()}.
+                {#if p.basis === 'paid'}
+                  BridgeToFI uses this amount as the payment being received,
+                  with no claiming adjustment.
+                {:else}
+                  This claim age has been reached, so BridgeToFI uses the amount
+                  as the actual payment, with no claiming adjustment. It is the
+                  benefit for filing in {p.filingDate.toFullString()}.
+                {/if}
+                Check that {ageField(p)} there is {p.currentAge}.
               </p>
             {/if}
           </div>

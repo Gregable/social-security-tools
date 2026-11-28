@@ -39,7 +39,10 @@ export type BtfBasis =
    * the amount as the payment: the benefit at the chosen filing date.
    */
   | 'filing-date'
-  /** Already paid: the current benefit. */
+  /**
+   * Filed before this month: the benefit a year after filing, so it includes
+   * delayed credits that may not be paid until January.
+   */
   | 'paid';
 
 export interface BtfPerson {

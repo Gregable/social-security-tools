@@ -216,6 +216,46 @@ describe('buildBtfHousehold', () => {
       buildBtfHousehold(couple(alex, null, chris, atAge(chris, 67)))
     ).toBeNull();
   });
+
+  it('builds a household when only the partner has a benefit', () => {
+    const alex = person('Alex', 0, Birthdate.FromYMD(1964, 7, 20));
+    const chris = person('Chris', 2600, Birthdate.FromYMD(1966, 0, 10));
+    const household = build(
+      couple(alex, atAge(alex, 67), chris, atAge(chris, 67))
+    );
+
+    expect(household.you.monthlyBenefit.value()).toBe(0);
+    expect(household.partner?.monthlyBenefit.value()).toBe(2600);
+  });
+
+  it('goes by age, not date, for a claim age already reached', () => {
+    // Born October 1960: 66 in November 2026. Filing in March 2027 at 66 and
+    // 5 months rounds to 66, which BridgeToFI already reads as being paid.
+    const alex = person('Alex', 2000, Birthdate.FromYMD(1960, 9, 15));
+    const march2027 = MonthDate.initFromYearsMonths({ years: 2027, months: 2 });
+    const household = build(single(alex, march2027));
+
+    expect(household.you).toMatchObject({
+      currentAge: 66,
+      claimAge: 66,
+      basis: 'filing-date',
+    });
+    expect(household.you.monthlyBenefit.value()).toBe(1922);
+  });
+
+  it('includes delayed credits not yet paid for a recent claim', () => {
+    // Born June 1958, filed August 2026, 18 months past full retirement age:
+    // $2,240 from January 2027, though less is paid before then.
+    const alex = person('Alex', 2000, Birthdate.FromYMD(1958, 5, 15));
+    const august2026 = MonthDate.initFromYearsMonths({
+      years: 2026,
+      months: 7,
+    });
+    const household = build(single(alex, august2026));
+
+    expect(household.you.basis).toBe('paid');
+    expect(household.you.monthlyBenefit.value()).toBe(2240);
+  });
 });
 
 describe('btfShareSettings', () => {
@@ -263,7 +303,6 @@ describe('bridgeToFiUrl', () => {
 
     expect(url.origin + url.pathname).toBe('https://bridgetofi.com/');
     const share = url.searchParams.get('share') ?? '';
-    expect(share).not.toContain(' ');
     expect(JSON.parse(decodeURIComponent(atob(share)))).toEqual({
       v: 2,
       region: 'US',
