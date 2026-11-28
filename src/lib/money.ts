@@ -95,7 +95,8 @@ export class Money {
 
   /**
    * Rounds the product to the nearest cent, as div does with the quotient. Do
-   * not follow either with a floor where SSA rounds the exact amount down; see
+   * not follow either with a floor when the exact result can have a fraction of
+   * a cent: rounding first can lift it onto the next dime or dollar. See
    * benefit-rounding.ts.
    */
   times(factor: number): Money {

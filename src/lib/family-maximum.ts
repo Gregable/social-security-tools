@@ -79,7 +79,10 @@ export function familyMaximum(pia: Money, indexingYear: number): Money {
   return Money.fromCents(Math.floor(hundredthsOfCents / 1000) * 10);
 }
 
-/** A multiplier such as 2.72 as a whole percentage, 272. */
+/**
+ * A multiplier such as 2.72 as a percentage, 272. Assumes the multiplier is a
+ * whole percentage, as all four set by statute are.
+ */
 function percent(multiplier: number): number {
   return Math.round(multiplier * 100);
 }

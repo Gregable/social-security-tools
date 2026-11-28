@@ -322,7 +322,7 @@ describe('Recipient', () => {
     }
     expect(r.totalIndexedEarnings().value()).toEqual(top35total.value());
     expect(r.monthlyIndexedEarnings().value()).toEqual(
-      top35total.div(12).div(35).floorToDollar().value()
+      Math.floor(top35total.cents() / (420 * 100))
     );
   });
 
@@ -357,7 +357,7 @@ describe('Recipient', () => {
     top35total = top35total.plus(Money.from(30 * 1000 * 3));
     expect(r.totalIndexedEarnings().value()).toEqual(top35total.value());
     expect(r.monthlyIndexedEarnings().value()).toEqual(
-      top35total.div(12).div(35).floorToDollar().value()
+      Math.floor(top35total.cents() / (420 * 100))
     );
   });
 

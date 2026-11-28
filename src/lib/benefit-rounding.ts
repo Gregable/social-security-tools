@@ -1,6 +1,5 @@
 /**
- * Raw-number benefit rounding, shared by benefit-calculator.ts and the
- * strategy fast paths (couple-fast-primitives.ts and friends).
+ * Raw-number rounding for AIME, PIA and benefit amounts.
  *
  * SSA rounds every benefit amount down to the dime and only the final
  * monthly benefit down to the dollar (POMS RS 00601.020). These helpers
@@ -83,7 +82,7 @@ export function colaAdjustedDimes(cents: number, colaPercent: number): number {
   return floorToDime(cents, 1000 + tenths, 1000);
 }
 
-/** Truncates an amount in whole cents to the dollar. */
+/** Truncates an amount in cents, possibly fractional, down to the dollar. */
 export function floorToDollarCents(cents: number): number {
   return Math.floor(cents / 100) * 100;
 }

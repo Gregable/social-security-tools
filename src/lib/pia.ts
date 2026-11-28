@@ -39,6 +39,8 @@ export function wageIndexRatio(indexingYear: number): number {
  * Applies each year's cost-of-living adjustment from `firstYear` through
  * `throughYear`, inclusive, rounding down to the dime after each one as SSA
  * does. Years without a published COLA are skipped.
+ *
+ * @throws Error as colaAdjustedDimes does
  */
 export function applyColas(
   pia: Money,

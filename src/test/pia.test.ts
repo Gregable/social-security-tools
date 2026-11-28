@@ -176,17 +176,15 @@ describe('primaryInsuranceAmount COLA cutoff (throughColaYear)', () => {
   it('matches manual COLA application up to the cutoff year', () => {
     const pia = earningsPia();
     const cutoff = 2020;
-    let expected = pia.primaryInsuranceAmountUnadjusted();
+    // Whole cents times whole tenths of a percent stays an exact integer.
+    let cents = pia.primaryInsuranceAmountUnadjusted().cents();
     for (let year = BIRTHDATE.yearTurningSsaAge(62); year <= cutoff; year++) {
       if (constants.COLA[year] !== undefined) {
-        expected = expected
-          .times(1 + constants.COLA[year] / 100.0)
-          .floorToDime();
+        const tenths = Math.round(constants.COLA[year] * 10);
+        cents = Math.floor((cents * (1000 + tenths)) / 10000) * 10;
       }
     }
-    expect(pia.primaryInsuranceAmount(cutoff).value()).toEqual(
-      expected.value()
-    );
+    expect(pia.primaryInsuranceAmount(cutoff).cents()).toEqual(cents);
   });
 
   it('excludes a COLA whose cutoff year has not been reached', () => {

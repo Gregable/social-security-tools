@@ -100,7 +100,7 @@ export class EarningsManager {
    * Monthly indexed earnings for the top 35 years of earnings.
    */
   monthlyIndexedEarnings(): Money {
-    // One division, then floor: Money.div would round to the cent first and
+    // Floor the unrounded quotient: Money.div would round to the cent first and
     // could lift the average onto the next dollar. The total is whole cents,
     // so a quotient short of a whole dollar is short by far more than
     // floating-point error.
