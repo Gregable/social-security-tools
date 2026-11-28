@@ -49,6 +49,11 @@ describe('familyMaximum', () => {
     expect(familyMaximum(Money.from(1643), 2024).string()).toBe('$2,464.50');
   });
 
+  it('floors the exact sum of the brackets, not a sum of rounded ones', () => {
+    // 1.5 * 1567 + 2.72 * (1568.80 - 1567) = 2355.396
+    expect(familyMaximum(Money.from(1568.8), 2023).string()).toBe('$2,355.30');
+  });
+
   it('applies the 272% bracket to a PIA between the first two bend points', () => {
     // 1.5 * 1643 + 2.72 * (2000 - 1643) = 3435.54
     expect(familyMaximum(Money.from(2000), 2024).string()).toBe('$3,435.50');

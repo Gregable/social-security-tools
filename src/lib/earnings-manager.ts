@@ -1,3 +1,4 @@
+import { floorToDollarCents } from '$lib/benefit-rounding';
 import * as constants from '$lib/constants';
 import {
   EarningRecord,
@@ -99,10 +100,14 @@ export class EarningsManager {
    * Monthly indexed earnings for the top 35 years of earnings.
    */
   monthlyIndexedEarnings(): Money {
-    return this.totalIndexedEarnings_
-      .div(12)
-      .div(constants.SSA_EARNINGS_YEARS)
-      .floorToDollar();
+    // Floor the unrounded quotient: Money.div would round to the cent first and
+    // could lift the average onto the next dollar. The total is whole cents,
+    // so a quotient short of a whole dollar is short by far more than
+    // floating-point error.
+    const months = 12 * constants.SSA_EARNINGS_YEARS;
+    return Money.fromCents(
+      floorToDollarCents(this.totalIndexedEarnings_.cents() / months)
+    );
   }
 
   /**

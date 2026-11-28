@@ -68,10 +68,21 @@ export function familyMaximum(pia: Money, indexingYear: number): Money {
   const inSecond = Money.min(pia, bends.second).sub(inFirst);
   const inThird = Money.min(pia, bends.third).sub(inFirst).sub(inSecond);
   const aboveThird = pia.sub(inFirst).sub(inSecond).sub(inThird);
-  return inFirst
-    .times(constants.FAMILY_MAX_MULTIPLIER_BRACKET1)
-    .plus(inSecond.times(constants.FAMILY_MAX_MULTIPLIER_BRACKET2))
-    .plus(inThird.times(constants.FAMILY_MAX_MULTIPLIER_BRACKET3))
-    .plus(aboveThird.times(constants.FAMILY_MAX_MULTIPLIER_BRACKET4))
-    .floorToDime();
+  // Only the sum is rounded. Money.times would round each bracket to the cent
+  // first and could lift the total onto the next dime. The multipliers are
+  // whole percentages, so in hundredths of a cent every product is exact.
+  const hundredthsOfCents =
+    inFirst.cents() * percent(constants.FAMILY_MAX_MULTIPLIER_BRACKET1) +
+    inSecond.cents() * percent(constants.FAMILY_MAX_MULTIPLIER_BRACKET2) +
+    inThird.cents() * percent(constants.FAMILY_MAX_MULTIPLIER_BRACKET3) +
+    aboveThird.cents() * percent(constants.FAMILY_MAX_MULTIPLIER_BRACKET4);
+  return Money.fromCents(Math.floor(hundredthsOfCents / 1000) * 10);
+}
+
+/**
+ * A multiplier such as 2.72 as a percentage, 272. Assumes the multiplier is a
+ * whole percentage, as all four set by statute are.
+ */
+function percent(multiplier: number): number {
+  return Math.round(multiplier * 100);
 }

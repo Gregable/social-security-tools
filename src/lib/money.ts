@@ -93,6 +93,12 @@ export class Money {
     return new Money(this.cents_ - other.cents_);
   }
 
+  /**
+   * Rounds the product to the nearest cent, as div does with the quotient. Do
+   * not follow either with a floor when the exact result can have a fraction of
+   * a cent: rounding first can lift it onto the next dime or dollar. See
+   * benefit-rounding.ts.
+   */
   times(factor: number): Money {
     return new Money(Math.round(this.cents_ * factor));
   }
