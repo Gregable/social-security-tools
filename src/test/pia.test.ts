@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import { benefitOnDateNominal } from '$lib/benefit-calculator';
 import { Birthdate } from '$lib/birthday';
+import { EarningRecord } from '$lib/earning-record';
 import { Money } from '$lib/money';
+import { MonthDate } from '$lib/month-time';
 import demo0 from '$lib/pastes/averagepaste.txt?raw';
-import { type PiaInput, PrimaryInsuranceAmount } from '$lib/pia';
+import { applyColas, type PiaInput, PrimaryInsuranceAmount } from '$lib/pia';
 import { Recipient } from '$lib/recipient';
 import { parsePaste } from '$lib/ssa-parse';
 
@@ -267,5 +270,57 @@ describe('pendingColaAdjustment', () => {
     ]) {
       expect((await piaOnlyOn(date)).pendingColaAdjustment()).toBeNull();
     }
+  });
+});
+
+// A COLA-adjusted amount that is not a multiple of $0.10 is decreased to the
+// next lower one (42 U.S.C. 415(i)(2)(A)(ii)), so it is never rounded up to
+// the cent first. https://github.com/Gregable/social-security-tools/issues/637
+describe('COLA rounding within half a cent below a dime', () => {
+  // Born 15 June 1961 with $32,000 of taxed earnings from 1990 through 2025.
+  // SSA's Detailed Calculator 2026.2 gives an AIME of $4,510, a PIA of
+  // $2,272.40 after the 2025 COLA and $2,019 a month filing in October 2026.
+  function recipientFromIssue(): Recipient {
+    const recipient = new Recipient();
+    recipient.birthdate = Birthdate.FromYMD(1961, 5, 15);
+    recipient.earningsRecords = Array.from(
+      { length: 36 },
+      (_, i) =>
+        new EarningRecord({
+          year: 1990 + i,
+          taxedEarnings: Money.from(32000),
+          taxedMedicareEarnings: Money.from(32000),
+        })
+    );
+    return recipient;
+  }
+
+  it('floors the exact product in applyColas', () => {
+    // 2210.60 * 1.028 = 2272.4968
+    expect(applyColas(Money.from(2210.6), 2025, 2025).value()).toBe(2272.4);
+  });
+
+  it("matches SSA's PIA and benefit for a full record", () => {
+    const recipient = recipientFromIssue();
+    const october2026 = MonthDate.initFromYearsMonths({
+      years: 2026,
+      months: 9,
+    });
+
+    expect(recipient.monthlyIndexedEarnings().value()).toBe(4510);
+    expect(recipient.pia().primaryInsuranceAmount(2025).value()).toBe(2272.4);
+    expect(
+      benefitOnDateNominal(recipient, october2026, october2026).value()
+    ).toBe(2019);
+  });
+
+  it('shows the same amounts in the year by year breakdown', () => {
+    const adjustment = recipientFromIssue()
+      .pia()
+      .colaAdjustments()
+      .find((a) => a.year === 2025);
+
+    expect(adjustment?.start.value()).toBe(2210.6);
+    expect(adjustment?.end.value()).toBe(2272.4);
   });
 });

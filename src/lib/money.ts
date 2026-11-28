@@ -93,6 +93,11 @@ export class Money {
     return new Money(this.cents_ - other.cents_);
   }
 
+  /**
+   * Rounds the product to the nearest cent, as div does with the quotient. Do
+   * not follow either with a floor where SSA rounds the exact amount down; see
+   * benefit-rounding.ts.
+   */
   times(factor: number): Money {
     return new Money(Math.round(this.cents_ * factor));
   }

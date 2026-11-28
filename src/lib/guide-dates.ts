@@ -102,7 +102,7 @@ export const GUIDE_DATES = {
   'work-credits': { published: '2024-02-26', updated: '2026-09-17' },
   'working-past-full-retirement-age': {
     published: '2026-09-18',
-    updated: '2026-10-14',
+    updated: '2026-11-28',
   },
 } as const satisfies Record<string, GuideDateEntry>;
 

@@ -76,9 +76,9 @@ describe('exampleWorker', () => {
 describe('the figures the guide publishes', () => {
   it('computes the full 35-year career', () => {
     const e = recomputationExample({ careerYears: 35, wage });
-    expect(e.piaBefore.string()).toBe('$2,304.80');
+    expect(e.piaBefore.string()).toBe('$2,304.40');
     expect(e.piaAfter.string()).toBe('$2,334.50');
-    expect(e.monthlyIncrease.string()).toBe('$29.70');
+    expect(e.monthlyIncrease.string()).toBe('$30.10');
     expect(e.displacedYear?.string()).toBe('$30,000.00');
     expect(e.increaseIfClaimedAt62.string()).toBe('$21.00');
     expect(e.increaseIfClaimedAt70.string()).toBe('$37.00');
@@ -98,9 +98,9 @@ describe('the figures the guide publishes', () => {
       wage: MAXIMUM_EARNINGS[MAX_YEAR],
       shape: 'flat',
     });
-    expect(e.piaBefore.string()).toBe('$4,322.70');
+    expect(e.piaBefore.string()).toBe('$4,322.60');
     expect(e.piaAfter.string()).toBe('$4,352.40');
-    expect(e.monthlyIncrease.string()).toBe('$29.70');
+    expect(e.monthlyIncrease.string()).toBe('$29.80');
   });
 
   it('computes the low extra year', () => {

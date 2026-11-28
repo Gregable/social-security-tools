@@ -1,3 +1,4 @@
+import { colaAdjustedDimes } from './benefit-rounding';
 import type { Birthdate } from './birthday';
 import * as constants from './constants';
 import { Money } from './money';
@@ -47,8 +48,9 @@ export function applyColas(
   let adjusted = pia;
   for (let year = firstYear; year <= throughYear; ++year) {
     if (constants.COLA[year] !== undefined) {
-      adjusted = adjusted.times(1 + constants.COLA[year] / 100.0);
-      adjusted = adjusted.floorToDime();
+      adjusted = Money.fromCents(
+        colaAdjustedDimes(adjusted.cents(), constants.COLA[year])
+      );
     }
   }
   return adjusted;
@@ -312,9 +314,7 @@ export class PrimaryInsuranceAmount {
       ++year
     ) {
       if (constants.COLA[year] !== undefined) {
-        let newadjusted = adjusted.times(1 + constants.COLA[year] / 100.0);
-        // Primary Insurance amounts are rounded down to the nearest dime.
-        newadjusted = newadjusted.floorToDime();
+        const newadjusted = applyColas(adjusted, year, year);
 
         const adjustment = new ColaAdjustment();
         adjustment.year = year;

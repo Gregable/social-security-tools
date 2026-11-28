@@ -945,3 +945,25 @@ describe('Recipient serialization', () => {
     expect(roundTripped.name).toBe('PIA Only');
   });
 });
+
+// An AIME that is not a whole dollar is reduced to the next lower one
+// (42 U.S.C. 415(e)(2)), so the quotient is never rounded to the cent first.
+describe('AIME rounding within half a cent below a dollar', () => {
+  it('floors the exact quotient of the total by 420 months', () => {
+    // Born in 1930, so earnings from 1990 on are not indexed.
+    const recipient = new Recipient();
+    recipient.birthdate = Birthdate.FromYMD(1930, 5, 15);
+    // 34 * 36,000 + 35,998.32 = 1,259,998.32, and / 420 = 2,999.996
+    recipient.earningsRecords = Array.from({ length: 35 }, (_, i) => {
+      const earnings = Money.from(i === 0 ? 35998.32 : 36000);
+      return new EarningRecord({
+        year: 1990 + i,
+        taxedEarnings: earnings,
+        taxedMedicareEarnings: earnings,
+      });
+    });
+
+    expect(recipient.totalIndexedEarnings().value()).toBe(1259998.32);
+    expect(recipient.monthlyIndexedEarnings().value()).toBe(2999);
+  });
+});
