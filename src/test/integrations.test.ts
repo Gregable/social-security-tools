@@ -76,6 +76,16 @@ describe('Integration Configuration', () => {
     expect(typeof (await rcp.getFavicon())).toBe('string');
   });
 
+  it('should have Retirement Figures registered', async () => {
+    const rf = INTEGRATIONS['retirementfigures.com'];
+    expect(rf).toBeDefined();
+    expect(rf.id).toBe('retirementfigures.com');
+    expect(rf.displayName).toBe('Retirement Figures');
+    expect(rf.reportEndLabel).toBe('Retirement Figures');
+    expect(rf.maxHouseholdMembers).toBeUndefined();
+    expect(typeof (await rf.getFavicon())).toBe('string');
+  });
+
   it('should have Owl Retirement Planner registered', async () => {
     expect(INTEGRATIONS['owlplanner.streamlit.app']).toBeDefined();
     expect(INTEGRATIONS['owlplanner.streamlit.app'].id).toBe(
@@ -484,11 +494,21 @@ describe('Dynamic Component Loading', () => {
     expect(loadReportEnd).toBeDefined();
   });
 
-  it('should load the Retirement Chartplotter report end', async () => {
-    expect(await loadReportEnd('retirementchartplotter.com')).not.toBeNull();
-  });
+  // The loaders return null instead of throwing, so a component directory
+  // that doesn't match its registry key would silently drop the banner.
+  it.each(Object.keys(INTEGRATIONS))(
+    'loads the IntroBanner for %s',
+    async (id) => {
+      expect(await loadIntroBanner(id)).not.toBeNull();
+    }
+  );
 
-  // Note: Testing actual dynamic imports is difficult in unit tests
-  // as they require the actual component files to exist.
-  // These would be better tested in integration or e2e tests.
+  // An empty reportEndLabel means the integration has no report end section.
+  it.each(Object.values(INTEGRATIONS).map((c) => [c.id, c.reportEndLabel]))(
+    'loads a ReportEnd for %s only when it has a report end label',
+    async (id, label) => {
+      const component = await loadReportEnd(id);
+      expect(component !== null).toBe(label !== '');
+    }
+  );
 });

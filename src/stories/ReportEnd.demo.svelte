@@ -18,6 +18,7 @@ import LinoptReportEnd from '$lib/components/integrations/linopt.com/ReportEnd.s
 import OpenSSReportEnd from '$lib/components/integrations/opensocialsecurity.com/ReportEnd.svelte';
 import OwlPlannerReportEnd from '$lib/components/integrations/owlplanner.streamlit.app/ReportEnd.svelte';
 import FIREProofReportEnd from '$lib/components/integrations/fireproofme.com/ReportEnd.svelte';
+import RetirementFiguresReportEnd from '$lib/components/integrations/retirementfigures.com/ReportEnd.svelte';
 import RetirementScenarioReportEnd from '$lib/components/integrations/retirementscenario.com/ReportEnd.svelte';
 import RetirementChartplotterReportEnd from '$lib/components/integrations/retirementchartplotter.com/ReportEnd.svelte';
 import TpawReportEnd from '$lib/components/integrations/tpawplanner.com/ReportEnd.svelte';
@@ -146,6 +147,13 @@ $: hasSpouse = spouseData !== null;
       <div class="report-item">
         <h3>Retirement Chartplotter</h3>
         <RetirementChartplotterReportEnd
+          {recipient}
+          spouse={hasSpouse ? spouse : null}
+        />
+      </div>
+      <div class="report-item">
+        <h3>Retirement Figures</h3>
+        <RetirementFiguresReportEnd
           {recipient}
           spouse={hasSpouse ? spouse : null}
         />

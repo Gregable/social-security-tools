@@ -7,7 +7,8 @@ export type OutboundDestination =
   | 'socialsecurityadvisors'
   | 'tpawplanner'
   | 'retirementscenario'
-  | 'retirementchartplotter';
+  | 'retirementchartplotter'
+  | 'retirementfigures';
 
 export function trackOutboundClick(
   destination: OutboundDestination,
