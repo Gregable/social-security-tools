@@ -330,7 +330,8 @@ warning.
   Social Security benefits filled in, and list them for entering by hand
 - **Report End**: A link that opens BridgeToFI with the household's Social
   Security, plus the "Monthly Benefit" and "Claim Age" to type into a plan the
-  visitor already has.
+  visitor already has, drawn like BridgeToFI's "Social Security (SS)" section
+  (light theme) with its checkboxes ticked.
   - Not listed on `/guides/integrations`: that table includes only tools
     that link to SSA.tools.
   - Link: `https://bridgetofi.com/?share=<base64 of percent-encoded JSON>`,

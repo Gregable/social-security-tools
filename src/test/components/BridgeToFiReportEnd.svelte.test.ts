@@ -94,10 +94,10 @@ describe('BridgeToFI report end', () => {
       ssAmount: '2400',
       ssStartAge: '68',
     });
-    expect(rows(target)).toEqual([
-      ['Monthly Benefit: $2,400', 'Claim Age: 68'],
-    ]);
-    expect(target.querySelector('.person h4')).toBeNull();
+    expect(rows(target)).toEqual([['Monthly Benefit: 2400', 'Claim Age: 68']]);
+    expect(Array.from(target.querySelectorAll('.person h4')).map(text)).toEqual(
+      ['Social Security (SS)']
+    );
     expect(notes(target)).toEqual([]);
     expect(text(target)).not.toContain('Spousal/Survivor Benefit');
     expect(text(target)).toContain(
@@ -144,11 +144,11 @@ describe('BridgeToFI report end', () => {
       enableSpousalSS: true,
     });
     expect(Array.from(target.querySelectorAll('.person h4')).map(text)).toEqual(
-      ['Alex (you)', 'Chris (your partner)']
+      ['Social Security (SS) · Alex', "Partner's Social Security (SS) · Chris"]
     );
     expect(rows(target)).toEqual([
-      ['Monthly Benefit: $900', 'Claim Age: 65'],
-      ['Monthly Benefit: $2,600', 'Claim Age: 70 (Max)'],
+      ['Monthly Benefit: 900', 'Claim Age: 65'],
+      ['Monthly Benefit: 2600', 'Claim Age: 70 (Max)'],
     ]);
     expect(text(target)).toContain('Add Partner/Spouse (with Age 62)');
     expect(text(target)).toContain(
@@ -206,9 +206,7 @@ describe('BridgeToFI report end', () => {
     recipientFilingDate.set(month(2026, 10));
     const target = render({ recipient: alex, spouse: null });
 
-    expect(rows(target)).toEqual([
-      ['Monthly Benefit: $2,280', 'Claim Age: 68'],
-    ]);
+    expect(rows(target)).toEqual([['Monthly Benefit: 2280', 'Claim Age: 68']]);
     expect(notes(target)).toContain(
       'This claim age has been reached, so BridgeToFI uses the amount as the actual payment, with no claiming adjustment. It is the benefit for filing in November 2026. Check that Current Age there is 68.'
     );
@@ -220,9 +218,7 @@ describe('BridgeToFI report end', () => {
     recipientFilingDate.set(month(2022, 5)); // Alex at 64
     const target = render({ recipient: alex, spouse: null });
 
-    expect(rows(target)).toEqual([
-      ['Monthly Benefit: $1,644', 'Claim Age: 64'],
-    ]);
+    expect(rows(target)).toEqual([['Monthly Benefit: 1644', 'Claim Age: 64']]);
     expect(notes(target)).toEqual([
       'BridgeToFI uses this amount as the payment being received, with no claiming adjustment. Check that Current Age there is 68.',
     ]);
@@ -289,7 +285,7 @@ describe('BridgeToFI report end', () => {
     spouseFilingDate.set(month(2028, 5)); // Sam at 69
     const target = render({ recipient: alex, spouse: sam });
 
-    expect(rows(target)[1]).toEqual(['Monthly Benefit: $0', 'Claim Age: 69']);
+    expect(rows(target)[1]).toEqual(['Monthly Benefit: 0', 'Claim Age: 69']);
     expect(notes(target)).toEqual([]);
   });
 
@@ -305,6 +301,25 @@ describe('BridgeToFI report end', () => {
     flushSync();
     expect(settingsOf(target).ssStartAge).toBe('70');
     expect(rows(target)[0][1]).toBe('Claim Age: 70 (Max)');
+  });
+
+  it("draws each person's checkboxes as checked, as BridgeToFI orders them", () => {
+    const alex = person('Alex', 900, Birthdate.FromYMD(1966, 0, 10));
+    const chris = person('Chris', 2600, Birthdate.FromYMD(1964, 7, 20));
+    alex.markFirst();
+    chris.markSecond();
+    recipientFilingDate.set(month(2031, 0));
+    spouseFilingDate.set(month(2034, 7));
+    const target = render({ recipient: alex, spouse: chris });
+
+    expect(
+      Array.from(target.querySelectorAll('.person')).map((block) =>
+        Array.from(block.querySelectorAll('.check')).map(text)
+      )
+    ).toEqual([
+      ['Checked: Keeps up with inflation'],
+      ['Checked: Keeps up with inflation', 'Checked: Spousal/Survivor Benefit'],
+    ]);
   });
 
   it('says there is nothing to add with a $0 PIA', () => {

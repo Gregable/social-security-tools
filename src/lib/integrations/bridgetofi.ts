@@ -101,7 +101,8 @@ export function btfAmountInput(amount: Money): string {
   return amount.value().toFixed(0);
 }
 
-function hasZeroPia(r: Recipient): boolean {
+/** True when a person has no benefit on their own record. */
+export function btfHasZeroPia(r: Recipient): boolean {
   return r.pia().primaryInsuranceAmount().cents() <= 0;
 }
 
@@ -175,7 +176,7 @@ export function buildBtfHousehold(
 ): BtfHousehold | null {
   const { context, recipientFilingDate, spouseFilingDate } = inputs;
   const { recipient, spouse } = context;
-  if (hasZeroPia(context.higherEarner())) return null;
+  if (btfHasZeroPia(context.higherEarner())) return null;
   if (recipientFilingDate === null) return null;
 
   const you = person(inputs, recipient, 'you', recipientFilingDate);
@@ -185,6 +186,12 @@ export function buildBtfHousehold(
     you,
     partner: person(inputs, spouse, 'partner', spouseFilingDate),
   };
+}
+
+/** The household's people, "you" first. */
+export function btfPeople(household: BtfHousehold): readonly BtfPerson[] {
+  const { you, partner } = household;
+  return partner === null ? [you] : [you, partner];
 }
 
 /** A share link's settings, by BridgeToFI's input ids. */

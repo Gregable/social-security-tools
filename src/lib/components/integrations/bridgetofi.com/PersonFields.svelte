@@ -21,15 +21,16 @@ export let owner: string | null = null;
   <div class="field">
     <span class="label">Monthly Benefit</span>
     <div class="control">
-      <span class="box">
-        <span class="value">{person.monthlyBenefit.wholeDollars()}</span>
+      <span class="addon" aria-hidden="true">$</span>
+      <span class="box amount">
+        <span class="value">{btfAmountInput(person.monthlyBenefit)}</span>
+        <CopyButton
+          value={btfAmountInput(person.monthlyBenefit)}
+          label={owner === null
+            ? 'Copy Monthly Benefit'
+            : `Copy Monthly Benefit (${owner})`}
+        />
       </span>
-      <CopyButton
-        value={btfAmountInput(person.monthlyBenefit)}
-        label={owner === null
-          ? 'Copy Monthly Benefit'
-          : `Copy Monthly Benefit (${owner})`}
-      />
     </div>
   </div>
   <div class="field">
@@ -43,51 +44,82 @@ export let owner: string | null = null;
 </div>
 
 <style>
+  /* Colors and sizes are BridgeToFI's light theme. */
   .fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75em;
+    gap: 8px;
   }
 
   .label {
     display: block;
-    margin-bottom: 0.25em;
+    margin-bottom: 4px;
     color: #475569;
-    font-size: 0.85em;
+    font-size: 0.8rem;
     font-weight: 600;
   }
 
   .control {
     display: flex;
+  }
+
+  .addon,
+  .box {
+    display: flex;
     align-items: center;
-    gap: 0.4em;
+    height: 34px;
+    box-sizing: border-box;
+    border: 1px solid #7b8aa0;
+    background: #fff;
+    font-size: 0.875rem;
+  }
+
+  .addon {
+    padding: 0 8px;
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+    background: #f1f5f9;
+    color: #566579;
   }
 
   .box {
     flex: 1;
     min-width: 0;
-    display: flex;
-    align-items: center;
-    min-height: 2.4em;
-    padding: 0 0.75em;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    background: #fff;
+    padding: 0 8px;
+  }
+
+  .box.amount {
+    justify-content: space-between;
+    border-radius: 0 10px 10px 0;
+  }
+
+  /* The copy button sits inside the input, without its own frame. */
+  .amount :global(.copy-btn) {
+    margin-right: -4px;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .box.select {
+    justify-content: space-between;
+    border-radius: 8px;
   }
 
   .box.select::after {
-    content: '\25BE';
-    margin-left: auto;
-    padding-left: 0.5em;
-    color: #4b5563;
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin: -4px 4px 0 8px;
+    border: solid #334155;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
   }
 
   .value {
-    color: #0f172a;
-    font-weight: 600;
+    color: #1e293b;
   }
 
-  @media (max-width: 400px) {
+  @media (max-width: 360px) {
     .fields {
       grid-template-columns: minmax(0, 1fr);
     }
