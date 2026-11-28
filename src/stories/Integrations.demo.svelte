@@ -16,6 +16,7 @@ import FIREProofIntroBanner from '$lib/components/integrations/fireproofme.com/I
 import RetirementFiguresIntroBanner from '$lib/components/integrations/retirementfigures.com/IntroBanner.svelte';
 import RetirementScenarioIntroBanner from '$lib/components/integrations/retirementscenario.com/IntroBanner.svelte';
 import RetirementChartplotterIntroBanner from '$lib/components/integrations/retirementchartplotter.com/IntroBanner.svelte';
+import BridgeToFiIntroBanner from '$lib/components/integrations/bridgetofi.com/IntroBanner.svelte';
 import TpawIntroBanner from '$lib/components/integrations/tpawplanner.com/IntroBanner.svelte';
 
 export let isReportView: boolean = false;
@@ -78,6 +79,11 @@ export let isReportView: boolean = false;
     <div class="banner-item">
       <h3>TPAW Planner</h3>
       <TpawIntroBanner {isReportView} />
+    </div>
+
+    <div class="banner-item">
+      <h3>BridgeToFI</h3>
+      <BridgeToFiIntroBanner {isReportView} />
     </div>
 
     <div class="banner-item">

@@ -1,0 +1,21 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background with rounded corners -->
+    <rect width="512" height="512" rx="96" fill="#0f172a"/>
+    <!-- Bridge arc with gradient -->
+    <path d="M64 340C64 340 160 180 256 180C352 180 448 340 448 340" stroke="url(#bridgeGradFav)" stroke-width="32" stroke-linecap="round"/>
+    <!-- Bridge pillars -->
+    <path d="M128 340V280" stroke="#3b82f6" stroke-width="28" stroke-linecap="round"/>
+    <path d="M256 340V200" stroke="#10b981" stroke-width="28" stroke-linecap="round"/>
+    <path d="M384 340V280" stroke="#3b82f6" stroke-width="28" stroke-linecap="round"/>
+    <!-- Road line -->
+    <path d="M64 340H448" stroke="#475569" stroke-width="20" stroke-linecap="round"/>
+    <!-- FI marker at peak -->
+    <circle cx="256" cy="150" r="52" fill="#10b981"/>
+    <text x="256" y="168" text-anchor="middle" font-size="56" font-weight="bold" fill="white" font-family="Arial, sans-serif">FI</text>
+    <defs>
+        <linearGradient id="bridgeGradFav" x1="64" y1="340" x2="448" y2="180">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+    </defs>
+</svg>

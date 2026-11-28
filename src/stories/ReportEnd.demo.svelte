@@ -22,6 +22,7 @@ import RetirementFiguresReportEnd from '$lib/components/integrations/retirementf
 import RetirementScenarioReportEnd from '$lib/components/integrations/retirementscenario.com/ReportEnd.svelte';
 import RetirementChartplotterReportEnd from '$lib/components/integrations/retirementchartplotter.com/ReportEnd.svelte';
 import TpawReportEnd from '$lib/components/integrations/tpawplanner.com/ReportEnd.svelte';
+import BridgeToFiReportEnd from '$lib/components/integrations/bridgetofi.com/ReportEnd.svelte';
 
 export let recipientData: Recipient;
 export let spouseData: Recipient | null = null;
@@ -157,6 +158,10 @@ $: hasSpouse = spouseData !== null;
           {recipient}
           spouse={hasSpouse ? spouse : null}
         />
+      </div>
+      <div class="report-item">
+        <h3>BridgeToFI</h3>
+        <BridgeToFiReportEnd {recipient} spouse={hasSpouse ? spouse : null} />
       </div>
     </div>
   </div>

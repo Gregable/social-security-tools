@@ -179,6 +179,17 @@ export const INTEGRATIONS: Record<string, IntegrationConfig> = {
       return module.default;
     },
   },
+  'bridgetofi.com': {
+    id: 'bridgetofi.com',
+    displayName: 'BridgeToFI',
+    reportEndLabel: 'BridgeToFI',
+    getFavicon: async () => {
+      const module = await import(
+        '../components/integrations/bridgetofi.com/favicon.svg'
+      );
+      return module.default;
+    },
+  },
   'rachaelcampwealth.com': {
     id: 'rachaelcampwealth.com',
     displayName: 'Rachael Camp Wealth',
