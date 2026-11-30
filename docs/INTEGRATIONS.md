@@ -249,8 +249,10 @@ warning.
   - Retirement Scenario works out full retirement age from the calendar
     birth year and works out other claim ages, spousal top-ups and survivor
     benefits itself. For someone not yet claiming, the link sends their
-    benefit for filing at that age (the PIA, rounded down to the dollar,
-    except for a January 1 birthday, which SSA counts as the year before)
+    benefit for filing at that age (the PIA, rounded down to the dollar; a
+    January 1 birthday, which SSA counts as the year before, can have an
+    earlier SSA full retirement age, and then the amount includes delayed
+    credits)
     and their claim age, rounded to the nearest year. The higher earner is
     "you", since only the spouse can use the 50% spousal estimate.
   - A spouse with a $0 PIA is always sent as spousal-only, with a claim age

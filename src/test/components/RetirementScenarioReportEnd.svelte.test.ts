@@ -191,6 +191,24 @@ describe('Retirement Scenario report end', () => {
     expect(rows(target)[0][0]).toBe('Your Benefit at FRA (age 67): $2,026');
   });
 
+  it('adds no note for a January 2 birthday', () => {
+    const alex = person('Alex', 2000, Birthdate.FromYMD(1960, 0, 2));
+    recipientFilingDate.set(month(2028, 0)); // Alex at 68
+    const target = render({ recipient: alex, spouse: null });
+
+    expect(target.querySelector('.note')).toBeNull();
+    expect(rows(target)[0][0]).toBe('Your Benefit at FRA (age 67): $2,000');
+  });
+
+  it("adds no full retirement age note under a January 1 birthday's current benefit", () => {
+    const alex = person('Alex', 2000, Birthdate.FromYMD(1960, 0, 1));
+    recipientFilingDate.set(month(2023, 11)); // Alex at 64 (SSA age)
+    const target = render({ recipient: alex, spouse: null });
+
+    expect(planOf(target)).toMatchObject({ ssAlreadyClaiming: true });
+    expect(target.querySelector('.note')).toBeNull();
+  });
+
   it('explains the spousal-only cap instead of rounding', () => {
     const alex = person('Alex', 2600, Birthdate.FromYMD(1964, 7, 20));
     const chris = person('Chris', 0, Birthdate.FromYMD(1966, 0, 10));
@@ -209,7 +227,7 @@ describe('Retirement Scenario report end', () => {
       'Spouse Planned Claim Age: 67',
     ]);
     expect(Array.from(target.querySelectorAll('.note')).map(text)).toEqual([
-      "Spousal benefits stop growing at full retirement age, so Retirement Scenario's spousal estimate takes a claim age of at most 67.",
+      "Retirement Scenario's spousal estimate takes a claim age of at most 67.",
     ]);
   });
 

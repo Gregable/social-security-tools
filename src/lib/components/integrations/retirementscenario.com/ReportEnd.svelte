@@ -7,7 +7,6 @@ import {
   type RsHousehold,
   type RsPerson,
   retirementScenarioUrl,
-  rsAgeText,
   rsClaimAge,
   rsFields,
 } from '$lib/integrations/retirement-scenario';
@@ -116,8 +115,8 @@ function hasEarlierFra(p: RsPerson): boolean {
           </svg>
         </a>
         <span class="link-hint">
-          It opens with your Social Security filled in, then asks a few
-          questions about your savings and spending.
+          A new plan opens with your Social Security filled in, then asks a
+          few questions about your savings and spending.
         </span>
       </div>
 
@@ -168,7 +167,6 @@ function hasEarlierFra(p: RsPerson): boolean {
           {/if}
           {#if isCapped(p)}
             <p class="note">
-              Spousal benefits stop growing at full retirement age, so
               Retirement Scenario's spousal estimate takes a claim age of at
               most 67.
             </p>
@@ -176,7 +174,7 @@ function hasEarlierFra(p: RsPerson): boolean {
           {#if hasEarlierFra(p)}
             <p class="note">
               Retirement Scenario works out full retirement age from the
-              calendar birth year, which puts it at {rsAgeText(p.fullRetirementAge)}.
+              calendar birth year, which puts it at {p.fullRetirementAge.toYearsAndMonthsString()}.
               SSA counts a January 1 birthday as the year before, so
               <RecipientName r={p.recipient} apos>your</RecipientName> full retirement
               age is {p.recipient.normalRetirementAge().toFullAgeString()} and the

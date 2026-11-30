@@ -77,7 +77,9 @@ describe('rsClaimAgeFactor', () => {
 describe('rsFullRetirementAge', () => {
   it("follows Retirement Scenario's table by calendar birth year", () => {
     expect(rsFullRetirementAge(1937)).toEqual(age(65, 0));
+    expect(rsFullRetirementAge(1938)).toEqual(age(65, 2));
     expect(rsFullRetirementAge(1940)).toEqual(age(65, 6));
+    expect(rsFullRetirementAge(1942)).toEqual(age(65, 10));
     expect(rsFullRetirementAge(1943)).toEqual(age(66, 0));
     expect(rsFullRetirementAge(1954)).toEqual(age(66, 0));
     expect(rsFullRetirementAge(1955)).toEqual(age(66, 2));

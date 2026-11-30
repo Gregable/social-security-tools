@@ -30,11 +30,11 @@ export const RETIREMENT_SCENARIO_APP_URL =
 const RS_HANDOFF_TAGS = '&hoff=1&src=ssa-tools';
 
 /**
- * The full retirement age Retirement Scenario's claiming formula assumes for
- * a current benefit; it converts that amount to the person's own age itself.
- * It also caps the spousal-only claim age here.
+ * Age 67: the base of the claim-age factor Retirement Scenario applies to a
+ * stored current benefit (it converts that to the person's own full
+ * retirement age itself), and our cap on the spousal-only claim age.
  */
-const RS_FRA_YEARS = 67;
+const RS_FACTOR_BASE_AGE = 67;
 const RS_MIN_CLAIM_AGE = 62;
 const RS_MAX_CLAIM_AGE = 70;
 
@@ -79,7 +79,7 @@ export interface RsPerson {
   readonly birthMonth: number;
   /**
    * Full retirement age as Retirement Scenario works it out from the calendar
-   * birth year. SSA's differs only for a January 1 birthday, which SSA counts
+   * birth year. SSA's can differ only for a January 1 birthday, which SSA counts
    * as the year before.
    */
   readonly fullRetirementAge: MonthDuration;
@@ -126,13 +126,6 @@ function rsFullRetirementMonths(birthYear: number): number {
   return 65 * 12;
 }
 
-/** A full retirement age as Retirement Scenario writes it: "66 and 8 months". */
-export function rsAgeText(age: MonthDuration): string {
-  const months = age.modMonths();
-  if (months === 0) return String(age.years());
-  return `${age.years()} and ${months} ${months === 1 ? 'month' : 'months'}`;
-}
-
 /**
  * Retirement Scenario's adjustment for claiming at a whole-year age, relative
  * to an age-67 benefit, as it applies to a stored current benefit: 5/9% a
@@ -140,7 +133,7 @@ export function rsAgeText(age: MonthDuration): string {
  * month of delay up to 70.
  */
 export function rsClaimAgeFactor(claimAge: number): number {
-  const monthsFromFra = (claimAge - RS_FRA_YEARS) * 12;
+  const monthsFromFra = (claimAge - RS_FACTOR_BASE_AGE) * 12;
   if (monthsFromFra >= 0) return 1 + (monthsFromFra * 2) / 3 / 100;
   const early = -monthsFromFra;
   return (
@@ -223,10 +216,11 @@ function person(
     birthMonth: r.birthdate.layBirthMonth() + 1,
     fullRetirementAge,
     filingAge,
-    // Retirement Scenario caps the spousal-only claim age at 67.
+    // Retirement Scenario's spousal estimate takes a claim age of at most 67;
+    // it stops the estimate growing at the spouse's full retirement age itself.
     claimAge:
       benefit.kind === 'spousal-only'
-        ? Math.min(claimAge, RS_FRA_YEARS)
+        ? Math.min(claimAge, RS_FACTOR_BASE_AGE)
         : claimAge,
     benefit,
   };
@@ -319,7 +313,7 @@ export function rsFields(p: RsPerson): readonly RsField[] {
   switch (p.benefit.kind) {
     case 'planned': {
       const amount = p.benefit.benefitAtFra;
-      const fra = rsAgeText(p.fullRetirementAge);
+      const fra = p.fullRetirementAge.toYearsAndMonthsString();
       return [
         {
           label: isYou
