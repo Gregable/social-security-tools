@@ -81,7 +81,6 @@
     type CoupleFilingAgeResult,
   } from "$lib/strategy/calculations/expected-npv";
   import OptimalStrategyHeadline from "$lib/components/OptimalStrategyHeadline.svelte";
-  import AdvisorPrompt from "$lib/components/AdvisorPrompt.svelte";
   import {
     WebApplicationSchema,
     renderActionSchema,
@@ -1120,25 +1119,22 @@
       {/if}
       {#if calculationResults.status() === CalculationStatus.Complete}
         <div class="limited-width" class:is-stale={recomputeErrorMessage}>
-          <div class="hero-row">
-            {#if isWidowed}
-              {#if optimalWidowedResult}
-                <WidowedHeadline recommendation={optimalWidowedResult} />
-              {/if}
-            {:else}
-              <OptimalStrategyHeadline
-                {isSingle}
-                singleResult={optimalSingleResult}
-                coupleResult={optimalCoupleResult}
-                {recipients}
-                noChoiceReasons={resultsNoChoice}
-                currentDate={resultsMonth}
-                alreadyFiled={resultsAlreadyFiled}
-                onAlreadyFiledHint={isSingle ? undefined : handleEdit}
-              />
+          {#if isWidowed}
+            {#if optimalWidowedResult}
+              <WidowedHeadline recommendation={optimalWidowedResult} />
             {/if}
-            <AdvisorPrompt />
-          </div>
+          {:else}
+            <OptimalStrategyHeadline
+              {isSingle}
+              singleResult={optimalSingleResult}
+              coupleResult={optimalCoupleResult}
+              {recipients}
+              noChoiceReasons={resultsNoChoice}
+              currentDate={resultsMonth}
+              alreadyFiled={resultsAlreadyFiled}
+              onAlreadyFiledHint={isSingle ? undefined : handleEdit}
+            />
+          {/if}
         </div>
         <div
           class="widget-anchor"
@@ -1377,22 +1373,6 @@
 
   .calculation-section {
     margin-top: 2rem;
-  }
-
-  .hero-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    align-items: center;
-    margin: 0.75rem 0 1.75rem;
-  }
-
-  .hero-row :global(.headline),
-  .hero-row :global(.advisor-prompt) {
-    flex: 1 1 320px;
-    min-width: 0;
-    max-width: none;
-    margin: 0;
   }
 
   /* Scroll-margin keeps the matrix and the scenario card clear of the sticky
