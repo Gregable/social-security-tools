@@ -29,8 +29,7 @@ onMount(() => {
 });
 
 // Partner-integration visitors never see the sponsor, matching the
-// calculator page. Without a chat page there is nothing
-// to offer here.
+// calculator page. Without a chat page there is nothing to offer here.
 $: showSponsor = !$activeIntegration && CHAT_URL !== undefined;
 $: chatHref = CHAT_URL ? chatUrlWithRef(CHAT_URL, chatRef) : '';
 

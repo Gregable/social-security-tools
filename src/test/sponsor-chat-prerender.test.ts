@@ -2,11 +2,11 @@ import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { SPONSOR } from '$lib/sponsor';
 
-// Guides and the homepage are prerendered at build time, so whatever the server render puts
-// in a chat link is shared by every reader. A ref made there would be one
-// code for everyone, and sheet rows could no longer be told apart. This
-// file is in the unit project so Svelte uses its server runtime, as it does
-// at prerender.
+// Guides and the homepage are prerendered at build time, so whatever the
+// server render puts in a chat link is shared by every reader. A ref made
+// there would be one code for everyone, and sheet rows could no longer be
+// told apart. This file is in the unit project so Svelte uses its server
+// runtime, as it does at prerender.
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 

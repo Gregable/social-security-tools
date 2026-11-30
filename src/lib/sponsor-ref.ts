@@ -5,8 +5,9 @@
  * "Outbound: Clicked" event, so a sheet row can be matched to its
  * PostHog session.
  *
- * The code is random per card, not a PostHog id: the sponsor's tools
- * never see an identifier that follows the reader across visits.
+ * The code is random per card (per visit on the homepage), not a PostHog
+ * id: the sponsor's tools never see an identifier that follows the reader
+ * across visits.
  */
 
 /** Digits and capitals minus 0/O, 1/I/L, and U, which staff could misread. */
@@ -19,8 +20,9 @@ const BYTE_LIMIT = 256 - (256 % SPONSOR_REF_ALPHABET.length);
 
 /**
  * A fresh six-character code. Call it on mount, never at render: guides
- * are prerendered, so a code made at render would be shared by every
- * reader (see InlineCTA and sponsor-chat-prerender.test.ts).
+ * and the homepage are prerendered, so a code made at render would be
+ * shared by every reader (see InlineCTA, HomeChoice and
+ * sponsor-chat-prerender.test.ts).
  */
 export function newSponsorRef(): string {
   let ref = '';
