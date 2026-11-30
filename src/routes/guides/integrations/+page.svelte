@@ -145,6 +145,34 @@
           start month, ready to enter in Retirement Chartplotter's plan setup.
         </td>
       </tr>
+      <tr>
+        <td>
+          <a href="/calculator#integration=bridgetofi.com">BridgeToFI</a>
+        </td>
+        <td>
+          An early retirement calculator that plans the withdrawals needed to
+          bridge the years before Social Security and other income start.
+        </td>
+        <td>
+          Links you back to BridgeToFI with each person's age, Social Security
+          benefit and claim age filled in.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="/calculator#integration=retirementscenario.com"
+            >Retirement Scenario Explorer</a
+          >
+        </td>
+        <td>
+          A retirement planner that tests how long savings last under different
+          scenarios, including Social Security for couples and survivors.
+        </td>
+        <td>
+          Links you back to Retirement Scenario Explorer with each person's
+          birth month, Social Security benefit and claim age filled in.
+        </td>
+      </tr>
     </tbody>
   </table>
 
