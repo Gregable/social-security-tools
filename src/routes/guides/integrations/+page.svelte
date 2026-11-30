@@ -130,6 +130,21 @@
           report filled in.
         </td>
       </tr>
+      <tr>
+        <td>
+          <a href="/calculator#integration=retirementchartplotter.com"
+            >Retirement Chartplotter</a
+          >
+        </td>
+        <td>
+          A retirement planner that projects income, taxes and savings year by
+          year, including Social Security at each claiming age.
+        </td>
+        <td>
+          Lists each person's benefit at full retirement age, claim age and
+          start month, ready to enter in Retirement Chartplotter's plan setup.
+        </td>
+      </tr>
     </tbody>
   </table>
 

@@ -274,8 +274,8 @@ warning.
   planner. Chartplotter has
   no link prefill, and its "Import Plan" needs a complete plan file including
   its tax tables, so nothing is filled in automatically.
-  - Not listed on `/guides/integrations`: that table includes only tools
-    that link to SSA.tools.
+  - Retirement Chartplotter links to `#integration=retirementchartplotter.com`
+    from its Social Security help and is listed on `/guides/integrations`.
   - Guided Setup ("Set Up My Plan"), Income step, keeps the plan's other
     settings and rebuilds the "SS at 62" to "SS at 70" table from the
     full-retirement-age amount with SSA's factors, so only three values per
