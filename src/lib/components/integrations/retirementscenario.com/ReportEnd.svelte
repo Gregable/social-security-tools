@@ -7,6 +7,7 @@ import {
   type RsHousehold,
   type RsPerson,
   retirementScenarioUrl,
+  rsAgeText,
   rsClaimAge,
   rsFields,
 } from '$lib/integrations/retirement-scenario';
@@ -57,11 +58,15 @@ function isRounded(p: RsPerson): boolean {
   );
 }
 
-/** True when the age-67 amount includes delayed credits (FRA before 67). */
+/**
+ * True when SSA's full retirement age is earlier than Retirement Scenario's,
+ * so the amount entered includes delayed credits. This happens only for a
+ * January 1 birthday, which SSA counts as the year before.
+ */
 function hasEarlierFra(p: RsPerson): boolean {
   return (
     p.benefit.kind === 'planned' &&
-    p.recipient.normalRetirementAge().asMonths() < 67 * 12
+    p.recipient.normalRetirementAge().lessThan(p.fullRetirementAge)
   );
 }
 </script>
@@ -111,16 +116,16 @@ function hasEarlierFra(p: RsPerson): boolean {
           </svg>
         </a>
         <span class="link-hint">
-          It opens as a shared plan. Select <strong>Explore This Plan</strong>
-          to see your Social Security inputs.
+          It opens with your Social Security filled in, then asks a few
+          questions about your savings and spending.
         </span>
       </div>
 
       <h3>Entering them in a plan you already have</h3>
       <p>
-        If you already have a plan saved in Retirement Scenario, the link opens
-        a separate copy and leaves your plan as it is. To update your own plan
-        instead, enter these settings in the <strong>Social Security</strong>
+        If you already have a plan saved in Retirement Scenario, the link shows
+        what would change and lets you add these figures to it. You can also
+        enter these settings yourself in the <strong>Social Security</strong>
         section of its <strong>Inputs</strong> tab.
       </p>
       {#if household.spouse !== null}
@@ -170,10 +175,11 @@ function hasEarlierFra(p: RsPerson): boolean {
           {/if}
           {#if hasEarlierFra(p)}
             <p class="note">
-              Retirement Scenario uses 67 as everyone's full retirement age.
-              <RecipientName r={p.recipient} apos>Your</RecipientName> full retirement
-              age is
-              {p.recipient.normalRetirementAge().toFullAgeString()}, so the age-67
+              Retirement Scenario works out full retirement age from the
+              calendar birth year, which puts it at {rsAgeText(p.fullRetirementAge)}.
+              SSA counts a January 1 birthday as the year before, so
+              <RecipientName r={p.recipient} apos>your</RecipientName> full retirement
+              age is {p.recipient.normalRetirementAge().toFullAgeString()} and the
               amount above includes delayed retirement credits.
             </p>
           {/if}

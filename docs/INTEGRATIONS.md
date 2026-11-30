@@ -236,30 +236,32 @@ warning.
   listed there; an existing plan is assumed to have them.
   - Retirement Scenario links to `#integration=retirementscenario.com` from
     its Social Security section and is listed on `/guides/integrations`.
-  - Link: `https://app.retirementscenario.com/?goto=social-security#plan=<base64 JSON>`.
-    The app merges the given fields over its defaults and shows a "Shared
-    retirement plan" card; after "Explore This Plan", `goto` opens the
-    Inputs tab at the Social Security section. A visitor with a saved plan
-    sees the linked plan as a separate copy ("Replace my plan with this" /
-    "Back to my plan"), so their own plan is never overwritten.
+  - Link: `https://app.retirementscenario.com/?goto=social-security#plan=<base64 JSON>&hoff=1&src=ssa-tools`.
+    The app merges the given fields over its defaults. The hand-off tags
+    (`hoff`, `src`), which Retirement Scenario added for SSA.tools, skip its
+    shared-plan card: a new visitor sees the benefits marked as from
+    SSA.tools and a short setup, and a visitor with a saved plan sees what
+    would change and can add the figures, with Undo.
   - Fields: `planType` (`solo_single` or `household`), `filingStatus`,
     `birthYear` / `birthMonth` (calendar month, January = 1), `ssClaimAge`,
     `ssFRABenefit`, `ssAlreadyClaiming`, the `spouse...` equivalents, and
     `spouseUse50pct` for a spouse with a $0 PIA.
-  - Retirement Scenario uses 67 as everyone's full retirement age and works
-    out other claim ages, spousal top-ups and survivor benefits itself. For
-    someone not yet claiming, the link sends their benefit for filing at SSA
-    age 67 (the PIA, rounded down to the dollar, when their full retirement
-    age is 67) and their claim age, rounded to the nearest year. The higher earner is "you", since only the spouse can use
-    the 50% spousal estimate.
+  - Retirement Scenario works out full retirement age from the calendar
+    birth year and works out other claim ages, spousal top-ups and survivor
+    benefits itself. For someone not yet claiming, the link sends their
+    benefit for filing at that age (the PIA, rounded down to the dollar,
+    except for a January 1 birthday, which SSA counts as the year before)
+    and their claim age, rounded to the nearest year. The higher earner is
+    "you", since only the spouse can use the 50% spousal estimate.
   - A spouse with a $0 PIA is always sent as spousal-only, with a claim age
     of at most 67; Retirement Scenario starts that estimate no earlier than
     the year "you" claims, and has no already-claiming option for it.
   - Any other benefit that began before this month is sent as already
     claiming:
     `ssFRABenefit` is the current benefit divided by Retirement Scenario's
-    own claim-age factor, with cents kept, which is how its "Current Monthly
-    Benefit" field stores a value.
+    age-67 claim-age factor, with cents kept, which is how its "Current
+    Monthly Benefit" field stores a value; it converts that to the person's
+    own full retirement age itself.
   - Code: `src/lib/integrations/retirement-scenario.ts`. Clicks on the link
     are recorded as `Outbound: Clicked` with
     `destination: 'retirementscenario'` and
