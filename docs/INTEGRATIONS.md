@@ -234,8 +234,8 @@ warning.
   household's Social Security and birthdays, plus the Social Security
   settings to type into a plan the visitor already has. Birthdays are not
   listed there; an existing plan is assumed to have them.
-  - Not listed on `/guides/integrations`: that table includes only tools
-    that link to SSA.tools.
+  - Retirement Scenario links to `#integration=retirementscenario.com` from
+    its Social Security section and is listed on `/guides/integrations`.
   - Link: `https://app.retirementscenario.com/?goto=social-security#plan=<base64 JSON>`.
     The app merges the given fields over its defaults and shows a "Shared
     retirement plan" card; after "Explore This Plan", `goto` opens the
@@ -274,8 +274,8 @@ warning.
   planner. Chartplotter has
   no link prefill, and its "Import Plan" needs a complete plan file including
   its tax tables, so nothing is filled in automatically.
-  - Not listed on `/guides/integrations`: that table includes only tools
-    that link to SSA.tools.
+  - Retirement Chartplotter links to `#integration=retirementchartplotter.com`
+    from its Social Security help and is listed on `/guides/integrations`.
   - Guided Setup ("Set Up My Plan"), Income step, keeps the plan's other
     settings and rebuilds the "SS at 62" to "SS at 70" table from the
     full-retirement-age amount with SSA's factors, so only three values per
@@ -332,8 +332,9 @@ warning.
   Security, plus the "Monthly Benefit" and "Claim Age" to type into a plan the
   visitor already has, drawn like BridgeToFI's "Social Security (SS)" section
   (light theme) with its checkboxes ticked.
-  - Not listed on `/guides/integrations`: that table includes only tools
-    that link to SSA.tools.
+  - Listed on `/guides/integrations`. BridgeToFI agreed (2026-11-30) to link
+    to `#integration=bridgetofi.com` from its early-retiree Social Security
+    post and next to its Monthly Benefit field.
   - Link: `https://bridgetofi.com/?share=<base64 of percent-encoded JSON>`,
     BridgeToFI's own share format (`v: 2`, US region) with only these
     settings: `currentAge`, `enableSS`, `ssAmount`, `ssStartAge`, and for a
