@@ -1,30 +1,47 @@
 <script lang="ts">
 import posthog from 'posthog-js';
+import { onMount } from 'svelte';
 import { browser } from '$app/environment';
 import { outboundImpression, trackOutboundClick } from '$lib/analytics/outbound';
 import { activeIntegration } from '$lib/integrations/context';
 import { SPONSOR } from '$lib/sponsor';
+import { chatUrlWithRef, newSponsorRef } from '$lib/sponsor-ref';
 
+// The homepage offers only the sponsor's live chat, as a test of whether
+// chat draws more clicks here than the scheduling link did. Impressions
+// keep the placement names the scheduling link used, so click rates
+// compare across the switch; clicks add the `-chat` suffix the guides use.
 const PLACEMENT = 'homepage-choice';
 // Phones get a short text link instead of the card (see the 700px
 // media query); its own placement keeps the two comparable in PostHog.
 const MOBILE_PLACEMENT = 'homepage-mobile-link';
 
+const CHAT_URL = SPONSOR.chatUrl;
+
+/**
+ * This visit's chat ref. Made on mount, not at render: the homepage is
+ * prerendered, and a code made then would be shared by every reader.
+ */
+let chatRef = '';
+
+onMount(() => {
+  chatRef = newSponsorRef();
+});
+
 // Partner-integration visitors never see the sponsor, matching the
-// calculator and strategy pages.
-$: showSponsor = !$activeIntegration;
+// calculator page. Without a chat page there is nothing to offer here.
+$: showSponsor = !$activeIntegration && CHAT_URL !== undefined;
+$: chatHref = CHAT_URL ? chatUrlWithRef(CHAT_URL, chatRef) : '';
 
 function trackDiyClick(path: 'calculator' | 'strategy'): void {
   if (!browser) return;
   posthog.capture('Homepage Choice: Clicked', { path });
 }
 
-function handleProClick(): void {
-  trackOutboundClick(SPONSOR.destination, PLACEMENT);
-}
-
-function handleProLinkClick(): void {
-  trackOutboundClick(SPONSOR.destination, MOBILE_PLACEMENT);
+function trackChatClick(placement: string): void {
+  trackOutboundClick(SPONSOR.destination, `${placement}-chat`, {
+    ...(chatRef && { ref: chatRef }),
+  });
 }
 </script>
 
@@ -61,20 +78,20 @@ function handleProLinkClick(): void {
 
     {#if showSponsor}
       <a
-        href={SPONSOR.url}
+        href={chatHref}
         class="card pro"
         target="_blank"
         rel="noopener"
-        on:click={handleProClick}
+        on:click={() => trackChatClick(PLACEMENT)}
         use:outboundImpression={{ destination: SPONSOR.destination, placement: PLACEMENT }}
       >
         <p class="kicker">Get expert help <span class="badge">Sponsor</span></p>
         <h3 class="card-title">Talk to a professional</h3>
         <p class="card-body">
-          Prefer to talk it through? {SPONSOR.name} offers a free call with a
-          Social Security specialist.
+          Prefer to talk it through? {SPONSOR.name} offers a free live chat
+          with a Social Security specialist.
         </p>
-        <span class="card-button">Schedule a Free Call &rarr;</span>
+        <span class="card-button">Start a Live Chat &rarr;</span>
       </a>
     {/if}
   </div>
@@ -88,15 +105,15 @@ function handleProLinkClick(): void {
         >Prefer to talk it through? <span class="badge">Sponsor</span></span
       >
       <a
-        href={SPONSOR.url}
+        href={chatHref}
         target="_blank"
         rel="noopener"
-        on:click={handleProLinkClick}
+        on:click={() => trackChatClick(MOBILE_PLACEMENT)}
         use:outboundImpression={{
           destination: SPONSOR.destination,
           placement: MOBILE_PLACEMENT,
         }}
-        >Free call with {SPONSOR.name}&nbsp;&rarr;<span class="sr-only"
+        >Live chat with {SPONSOR.name}&nbsp;&rarr;<span class="sr-only"
           >{' '}(sponsor, opens in a new tab)</span
         ></a
       >

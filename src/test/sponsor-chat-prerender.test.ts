@@ -2,11 +2,11 @@ import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { SPONSOR } from '$lib/sponsor';
 
-// Guides are prerendered at build time, so whatever the server render puts
-// in a chat link is shared by every reader. A ref made there would be one
-// code for everyone, and sheet rows could no longer be told apart. This
-// file is in the unit project so Svelte uses its server runtime, as it does
-// at prerender.
+// Guides and the homepage are prerendered at build time, so whatever the
+// server render puts in a chat link is shared by every reader. A ref made
+// there would be one code for everyone, and sheet rows could no longer be
+// told apart. This file is in the unit project so Svelte uses its server
+// runtime, as it does at prerender.
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 
@@ -25,6 +25,9 @@ const { default: InlineCTA } = await import(
 const { default: GuideFooter } = await import(
   '../routes/guides/guide-footer.svelte'
 );
+const { default: HomeChoice } = await import(
+  '../lib/components/HomeChoice.svelte'
+);
 
 describe('prerendered chat links', () => {
   // A ref is attached only through the `params` query, so its absence from
@@ -37,6 +40,12 @@ describe('prerendered chat links', () => {
 
   it('carry no ref in the footer', () => {
     const { body } = render(GuideFooter);
+    expect(body).toContain(`href="${SPONSOR.chatUrl}"`);
+    expect(body).not.toContain('params=');
+  });
+
+  it('carry no ref on the homepage', () => {
+    const { body } = render(HomeChoice);
     expect(body).toContain(`href="${SPONSOR.chatUrl}"`);
     expect(body).not.toContain('params=');
   });
