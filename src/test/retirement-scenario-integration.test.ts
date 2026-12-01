@@ -9,6 +9,7 @@ import {
   rsClaimAge,
   rsClaimAgeFactor,
   rsFields,
+  rsFullRetirementAge,
   rsPlanFields,
 } from '$lib/integrations/retirement-scenario';
 import { Money } from '$lib/money';
@@ -73,6 +74,22 @@ describe('rsClaimAgeFactor', () => {
   });
 });
 
+describe('rsFullRetirementAge', () => {
+  it("follows Retirement Scenario's table by calendar birth year", () => {
+    expect(rsFullRetirementAge(1937)).toEqual(age(65, 0));
+    expect(rsFullRetirementAge(1938)).toEqual(age(65, 2));
+    expect(rsFullRetirementAge(1940)).toEqual(age(65, 6));
+    expect(rsFullRetirementAge(1942)).toEqual(age(65, 10));
+    expect(rsFullRetirementAge(1943)).toEqual(age(66, 0));
+    expect(rsFullRetirementAge(1954)).toEqual(age(66, 0));
+    expect(rsFullRetirementAge(1955)).toEqual(age(66, 2));
+    expect(rsFullRetirementAge(1958)).toEqual(age(66, 8));
+    expect(rsFullRetirementAge(1959)).toEqual(age(66, 10));
+    expect(rsFullRetirementAge(1960)).toEqual(age(67, 0));
+    expect(rsFullRetirementAge(1975)).toEqual(age(67, 0));
+  });
+});
+
 describe('rsClaimAge', () => {
   it('rounds to the nearest whole year', () => {
     expect(rsClaimAge(age(66, 5))).toBe(66);
@@ -87,7 +104,7 @@ describe('rsClaimAge', () => {
 });
 
 describe('buildRsHousehold', () => {
-  it('sends the PIA as the age-67 benefit for someone born in 1960 or later', () => {
+  it('sends the PIA as the full-retirement-age benefit for someone born in 1960 or later', () => {
     const alex = person('Alex', 2000, Birthdate.FromYMD(1965, 3, 15));
     const household = build(single(alex, atAge(alex, 68, 3)));
 
@@ -98,25 +115,27 @@ describe('buildRsHousehold', () => {
       birthYear: 1965,
       birthMonth: 4,
       claimAge: 68,
+      fullRetirementAge: age(67, 0),
       benefit: { kind: 'planned' },
     });
     if (household.you.benefit.kind !== 'planned') {
       throw new Error('expected a planned benefit');
     }
-    expect(household.you.benefit.benefitAt67.value()).toBe(2000);
+    expect(household.you.benefit.benefitAtFra.value()).toBe(2000);
     expect(household.you.filingAge).toEqual(age(68, 3));
   });
 
-  it('includes delayed credits up to 67 when full retirement age is earlier', () => {
-    // Born June 1958: full retirement age 66 and 8 months. Filing at 67 earns
-    // 4 months of 2/3% credits: $2,000 * 1.02667 = $2,053.33, paid as $2,053.
+  it('sends the PIA when full retirement age is before 67', () => {
+    // Born June 1958: full retirement age 66 and 8 months, which Retirement
+    // Scenario now works out from the birth year too.
     const alex = person('Alex', 2000, Birthdate.FromYMD(1958, 5, 15));
     const household = build(single(alex, atAge(alex, 69)));
 
+    expect(household.you.fullRetirementAge).toEqual(age(66, 8));
     if (household.you.benefit.kind !== 'planned') {
       throw new Error('expected a planned benefit');
     }
-    expect(household.you.benefit.benefitAt67.value()).toBe(2053);
+    expect(household.you.benefit.benefitAtFra.value()).toBe(2000);
     expect(household.you.claimAge).toBe(69);
   });
 
@@ -170,16 +189,21 @@ describe('buildRsHousehold', () => {
     expect(household.you).toMatchObject({ birthYear: 1965, birthMonth: 4 });
   });
 
-  it('treats a January 1, 1960 birthday as born in 1959 for the age-67 amount', () => {
+  it("sends the amount at Retirement Scenario's age for a January 1, 1960 birthday", () => {
     // SSA counts January 1, 1960 as 1959: full retirement age 66 and 10
-    // months, so filing at 67 earns 2 months of credits: $2,026.67 -> $2,026.
+    // months. Retirement Scenario goes by the calendar year, 1960, so 67;
+    // filing at 67 earns 2 months of credits: $2,026.67 -> $2,026.
     const alex = person('Alex', 2000, Birthdate.FromYMD(1960, 0, 1));
     const household = build(single(alex, atAge(alex, 68)));
-    expect(household.you).toMatchObject({ birthYear: 1960, birthMonth: 1 });
+    expect(household.you).toMatchObject({
+      birthYear: 1960,
+      birthMonth: 1,
+      fullRetirementAge: age(67, 0),
+    });
     if (household.you.benefit.kind !== 'planned') {
       throw new Error('expected a planned benefit');
     }
-    expect(household.you.benefit.benefitAt67.value()).toBe(2026);
+    expect(household.you.benefit.benefitAtFra.value()).toBe(2026);
   });
 
   it('gives each already-claiming spouse their own current benefit', () => {
@@ -310,17 +334,19 @@ describe('rsPlanFields', () => {
 });
 
 describe('retirementScenarioUrl', () => {
-  it('encodes the plan fields as base64 JSON in the hash', () => {
+  it('encodes the plan fields as base64 JSON in the hash, then the hand-off tags', () => {
     const alex = person('Alex', 2000, Birthdate.FromYMD(1965, 3, 15));
     const household = build(single(alex, atAge(alex, 67)));
     const url = retirementScenarioUrl(household);
 
     const prefix =
       'https://app.retirementscenario.com/?goto=social-security#plan=';
+    const suffix = '&hoff=1&src=ssa-tools';
     expect(url.startsWith(prefix)).toBe(true);
-    expect(JSON.parse(atob(url.slice(prefix.length)))).toEqual(
-      rsPlanFields(household)
-    );
+    expect(url.endsWith(suffix)).toBe(true);
+    expect(
+      JSON.parse(atob(url.slice(prefix.length, url.length - suffix.length)))
+    ).toEqual(rsPlanFields(household));
   });
 });
 
@@ -329,11 +355,24 @@ describe('rsFields', () => {
     const alex = person('Alex', 2400, Birthdate.FromYMD(1965, 3, 15));
     expect(rsFields(build(single(alex, atAge(alex, 67))).you)).toEqual([
       {
-        label: 'Your benefit at FRA (age 67)',
+        label: 'Your Benefit at FRA (age 67)',
         value: '$2,400',
         copyValue: '2400',
       },
-      { label: 'Your planned claim age', value: '67', copyValue: '67' },
+      { label: 'Your Planned Claim Age', value: '67', copyValue: '67' },
+    ]);
+  });
+
+  it("labels a spouse's full retirement age in years and months", () => {
+    const alex = person('Alex', 2600, Birthdate.FromYMD(1964, 7, 20));
+    const chris = person('Chris', 1000, Birthdate.FromYMD(1959, 11, 15));
+    const household = build(
+      couple(alex, atAge(alex, 67), chris, atAge(chris, 67))
+    );
+    if (household.spouse === null) throw new Error('expected a spouse');
+    expect(rsFields(household.spouse).map((f) => f.label)).toEqual([
+      'Spouse Benefit at FRA (age 66 and 10 months)',
+      'Spouse Planned Claim Age',
     ]);
   });
 
@@ -346,7 +385,7 @@ describe('rsFields', () => {
     if (household.spouse === null) throw new Error('expected a spouse');
     expect(rsFields(household.spouse)).toEqual([
       { label: 'Estimate as 50% of your FRA benefit', value: 'Checked' },
-      { label: 'Spouse planned claim age', value: '66', copyValue: '66' },
+      { label: 'Spouse Planned Claim Age', value: '66', copyValue: '66' },
     ]);
   });
 

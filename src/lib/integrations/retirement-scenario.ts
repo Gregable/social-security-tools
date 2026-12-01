@@ -3,17 +3,18 @@
  * (retirementscenario.com).
  *
  * Retirement Scenario's Social Security section takes, for each person, a
- * monthly "benefit at FRA (age 67)" in today's dollars and a whole-year claim
- * age, or, for someone already paid, the current monthly benefit and the age
- * they started. It works out early and delayed amounts, spousal top-ups and
- * survivor benefits itself, using a full retirement age of 67 for everyone.
+ * monthly "Benefit at FRA" in today's dollars and a whole-year claim age, or,
+ * for someone already paid, the current monthly benefit and the age they
+ * started. It works out full retirement age from the calendar birth year, and
+ * early and delayed amounts, spousal top-ups and survivor benefits itself.
  *
  * Its app reads a whole plan from `#plan=<base64 JSON>`, merging the fields
  * given over its defaults, and `?goto=social-security` opens its Inputs tab
- * at the Social Security section once the visitor leaves the shared-plan
- * card ("Explore This Plan"). A visitor who already has a plan saved sees the
- * linked plan as a separate copy, with "Replace my plan with this" and "Back
- * to my plan", so the report also lists the values to enter by hand.
+ * at the Social Security section. The `&hoff=1&src=ssa-tools` hand-off tags
+ * after the plan skip the shared-plan card: a new visitor gets a short setup
+ * with the benefits filled in, and a visitor who already has a plan saved
+ * sees what would change and can add the figures. The report also lists the
+ * values to enter by hand.
  */
 
 import { benefitOnDate } from '$lib/benefit-calculator';
@@ -25,8 +26,15 @@ import type { Recipient } from '$lib/recipient';
 export const RETIREMENT_SCENARIO_APP_URL =
   'https://app.retirementscenario.com/?goto=social-security';
 
-/** Retirement Scenario's full retirement age, used for everyone. */
-const RS_FRA_YEARS = 67;
+/** Tags after the plan that mark the link as a hand-off from SSA.tools. */
+const RS_HANDOFF_TAGS = '&hoff=1&src=ssa-tools';
+
+/**
+ * Age 67: the base of the claim-age factor Retirement Scenario applies to a
+ * stored current benefit (it converts that to the person's own full
+ * retirement age itself), and our cap on the spousal-only claim age.
+ */
+const RS_FACTOR_BASE_AGE = 67;
 const RS_MIN_CLAIM_AGE = 62;
 const RS_MAX_CLAIM_AGE = 70;
 
@@ -40,10 +48,13 @@ export type RsRole = 'you' | 'spouse';
 /** How one person's Social Security is entered in Retirement Scenario. */
 export type RsBenefitInput =
   | {
-      /** Not yet paid: a benefit at age 67 and a planned claim age. */
+      /** Not yet paid: a benefit at full retirement age and a claim age. */
       readonly kind: 'planned';
-      /** Monthly benefit for filing at SSA age 67, in whole dollars. */
-      readonly benefitAt67: Money;
+      /**
+       * Monthly benefit for filing at Retirement Scenario's full retirement
+       * age (`RsPerson.fullRetirementAge`), in whole dollars.
+       */
+      readonly benefitAtFra: Money;
     }
   | {
       /** Already paid: the current benefit and the age it started. */
@@ -66,6 +77,12 @@ export interface RsPerson {
   readonly birthYear: number;
   /** Calendar month of birth, January = 1, as Retirement Scenario stores it. */
   readonly birthMonth: number;
+  /**
+   * Full retirement age as Retirement Scenario works it out from the calendar
+   * birth year. SSA's can differ only for a January 1 birthday, which SSA counts
+   * as the year before.
+   */
+  readonly fullRetirementAge: MonthDuration;
   /** SSA age at the filing month. */
   readonly filingAge: MonthDuration;
   /** The filing age in whole years, as Retirement Scenario takes it. */
@@ -93,12 +110,30 @@ export interface RsHouseholdInputs {
 }
 
 /**
+ * Full retirement age by calendar birth year, as Retirement Scenario's table
+ * has it: 65 through 1937, rising 2 months a year to 66 for 1943 to 1954, then
+ * 2 months a year to 67 for 1960 and later.
+ */
+export function rsFullRetirementAge(birthYear: number): MonthDuration {
+  return new MonthDuration(rsFullRetirementMonths(birthYear));
+}
+
+function rsFullRetirementMonths(birthYear: number): number {
+  if (birthYear >= 1960) return 67 * 12;
+  if (birthYear >= 1955) return 66 * 12 + 2 * (birthYear - 1954);
+  if (birthYear >= 1943) return 66 * 12;
+  if (birthYear >= 1938) return 65 * 12 + 2 * (birthYear - 1937);
+  return 65 * 12;
+}
+
+/**
  * Retirement Scenario's adjustment for claiming at a whole-year age, relative
- * to its age-67 benefit: 5/9% a month for the first 36 months early, 5/12%
- * a month beyond that, and 2/3% a month of delay up to 70.
+ * to an age-67 benefit, as it applies to a stored current benefit: 5/9% a
+ * month for the first 36 months early, 5/12% a month beyond that, and 2/3% a
+ * month of delay up to 70.
  */
 export function rsClaimAgeFactor(claimAge: number): number {
-  const monthsFromFra = (claimAge - RS_FRA_YEARS) * 12;
+  const monthsFromFra = (claimAge - RS_FACTOR_BASE_AGE) * 12;
   if (monthsFromFra >= 0) return 1 + (monthsFromFra * 2) / 3 / 100;
   const early = -monthsFromFra;
   return (
@@ -127,18 +162,25 @@ function filingDateFor(
     : inputs.spouseFilingDate;
 }
 
-function benefitAt67(r: Recipient): Money {
-  const at67 = r.birthdate.dateAtSsaAge(
-    MonthDuration.initFromYearsMonths({ years: RS_FRA_YEARS, months: 0 })
+/**
+ * The benefit for filing at an age, evaluated a year later so delayed credits
+ * for the filing year are included.
+ */
+function benefitAtAge(r: Recipient, filingAge: MonthDuration): Money {
+  const filingDate = r.birthdate.dateAtSsaAge(filingAge);
+  return benefitOnDate(
+    r,
+    filingDate,
+    filingDate.addDuration(MonthDuration.OneYear())
   );
-  return benefitOnDate(r, at67, at67.addDuration(MonthDuration.OneYear()));
 }
 
 function benefitInput(
   inputs: RsHouseholdInputs,
   r: Recipient,
   role: RsRole,
-  filingDate: MonthDate
+  filingDate: MonthDate,
+  fullRetirementAge: MonthDuration
 ): RsBenefitInput {
   const { context, now } = inputs;
   if (role === 'spouse' && hasZeroPia(r)) return { kind: 'spousal-only' };
@@ -149,7 +191,10 @@ function benefitInput(
         : context.getLowerEarnerPersonalBenefit(filingDate);
     return { kind: 'claiming', currentBenefit };
   }
-  return { kind: 'planned', benefitAt67: benefitAt67(r) };
+  return {
+    kind: 'planned',
+    benefitAtFra: benefitAtAge(r, fullRetirementAge),
+  };
 }
 
 function person(
@@ -160,18 +205,22 @@ function person(
   const filingDate = filingDateFor(inputs, r);
   if (filingDate === null) return null;
   const filingAge = r.birthdate.ageAtSsaDate(filingDate);
-  const benefit = benefitInput(inputs, r, role, filingDate);
+  const birthYear = r.birthdate.layBirthYear();
+  const fullRetirementAge = rsFullRetirementAge(birthYear);
+  const benefit = benefitInput(inputs, r, role, filingDate, fullRetirementAge);
   const claimAge = rsClaimAge(filingAge);
   return {
     role,
     recipient: r,
-    birthYear: r.birthdate.layBirthYear(),
+    birthYear,
     birthMonth: r.birthdate.layBirthMonth() + 1,
+    fullRetirementAge,
     filingAge,
-    // Retirement Scenario caps the spousal-only claim age at 67.
+    // Retirement Scenario's spousal estimate takes a claim age of at most 67;
+    // it stops the estimate growing at the spouse's full retirement age itself.
     claimAge:
       benefit.kind === 'spousal-only'
-        ? Math.min(claimAge, RS_FRA_YEARS)
+        ? Math.min(claimAge, RS_FACTOR_BASE_AGE)
         : claimAge,
     benefit,
   };
@@ -211,12 +260,13 @@ function personFields(p: RsPerson): Record<string, number | boolean> {
   const fraKey = key('ssFRABenefit', 'spouseSsFRABenefit');
   switch (p.benefit.kind) {
     case 'planned':
-      fields[fraKey] = p.benefit.benefitAt67.value();
+      fields[fraKey] = p.benefit.benefitAtFra.value();
       break;
     case 'claiming':
       // Retirement Scenario stores a current benefit as the age-67 amount
-      // that its formula turns into that benefit at the claim age. Cents are
-      // kept so it shows the current benefit back to the dollar.
+      // that its formula turns into that benefit at the claim age, whatever
+      // the person's full retirement age. Cents are kept so it shows the
+      // current benefit back to the dollar.
       fields[fraKey] = p.benefit.currentBenefit
         .div(rsClaimAgeFactor(p.claimAge))
         .value();
@@ -262,17 +312,18 @@ export function rsFields(p: RsPerson): readonly RsField[] {
   const claimAge = String(p.claimAge);
   switch (p.benefit.kind) {
     case 'planned': {
-      const amount = p.benefit.benefitAt67;
+      const amount = p.benefit.benefitAtFra;
+      const fra = p.fullRetirementAge.toYearsAndMonthsString();
       return [
         {
           label: isYou
-            ? 'Your benefit at FRA (age 67)'
-            : 'Spouse benefit at FRA (age 67)',
+            ? `Your Benefit at FRA (age ${fra})`
+            : `Spouse Benefit at FRA (age ${fra})`,
           value: amount.wholeDollars(),
           copyValue: amount.value().toFixed(0),
         },
         {
-          label: isYou ? 'Your planned claim age' : 'Spouse planned claim age',
+          label: isYou ? 'Your Planned Claim Age' : 'Spouse Planned Claim Age',
           value: claimAge,
           copyValue: claimAge,
         },
@@ -307,7 +358,7 @@ export function rsFields(p: RsPerson): readonly RsField[] {
       return [
         { label: 'Estimate as 50% of your FRA benefit', value: 'Checked' },
         {
-          label: 'Spouse planned claim age',
+          label: 'Spouse Planned Claim Age',
           value: claimAge,
           copyValue: claimAge,
         },
@@ -319,5 +370,5 @@ export function rsFields(p: RsPerson): readonly RsField[] {
 export function retirementScenarioUrl(household: RsHousehold): string {
   // Every field is ASCII, so btoa encodes the JSON directly.
   const json = JSON.stringify(rsPlanFields(household));
-  return `${RETIREMENT_SCENARIO_APP_URL}#plan=${btoa(json)}`;
+  return `${RETIREMENT_SCENARIO_APP_URL}#plan=${btoa(json)}${RS_HANDOFF_TAGS}`;
 }
