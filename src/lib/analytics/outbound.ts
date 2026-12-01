@@ -9,7 +9,10 @@ export type OutboundDestination =
   | 'retirementscenario'
   | 'retirementchartplotter'
   | 'retirementfigures'
-  | 'bridgetofi';
+  | 'bridgetofi'
+  | 'opensocialsecurity'
+  | 'finpodsai'
+  | 'owlplanner';
 
 export function trackOutboundClick(
   destination: OutboundDestination,

@@ -3,6 +3,7 @@
   import { GuidesSchema } from "$lib/schema-org";
   import GuideFooter from "../guide-footer.svelte";
   import GuideByline from "../GuideByline.svelte";
+  import SiteLink from "./SiteLink.svelte";
 
   const title = "Third-Party Integrations";
   const description =
@@ -70,6 +71,7 @@
           <a href="/calculator#integration=opensocialsecurity.com"
             >Open Social Security</a
           >
+          <SiteLink href="https://opensocialsecurity.com/" destination="opensocialsecurity" />
         </td>
         <td>
           A free, open-source tool that helps you determine the optimal claiming
@@ -83,6 +85,7 @@
       <tr>
         <td>
           <a href="/calculator#integration=projectionlab.com">ProjectionLab</a>
+          <SiteLink href="https://projectionlab.com/" destination="projectionlab" />
         </td>
         <td>
           A financial planning app for modeling your savings, spending, and
@@ -96,6 +99,7 @@
       <tr>
         <td>
           <a href="/calculator#integration=finpodsai.com">Fin Pods AI</a>
+          <SiteLink href="https://finpodsai.com/" destination="finpodsai" />
         </td>
         <td>
           Uses auditable intelligence to assist with financial planning.
@@ -110,6 +114,7 @@
           <a href="/calculator#integration=owlplanner.streamlit.app"
             >Owl Retirement Planner</a
           >
+          <SiteLink href="https://owlplanner.streamlit.app/" destination="owlplanner" />
         </td>
         <td>A comprehensive retirement planning application.</td>
         <td> Displays your Primary Insurance Amount (PIA) values. </td>
@@ -119,6 +124,7 @@
           <a href="/calculator#integration=retirementfigures.com"
             >Retirement Figures</a
           >
+          <SiteLink href="https://retirementfigures.com/" destination="retirementfigures" />
         </td>
         <td>
           A free retirement planner with Monte Carlo simulation and a Social
@@ -135,6 +141,7 @@
           <a href="/calculator#integration=retirementchartplotter.com"
             >Retirement Chartplotter</a
           >
+          <SiteLink href="https://www.retirementchartplotter.com/" destination="retirementchartplotter" />
         </td>
         <td>
           A retirement planner that projects income, taxes and savings year by
@@ -148,6 +155,7 @@
       <tr>
         <td>
           <a href="/calculator#integration=bridgetofi.com">BridgeToFI</a>
+          <SiteLink href="https://bridgetofi.com/" destination="bridgetofi" />
         </td>
         <td>
           An early retirement calculator that plans the withdrawals needed to
@@ -163,6 +171,7 @@
           <a href="/calculator#integration=retirementscenario.com"
             >Retirement Scenario Explorer</a
           >
+          <SiteLink href="https://retirementscenario.com/" destination="retirementscenario" />
         </td>
         <td>
           A retirement planner that tests how long savings last under different
