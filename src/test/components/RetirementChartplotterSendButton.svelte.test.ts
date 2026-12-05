@@ -181,6 +181,26 @@ describe('Retirement Chartplotter send button', () => {
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 
+  it('offers to close this tab once delivery is confirmed', async () => {
+    saveRcpHandoff(HANDOFF, window.sessionStorage);
+    const close = vi.spyOn(window, 'close').mockImplementation(() => {});
+    const target = render();
+    const back = () =>
+      Array.from(target.querySelectorAll('button')).find(
+        (b) => b.textContent?.trim() === 'Back to Retirement Chartplotter'
+      );
+    expect(back()).toBeUndefined();
+    target.querySelector('button')?.click();
+    await tick();
+    expect(back()).toBeUndefined();
+    ack();
+    await vi.waitFor(() => expect(back()).toBeDefined());
+    expect(close).not.toHaveBeenCalled();
+    back()?.click();
+    expect(close).toHaveBeenCalledTimes(1);
+    close.mockRestore();
+  });
+
   it('clears the sent line when the estimates change', async () => {
     saveRcpHandoff(HANDOFF, window.sessionStorage);
     const target = render();
