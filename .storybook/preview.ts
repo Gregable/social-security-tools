@@ -1,3 +1,6 @@
+// Must run before any story module loads, so module-level reads of the date
+// (e.g. CURRENT_YEAR in constants.ts) also see the fixed date.
+import "./fixed-clock";
 import type { Preview } from "@storybook/svelte";
 
 // Mock Treasury API responses to prevent visual churn in Chromatic
