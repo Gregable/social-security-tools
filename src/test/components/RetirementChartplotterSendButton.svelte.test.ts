@@ -8,6 +8,7 @@ import {
   buildRcpHousehold,
   type RcpHousehold,
 } from '$lib/integrations/retirement-chartplotter';
+import { saveRcpHandoff } from '$lib/integrations/retirement-chartplotter-handoff';
 import { Money } from '$lib/money';
 import { MonthDate } from '$lib/month-time';
 import { Recipient } from '$lib/recipient';
@@ -21,10 +22,10 @@ const HANDOFF = {
   expiresAt: '2026-12-04T22:00:00Z',
 };
 
-function household(): RcpHousehold {
+function household(pia = 2000): RcpHousehold {
   const r = new Recipient();
   r.name = 'Alex';
-  r.setPia(Money.from(2000));
+  r.setPia(Money.from(pia));
   r.birthdate = Birthdate.FromYMD(1965, 2, 15);
   const h = buildRcpHousehold({
     context: new IntegrationContext(r, null),
@@ -52,13 +53,15 @@ describe('Retirement Chartplotter send button', () => {
     });
   }
 
+  // Reassigning props.household re-renders with new estimates.
+  let props: { household: RcpHousehold };
+
   function render(): HTMLElement {
     const target = document.createElement('div');
     document.body.appendChild(target);
-    const component = mount(SendButton, {
-      target,
-      props: { household: household() },
-    });
+    const fresh = $state({ household: household() });
+    props = fresh;
+    const component = mount(SendButton, { target, props });
     flushSync();
     cleanups.push(() => {
       unmount(component);
@@ -87,24 +90,18 @@ describe('Retirement Chartplotter send button', () => {
   });
 
   it('is hidden when no opener window is held', () => {
-    window.sessionStorage.setItem('rcpHandoff', JSON.stringify(HANDOFF));
+    saveRcpHandoff(HANDOFF, window.sessionStorage);
     setOpener(null);
     expect(render().querySelector('button')).toBeNull();
   });
 
-  it('posts the estimates and reports a confirmed delivery', async () => {
-    window.sessionStorage.setItem('rcpHandoff', JSON.stringify(HANDOFF));
-    const target = render();
-    target.querySelector('button')?.click();
-    await tick();
+  it('is hidden when the opener window is closed', () => {
+    saveRcpHandoff(HANDOFF, window.sessionStorage);
+    setOpener({ ...opener, closed: true });
+    expect(render().querySelector('button')).toBeNull();
+  });
 
-    expect(opener.postMessage).toHaveBeenCalledTimes(1);
-    const [message, origin] = opener.postMessage.mock.calls[0];
-    expect(origin).toBe(ORIGIN);
-    expect(message.people).toEqual([
-      { dateOfBirth: '1965-03-15', pia: 2000, claimMonth: '2032-03' },
-    ]);
-
+  function ack(): void {
     window.dispatchEvent(
       new MessageEvent('message', {
         origin: ORIGIN,
@@ -116,8 +113,25 @@ describe('Retirement Chartplotter send button', () => {
         },
       })
     );
+  }
+
+  it('posts the estimates and reports a confirmed delivery', async () => {
+    saveRcpHandoff(HANDOFF, window.sessionStorage);
+    const target = render();
+    target.querySelector('button')?.click();
+    await tick();
+
+    expect(opener.postMessage).toHaveBeenCalledTimes(1);
+    const [message, origin] = opener.postMessage.mock.calls[0];
+    expect(origin).toBe(ORIGIN);
+    expect(message.people).toEqual([
+      { dateOfBirth: '1965-03-15', pia: 2000, claimMonth: '2032-03' },
+    ]);
+    expect(target.querySelector('button')?.disabled).toBe(true);
+
+    ack();
     await vi.waitFor(() =>
-      expect(target.textContent).toContain('Sent. Review them')
+      expect(target.textContent).toContain('Sent. Review the estimates')
     );
     expect(posthog.capture).toHaveBeenCalledWith('Integration: Sent', {
       integration_id: 'retirementchartplotter.com',
@@ -127,12 +141,55 @@ describe('Retirement Chartplotter send button', () => {
 
   it('offers a retry when no acknowledgment arrives', async () => {
     vi.useFakeTimers();
-    window.sessionStorage.setItem('rcpHandoff', JSON.stringify(HANDOFF));
+    saveRcpHandoff(HANDOFF, window.sessionStorage);
     const target = render();
     target.querySelector('button')?.click();
     await vi.advanceTimersByTimeAsync(5000);
     flushSync();
     expect(target.textContent).toContain("Couldn't confirm delivery");
     expect(target.querySelector('button')?.disabled).toBe(false);
+    expect(posthog.capture).toHaveBeenCalledWith('Integration: Sent', {
+      integration_id: 'retirementchartplotter.com',
+      confirmed: false,
+    });
+  });
+
+  it('does not post when the opener closed after the page loaded', async () => {
+    saveRcpHandoff(HANDOFF, window.sessionStorage);
+    const target = render();
+    setOpener({ ...opener, closed: true });
+    target.querySelector('button')?.click();
+    await vi.waitFor(() =>
+      expect(target.textContent).toContain("Couldn't confirm delivery")
+    );
+    expect(opener.postMessage).not.toHaveBeenCalled();
+  });
+
+  it('does not claim delivery of estimates changed during a send', async () => {
+    saveRcpHandoff(HANDOFF, window.sessionStorage);
+    const target = render();
+    target.querySelector('button')?.click();
+    await tick();
+    props.household = household(2100);
+    flushSync();
+    ack();
+    // Let the acknowledged send settle before checking it was ignored.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    flushSync();
+    expect(target.textContent).not.toContain('Sent.');
+    expect(target.textContent).toContain('Sends each person');
+    expect(posthog.capture).not.toHaveBeenCalled();
+  });
+
+  it('clears the sent line when the estimates change', async () => {
+    saveRcpHandoff(HANDOFF, window.sessionStorage);
+    const target = render();
+    target.querySelector('button')?.click();
+    await tick();
+    ack();
+    await vi.waitFor(() => expect(target.textContent).toContain('Sent.'));
+    props.household = household(2100);
+    flushSync();
+    expect(target.textContent).not.toContain('Sent.');
   });
 });

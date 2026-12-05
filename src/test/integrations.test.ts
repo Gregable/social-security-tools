@@ -16,6 +16,7 @@ import {
   initializeIntegration,
   parseIntegrationFromHash,
 } from '$lib/integrations/context';
+import { loadRcpHandoff } from '$lib/integrations/retirement-chartplotter-handoff';
 
 describe('Integration Configuration', () => {
   it('should have Open Social Security registered', async () => {
@@ -271,6 +272,68 @@ describe('Integration Context', () => {
     const storeValue = get(activeIntegration);
     expect(storeValue).not.toBeNull();
     expect(storeValue?.id).toBe('opensocialsecurity.com');
+  });
+
+  describe('Retirement Chartplotter hand-off', () => {
+    const RCP_ORIGIN = 'https://www.retirementchartplotter.com';
+    const handoffHash = (integration: string, requestId: string) =>
+      `#${new URLSearchParams({
+        integration,
+        returnOrigin: RCP_ORIGIN,
+        requestId,
+        expiresAt: '2026-12-04T22:00:00Z',
+      })}`;
+    const stored = () =>
+      loadRcpHandoff({
+        getItem: (key: string) => mockSessionStorage[key] ?? null,
+        setItem: () => {},
+      });
+
+    it('stores the hand-off from the hash', () => {
+      mockWindow(handoffHash('retirementchartplotter.com', 'r1'));
+      initializeIntegration();
+      expect(stored()).toEqual({
+        returnOrigin: RCP_ORIGIN,
+        requestId: 'r1',
+        expiresAt: '2026-12-04T22:00:00Z',
+      });
+    });
+
+    it('keeps the stored hand-off when a later hash has none or a bad one', () => {
+      mockWindow(handoffHash('retirementchartplotter.com', 'r1'));
+      initializeIntegration();
+      mockWindow('#integration=retirementchartplotter.com');
+      initializeIntegration();
+      mockWindow(
+        '#integration=retirementchartplotter.com&returnOrigin=https%3A%2F%2Fevil.example&requestId=r2&expiresAt=1'
+      );
+      initializeIntegration();
+      mockWindow('');
+      initializeIntegration();
+      expect(stored()?.requestId).toBe('r1');
+    });
+
+    it('replaces the stored hand-off with a newer one', () => {
+      mockWindow(handoffHash('retirementchartplotter.com', 'r1'));
+      initializeIntegration();
+      mockWindow(handoffHash('retirementchartplotter.com', 'r2'));
+      initializeIntegration();
+      expect(stored()?.requestId).toBe('r2');
+    });
+
+    it('ignores hand-off values for another integration', () => {
+      mockWindow(handoffHash('opensocialsecurity.com', 'r1'));
+      initializeIntegration();
+      expect(stored()).toBeNull();
+    });
+
+    it('rejects an unencoded + in the expiry, which reads as a space', () => {
+      mockWindow(
+        `#integration=retirementchartplotter.com&returnOrigin=${encodeURIComponent(RCP_ORIGIN)}&requestId=r1&expiresAt=2026-12-04T22:00:00+00:00`
+      );
+      initializeIntegration();
+      expect(stored()).toBeNull();
+    });
   });
 
   it('should prioritize URL hash over sessionStorage', () => {

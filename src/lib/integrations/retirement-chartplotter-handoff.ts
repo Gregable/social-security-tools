@@ -7,6 +7,9 @@
  *   #integration=retirementchartplotter.com&returnOrigin=<origin>
  *     &requestId=<id>&expiresAt=<deadline>
  *
+ * The values must be URL-encoded: a raw "+" in a timestamp offset reads as a
+ * space and the hand-off is ignored.
+ *
  * When the person chooses to send, ssa.tools posts a message to
  * window.opener with the return origin as the exact target origin (never
  * "*"). Chartplotter checks that the message came from https://ssa.tools and
@@ -40,7 +43,11 @@ export interface RcpEstimatePerson {
   readonly dateOfBirth: string;
   /** Gross monthly PIA in whole dollars of benefitDollarYear. */
   readonly pia: number;
-  /** First month of benefits, YYYY-MM. */
+  /**
+   * The claim month, YYYY-MM, moved into the months Chartplotter accepts
+   * (see rcpClaim). For someone already receiving benefits, the original
+   * claim month.
+   */
   readonly claimMonth: string;
 }
 
@@ -51,8 +58,10 @@ export interface RcpEstimatesMessage {
   readonly expiresAt: string;
   readonly benefitBasis: 'current-dollars';
   readonly benefitDollarYear: number;
-  /** The primary person (higher earner) first; one entry for a single person. */
-  readonly people: readonly RcpEstimatePerson[];
+  /** The primary person (higher earner) first, then any spouse. */
+  readonly people:
+    | readonly [RcpEstimatePerson]
+    | readonly [RcpEstimatePerson, RcpEstimatePerson];
 }
 
 const ACK_TYPE = 'ssa-tools-benefit-estimates-received';
@@ -63,10 +72,9 @@ export const RCP_ACK_TIMEOUT_MS = 5000;
 const STORAGE_KEY = 'rcpHandoff';
 
 /**
- * Request IDs and expiries are echoed back verbatim, so they are limited to a
- * plain token: letters, digits and the punctuation of UUIDs and ISO 8601
- * timestamps, up to 128 characters. This pattern is the whole rule, not a
- * partial parse.
+ * Request IDs and expiries come from a link anyone can craft and are stored
+ * and sent back, so anything but a plain token is rejected: letters, digits
+ * and the punctuation of UUIDs and ISO 8601 timestamps, up to 128 characters.
  */
 const TOKEN = /^[A-Za-z0-9._:+-]{1,128}$/;
 
@@ -97,10 +105,6 @@ export function parseRcpHandoff(hash: string): RcpHandoff | null {
 
 type HandoffStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
-/**
- * Kept in session storage so the hand-off survives moving from the homepage
- * to the calculator, which drops the hash.
- */
 export function saveRcpHandoff(
   handoff: RcpHandoff,
   storage: HandoffStorage
@@ -136,10 +140,11 @@ export function buildRcpMessage(
   handoff: RcpHandoff,
   household: RcpHousehold
 ): RcpEstimatesMessage {
-  const people =
+  const primary = estimatePerson(household.primary);
+  const people: RcpEstimatesMessage['people'] =
     household.spouse === null
-      ? [household.primary]
-      : [household.primary, household.spouse];
+      ? [primary]
+      : [primary, estimatePerson(household.spouse)];
   return {
     type: 'ssa-tools-benefit-estimates',
     version: 1,
@@ -147,7 +152,7 @@ export function buildRcpMessage(
     expiresAt: handoff.expiresAt,
     benefitBasis: 'current-dollars',
     benefitDollarYear: household.year,
-    people: people.map(estimatePerson),
+    people,
   };
 }
 
@@ -208,7 +213,14 @@ export function sendRcpEstimates(
     events.addEventListener('message', onMessage);
     try {
       target.postMessage(message, handoff.returnOrigin);
-    } catch {
+    } catch (e) {
+      // A closed or navigated tab drops the message without throwing, so a
+      // throw here is our own bug (e.g. DataCloneError). Log only its name:
+      // the message holds birth dates and benefits.
+      console.error(
+        'Retirement Chartplotter postMessage failed:',
+        e instanceof Error ? e.name : typeof e
+      );
       finish(false);
       return;
     }

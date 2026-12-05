@@ -16,36 +16,57 @@ type Status = 'idle' | 'sending' | 'confirmed' | 'unconfirmed';
 let handoff: RcpHandoff | null = $state(null);
 let status: Status = $state('idle');
 
-// Shown only in a tab Chartplotter opened and is still holding.
+// Numbers each send; a result from an earlier one is ignored.
+let sendCount = 0;
+
+// Shown only when a hand-off was captured and this tab still has an open
+// opener, checked once here; send() checks again.
 onMount(() => {
   if (window.opener === null || window.opener.closed) return;
   handoff = loadRcpHandoff(window.sessionStorage);
 });
 
-// A "Sent" line would be stale once the estimates change.
+// A "Sent" line would be stale once the estimates change, so they reset the
+// status and supersede any send still waiting.
 $effect(() => {
   void household;
+  sendCount += 1;
   status = 'idle';
 });
 
-async function send() {
-  const target = window.opener;
-  if (handoff === null || target === null || target.closed) {
-    status = 'unconfirmed';
-    return;
-  }
+async function send(): Promise<void> {
+  if (handoff === null) return;
+  sendCount += 1;
+  const thisSend = sendCount;
   status = 'sending';
-  const confirmed = await sendRcpEstimates({
-    target,
-    handoff,
-    message: buildRcpMessage(handoff, household),
-    events: window,
-  });
+  const confirmed = await deliver(handoff);
+  if (thisSend !== sendCount) return;
   status = confirmed ? 'confirmed' : 'unconfirmed';
   posthog.capture('Integration: Sent', {
     integration_id: 'retirementchartplotter.com',
     confirmed,
   });
+}
+
+/** True once Chartplotter acknowledges; false on any failure. */
+async function deliver(h: RcpHandoff): Promise<boolean> {
+  const target = window.opener;
+  if (target === null || target.closed) return false;
+  try {
+    return await sendRcpEstimates({
+      target,
+      handoff: h,
+      message: buildRcpMessage(h, household),
+      events: window,
+    });
+  } catch (e) {
+    // Log only the error's name: the estimates hold birth dates and benefits.
+    console.error(
+      'Retirement Chartplotter hand-off failed:',
+      e instanceof Error ? e.name : typeof e
+    );
+    return false;
+  }
 }
 </script>
 
@@ -62,7 +83,7 @@ async function send() {
       {#if status === 'sending'}
         Sending...
       {:else if status === 'confirmed'}
-        Sent. Review them in your Retirement Chartplotter tab.
+        Sent. Review the estimates in your Retirement Chartplotter tab.
       {:else if status === 'unconfirmed'}
         Couldn't confirm delivery. Try again, or enter the values below.
       {:else}

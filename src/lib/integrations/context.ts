@@ -122,8 +122,9 @@ function migrateRefQueryParam(): IntegrationConfig | null {
 /**
  * Retirement Chartplotter opens ssa.tools with a return origin and request
  * ID in the hash, for sending the estimates back. Keep them for the session,
- * since the hash is gone once the person moves from the homepage to the
- * calculator. A hash without them leaves any earlier hand-off in place.
+ * since the hash does not survive moving from the homepage to the calculator
+ * or the paste flow. A hash without valid ones leaves any earlier hand-off in
+ * place.
  */
 function captureRcpHandoff(config: IntegrationConfig): void {
   if (typeof window === 'undefined') return;
