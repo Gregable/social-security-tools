@@ -14,6 +14,10 @@ import {
   getIntegrationByRefAlias,
   type IntegrationConfig,
 } from './config';
+import {
+  parseRcpHandoff,
+  saveRcpHandoff,
+} from './retirement-chartplotter-handoff';
 
 const SESSION_STORAGE_KEY = 'activeIntegrationId';
 
@@ -116,6 +120,19 @@ function migrateRefQueryParam(): IntegrationConfig | null {
 }
 
 /**
+ * Retirement Chartplotter opens ssa.tools with a return origin and request
+ * ID in the hash, for sending the estimates back. Keep them for the session,
+ * since the hash is gone once the person moves from the homepage to the
+ * calculator. A hash without them leaves any earlier hand-off in place.
+ */
+function captureRcpHandoff(config: IntegrationConfig): void {
+  if (typeof window === 'undefined') return;
+  if (config.id !== 'retirementchartplotter.com') return;
+  const handoff = parseRcpHandoff(window.location.hash);
+  if (handoff !== null) saveRcpHandoff(handoff, window.sessionStorage);
+}
+
+/**
  * Initialize the integration context by parsing the URL or session storage.
  * Priority: URL hash > session storage
  * Should be called on page mount.
@@ -135,6 +152,7 @@ export function initializeIntegration(): void {
   // Save to session storage if found
   if (config) {
     saveIntegrationToSession(config.id);
+    captureRcpHandoff(config);
 
     // Track integration activation (only when first detected from URL)
     if (fromUrl && browser) {

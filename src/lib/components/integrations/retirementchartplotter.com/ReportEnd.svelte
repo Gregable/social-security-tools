@@ -14,6 +14,7 @@ import { MonthDate } from '$lib/month-time';
 import type { Recipient } from '$lib/recipient';
 import { IntegrationContext } from '../integration-context';
 import FieldRow from './FieldRow.svelte';
+import SendButton from './SendButton.svelte';
 
 export let recipient: Recipient;
 export let spouse: Recipient | null = null;
@@ -72,6 +73,7 @@ function panelLegend(p: RcpPerson): string {
     {:else if household === null}
       <p>Choose a filing date in the charts above to see your entries.</p>
     {:else}
+      <SendButton {household} />
       <p>
         Retirement Chartplotter works out the benefit at each claim age{isCouple
           ? ', and spousal and survivor benefits,'
