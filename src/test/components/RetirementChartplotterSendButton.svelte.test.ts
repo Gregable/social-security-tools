@@ -181,22 +181,26 @@ describe('Retirement Chartplotter send button', () => {
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 
-  it('offers to close this tab once delivery is confirmed', async () => {
+  it('swaps in a button to close this tab once delivery is confirmed', async () => {
     saveRcpHandoff(HANDOFF, window.sessionStorage);
     const close = vi.spyOn(window, 'close').mockImplementation(() => {});
     const target = render();
-    const back = () =>
-      Array.from(target.querySelectorAll('button')).find(
-        (b) => b.textContent?.trim() === 'Back to Retirement Chartplotter'
+    const labels = () =>
+      Array.from(target.querySelectorAll('button')).map((b) =>
+        b.textContent?.trim()
       );
-    expect(back()).toBeUndefined();
+    expect(labels()).toEqual(['Use in Retirement Chartplotter']);
     target.querySelector('button')?.click();
     await tick();
-    expect(back()).toBeUndefined();
+    expect(labels()).toEqual(['Use in Retirement Chartplotter']);
     ack();
-    await vi.waitFor(() => expect(back()).toBeDefined());
+    await vi.waitFor(() =>
+      expect(labels()).toEqual([
+        'Close SSA.tools and return to Retirement Chartplotter',
+      ])
+    );
     expect(close).not.toHaveBeenCalled();
-    back()?.click();
+    target.querySelector('button')?.click();
     expect(close).toHaveBeenCalledTimes(1);
     close.mockRestore();
   });
@@ -211,5 +215,8 @@ describe('Retirement Chartplotter send button', () => {
     props.household = household(2100);
     flushSync();
     expect(target.textContent).not.toContain('Sent.');
+    expect(target.querySelector('button')?.textContent?.trim()).toBe(
+      'Use in Retirement Chartplotter'
+    );
   });
 });

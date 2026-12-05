@@ -72,7 +72,14 @@ async function deliver(h: RcpHandoff): Promise<boolean> {
 
 {#if handoff !== null}
   <div class="send">
-    <div class="buttons">
+    <!-- Browsers ignore scripts asking to switch tabs, but a tab opened by
+         script may close itself, which shows Chartplotter's tab again. It
+         also discards this report, so it only happens on request. -->
+    {#if status === 'confirmed'}
+      <button type="button" onclick={() => window.close()}>
+        Close SSA.tools and return to Retirement Chartplotter
+      </button>
+    {:else}
       <button
         type="button"
         onclick={send}
@@ -80,15 +87,7 @@ async function deliver(h: RcpHandoff): Promise<boolean> {
       >
         Use in Retirement Chartplotter
       </button>
-      <!-- Browsers ignore scripts asking to switch tabs, but a tab opened by
-           script may close itself, which shows Chartplotter's tab again. It
-           also discards this report, so it only happens on request. -->
-      {#if status === 'confirmed'}
-        <button type="button" class="secondary" onclick={() => window.close()}>
-          Back to Retirement Chartplotter
-        </button>
-      {/if}
-    </div>
+    {/if}
     <p class="status" role="status">
       {#if status === 'sending'}
         Sending...
@@ -122,17 +121,6 @@ async function deliver(h: RcpHandoff): Promise<boolean> {
     font: inherit;
     font-weight: 650;
     cursor: pointer;
-  }
-
-  .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  button.secondary {
-    background: #fff;
-    color: #1d4ed8;
   }
 
   button:disabled {
