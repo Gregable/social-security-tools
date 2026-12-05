@@ -45,6 +45,18 @@ describe('shiftedDate', () => {
     expect(new ShiftedDate()).toBeInstanceOf(Date);
   });
 
+  it('lets subclasses construct with the shifted "now"', () => {
+    class Sub extends shiftedDate(Date, START) {
+      label(): string {
+        return 'sub';
+      }
+    }
+    const sub = new Sub();
+    expect(sub).toBeInstanceOf(Sub);
+    expect(sub.label()).toBe('sub');
+    expect(Math.abs(sub.getTime() - START)).toBeLessThan(1000);
+  });
+
   it('returns a string from Date() called without new, like the real one', () => {
     const ShiftedDate = shiftedDate(Date, START);
     // Called as a function, Date returns the current time as a string.
