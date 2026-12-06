@@ -90,7 +90,7 @@ describe('incomePiaExample', () => {
     expect(e.firstBendPoint.string()).toBe('$1,286.00');
     expect(e.secondBendPoint.string()).toBe('$7,749.00');
     expect(e.aime.string()).toBe('$5,000.00');
-    // The figure other sites quote for a $60,000 career (rounded to $2,346).
+    // 0.9 * $1,286 + 0.32 * ($5,000 - $1,286), unrounded as the walkthrough shows it.
     expect(e.pia.string()).toBe('$2,345.88');
   });
 
