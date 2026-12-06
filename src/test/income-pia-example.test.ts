@@ -83,6 +83,23 @@ describe('incomePiaExample', () => {
     expect(e.thirdBracket.rate).toBe(AFTER_BENDPOINT2_MULTIPLIER);
   });
 
+  it('uses an earlier eligibility year when asked', () => {
+    const e = incomePiaExample(Money.from(60_000), 2026);
+    expect(e.eligibilityYear).toBe(2026);
+    // https://www.ssa.gov/oact/cola/bendpoints.html, 2026 row.
+    expect(e.firstBendPoint.string()).toBe('$1,286.00');
+    expect(e.secondBendPoint.string()).toBe('$7,749.00');
+    expect(e.aime.string()).toBe('$5,000.00');
+    // The figure other sites quote for a $60,000 career (rounded to $2,346).
+    expect(e.pia.string()).toBe('$2,345.88');
+  });
+
+  it('rejects an eligibility year past the latest bend points', () => {
+    expect(() => incomePiaExample(Money.from(60_000), MAX_YEAR + 1)).toThrow(
+      /eligibility year/
+    );
+  });
+
   it('rejects a negative income', () => {
     expect(() => incomePiaExample(Money.from(-1))).toThrow(/negative/);
   });

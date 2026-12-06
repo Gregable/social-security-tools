@@ -3,7 +3,9 @@
  *
  * Each guide assumes a worker whose 35 indexed years all equal one salary,
  * so the AIME is that salary over 12, and walks it through the benefit
- * formula using the bend points for workers first eligible in MAX_YEAR.
+ * formula using the bend points for workers first eligible in a given year
+ * (MAX_YEAR by default; the guides also show the year before, since other
+ * sites quote that year's figures until they update).
  * Every figure comes from constants.ts, so the guides follow the annual
  * update instead of quoting a year's bend points by hand.
  *
@@ -65,13 +67,20 @@ function bracket(base: Money, rate: number): PiaBracketLine {
   return { base, rate, amount: base.times(rate) };
 }
 
-export function incomePiaExample(annualIncome: Money): IncomePiaExample {
+export function incomePiaExample(
+  annualIncome: Money,
+  eligibilityYear: number = constants.MAX_YEAR
+): IncomePiaExample {
   if (annualIncome.value() < 0) {
     throw new Error(
       `annual income cannot be negative: ${annualIncome.string()}`
     );
   }
-  const eligibilityYear = constants.MAX_YEAR;
+  if (eligibilityYear > constants.MAX_YEAR) {
+    throw new Error(
+      `no bend points yet for eligibility year ${eligibilityYear}; latest is ${constants.MAX_YEAR}`
+    );
+  }
   const formula = piaFormulaForEligibilityYear(eligibilityYear);
   const firstBendPoint = formula.firstBendPoint();
   const secondBendPoint = formula.secondBendPoint();
