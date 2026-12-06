@@ -24,11 +24,11 @@ interface GuideDateEntry {
 
 export const GUIDE_DATES = {
   '1st-and-2nd-of-month': { published: '2022-06-05', updated: '2026-09-17' },
-  '25k-income': { published: '2025-06-15', updated: '2026-10-14' },
-  '40k-income': { published: '2025-06-15', updated: '2026-10-14' },
-  '60k-income': { published: '2025-06-15', updated: '2026-10-14' },
-  '80k-income': { published: '2025-06-15', updated: '2026-10-14' },
-  '100k-income': { published: '2025-06-15', updated: '2026-10-14' },
+  '25k-income': { published: '2025-06-15', updated: '2026-12-06' },
+  '40k-income': { published: '2025-06-15', updated: '2026-12-06' },
+  '60k-income': { published: '2025-06-15', updated: '2026-12-06' },
+  '80k-income': { published: '2025-06-15', updated: '2026-12-06' },
+  '100k-income': { published: '2025-06-15', updated: '2026-12-06' },
   'agency-changes': { published: '2025-04-30', updated: '2025-04-30' },
   aime: { published: '2025-09-19', updated: '2026-10-14' },
   'benefit-estimate-differences': {

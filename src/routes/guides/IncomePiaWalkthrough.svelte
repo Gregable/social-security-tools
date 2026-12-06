@@ -6,6 +6,10 @@ import { Money } from '$lib/money';
 export let annualIncome: number;
 
 $: e = incomePiaExample(Money.from(annualIncome));
+// Readers who turned 62 last year, and estimates elsewhere still using last
+// year's formula, need the prior year's figure; without it, this page's figure
+// and theirs look like conflicting answers.
+$: prior = incomePiaExample(Money.from(annualIncome), e.eligibilityYear - 1);
 $: reachesThirdBracket = e.aime.greaterThan(e.secondBendPoint);
 // Bend points are whole dollars and read best that way; an AIME keeps cents.
 $: firstBracketBase = e.aime.greaterThanOrEqual(e.firstBendPoint)
@@ -75,4 +79,14 @@ const factor = (rate: number): string => rate.toFixed(2);
     + {e.secondBracket.amount.string()} + {e.thirdBracket.amount.string()} =
     {e.pia.string()} per month.</strong
   >
+</p>
+<p>
+  For workers turning 62 in {prior.eligibilityYear}, the bend points are
+  {prior.firstBendPoint.wholeDollars()} and
+  {prior.secondBendPoint.wholeDollars()}, so the same AIME of
+  {prior.aime.string()} gives a PIA of <strong>{prior.pia.string()}</strong>
+  per month, before the cost-of-living adjustments that apply from age 62 on.
+  The bend points are adjusted each year for changes in average wages, so
+  estimates for the same salary differ depending on which year's formula they
+  use.
 </p>
