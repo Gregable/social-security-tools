@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Birthdate } from '$lib/birthday';
 import ReportEnd from '$lib/components/integrations/retirementchartplotter.com/ReportEnd.svelte';
 import { recipientFilingDate, spouseFilingDate } from '$lib/context';
+import { saveRcpHandoff } from '$lib/integrations/retirement-chartplotter-handoff';
 import { Money } from '$lib/money';
 import { MonthDate, MonthDuration } from '$lib/month-time';
 import { Recipient } from '$lib/recipient';
@@ -52,6 +53,7 @@ describe('Retirement Chartplotter report end', () => {
     'clipboard'
   );
   const writeText = vi.fn<(value: string) => Promise<void>>();
+  const originalOpener = Object.getOwnPropertyDescriptor(window, 'opener');
 
   beforeEach(() => {
     writeText.mockReset();
@@ -70,6 +72,12 @@ describe('Retirement Chartplotter report end', () => {
   afterEach(() => {
     for (const cleanup of cleanups.splice(0)) cleanup();
     vi.useRealTimers();
+    window.sessionStorage.clear();
+    if (originalOpener) {
+      Object.defineProperty(window, 'opener', originalOpener);
+    } else {
+      Reflect.deleteProperty(window, 'opener');
+    }
     if (originalClipboard) {
       Object.defineProperty(navigator, 'clipboard', originalClipboard);
     } else {
@@ -105,7 +113,80 @@ describe('Retirement Chartplotter report end', () => {
     ]);
     expect(target.querySelectorAll('.rcp-fieldset.receiving')).toHaveLength(0);
     expect(text(target)).not.toContain('Already receiving benefits');
-    expect(text(target)).toContain('Set Up My Plan');
+    expect(text(target)).toContain('Guided Setup');
+  });
+
+  it('words the manual steps as Retirement Chartplotter suggested', () => {
+    const alex = person('Alex', 2000, Birthdate.FromYMD(1965, 2, 15));
+    recipientFilingDate.set(atAge(alex, 67));
+    const target = render({ recipient: alex, spouse: null });
+    expect(text(target)).toContain(
+      "Copy the values below into Retirement Chartplotter's Social Security fields. " +
+        'Chartplotter uses your full-retirement-age benefit to estimate ' +
+        'benefits at other claiming ages.'
+    );
+    expect(text(target)).not.toContain('Set Up My Plan');
+    expect(text(target)).not.toContain('other plan settings');
+  });
+
+  it('heads the manual steps as an alternative only beside the send button', () => {
+    const alex = person('Alex', 2000, Birthdate.FromYMD(1965, 2, 15));
+    recipientFilingDate.set(atAge(alex, 67));
+    const heading = (t: HTMLElement) => text(t.querySelector('h3'));
+
+    const withoutOpener = render({ recipient: alex, spouse: null });
+    expect(text(withoutOpener)).not.toContain('Use in Retirement Chartplotter');
+    expect(heading(withoutOpener)).toBe('');
+
+    saveRcpHandoff(
+      {
+        returnOrigin: 'https://www.retirementchartplotter.com',
+        requestId: 'req-1',
+        expiresAt: '2026-12-04T22:00:00Z',
+      },
+      window.sessionStorage
+    );
+    Object.defineProperty(window, 'opener', {
+      value: { closed: false, postMessage: vi.fn() },
+      configurable: true,
+      writable: true,
+    });
+    const withOpener = render({ recipient: alex, spouse: null });
+    expect(text(withOpener)).toContain('Use in Retirement Chartplotter');
+    expect(heading(withOpener)).toBe('Enter values manually instead');
+  });
+
+  it('drops the heading when the send button returns without an opener', () => {
+    const alex = person('Alex', 2000, Birthdate.FromYMD(1965, 2, 15));
+    recipientFilingDate.set(atAge(alex, 67));
+    saveRcpHandoff(
+      {
+        returnOrigin: 'https://www.retirementchartplotter.com',
+        requestId: 'req-1',
+        expiresAt: '2026-12-04T22:00:00Z',
+      },
+      window.sessionStorage
+    );
+    const opener = { closed: false, postMessage: vi.fn() };
+    Object.defineProperty(window, 'opener', {
+      value: opener,
+      configurable: true,
+      writable: true,
+    });
+    const target = render({ recipient: alex, spouse: null });
+    expect(text(target.querySelector('h3'))).toBe(
+      'Enter values manually instead'
+    );
+
+    // Clearing the filing date unmounts the send button; Chartplotter's tab
+    // then closes before a filing date is chosen again.
+    recipientFilingDate.set(null);
+    flushSync();
+    opener.closed = true;
+    recipientFilingDate.set(atAge(alex, 67));
+    flushSync();
+    expect(text(target)).not.toContain('Use in Retirement Chartplotter');
+    expect(target.querySelector('h3')).toBeNull();
   });
 
   it('lists the higher earner as primary and the other as spouse', () => {
