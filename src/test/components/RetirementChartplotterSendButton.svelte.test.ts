@@ -177,7 +177,7 @@ describe('Retirement Chartplotter send button', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     flushSync();
     expect(target.textContent).not.toContain('Sent.');
-    expect(target.textContent).toContain('Sends each person');
+    expect(target.textContent).toContain('Send your benefit estimates');
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 

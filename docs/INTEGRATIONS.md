@@ -280,11 +280,10 @@ warning.
   its tax tables, so nothing is filled in automatically.
   - Retirement Chartplotter links to `#integration=retirementchartplotter.com`
     from its Social Security help and is listed on `/guides/integrations`.
-  - Guided Setup ("Set Up My Plan"), Income step, keeps the plan's other
-    settings and rebuilds the "SS at 62" to "SS at 70" table from the
-    full-retirement-age amount with SSA's factors, so only three values per
-    person are listed: "Gross SS/mo at Full Retirement Age" (the PIA rounded
-    down to the dollar), the claim age ("Initially Selected Claim Age" for
+  - Guided Setup, Income step, rebuilds the "SS at 62" to "SS at 70" table
+    from the full-retirement-age amount with SSA's factors, so only three
+    values per person are listed: "Gross SS/mo at Full Retirement Age" (the
+    PIA rounded down to the dollar), the claim age ("Initially Selected Claim Age" for
     the primary person, "Selected Claim Age" for the spouse) and "Benefit
     Start Month" ("Spouse Benefit Start Month"). Chartplotter computes
     spousal and survivor benefits itself. For couples, the report names the

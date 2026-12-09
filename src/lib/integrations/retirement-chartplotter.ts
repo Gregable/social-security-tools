@@ -2,13 +2,12 @@
  * Social Security inputs for Retirement Chartplotter
  * (retirementchartplotter.com).
  *
- * Chartplotter's Guided Setup ("Set Up My Plan") takes, on its Income step,
- * each person's own benefit at full retirement age ("Gross SS/mo at Full
- * Retirement Age") and a claim: a whole claim age plus a "Benefit Start
- * Month". Chartplotter derives the amounts for claim ages 62 to 70 from the
- * full-retirement-age amount with SSA's reduction and delayed-credit factors,
- * keeps its other plan settings, and works out spousal and survivor benefits
- * itself.
+ * Chartplotter's Guided Setup takes, on its Income step, each person's own
+ * benefit at full retirement age ("Gross SS/mo at Full Retirement Age") and a
+ * claim: a whole claim age plus a "Benefit Start Month". Chartplotter derives
+ * the amounts for claim ages 62 to 70 from the full-retirement-age amount
+ * with SSA's reduction and delayed-credit factors, and works out spousal and
+ * survivor benefits itself.
  *
  * A claim is entered as an age (claim year minus birth year) plus the
  * calendar month as "Benefit Start Month", so any filing month in

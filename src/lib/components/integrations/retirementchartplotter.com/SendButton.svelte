@@ -9,7 +9,14 @@ import {
   sendRcpEstimates,
 } from '$lib/integrations/retirement-chartplotter-handoff';
 
-let { household }: { household: RcpHousehold } = $props();
+let {
+  household,
+  available = $bindable(false),
+}: {
+  household: RcpHousehold;
+  /** Set once the button shows, so the page can offer manual entry instead. */
+  available?: boolean;
+} = $props();
 
 type Status = 'idle' | 'sending' | 'confirmed' | 'unconfirmed';
 
@@ -24,6 +31,7 @@ let sendCount = 0;
 onMount(() => {
   if (window.opener === null || window.opener.closed) return;
   handoff = loadRcpHandoff(window.sessionStorage);
+  available = handoff !== null;
 });
 
 // A "Sent" line would be stale once the estimates change, so they reset the
@@ -96,8 +104,9 @@ async function deliver(h: RcpHandoff): Promise<boolean> {
       {:else if status === 'unconfirmed'}
         Couldn't confirm delivery. Try again, or enter the values below.
       {:else}
-        Sends each person's full retirement age benefit, birth date and claim
-        month to the Retirement Chartplotter tab that opened this page.
+        Send your benefit estimates and claiming dates to your open Retirement
+        Chartplotter tab. You'll review them before applying. Your earnings
+        record is not transferred.
       {/if}
     </p>
   </div>

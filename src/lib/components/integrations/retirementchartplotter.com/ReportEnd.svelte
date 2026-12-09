@@ -20,6 +20,8 @@ export let recipient: Recipient;
 export let spouse: Recipient | null = null;
 
 const now = MonthDate.initFromNow();
+// Whether the send button shows, making manual entry the alternative.
+let canSend = false;
 
 $: context = new IntegrationContext($recipient, spouse ? $spouse : null);
 $: household = buildRcpHousehold({
@@ -73,11 +75,14 @@ function panelLegend(p: RcpPerson): string {
     {:else if household === null}
       <p>Choose a filing date in the charts above to see your entries.</p>
     {:else}
-      <SendButton {household} />
+      <SendButton {household} bind:available={canSend} />
+      {#if canSend}
+        <h3>Enter values manually instead</h3>
+      {/if}
       <p>
-        Retirement Chartplotter works out the benefit at each claim age{isCouple
-          ? ', and spousal and survivor benefits,'
-          : ''} from each person's benefit at full retirement age. To add yours:
+        Copy the values below into Retirement Chartplotter's Social Security
+        fields. Chartplotter uses your full-retirement-age benefit to estimate
+        benefits at other claiming ages.
       </p>
       <ol class="howto">
         <li>
@@ -91,7 +96,7 @@ function panelLegend(p: RcpPerson): string {
                 'retirementchartplotter',
                 'integration-report-end'
               )}>Retirement Chartplotter</a
-          >, select <span class="rcp-button">Set Up My Plan</span>, then the
+          >, select <span class="rcp-button">Guided Setup</span>, then the
           <span class="rcp-step"><span class="num">2</span> Income</span> step.
         </li>
         <li>
@@ -134,7 +139,6 @@ function panelLegend(p: RcpPerson): string {
         <li>
           Select <span class="rcp-step"><span class="num">6</span> Review</span>,
           then <span class="rcp-button">Create My Plan</span>.
-          Your other plan settings stay as they are.
         </li>
         {#if receivers.length > 0}
           <li>
