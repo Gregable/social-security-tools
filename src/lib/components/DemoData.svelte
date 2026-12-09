@@ -6,10 +6,10 @@
     own earnings record.
 
   @example
-    <DemoData on:demo={handleDemo} />
+    <DemoData ondemo={handleDemo} />
 
-  @events
-    demo: Fired when the user selects a demo record. The event detail contains
+  @props
+    ondemo: Called when the user selects a demo record. The argument contains
       { recipient: Recipient, spouse: ?Recipient } with parsed earning records
       and birthdates.
 

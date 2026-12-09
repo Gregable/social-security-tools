@@ -8,7 +8,7 @@ import {
   firstFutureEarningsEditable,
   secondFutureEarningsEditable,
 } from '$lib/context';
-import { activeIntegration } from '$lib/integrations/context';
+import { reportTopBar } from '$lib/report-top-bar';
 import { Money } from '$lib/money';
 import type { Recipient } from '$lib/recipient';
 import RecipientName from './RecipientName.svelte';
@@ -178,7 +178,7 @@ let isStuck: boolean = false;
 
 function recomputeStuck() {
   if (!slidersEl) return;
-  const stickyTop = get(activeIntegration) ? 50 : 0;
+  const stickyTop = get(reportTopBar) ? 50 : 0;
   const rect = slidersEl.getBoundingClientRect();
   const next = rect.top <= stickyTop + 1 && rect.bottom >= stickyTop;
 
@@ -210,7 +210,7 @@ onDestroy(() => {
 
 <div
   class="sliders"
-  class:with-integration={$activeIntegration}
+  class:with-top-bar={$reportTopBar}
   bind:this={slidersEl}
 >
   <div class="grid">
@@ -295,7 +295,7 @@ onDestroy(() => {
       z-index: 5;
       background-color: #fff;
     }
-    .sliders.with-integration {
+    .sliders.with-top-bar {
       top: 50px;
     }
     /**
@@ -310,7 +310,7 @@ onDestroy(() => {
       position: sticky;
       top: 118px;
     }
-    .sliders.with-integration div.sticky-shadow {
+    .sliders.with-top-bar div.sticky-shadow {
       top: 168px;
     }
     div.sticky-shadow-cover {

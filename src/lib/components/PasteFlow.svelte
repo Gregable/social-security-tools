@@ -8,7 +8,7 @@ import {
   parseSuccessProperties,
 } from '$lib/analytics/paste-flow';
 import type { Birthdate } from '$lib/birthday';
-import { recipient, spouse } from '$lib/context';
+import { isDemo, recipient, spouse } from '$lib/context';
 import type { EarningRecord } from '$lib/earning-record';
 import { activeIntegration } from '$lib/integrations/context';
 import { Recipient } from '$lib/recipient';
@@ -33,6 +33,12 @@ import ZeroEarningsConfirm from './ZeroEarningsConfirm.svelte';
 export let ondone: (() => void) | undefined = undefined;
 // Callback prop for when user moves past initial paste prompt
 export let onStarted: (() => void) | undefined = undefined;
+/**
+ * Whether to load a report from the URL's person parameters (pia1, dob1,
+ * earnings1, ...) on mount. False when the user has just left a report to
+ * start over: the same report must not come straight back.
+ */
+export let hydrateFromUrl: boolean = true;
 
 // The mode of the paste flow. This is a state machine that controls
 // which component is rendered.
@@ -126,6 +132,7 @@ onMount(() => {
   spouseName = 'Spouse';
   recipient.set(null);
   spouse.set(null);
+  isDemo.set(false);
 
   // Check for URL parameters using UrlParams class
   const urlParams = new UrlParams();
@@ -134,8 +141,9 @@ onMount(() => {
   recipientNameFromHash = urlParams.getRecipientName();
   spouseNameFromHash = urlParams.getSpouseName();
   if (
-    urlParams.hasValidRecipientParams() ||
-    urlParams.hasValidRecipientEarnings()
+    hydrateFromUrl &&
+    (urlParams.hasValidRecipientParams() ||
+      urlParams.hasValidRecipientEarnings())
   ) {
     handleHashPaste(urlParams);
   } else {
@@ -210,6 +218,9 @@ function handleDemo(detail: {
     spouse.set(detail.spouse);
   }
   recipient.set(detail.recipient);
+  // The report labels itself as sample data and leaves out the confirmation
+  // that protects a user's own data.
+  isDemo.set(true);
 
   // Notify that user has started (demo skips paste flow entirely)
   onStarted?.();

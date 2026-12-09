@@ -1,9 +1,41 @@
+<script module lang="ts">
+import type { Recipient } from '$lib/recipient';
+
+/**
+ * A report the user has moved away from, kept so that Back or Forward onto
+ * one of its history entries can show it again.
+ */
+interface LeftReport {
+  /** The report's history token; its history entries carry it. */
+  token: string;
+  recipient: Recipient;
+  spouse: Recipient | null;
+  isDemo: boolean;
+}
+
+// Module scope, so that it also survives a visit to another page of the
+// site (a guide linked from the report, say) and the Back that returns. It
+// lives only in memory: it is never stored, and a reload forgets it.
+let leftReport: LeftReport | null = null;
+</script>
+
 <script lang="ts">
+import posthog from 'posthog-js';
 import type { ComponentType, SvelteComponent } from 'svelte';
-import { onMount } from 'svelte';
+import { onDestroy, onMount } from 'svelte';
+import { browser } from '$app/environment';
+import { afterNavigate, pushState, replaceState } from '$app/navigation';
+import { page } from '$app/stores';
+import {
+  entryScreenHash,
+  START_OVER_EVENT,
+  type StartOverTrigger,
+  startOverProperties,
+} from '$lib/analytics/start-over';
 import CombinedChart from '$lib/components/CombinedChart.svelte';
 import CombinedHeading from '$lib/components/CombinedHeading.svelte';
 import CopyForAiButton from '$lib/components/CopyForAiButton.svelte';
+import DemoBar from '$lib/components/DemoBar.svelte';
 import EarningsReport from '$lib/components/EarningsReport.svelte';
 import EligibilityReport from '$lib/components/EligibilityReport.svelte';
 import FilingDateReport from '$lib/components/FilingDateReport.svelte';
@@ -18,14 +50,23 @@ import Sidebar from '$lib/components/Sidebar.svelte';
 import SidebarSection from '$lib/components/SidebarSection.svelte';
 import Sponsor from '$lib/components/Sponsor.svelte';
 import SpousalReport from '$lib/components/SpousalReport.svelte';
+import StartOverConfirm from '$lib/components/StartOverConfirm.svelte';
 import StrategyPromo from '$lib/components/StrategyPromo.svelte';
 import SurvivorReport from '$lib/components/SurvivorReport.svelte';
-import { recipient, spouse } from '$lib/context';
+import { isDemo, recipient, spouse } from '$lib/context';
 import { loadIntroBanner, loadReportEnd } from '$lib/integrations/config';
 import {
   activeIntegration,
   initializeIntegration,
 } from '$lib/integrations/context';
+import {
+  beginReport,
+  currentReportToken,
+  endReport,
+  reportHistoryState,
+  reportTokenOf,
+  resumeReport,
+} from '$lib/report-history';
 import {
   WebApplicationSchema,
   renderActionSchema,
@@ -129,7 +170,157 @@ function pasteDone() {
   // Re-initialize integration to ensure it's preserved after any hash changes
   // This handles cases where the hash might have been modified
   initializeIntegration();
+
+  // A new report replaces whatever Forward led to, as a new page would.
+  leftReport = null;
+
+  if (routerReady) {
+    pushReportEntry();
+  } else {
+    reportEntryPending = true;
+  }
 }
+
+// SvelteKit's pushState cannot be called until its router has started, and a
+// report loaded from the URL is ready before that, while the page is still
+// mounting. The router runs afterNavigate callbacks as the last step before
+// it is started, so one microtask later it is.
+let routerReady = false;
+let reportEntryPending = false;
+afterNavigate(() => {
+  queueMicrotask(() => {
+    routerReady = true;
+    if (reportEntryPending) pushReportEntry();
+  });
+});
+
+/**
+ * Gives the report its own history entry, at the same URL, so that the
+ * browser's Back button returns to data entry instead of leaving the page.
+ * See syncWithHistory.
+ *
+ * The entry is made with SvelteKit's pushState, not the browser's. The
+ * router skips over an entry it did not create when Back returns from
+ * another page, which would leave that page on screen under this URL.
+ */
+function pushReportEntry() {
+  reportEntryPending = false;
+  if (isPasteFlow) return;
+  beginReport();
+  try {
+    // The full current URL, hash included. The hash may hold the person
+    // parameters the report was loaded from, which a reload or a copied
+    // link needs; an empty URL here would drop it.
+    pushState(window.location.href, reportHistoryState());
+  } catch (error) {
+    // Browsers limit how often history can change. Without the entry, Back
+    // leaves the page as it always did; the report itself is unaffected.
+    console.error('Could not add a history entry for the report:', error);
+    endReport();
+  }
+}
+
+// True while the user is being asked whether to discard their report.
+let confirmingStartOver = false;
+
+// True once the user has left a report for data entry. From then on data
+// entry ignores person parameters in the URL, which describe that report.
+let startedOver = false;
+
+/**
+ * The Calculator pill in the header was clicked while a report is showing.
+ * Nothing brings a report back after this, so a report of the user's own
+ * data asks first; the demo's sample data is not worth a question.
+ */
+function handleCalculatorPill() {
+  if ($isDemo) {
+    startOver('nav');
+  } else {
+    confirmingStartOver = true;
+  }
+}
+
+function startOver(trigger: StartOverTrigger) {
+  browser &&
+    posthog.capture(START_OVER_EVENT, startOverProperties($isDemo, trigger));
+  confirmingStartOver = false;
+
+  // Back is undone by Forward, like any other page. The bar and the pill are
+  // a request to start afresh, so they keep nothing.
+  leftReport = trigger === 'back' ? reportOnScreen() : null;
+  endReport();
+
+  // Mounting PasteFlow clears the recipients and the demo flag.
+  startedOver = true;
+  isPasteFlow = true;
+  window.scrollTo(0, 0);
+
+  // Tidy the URL last, so that a failure here cannot leave the report on
+  // screen. Everything goes from the hash except the integration: person
+  // parameters (pia1, dob1, ...) describe the report just left, and a reload
+  // would load it again. The entry's state is emptied too, so it no longer
+  // counts as part of a report.
+  const hash = entryScreenHash($activeIntegration?.id ?? null);
+  try {
+    replaceState(
+      `${window.location.pathname}${window.location.search}${hash}`,
+      {}
+    );
+  } catch (error) {
+    console.error('Could not update the URL after starting over:', error);
+  }
+}
+
+/** The report now showing, or null if it has no history entry to return to. */
+function reportOnScreen(): LeftReport | null {
+  const token = currentReportToken();
+  if (isPasteFlow || token === null || !$recipient) return null;
+  return { token, recipient: $recipient, spouse: $spouse, isDemo: $isDemo };
+}
+
+// Following a link from the report to another page of the site leaves the
+// report's history entries behind. Keep the report, so that Back onto one of
+// them shows it again instead of an empty data entry screen.
+onDestroy(() => {
+  const report = reportOnScreen();
+  if (report) leftReport = report;
+  endReport();
+});
+
+/** Shows again a report the user had moved away from. */
+function restoreReport(report: LeftReport) {
+  leftReport = null;
+  recipient.set(report.recipient);
+  spouse.set(report.spouse);
+  isDemo.set(report.isDemo);
+  resumeReport(report.token);
+  showIntroBanner = true;
+  isPasteFlow = false;
+  window.scrollTo(0, 0);
+}
+
+/**
+ * Keeps the view in step with the history entry the browser is on. SvelteKit
+ * puts the entry's state in `$page.state` whenever Back or Forward moves
+ * between entries of this page, and entries pushed by a report carry its
+ * token.
+ */
+function syncWithHistory(state: App.PageState) {
+  const token = reportTokenOf(state);
+  if (isPasteFlow) {
+    // Onto an entry of the report the user moved away from: Forward after
+    // Back, or Back from another page of the site.
+    if (leftReport && token === leftReport.token) restoreReport(leftReport);
+    return;
+  }
+  const current = currentReportToken();
+  // No entry was pushed for this report, or the browser is still on one of
+  // its entries (its own, or a sidebar section link's).
+  if (current === null || token === current) return;
+  // Back went past the report.
+  startOver('back');
+}
+$: syncWithHistory($page.state);
 
 function pasteStarted() {
   // Hide the intro banner once user has entered data
@@ -217,7 +408,10 @@ async function loadIntegrationComponents(
   </script>
 </svelte:head>
 
-<Header active="Calculator" />
+<Header
+  active="Calculator"
+  onActiveClick={isPasteFlow ? undefined : handleCalculatorPill}
+/>
 
 {#if showIntroBanner && IntroBannerComponent && $activeIntegration && integrationComponentsLoaded && isPasteFlow}
   <svelte:component this={IntroBannerComponent} isReportView={false} />
@@ -225,10 +419,22 @@ async function loadIntegrationComponents(
 
 <main>
   {#if isPasteFlow}
-    <PasteFlow ondone={pasteDone} onStarted={pasteStarted} />
+    <PasteFlow
+      ondone={pasteDone}
+      onStarted={pasteStarted}
+      hydrateFromUrl={!startedOver}
+    />
   {:else}
     <Sidebar {integrationComponentsLoaded}>
-      {#if showIntroBanner && IntroBannerComponent && $activeIntegration && integrationComponentsLoaded}
+      <!--
+        A demo report gets the demo bar in place of the integration's banner
+        and sticky strip, since both bars stick to the same spot. The
+        integration's report end section is still shown below, so visitors
+        can see what it offers and partners can test with the sample couple.
+      -->
+      {#if $isDemo}
+        <DemoBar onstartover={() => startOver('bar')} />
+      {:else if showIntroBanner && IntroBannerComponent && $activeIntegration && integrationComponentsLoaded}
         <svelte:component this={IntroBannerComponent} isReportView={true} />
       {/if}
       <!--
@@ -397,6 +603,12 @@ async function loadIntegrationComponents(
     </script>
   {/if}
 </main>
+
+<StartOverConfirm
+  open={confirmingStartOver}
+  onconfirm={() => startOver('nav')}
+  oncancel={() => (confirmingStartOver = false)}
+/>
 
 <div class="printFooter">https://ssa.tools/</div>
 

@@ -1,6 +1,29 @@
 <script lang="ts">
 export let active = 'none';
 
+/**
+ * Called when the pill for the page already showing is clicked, in place of
+ * following its link, which leads back to that same page. Unset, the pill
+ * is an ordinary link.
+ */
+export let onActiveClick: (() => void) | undefined = undefined;
+
+function handlePillClick(event: MouseEvent, name: string) {
+  if (!onActiveClick || name !== active) return;
+  // Leave clicks that open a new tab or window to the browser.
+  if (
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+  event.preventDefault();
+  onActiveClick();
+}
+
 const flowNav = [
   { name: 'Calculator', link: 'calculator' },
   { name: 'Strategy', link: 'strategy' },
@@ -36,7 +59,11 @@ const mainNav = [
           </svg>
         {/if}
         <div class="pill" class:active={option.name === active}>
-          <a href="/{option.link}">{option.name}</a>
+          <a
+            href="/{option.link}"
+            on:click={(event) => handlePillClick(event, option.name)}
+            >{option.name}</a
+          >
         </div>
       {/each}
     </div>
@@ -44,7 +71,11 @@ const mainNav = [
     <div class="main-group">
       {#each mainNav as option}
         <div class="pill" class:active={option.name === active}>
-          <a href="/{option.link}">{option.name}</a>
+          <a
+            href="/{option.link}"
+            on:click={(event) => handlePillClick(event, option.name)}
+            >{option.name}</a
+          >
         </div>
       {/each}
     </div>

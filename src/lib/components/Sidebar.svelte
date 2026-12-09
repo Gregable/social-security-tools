@@ -1,8 +1,12 @@
 <script lang="ts">
 import { onDestroy, onMount, tick } from 'svelte';
 import { get } from 'svelte/store';
+import { pushState } from '$app/navigation';
+import { page } from '$app/stores';
 import { isStuck } from '$lib/context';
 import { activeIntegration } from '$lib/integrations/context';
+import { reportHistoryState } from '$lib/report-history';
+import { reportTopBar } from '$lib/report-top-bar';
 
 // Optional prop to trigger rescan when integration components are loaded
 export let integrationComponentsLoaded: boolean = false;
@@ -11,28 +15,28 @@ function scrollTo(section: SidebarSection) {
   return () => {
     const element = document.getElementById(section.id);
     if (element) {
-      history.pushState(
-        { id: section.id },
-        '',
-        `#${section.label.replaceAll(' ', '')}`
+      // SvelteKit's pushState, not the browser's: an entry the router did
+      // not create is skipped over when Back returns from another page.
+      // The entry is marked as part of the report so that Back onto it is
+      // not taken for leaving the report.
+      pushState(
+        `#${section.label.replaceAll(' ', '')}`,
+        reportHistoryState({ reportSection: section.id })
       );
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
 }
 
-function popState(event: PopStateEvent) {
-  if (event.state?.id) {
-    if (event.state.id === 'top') {
-      mainColumn.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      const element = document.getElementById(event.state.id);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  }
+/**
+ * Back or Forward landed on a section link's history entry: scroll to
+ * that section.
+ */
+function scrollToHistorySection(sectionId: string | undefined) {
+  if (!sectionId) return;
+  document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
 }
+$: scrollToHistorySection($page.state.reportSection);
 
 let mainColumn: HTMLDivElement;
 
@@ -88,13 +92,13 @@ function createObserver() {
   if (observer) observer.disconnect();
 
   const stuckNow = get(isStuck);
-  const integrationNow = get(activeIntegration);
+  const topBarNow = get(reportTopBar);
 
   // Calculate root margin to account for sticky elements
-  const topMargin = integrationNow
+  const topMargin = topBarNow
     ? stuckNow
-      ? -160 // CTA (50px) + sliders (110px)
-      : -60 // CTA only
+      ? -160 // top bar (50px) + sliders (110px)
+      : -60 // top bar only
     : stuckNow
       ? -110 // sliders only
       : 0; // nothing sticky
@@ -188,18 +192,17 @@ onDestroy(() => {
 $: if (($activeIntegration || integrationComponentsLoaded) && mainColumn) {
   // Use tick() to wait for DOM updates before rescanning
   tick().then(() => {
-    scanSections();
+    // The report can close (start over) before the tick resolves.
+    if (mainColumn) scanSections();
   });
 }
 
-// Recreate observer when activeIntegration changes to update rootMargin
+// Recreate observer when the top bar appears or goes, to update rootMargin
 $: if (mainColumn && observer) {
-  $activeIntegration; // Track this dependency
+  $reportTopBar; // Track this dependency
   createObserver();
 }
 </script>
-
-<svelte:window on:popstate={popState} />
 
 <div class="twoColumns">
   <div class="sideBar">
