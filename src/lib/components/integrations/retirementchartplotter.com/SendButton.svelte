@@ -29,8 +29,9 @@ let sendCount = 0;
 // Shown only when a hand-off was captured and this tab still has an open
 // opener, checked once here; send() checks again.
 onMount(() => {
-  if (window.opener === null || window.opener.closed) return;
-  handoff = loadRcpHandoff(window.sessionStorage);
+  const openerOpen = window.opener !== null && !window.opener.closed;
+  handoff = openerOpen ? loadRcpHandoff(window.sessionStorage) : null;
+  // Set on every mount: a remount keeps the parent's bound value otherwise.
   available = handoff !== null;
 });
 

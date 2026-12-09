@@ -156,6 +156,39 @@ describe('Retirement Chartplotter report end', () => {
     expect(heading(withOpener)).toBe('Enter values manually instead');
   });
 
+  it('drops the heading when the send button returns without an opener', () => {
+    const alex = person('Alex', 2000, Birthdate.FromYMD(1965, 2, 15));
+    recipientFilingDate.set(atAge(alex, 67));
+    saveRcpHandoff(
+      {
+        returnOrigin: 'https://www.retirementchartplotter.com',
+        requestId: 'req-1',
+        expiresAt: '2026-12-04T22:00:00Z',
+      },
+      window.sessionStorage
+    );
+    const opener = { closed: false, postMessage: vi.fn() };
+    Object.defineProperty(window, 'opener', {
+      value: opener,
+      configurable: true,
+      writable: true,
+    });
+    const target = render({ recipient: alex, spouse: null });
+    expect(text(target.querySelector('h3'))).toBe(
+      'Enter values manually instead'
+    );
+
+    // Clearing the filing date unmounts the send button; Chartplotter's tab
+    // then closes before a filing date is chosen again.
+    recipientFilingDate.set(null);
+    flushSync();
+    opener.closed = true;
+    recipientFilingDate.set(atAge(alex, 67));
+    flushSync();
+    expect(text(target)).not.toContain('Use in Retirement Chartplotter');
+    expect(target.querySelector('h3')).toBeNull();
+  });
+
   it('lists the higher earner as primary and the other as spouse', () => {
     const alex = person('Alex', 2000, Birthdate.FromYMD(1965, 2, 15));
     const chris = person('Chris', 900, Birthdate.FromYMD(1966, 6, 20));
