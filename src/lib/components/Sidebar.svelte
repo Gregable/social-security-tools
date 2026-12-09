@@ -1,6 +1,8 @@
 <script lang="ts">
 import { onDestroy, onMount, tick } from 'svelte';
 import { get } from 'svelte/store';
+import { pushState } from '$app/navigation';
+import { page } from '$app/stores';
 import { isStuck } from '$lib/context';
 import { activeIntegration } from '$lib/integrations/context';
 import { reportHistoryState } from '$lib/report-history';
@@ -13,30 +15,28 @@ function scrollTo(section: SidebarSection) {
   return () => {
     const element = document.getElementById(section.id);
     if (element) {
+      // SvelteKit's pushState, not the browser's: an entry the router did
+      // not create is skipped over when Back returns from another page.
       // The entry is marked as part of the report so that Back onto it is
       // not taken for leaving the report.
-      history.pushState(
-        reportHistoryState({ id: section.id }),
-        '',
-        `#${section.label.replaceAll(' ', '')}`
+      pushState(
+        `#${section.label.replaceAll(' ', '')}`,
+        reportHistoryState({ reportSection: section.id })
       );
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
 }
 
-function popState(event: PopStateEvent) {
-  if (event.state?.id) {
-    if (event.state.id === 'top') {
-      mainColumn.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      const element = document.getElementById(event.state.id);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  }
+/**
+ * Back or Forward landed on a section link's history entry: scroll to
+ * that section.
+ */
+function scrollToHistorySection(sectionId: string | undefined) {
+  if (!sectionId) return;
+  document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
 }
+$: scrollToHistorySection($page.state.reportSection);
 
 let mainColumn: HTMLDivElement;
 
@@ -203,8 +203,6 @@ $: if (mainColumn && observer) {
   createObserver();
 }
 </script>
-
-<svelte:window on:popstate={popState} />
 
 <div class="twoColumns">
   <div class="sideBar">

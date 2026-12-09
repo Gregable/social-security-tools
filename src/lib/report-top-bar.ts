@@ -1,10 +1,14 @@
 /**
- * Whether the calculator's report has a bar stuck to the top of the window:
- * the demo bar for sample data, or an integration's strip.
+ * Whether the calculator's report is laid out for a bar stuck to the top of
+ * the window: true for sample data (the demo bar) and whenever an
+ * integration is active (its strip).
  *
- * Both bars are 50px tall. The earnings sliders, the section scroll margins
- * and the sidebar's scroll tracking all shift down by that much when this is
- * true, so they read this store instead of checking for a bar themselves.
+ * The earnings sliders, the section scroll margins and the sidebar's scroll
+ * tracking all assume the bar is 50px tall and shift down by that much when
+ * this is true, so they read this store instead of checking for a bar
+ * themselves. DemoBar fixes its height at 50px. The integration strip's
+ * height comes from its padding and content, so a change to it must keep it
+ * at that height.
  */
 
 import { derived, type Readable } from 'svelte/store';

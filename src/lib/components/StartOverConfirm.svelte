@@ -3,7 +3,8 @@
   @name StartOverConfirm
   @description
     Asks for confirmation before a report built from the user's own data is
-    discarded to return to data entry.
+    discarded to return to data entry. The wording covers both a pasted
+    earnings record and a typed benefit amount.
 
     The parent owns whether the dialog is open. Escape and a click on the
     backdrop are reported as `oncancel` and do not close the dialog by
@@ -43,6 +44,12 @@ function handleCancel(event: Event) {
   oncancel();
 }
 
+function handleClose() {
+  // The dialog closed by some route other than the ones above. Tell the
+  // parent, or it would go on believing the dialog is open.
+  if (open) oncancel();
+}
+
 function handleClick(event: MouseEvent) {
   // A native <dialog> does not close on a backdrop click. A click outside
   // the content lands on the dialog element itself.
@@ -54,11 +61,12 @@ function handleClick(event: MouseEvent) {
   bind:this={dialogEl}
   aria-labelledby="start-over-heading"
   oncancel={handleCancel}
+  onclose={handleClose}
   onclick={handleClick}
 >
   <div class="content">
     <h2 id="start-over-heading">Start over?</h2>
-    <p>This clears the earnings record you entered.</p>
+    <p>This clears the information you entered.</p>
     <div class="actions">
       <button type="button" class="secondary" onclick={oncancel}>
         Keep my report

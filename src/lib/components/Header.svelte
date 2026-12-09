@@ -3,8 +3,8 @@ export let active = 'none';
 
 /**
  * Called when the pill for the page already showing is clicked, in place of
- * following its link (which would go nowhere). Unset, the pill is an
- * ordinary link.
+ * following its link, which leads back to that same page. Unset, the pill
+ * is an ordinary link.
  */
 export let onActiveClick: (() => void) | undefined = undefined;
 

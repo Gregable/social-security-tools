@@ -6,10 +6,10 @@
     from "Try the Demo". It says the figures are sample data and offers the
     way back to entering real data.
 
-    The bar is exactly 50px tall, the same as an integration's strip, whose
-    place it takes. The earnings sliders and section scroll margins sit 50px
-    lower whenever `reportTopBar` is true, so the text must never wrap: on
-    narrow screens a shorter label is shown.
+    The bar is fixed at 50px, the height the earnings sliders and section
+    scroll margins allow for an integration's strip, whose place it takes.
+    They sit 50px lower whenever `reportTopBar` is true, so the text must
+    never wrap: on narrow screens a shorter label is shown.
 
   @example
     <DemoBar onstartover={returnToDataEntry} />

@@ -33,6 +33,12 @@ import ZeroEarningsConfirm from './ZeroEarningsConfirm.svelte';
 export let ondone: (() => void) | undefined = undefined;
 // Callback prop for when user moves past initial paste prompt
 export let onStarted: (() => void) | undefined = undefined;
+/**
+ * Whether to load a report from the URL's person parameters (pia1, dob1,
+ * earnings1, ...) on mount. False when the user has just left a report to
+ * start over: the same report must not come straight back.
+ */
+export let hydrateFromUrl: boolean = true;
 
 // The mode of the paste flow. This is a state machine that controls
 // which component is rendered.
@@ -135,8 +141,9 @@ onMount(() => {
   recipientNameFromHash = urlParams.getRecipientName();
   spouseNameFromHash = urlParams.getSpouseName();
   if (
-    urlParams.hasValidRecipientParams() ||
-    urlParams.hasValidRecipientEarnings()
+    hydrateFromUrl &&
+    (urlParams.hasValidRecipientParams() ||
+      urlParams.hasValidRecipientEarnings())
   ) {
     handleHashPaste(urlParams);
   } else {

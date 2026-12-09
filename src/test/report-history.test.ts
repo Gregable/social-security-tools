@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   beginReport,
+  currentReportToken,
   endReport,
-  isCurrentReportState,
-  REPORT_STATE_KEY,
   reportHistoryState,
   reportTokenOf,
   resumeReport,
@@ -28,74 +27,62 @@ describe('report history state', () => {
       const first = beginReport();
       const second = beginReport();
       expect(first).not.toBe(second);
-      expect(isCurrentReportState(reportHistoryState())).toBe(true);
+      expect(currentReportToken()).toBe(second);
     } finally {
       vi.unstubAllGlobals();
     }
   });
 
+  it('knows which report is showing', () => {
+    expect(currentReportToken()).toBeNull();
+    const token = beginReport();
+    expect(currentReportToken()).toBe(token);
+    endReport();
+    expect(currentReportToken()).toBeNull();
+  });
+
   it('builds state that carries the token and any extra fields', () => {
     const token = beginReport();
-    expect(reportHistoryState()).toEqual({ [REPORT_STATE_KEY]: token });
-    expect(reportHistoryState({ id: 'section-1' })).toEqual({
-      [REPORT_STATE_KEY]: token,
-      id: 'section-1',
+    expect(reportHistoryState()).toEqual({ calculatorReport: token });
+    expect(reportHistoryState({ reportSection: 'section-1' })).toEqual({
+      calculatorReport: token,
+      reportSection: 'section-1',
     });
   });
 
-  it('recognizes state pushed by the current report', () => {
-    beginReport();
-    expect(isCurrentReportState(reportHistoryState())).toBe(true);
-    expect(isCurrentReportState(reportHistoryState({ id: 'section-1' }))).toBe(
-      true
-    );
+  it('builds state with no token when no report is showing', () => {
+    expect(reportHistoryState({ reportSection: 'section-1' })).toEqual({
+      reportSection: 'section-1',
+    });
   });
 
-  it('rejects state that the current report did not push', () => {
-    beginReport();
-    expect(isCurrentReportState(null)).toBe(false);
-    expect(isCurrentReportState(undefined)).toBe(false);
-    expect(isCurrentReportState('report')).toBe(false);
-    expect(isCurrentReportState({})).toBe(false);
-    expect(isCurrentReportState({ id: 'section-1' })).toBe(false);
+  it('reads the token out of an entry state', () => {
+    const token = beginReport();
+    expect(reportTokenOf(reportHistoryState())).toBe(token);
+    expect(
+      reportTokenOf(reportHistoryState({ reportSection: 'section-1' }))
+    ).toBe(token);
   });
 
-  it('rejects state from an earlier report', () => {
+  it('finds no token in state that no report pushed', () => {
+    beginReport();
+    expect(reportTokenOf({})).toBeNull();
+    expect(reportTokenOf({ reportSection: 'section-1' })).toBeNull();
+  });
+
+  it('tells an earlier report from the current one', () => {
     beginReport();
     const earlier = reportHistoryState();
-    beginReport();
-    expect(isCurrentReportState(earlier)).toBe(false);
+    const current = beginReport();
+    expect(reportTokenOf(earlier)).not.toBe(current);
   });
 
-  it('rejects every state once the report has ended', () => {
-    beginReport();
-    const state = reportHistoryState();
-    endReport();
-    expect(isCurrentReportState(state)).toBe(false);
-    expect(isCurrentReportState({ [REPORT_STATE_KEY]: null })).toBe(false);
-  });
-
-  it('reads the token out of a report state', () => {
-    const token = beginReport();
-    expect(reportTokenOf(reportHistoryState({ id: 'section-1' }))).toBe(token);
-    expect(reportTokenOf(null)).toBeNull();
-    expect(reportTokenOf('report')).toBeNull();
-    expect(reportTokenOf({ id: 'section-1' })).toBeNull();
-    expect(reportTokenOf({ [REPORT_STATE_KEY]: 42 })).toBeNull();
-  });
-
-  it('resumes an earlier report, making its states current again', () => {
+  it('resumes an earlier report, making its token current again', () => {
     const token = beginReport();
     const state = reportHistoryState();
     endReport();
     resumeReport(token);
-    expect(isCurrentReportState(state)).toBe(true);
+    expect(currentReportToken()).toBe(token);
     expect(reportHistoryState()).toEqual(state);
-  });
-
-  it('builds state with no token when no report is showing', () => {
-    expect(reportHistoryState({ id: 'section-1' })).toEqual({
-      id: 'section-1',
-    });
   });
 });

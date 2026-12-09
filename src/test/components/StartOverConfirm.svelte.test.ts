@@ -57,7 +57,7 @@ describe('StartOverConfirm', () => {
     expect(dialog.open).toBe(true);
     expect(dialog.textContent).toContain('Start over?');
     expect(dialog.textContent).toContain(
-      'This clears the earnings record you entered.'
+      'This clears the information you entered.'
     );
   });
 
@@ -78,9 +78,19 @@ describe('StartOverConfirm', () => {
   it('treats Escape as cancelling', () => {
     const { dialog, onconfirm, oncancel } = render(true);
     // The browser fires "cancel" on a modal dialog when Escape is pressed.
-    dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
+    const escapePress = new Event('cancel', { cancelable: true });
+    dialog.dispatchEvent(escapePress);
+    // The parent closes the dialog; the browser must not do it first.
+    expect(escapePress.defaultPrevented).toBe(true);
     expect(oncancel).toHaveBeenCalledTimes(1);
     expect(onconfirm).not.toHaveBeenCalled();
+  });
+
+  it('reports a close it did not ask for as cancelling', () => {
+    const { dialog, oncancel } = render(true);
+    dialog.close();
+    dialog.dispatchEvent(new Event('close'));
+    expect(oncancel).toHaveBeenCalled();
   });
 
   it('treats a click on the backdrop as cancelling', () => {

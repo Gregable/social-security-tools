@@ -84,6 +84,9 @@ describe('Header onActiveClick', () => {
     expect(clickPill(header, 'Calculator', { shiftKey: true }).prevented).toBe(
       false
     );
+    expect(clickPill(header, 'Calculator', { altKey: true }).prevented).toBe(
+      false
+    );
     expect(clickPill(header, 'Calculator', { button: 1 }).prevented).toBe(
       false
     );
