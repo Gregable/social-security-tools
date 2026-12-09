@@ -8,7 +8,7 @@ import {
   parseSuccessProperties,
 } from '$lib/analytics/paste-flow';
 import type { Birthdate } from '$lib/birthday';
-import { recipient, spouse } from '$lib/context';
+import { isDemo, recipient, spouse } from '$lib/context';
 import type { EarningRecord } from '$lib/earning-record';
 import { activeIntegration } from '$lib/integrations/context';
 import { Recipient } from '$lib/recipient';
@@ -126,6 +126,7 @@ onMount(() => {
   spouseName = 'Spouse';
   recipient.set(null);
   spouse.set(null);
+  isDemo.set(false);
 
   // Check for URL parameters using UrlParams class
   const urlParams = new UrlParams();
@@ -210,6 +211,9 @@ function handleDemo(detail: {
     spouse.set(detail.spouse);
   }
   recipient.set(detail.recipient);
+  // The report labels itself as sample data and leaves out the confirmation
+  // that protects a user's own data.
+  isDemo.set(true);
 
   // Notify that user has started (demo skips paste flow entirely)
   onStarted?.();

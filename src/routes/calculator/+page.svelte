@@ -1,9 +1,18 @@
 <script lang="ts">
+import posthog from 'posthog-js';
 import type { ComponentType, SvelteComponent } from 'svelte';
 import { onMount } from 'svelte';
+import { browser } from '$app/environment';
+import {
+  entryScreenHash,
+  START_OVER_EVENT,
+  type StartOverTrigger,
+  startOverProperties,
+} from '$lib/analytics/start-over';
 import CombinedChart from '$lib/components/CombinedChart.svelte';
 import CombinedHeading from '$lib/components/CombinedHeading.svelte';
 import CopyForAiButton from '$lib/components/CopyForAiButton.svelte';
+import DemoBar from '$lib/components/DemoBar.svelte';
 import EarningsReport from '$lib/components/EarningsReport.svelte';
 import EligibilityReport from '$lib/components/EligibilityReport.svelte';
 import FilingDateReport from '$lib/components/FilingDateReport.svelte';
@@ -18,14 +27,25 @@ import Sidebar from '$lib/components/Sidebar.svelte';
 import SidebarSection from '$lib/components/SidebarSection.svelte';
 import Sponsor from '$lib/components/Sponsor.svelte';
 import SpousalReport from '$lib/components/SpousalReport.svelte';
+import StartOverConfirm from '$lib/components/StartOverConfirm.svelte';
 import StrategyPromo from '$lib/components/StrategyPromo.svelte';
 import SurvivorReport from '$lib/components/SurvivorReport.svelte';
-import { recipient, spouse } from '$lib/context';
+import { isDemo, recipient, spouse } from '$lib/context';
 import { loadIntroBanner, loadReportEnd } from '$lib/integrations/config';
 import {
   activeIntegration,
   initializeIntegration,
 } from '$lib/integrations/context';
+import type { Recipient } from '$lib/recipient';
+import {
+  beginReport,
+  currentReportToken,
+  endReport,
+  isCurrentReportState,
+  reportHistoryState,
+  reportTokenOf,
+  resumeReport,
+} from '$lib/report-history';
 import {
   WebApplicationSchema,
   renderActionSchema,
@@ -129,6 +149,102 @@ function pasteDone() {
   // Re-initialize integration to ensure it's preserved after any hash changes
   // This handles cases where the hash might have been modified
   initializeIntegration();
+
+  // Give the report its own history entry, at the same URL, so that the
+  // browser's Back button returns to data entry instead of leaving the
+  // page. See handlePopState.
+  beginReport();
+  history.pushState(reportHistoryState(), '');
+  // A new report replaces whatever Forward led to, as a new page would.
+  leftReport = null;
+}
+
+/**
+ * A report that Back left, kept so that Forward can show it again. It lives
+ * only in this variable: it is never stored, and a reload forgets it.
+ */
+interface LeftReport {
+  /** The report's history token; Forward lands on an entry carrying it. */
+  token: string;
+  recipient: Recipient;
+  spouse: Recipient | null;
+  isDemo: boolean;
+}
+let leftReport: LeftReport | null = null;
+
+// True while the user is being asked whether to discard their report.
+let confirmingStartOver = false;
+
+/**
+ * The Calculator pill in the header was clicked while a report is showing.
+ * Nothing brings a report back after this, so a report of the user's own
+ * data asks first; the demo's sample data is not worth a question.
+ */
+function handleCalculatorPill() {
+  if ($isDemo) {
+    startOver('nav');
+  } else {
+    confirmingStartOver = true;
+  }
+}
+
+function startOver(trigger: StartOverTrigger) {
+  browser &&
+    posthog.capture(START_OVER_EVENT, startOverProperties($isDemo, trigger));
+  confirmingStartOver = false;
+
+  // Back is undone by Forward, like any other page. The bar and the pill are
+  // a request to start afresh, so they keep nothing.
+  const token = currentReportToken();
+  leftReport =
+    trigger === 'back' && $recipient && token !== null
+      ? { token, recipient: $recipient, spouse: $spouse, isDemo: $isDemo }
+      : null;
+  endReport();
+
+  // Drop everything from the hash except the integration. Data entry loads
+  // a report from person parameters (pia1, dob1, ...) as soon as it mounts,
+  // which would bring the same report straight back.
+  const hash = entryScreenHash($activeIntegration?.id ?? null);
+  history.replaceState(
+    history.state,
+    '',
+    `${window.location.pathname}${window.location.search}${hash}`
+  );
+
+  // Mounting PasteFlow clears the recipients and the demo flag.
+  isPasteFlow = true;
+  window.scrollTo(0, 0);
+}
+
+/** Shows again the report that Back left. */
+function restoreReport(report: LeftReport) {
+  leftReport = null;
+  recipient.set(report.recipient);
+  spouse.set(report.spouse);
+  isDemo.set(report.isDemo);
+  resumeReport(report.token);
+  showIntroBanner = true;
+  isPasteFlow = false;
+  window.scrollTo(0, 0);
+}
+
+/**
+ * Back or Forward landed on another history entry of this page. Entries
+ * pushed by a report carry its token.
+ */
+function handlePopState(event: PopStateEvent) {
+  if (isPasteFlow) {
+    // Forward onto an entry of the report that Back left.
+    if (leftReport && reportTokenOf(event.state) === leftReport.token) {
+      restoreReport(leftReport);
+    }
+    return;
+  }
+  // Still on an entry of the report on screen (a sidebar section link).
+  if (isCurrentReportState(event.state)) return;
+  // Back went past the report.
+  startOver('back');
 }
 
 function pasteStarted() {
@@ -217,7 +333,12 @@ async function loadIntegrationComponents(
   </script>
 </svelte:head>
 
-<Header active="Calculator" />
+<svelte:window on:popstate={handlePopState} />
+
+<Header
+  active="Calculator"
+  onActiveClick={isPasteFlow ? undefined : handleCalculatorPill}
+/>
 
 {#if showIntroBanner && IntroBannerComponent && $activeIntegration && integrationComponentsLoaded && isPasteFlow}
   <svelte:component this={IntroBannerComponent} isReportView={false} />
@@ -228,7 +349,15 @@ async function loadIntegrationComponents(
     <PasteFlow ondone={pasteDone} onStarted={pasteStarted} />
   {:else}
     <Sidebar {integrationComponentsLoaded}>
-      {#if showIntroBanner && IntroBannerComponent && $activeIntegration && integrationComponentsLoaded}
+      <!--
+        A demo report gets the demo bar in place of the integration's banner
+        and sticky strip, since both bars stick to the same spot. The
+        integration's report end section is still shown below, so visitors
+        can see what it offers and partners can test with the sample couple.
+      -->
+      {#if $isDemo}
+        <DemoBar onstartover={() => startOver('bar')} />
+      {:else if showIntroBanner && IntroBannerComponent && $activeIntegration && integrationComponentsLoaded}
         <svelte:component this={IntroBannerComponent} isReportView={true} />
       {/if}
       <!--
@@ -397,6 +526,12 @@ async function loadIntegrationComponents(
     </script>
   {/if}
 </main>
+
+<StartOverConfirm
+  open={confirmingStartOver}
+  onconfirm={() => startOver('nav')}
+  oncancel={() => (confirmingStartOver = false)}
+/>
 
 <div class="printFooter">https://ssa.tools/</div>
 

@@ -3,6 +3,8 @@ import { onDestroy, onMount, tick } from 'svelte';
 import { get } from 'svelte/store';
 import { isStuck } from '$lib/context';
 import { activeIntegration } from '$lib/integrations/context';
+import { reportHistoryState } from '$lib/report-history';
+import { reportTopBar } from '$lib/report-top-bar';
 
 // Optional prop to trigger rescan when integration components are loaded
 export let integrationComponentsLoaded: boolean = false;
@@ -11,8 +13,10 @@ function scrollTo(section: SidebarSection) {
   return () => {
     const element = document.getElementById(section.id);
     if (element) {
+      // The entry is marked as part of the report so that Back onto it is
+      // not taken for leaving the report.
       history.pushState(
-        { id: section.id },
+        reportHistoryState({ id: section.id }),
         '',
         `#${section.label.replaceAll(' ', '')}`
       );
@@ -88,13 +92,13 @@ function createObserver() {
   if (observer) observer.disconnect();
 
   const stuckNow = get(isStuck);
-  const integrationNow = get(activeIntegration);
+  const topBarNow = get(reportTopBar);
 
   // Calculate root margin to account for sticky elements
-  const topMargin = integrationNow
+  const topMargin = topBarNow
     ? stuckNow
-      ? -160 // CTA (50px) + sliders (110px)
-      : -60 // CTA only
+      ? -160 // top bar (50px) + sliders (110px)
+      : -60 // top bar only
     : stuckNow
       ? -110 // sliders only
       : 0; // nothing sticky
@@ -188,13 +192,14 @@ onDestroy(() => {
 $: if (($activeIntegration || integrationComponentsLoaded) && mainColumn) {
   // Use tick() to wait for DOM updates before rescanning
   tick().then(() => {
-    scanSections();
+    // The report can close (start over) before the tick resolves.
+    if (mainColumn) scanSections();
   });
 }
 
-// Recreate observer when activeIntegration changes to update rootMargin
+// Recreate observer when the top bar appears or goes, to update rootMargin
 $: if (mainColumn && observer) {
-  $activeIntegration; // Track this dependency
+  $reportTopBar; // Track this dependency
   createObserver();
 }
 </script>
