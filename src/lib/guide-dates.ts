@@ -99,6 +99,10 @@ export const GUIDE_DATES = {
     published: '2023-08-11',
     updated: '2026-09-17',
   },
+  'withdraw-or-suspend-benefits': {
+    published: '2026-12-10',
+    updated: '2026-12-10',
+  },
   'work-credits': { published: '2024-02-26', updated: '2026-09-17' },
   'working-past-full-retirement-age': {
     published: '2026-09-18',
