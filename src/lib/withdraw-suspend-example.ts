@@ -13,10 +13,10 @@
  * and still need a read each year.
  *
  * The comparisons are nominal and ignore mortality, like the break-even
- * guide's. They also ignore the January crediting rule (credits earned in a
- * year are paid from the following January unless the benefit restarts at
- * 70), which delays part of the larger check for a few months but does not
- * change which choice pays more in the long run.
+ * guide's. They also ignore the January crediting rule (credits earned in
+ * the year payments restart are added the following January, unless the
+ * restart is at 70), which can delay part of the increase by up to 11
+ * months but does not change which choice pays more in the long run.
  *
  * The result records are plain readonly interfaces produced only by the
  * functions beside them; they are not meant to be constructed by hand.
@@ -40,24 +40,42 @@ export const EXAMPLE_PIA: Money = Money.from(2500);
 /**
  * A retirement application can be withdrawn only if the request is filed
  * within this many months of the first month of entitlement (20 CFR
- * 404.640(b)(4)(i)). Payment stops when the request arrives, so this is
- * also the most months of benefits there can be to repay.
+ * 404.640(b)(4)(i)). Benefits are paid the month after they are due, so a
+ * request filed on the last day of the window follows at most this many
+ * monthly payments; withdrawal() uses it as the cap on months to repay.
  */
 export const WITHDRAWAL_WINDOW_MONTHS = 12;
+
+const years = (n: number): MonthDuration =>
+  MonthDuration.initFromYearsMonths({ years: n, months: 0 });
+
+/**
+ * The situations the guide walks through. The page and the golden test
+ * both read them from here so they cannot drift apart. The guide's prose
+ * spells several of them out ("nine months", "eight months", "at 68",
+ * "three years"), so re-read it when one changes.
+ */
+export const SCENARIOS = {
+  /** The claiming age of the worker who claimed early. */
+  earlyClaimAge: years(62),
+  /** Months of benefits that worker has received when withdrawing. */
+  earlyMonthsReceived: 9,
+  /** When the worker who claimed at full retirement age suspends. */
+  lateSuspendAge: years(68),
+  /**
+   * Months received by the worker who claimed at full retirement age and
+   * can still either withdraw or suspend.
+   */
+  bothOpenMonthsReceived: 8,
+} as const;
 
 /** Age of the example retiree in the guide's year: full retirement age. */
 const EXAMPLE_RETIREE_AGE = 67;
 
-const EARLIEST_CLAIM_AGE = MonthDuration.initFromYearsMonths({
-  years: 62,
-  months: 0,
-});
+const EARLIEST_CLAIM_AGE = years(62);
 
 /** Delayed credits, and so suspensions, stop at 70. */
-const LATEST_CREDIT_AGE = MonthDuration.initFromYearsMonths({
-  years: 70,
-  months: 0,
-});
+export const LATEST_CREDIT_AGE = years(70);
 
 /**
  * A retiree who reaches full retirement age in the latest year the
@@ -91,6 +109,11 @@ function paybackFrom(
   monthlyGain: Money,
   startAge: MonthDuration
 ): Payback {
+  if (!monthlyGain.greaterThan(Money.zero())) {
+    throw new Error(
+      `a payback needs a larger monthly check, got a gain of ${monthlyGain.string()}`
+    );
+  }
   const time = new MonthDuration(Math.ceil(givenUp.div$(monthlyGain)));
   return { time, age: startAge.add(time) };
 }
@@ -164,9 +187,9 @@ export function withdrawalRows(
 
 export interface Suspension {
   readonly claimAge: MonthDuration;
-  /** The first month with no payment. */
+  /** The first month for which no benefit is paid. */
   readonly suspendAge: MonthDuration;
-  /** The month payments resume. */
+  /** The first month a benefit is due again. */
   readonly restartAge: MonthDuration;
   readonly monthsSuspended: number;
   /** The benefit being paid before the suspension. */
@@ -260,14 +283,22 @@ export function suspension(
 
 /**
  * Suspending at full retirement age for each whole number of years up to
- * 70, for a benefit claimed at `claimAge`. Assumes a whole-year full
- * retirement age, which every birth year from 1960 on has.
+ * 70, for a benefit claimed at `claimAge`.
+ *
+ * @throws Error unless full retirement age is a whole number of years,
+ *   which every birth year from 1960 on has; otherwise the rows would not
+ *   be whole years of suspension.
  */
 export function suspensionRows(
   retiree: Recipient,
   claimAge: MonthDuration
 ): Suspension[] {
   const fra = retiree.normalRetirementAge();
+  if (fra.modMonths() !== 0) {
+    throw new Error(
+      `the suspension table needs a whole-year full retirement age, got ${fra.toYearsAndMonthsString()}`
+    );
+  }
   const rows: Suspension[] = [];
   for (
     let years = fra.years() + 1;
@@ -330,7 +361,7 @@ export function suspensionWithSpouse(
 
 export interface WithdrawOrSuspend {
   readonly withdrawal: Withdrawal;
-  /** Suspending from the month after the last payment until 70 instead. */
+  /** Suspending from the month after the last one paid for, until 70. */
   readonly suspension: Suspension;
   /** How much more a withdrawal and a new claim at 70 pays each month. */
   readonly monthlyDifference: Money;
@@ -343,6 +374,10 @@ export interface WithdrawOrSuspend {
  * has received `monthsReceived` payments, and now wants to wait until 70.
  * Suspending keeps the months already paid and earns credits from here on.
  * Withdrawing repays those months and earns credits for them too.
+ *
+ * @throws Error if the claim was before full retirement age, if no month
+ *   has been received (the two options then lead to the same benefit), or
+ *   if the months received reach 70, leaving nothing to suspend
  */
 export function withdrawOrSuspend(
   retiree: Recipient,
@@ -356,10 +391,21 @@ export function withdrawOrSuspend(
     );
   }
   const withdrawn = withdrawal(retiree, claimAge, monthsReceived);
+  if (monthsReceived === 0) {
+    throw new Error(
+      'with no month received, withdrawing and suspending lead to the same benefit'
+    );
+  }
+  const suspendAge = claimAge.add(new MonthDuration(monthsReceived));
+  if (!suspendAge.lessThan(LATEST_CREDIT_AGE)) {
+    throw new Error(
+      `nothing is left to suspend once the months received reach 70, got ${suspendAge.toYearsAndMonthsString()}`
+    );
+  }
   const suspended = suspension(
     retiree,
     claimAge,
-    claimAge.add(new MonthDuration(monthsReceived)),
+    suspendAge,
     LATEST_CREDIT_AGE
   );
   const monthlyDifference = withdrawn.benefitAtSeventy.sub(

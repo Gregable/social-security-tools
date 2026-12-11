@@ -1,11 +1,13 @@
 <script lang="ts">
 import { guideDates } from '$lib/guide-dates';
-import { MonthDuration } from '$lib/month-time';
+import type { MonthDuration } from '$lib/month-time';
 import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
 import type { SponsorCopy } from '$lib/sponsor';
 import {
   EXAMPLE_PIA,
   exampleRetiree,
+  LATEST_CREDIT_AGE,
+  SCENARIOS,
   suspension,
   suspensionRows,
   suspensionWithSpouse,
@@ -20,7 +22,7 @@ import InlineCTA from '../InlineCTA.svelte';
 
 const sponsorCopy: SponsorCopy = {
   intro:
-    'A withdrawal can be used once, and a suspension stops benefits for everyone on your record. You can talk your situation through with a Social Security specialist at',
+    'A withdrawal can be used once, and a suspension stops benefits paid to your spouse and children on your record. You can talk your situation through with a Social Security specialist at',
   outro: 'before you send the form or make the call.',
   bullets: [
     'They check which option is still open to you and what each would cost your household.',
@@ -54,24 +56,34 @@ schema.tags = [
   'voluntary suspension delayed retirement credits',
 ];
 
-const age = (years: number, months = 0) =>
-  MonthDuration.initFromYearsMonths({ years, months });
-
-// One retiree and the situations the guide walks through.
+// One retiree and the situations the guide walks through. The ages and
+// month counts live in SCENARIOS, which the golden test also reads; the
+// prose below spells several of them out ("nine months", "at 68").
 const retiree = exampleRetiree();
 const fra = retiree.normalRetirementAge();
+const seventy = LATEST_CREDIT_AGE;
+const earlyClaim = SCENARIOS.earlyClaimAge;
 // Claimed at 62 and withdrawing nine months later.
-const early = withdrawal(retiree, age(62), 9);
-const earlyRows = withdrawalRows(retiree, age(62));
+const early = withdrawal(retiree, earlyClaim, SCENARIOS.earlyMonthsReceived);
+const earlyRows = withdrawalRows(retiree, earlyClaim);
 // Claimed at 62 and suspending from full retirement age.
-const pauseRows = suspensionRows(retiree, age(62));
-const fullPause = suspension(retiree, age(62), fra, age(70));
+const pauseRows = suspensionRows(retiree, earlyClaim);
+const fullPause = suspension(retiree, earlyClaim, fra, seventy);
 // Claimed at full retirement age and suspending a year later.
-const latePause = suspension(retiree, fra, age(68), age(70));
+const latePause = suspension(
+  retiree,
+  fra,
+  SCENARIOS.lateSuspendAge,
+  seventy
+);
 // The same three-year suspension with a spouse on the record.
-const couple = suspensionWithSpouse(retiree, age(62), fra, age(70));
+const couple = suspensionWithSpouse(retiree, earlyClaim, fra, seventy);
 // Claimed at full retirement age eight months ago: both options are open.
-const both = withdrawOrSuspend(retiree, fra, 8);
+const both = withdrawOrSuspend(
+  retiree,
+  fra,
+  SCENARIOS.bothOpenMonthsReceived
+);
 
 // A span of time in prose, e.g. "12 years and 6 months" or "14 years".
 const durationText = (d: MonthDuration): string => {
@@ -245,10 +257,6 @@ const faqs: FAQItem[] = [
       </tr>
     </tbody>
   </table>
-
-  <p>
-    Both options are available today to anyone who fits a row above.
-  </p>
 
   <InlineCTA type="sponsor" {sponsorCopy} />
 
@@ -491,7 +499,8 @@ const faqs: FAQItem[] = [
   </p>
 
   <p>
-    The payback takes the same time however long the suspension runs. Each
+    The payback takes about the same time however long the suspension
+    runs, apart from rounding to whole dollars. Each
     suspended month gives up one month's benefit and adds two-thirds of one
     percent of that benefit to every later check, and one divided by
     two-thirds of one percent is {fullPause.payback.time.asMonths()} months,
@@ -546,8 +555,8 @@ const faqs: FAQItem[] = [
     credits help the survivor only once they lift the worker's benefit above
     that floor. In the example, three years of suspension reaches 86.8%. If
     you die while your benefit is suspended, the suspended months are not
-    paid to your survivors, but the credits earned up to the month of death
-    count toward a widow's or widower's benefit.
+    paid to your survivors, but the credits earned count toward a widow's
+    or widower's benefit.
   </p>
 
   <h2>Past 12 Months and Under Full Retirement Age</h2>
@@ -627,8 +636,8 @@ const faqs: FAQItem[] = [
     {both.withdrawal.benefitAtSeventy.wholeDollars()}. The repayment buys
     {both.monthlyDifference.wholeDollars()} a month, which takes
     {durationText(both.payback.time)} from 70 to add up to what was repaid.
-    That is the same payback time as a suspension, because both give up one
-    month's benefit for one month's credit.
+    That is about the same payback time as a suspension, because both give
+    up one month's benefit for one month's credit.
   </p>
 
   <h2>Three Examples</h2>
@@ -685,8 +694,9 @@ const faqs: FAQItem[] = [
 
   <ul>
     <li>
-      Before December 8, 2010, an application could be withdrawn at any
-      time, any number of times. Some people claimed at 62, repaid
+      Before December 8, 2010, there was no time limit on withdrawing an
+      application and no limit on the number of withdrawals. Some people
+      claimed at 62, repaid
       everything at 70 without interest, and claimed again at the higher
       rate. The 12-month and one-time limits ended that.
     </li>
@@ -808,6 +818,14 @@ const faqs: FAQItem[] = [
     <li>
       <a href="https://www.ssa.gov/benefits/retirement/planner/claiming.html"
         >SSA: Filing Rules for Retirement and Spouses Benefits</a
+      >
+    </li>
+    <li>
+      <a
+        href="https://www.federalregister.gov/documents/2010/12/08/2010-30868/amendments-to-regulations-regarding-withdrawal-of-applications-and-voluntary-suspension-of-benefits"
+        >Federal Register, December 8, 2010: Amendments to Regulations
+        Regarding Withdrawal of Applications and Voluntary Suspension of
+        Benefits</a
       >
     </li>
     <li>
