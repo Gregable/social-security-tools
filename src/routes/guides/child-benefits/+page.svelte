@@ -558,7 +558,12 @@ const faqs: FAQItem[] = [
     retirement benefit after full retirement age to earn delayed credits,
     benefits to everyone on your record, children included, are suspended
     with it. And if you withdraw your application within the first year, any
-    benefits the children received must be repaid along with your own.
+    benefits the children received must be repaid along with your own. Our
+    guide to
+    <a href="/guides/withdraw-or-suspend-benefits"
+      >withdrawing or suspending benefits</a
+    >
+    covers both.
   </p>
 
   <h2>How to Apply</h2>

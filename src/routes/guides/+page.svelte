@@ -27,6 +27,22 @@ const pageImageAlt = 'Social Security guides and educational resources';
     <h1>Social Security Guides</h1>
     <ul class="guides">
       <li>
+        <span class="postdate">Dec 10, 2026</span>
+        <h3 class="posttitle">
+          <a href="/guides/withdraw-or-suspend-benefits">
+            Withdrawing or Suspending Social Security Retirement Benefits
+            After You Have Claimed
+          </a>
+        </h3>
+        <p class="description">
+          Within 12 months of claiming you can withdraw the application by
+          repaying what you received. From full retirement age to 70 you can
+          suspend the benefit to earn delayed credits. The rules for each,
+          what they cost, and worked examples.
+        </p>
+      </li>
+
+      <li>
         <span class="postdate">Nov 27, 2026</span>
         <h3 class="posttitle">
           <a href="/guides/claiming-age-clarity-act">

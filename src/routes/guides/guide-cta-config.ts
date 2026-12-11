@@ -59,6 +59,7 @@ export const GUIDE_CTA_TYPES: Record<string, GuideCTAType> = {
   'survivor-benefits': 'sponsor',
   wep: 'sponsor',
   'will-social-security-run-out': 'sponsor',
+  'withdraw-or-suspend-benefits': 'sponsor',
   'working-past-full-retirement-age': 'sponsor',
 };
 

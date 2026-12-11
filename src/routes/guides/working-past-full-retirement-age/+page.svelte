@@ -420,8 +420,10 @@ const faqs: FAQItem[] = [
     ask Social Security to suspend it. From full retirement age until 70 a
     suspended benefit earns delayed credits exactly as if you had never
     claimed. That is a decision with its own tradeoffs, especially for a
-    spouse collecting on your record, and it is worth understanding before
-    you make the call.
+    spouse collecting on your record, covered in our guide to
+    <a href="/guides/withdraw-or-suspend-benefits"
+      >withdrawing or suspending benefits</a
+    >.
   </p>
 
   <h2>The Earnings Test Stops at Full Retirement Age</h2>
