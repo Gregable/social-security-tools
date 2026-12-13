@@ -24,9 +24,6 @@ export let recipient: Recipient = new Recipient();
 /** The filing date selected on the slider. */
 export let filingDate: MonthDate;
 
-/** The filing date as displayed, for example "Oct 2051". */
-export let filingDateText: string;
-
 /** The month the reader is hovering over. */
 export let hoverDate: MonthDate;
 
@@ -34,7 +31,9 @@ $: phase = hoverPhase(filingDate, hoverDate);
 $: benefit = benefitOnDateNominal($recipient, filingDate, hoverDate);
 </script>
 
-If filing for benefits in <span class="filingDate">{filingDateText}</span>,
+If filing for benefits in <span class="filingDate"
+  >{filingDate.monthName()} {filingDate.year()}</span
+>,
 <br />
 {#if phase === 'before-filing'}
   In

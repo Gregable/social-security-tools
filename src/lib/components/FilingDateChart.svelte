@@ -1,7 +1,6 @@
 <script lang="ts">
 import { onMount } from 'svelte';
 
-import type { Birthdate } from '$lib/birthday';
 import {
   type ChartLayout,
   type TickItem,
@@ -278,23 +277,10 @@ function render() {
   ctx_.restore();
 }
 
-function updateFilingDateString(
-  birthdate: Birthdate,
-  sliderMonths_: number
-): string {
-  const filingDate = birthdate.dateAtLayAge(new MonthDuration(sliderMonths_));
-  return `${filingDate.monthName()} ${filingDate.year()}`;
-}
 // The filing date selected on the slider, kept reactive for the hover text.
 let selectedFilingDate_: MonthDate;
 $: selectedFilingDate_ = $recipient.birthdate.dateAtSsaAge(
   new MonthDuration(sliderMonths_)
-);
-
-let filingDateString_: string = '';
-$: filingDateString_ = updateFilingDateString(
-  recipient.birthdate,
-  sliderMonths_
 );
 </script>
 
@@ -363,7 +349,6 @@ $: filingDateString_ = updateFilingDateString(
       <FilingDateHoverText
         {recipient}
         filingDate={selectedFilingDate_}
-        filingDateText={filingDateString_}
         hoverDate={selectedDate_}
       />
     {:else}
