@@ -98,8 +98,8 @@ describe('FilingDateHoverText', () => {
 
   // Someone born on the 1st reaches each age the day before, in the month
   // before their birthday month, so the filing month at age 66 is June for a
-  // July 1 birthday. The sentence names that same month (issue #649).
-  it('names the filing month the chart uses for a birthday on the 1st', () => {
+  // July 1 birthday. The chart passes that date in (issue #649).
+  it('names the SSA filing month for a birthday on the 1st', () => {
     const recipient = new Recipient();
     recipient.birthdate = Birthdate.FromYMD(1950, 6, 1);
     recipient.setPia(Money.from(1500));
