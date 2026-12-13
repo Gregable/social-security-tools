@@ -203,13 +203,7 @@ function onBlur(_event: FocusEvent) {
 let customTicks_: TickItem[] = [];
 function updateSlider() {
   // We don't want users to select a start date earlier than is allowed.
-  // For those born on the 1st/2nd, that's 62y0m. For everyone else, it's
-  // 62y1m.
-  if (recipient.birthdate.layBirthDayOfMonth() <= 2) {
-    userFloor_ = 62 * 12;
-  } else {
-    userFloor_ = 62 * 12 + 1;
-  }
+  userFloor_ = recipient.birthdate.earliestFilingMonth().asMonths();
 
   customTicks_ = [];
 

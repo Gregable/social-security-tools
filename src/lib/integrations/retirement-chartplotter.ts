@@ -37,10 +37,7 @@ export const RETIREMENT_CHARTPLOTTER_URL =
  * and the month after otherwise.
  */
 export function rcpEarliestClaimMonth(r: Recipient): MonthDate {
-  const months = r.birthdate.layBirthDayOfMonth() > 2 ? 1 : 0;
-  return r.birthdate.dateAtLayAge(
-    MonthDuration.initFromYearsMonths({ years: 62, months })
-  );
+  return r.birthdate.dateAtSsaAge(r.birthdate.earliestFilingMonth());
 }
 
 /** The last month Chartplotter accepts a claim: the month SSA counts age 70. */

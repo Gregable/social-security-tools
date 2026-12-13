@@ -120,81 +120,59 @@ describe('Minimal survival - 1 month of benefits', () => {
 });
 
 describe('Born on 1st of month', () => {
-  it('can file at 62y0m instead of 62y1m', () => {
+  it('earliest filing is 62y1m, which is the calendar birthday month', () => {
     // Born March 1, 1965. SSA treats as born in February (day before = Feb 28).
-    // So earliest filing = 62y0m (because born on 1st or 2nd).
+    // They attain 62 on Feb 28, 2027, so they are not 62 for all of February.
+    // The first month they are 62 throughout is March 2027: SSA age 62y1m.
     const r = makeRecipient(1000, 1965, 2, 1);
     const earliest = r.birthdate.earliestFilingMonth();
-    expect(earliest.asMonths()).toBe(62 * 12); // 62y0m
+    expect(earliest.asMonths()).toBe(62 * 12 + 1); // 62y1m
+    const filingDate = r.birthdate.dateAtSsaAge(earliest);
+    expect(filingDate.year()).toBe(2027);
+    expect(filingDate.monthIndex()).toBe(2); // March
   });
 
-  it('born on 1st files one month earlier but with lower monthly benefit', () => {
-    // Born March 1, 1965 (SSA birth = Feb 28, 1965) vs March 15 (SSA birth = March 14).
-    // Person born on 1st: earliest = 62y0m, which is 60 months before NRA.
-    // Person born on 15th: earliest = 62y1m, which is 59 months before NRA.
-    // The person born on the 1st files a full 60 months early (deeper reduction)
-    // while the person born on 15th files 59 months early (slightly less reduction).
-    // So born-on-1st gets more months but a lower monthly amount.
+  it('born on 1st starts in the same month as born on 2nd, with a smaller reduction', () => {
+    // Born March 1, 1965 (SSA birth = Feb 28, 1965) vs March 2 (SSA birth =
+    // March 1). Both can start in March 2027, the first month they are 62
+    // throughout. For the person born on the 1st that is SSA age 62y1m; for
+    // the person born on the 2nd it is 62y0m.
+    // The person born on the 1st reaches NRA (67) in Feb 2032, a month before
+    // the person born on the 2nd, so the same start month is 59 months early
+    // for them and 60 months early for the person born on the 2nd.
     const r1 = makeRecipient(1000, 1965, 2, 1); // born 1st
-    const r15 = makeRecipient(1000, 1965, 2, 15); // born 15th
+    const r2 = makeRecipient(1000, 1965, 2, 2); // born 2nd
 
-    const earliest1 = r1.birthdate.earliestFilingMonth(); // 62y0m
-    const earliest15 = r15.birthdate.earliestFilingMonth(); // 62y1m
+    const earliest1 = r1.birthdate.earliestFilingMonth(); // 62y1m
+    const earliest2 = r2.birthdate.earliestFilingMonth(); // 62y0m
 
-    const benefit1 = benefitAtAge(r1, earliest1);
-    const benefit15 = benefitAtAge(r15, earliest15);
-
-    // Born on 1st: 60 months early -> deeper reduction -> lower monthly
-    // Born on 15th: 59 months early -> slightly higher monthly
-    expect(benefit1.cents()).toBeLessThan(benefit15.cents());
-    // 60 months early: reduction = 36*(5/900) + 24*(5/1200) = 0.2 + 0.1 = 0.3
-    expect(benefit1.value()).toBe(700);
-    // 59 months early: reduction = 36*(5/900) + 23*(5/1200) = 0.2 + 0.09583... = 0.29583...
-    expect(benefit15.value()).toBe(704);
-
-    // Verify each gets the expected number of months of benefits
-    // when dying at the same SSA age of 80y0m
-    const finalDate1 = r1.birthdate.dateAtSsaAge(
-      MonthDuration.initFromYearsMonths({ years: 80, months: 0 })
-    );
-    const finalDate15 = r15.birthdate.dateAtSsaAge(
-      MonthDuration.initFromYearsMonths({ years: 80, months: 0 })
+    expect(r1.birthdate.dateAtSsaAge(earliest1).monthsSinceEpoch()).toBe(
+      r2.birthdate.dateAtSsaAge(earliest2).monthsSinceEpoch()
     );
 
-    const npv1 = strategySumCentsSingle(
-      r1,
-      finalDate1,
-      PAST_CURRENT_DATE,
-      NO_DISCOUNT,
-      earliest1
-    );
-    const npv15 = strategySumCentsSingle(
-      r15,
-      finalDate15,
-      PAST_CURRENT_DATE,
-      NO_DISCOUNT,
-      earliest15
-    );
+    // 59 months early: reduction = 36*(5/900) + 23*(5/1200) = 0.29583...
+    expect(benefitAtAge(r1, earliest1).value()).toBe(704);
+    // 60 months early: reduction = 36*(5/900) + 24*(5/1200) = 0.3
+    expect(benefitAtAge(r2, earliest2).value()).toBe(700);
+  });
+});
 
-    // Both should produce meaningful benefits
-    expect(npv1).toBeGreaterThan(0);
-    expect(npv15).toBeGreaterThan(0);
-
-    // The person born on the 15th actually collects more total because
-    // their higher monthly benefit ($704 vs $700) over 215 months
-    // outweighs the extra 1 month of $700 that the person born on the 1st gets.
-    // r1: $700 * 216 months = $151,200
-    // r15: $704 * 215 months = $151,360
-    expect(npv15).toBeGreaterThan(npv1);
+describe('Born on 2nd of month', () => {
+  it('can file at 62y0m (unlike born on 1st)', () => {
+    // Born March 2, 1965. Day before = March 1, still same month, so they are
+    // 62 for all of March 2027: 62y0m.
+    const r = makeRecipient(1000, 1965, 2, 2);
+    const earliest = r.birthdate.earliestFilingMonth();
+    expect(earliest.asMonths()).toBe(62 * 12);
   });
 
   it('62y0m filing produces correct benefit amount', () => {
-    // Born March 1, 1965. SSA birthdate = Feb 28, 1965.
-    // Filing at 62y0m = Feb 2027.
+    // Born March 2, 1965. SSA birthdate = March 1, 1965.
+    // Filing at 62y0m = March 2027.
     // NRA = 67y0m. Filing 60 months early.
     // Reduction = 36*(5/900) + 24*(5/1200) = 0.2 + 0.1 = 0.3
     // Benefit = floor($1000 * 0.7) = $700
-    const r = makeRecipient(1000, 1965, 2, 1);
+    const r = makeRecipient(1000, 1965, 2, 2);
     const age62m0 = MonthDuration.initFromYearsMonths({
       years: 62,
       months: 0,
@@ -202,19 +180,10 @@ describe('Born on 1st of month', () => {
     const benefit = benefitAtAge(r, age62m0);
     expect(benefit.value()).toBe(700);
   });
-});
-
-describe('Born on 2nd of month', () => {
-  it('can file at 62y0m (same as born on 1st)', () => {
-    // Born March 2, 1965. Day before = March 1, still same month.
-    // According to earliestFilingMonth: day <= 2 => 62y0m.
-    const r = makeRecipient(1000, 1965, 2, 2);
-    const earliest = r.birthdate.earliestFilingMonth();
-    expect(earliest.asMonths()).toBe(62 * 12);
-  });
 
   it('born on 3rd must wait until 62y1m', () => {
-    // Born March 3, 1965. Day > 2 => 62y1m.
+    // Born March 3, 1965. They attain 62 on March 2, so the first month they
+    // are 62 throughout is April: 62y1m.
     const r = makeRecipient(1000, 1965, 2, 3);
     const earliest = r.birthdate.earliestFilingMonth();
     expect(earliest.asMonths()).toBe(62 * 12 + 1);
@@ -325,18 +294,19 @@ describe('January birthdays', () => {
     expect(benefit.value()).toBe(1500);
   });
 
-  it('born Jan 1, earliest filing is 62y0m and filing month is January', () => {
+  it('born Jan 1, earliest filing is 62y1m and filing month is January', () => {
     // Born Jan 1, 1965. SSA birthdate = Dec 31, 1964.
-    // SSA treats this person as born in December 1964.
-    // Earliest filing = 62y0m from SSA birthdate = Dec 2026.
+    // SSA treats this person as born in December 1964, but they are 62 for
+    // only the last day of Dec 2026, so the earliest filing month is
+    // January 2027: 62y1m from the SSA birth month.
     const r = makeRecipient(1000, 1965, 0, 1);
     const earliest = r.birthdate.earliestFilingMonth();
-    expect(earliest.asMonths()).toBe(62 * 12);
+    expect(earliest.asMonths()).toBe(62 * 12 + 1);
 
     // The filing date is relative to the SSA birthdate (Dec 1964)
     const filingDate = r.birthdate.dateAtSsaAge(earliest);
-    // SSA birth month = Dec, + 62y0m = Dec 2026
-    expect(filingDate.monthIndex()).toBe(11); // December
+    expect(filingDate.year()).toBe(2027);
+    expect(filingDate.monthIndex()).toBe(0); // January
   });
 });
 
@@ -494,15 +464,15 @@ describe('Very small PIA', () => {
 });
 
 describe('Filing and dying exactly at age boundaries', () => {
-  it('file at 62y0m for someone born on the 1st (valid)', () => {
+  it('file at 62y1m for someone born on the 1st (valid)', () => {
     // Born April 1, 1965. SSA birthdate = March 31, 1965 (still March).
-    // Earliest filing = 62y0m = March 2027.
+    // Earliest filing = 62y1m = April 2027.
     const r = makeRecipient(1000, 1965, 3, 1);
-    const age62m0 = MonthDuration.initFromYearsMonths({
+    const age62m1 = MonthDuration.initFromYearsMonths({
       years: 62,
-      months: 0,
+      months: 1,
     });
-    const filingDate = r.birthdate.dateAtSsaAge(age62m0);
+    const filingDate = r.birthdate.dateAtSsaAge(age62m1);
     // Should not throw
     const benefit = benefitOnDate(r, filingDate, filingDate);
     expect(benefit.cents()).toBeGreaterThan(0);
@@ -563,7 +533,7 @@ describe('Optimal strategy edge cases', () => {
     expect(optNpv).toBeGreaterThan(0);
   });
 
-  it('dying at 70y0m born on 1st: optimal considers filing from 62y0m to 70y0m', () => {
+  it('dying at 70y0m born on 1st: optimal considers filing from 62y1m to 70y0m', () => {
     // Born March 1, 1965. Dies at 70y0m.
     const r = makeRecipient(1000, 1965, 2, 1);
     const finalDate = r.birthdate.dateAtSsaAge(
@@ -577,8 +547,8 @@ describe('Optimal strategy edge cases', () => {
       NO_DISCOUNT
     );
 
-    // Should be a valid age between 62y0m and 70y0m
-    expect(optAge.asMonths()).toBeGreaterThanOrEqual(62 * 12);
+    // Should be a valid age between 62y1m and 70y0m
+    expect(optAge.asMonths()).toBeGreaterThanOrEqual(62 * 12 + 1);
     expect(optAge.asMonths()).toBeLessThanOrEqual(70 * 12);
     expect(optNpv).toBeGreaterThan(0);
   });

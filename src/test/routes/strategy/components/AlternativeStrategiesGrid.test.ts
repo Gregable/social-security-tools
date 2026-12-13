@@ -168,8 +168,8 @@ describe('AlternativeStrategiesGrid', () => {
     });
 
     it('respects earliest filing age based on birthdate', () => {
-      // Someone born on the 1st or 2nd can file at exactly 62y0m
-      // Someone born later must wait until 62y1m
+      // Someone born on the 2nd can file at exactly 62y0m
+      // Everyone else, including those born on the 1st, files from 62y1m
       const earliest62_0 = MonthDuration.initFromYearsMonths({
         years: 62,
         months: 0,

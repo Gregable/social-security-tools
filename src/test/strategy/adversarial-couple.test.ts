@@ -315,19 +315,24 @@ describe('Both spouses die in same month as filing', () => {
 // 5. Earner born on 1st, dependent born on 2nd
 // ==========================================================================
 describe('Earner born on 1st, dependent born on 2nd of month', () => {
-  it('both can file at 62y0m (born on 1st or 2nd)', () => {
-    // Born on 1st or 2nd: earliestFilingMonth = 62y0m (not 62y1m).
+  it('both can first file in their June birthday month', () => {
+    // Both are 62 for all of June 2024. For the person born on the 1st, whose
+    // SSA birth month is May, that is SSA age 62y1m; for the person born on
+    // the 2nd it is 62y0m.
     const r1 = makeRecipient(2000, 1962, 5, 1); // born June 1
     const r2 = makeRecipient(500, 1962, 5, 2); // born June 2
 
     const earliest1 = r1.birthdate.earliestFilingMonth();
     const earliest2 = r2.birthdate.earliestFilingMonth();
 
-    expect(earliest1.asMonths()).toBe(62 * 12);
+    expect(earliest1.asMonths()).toBe(62 * 12 + 1);
     expect(earliest2.asMonths()).toBe(62 * 12);
+    expect(r1.birthdate.dateAtSsaAge(earliest1).monthsSinceEpoch()).toBe(
+      r2.birthdate.dateAtSsaAge(earliest2).monthsSinceEpoch()
+    );
   });
 
-  it('filing at 62y0m produces valid NPV for both born on 1st/2nd', () => {
+  it('filing at the earliest month produces valid NPV for both', () => {
     const r1 = makeRecipient(2000, 1962, 5, 1);
     const r2 = makeRecipient(500, 1962, 5, 2);
     const fd1 = finalDateAtAge(r1, 85);
@@ -338,7 +343,7 @@ describe('Earner born on 1st, dependent born on 2nd of month', () => {
       [fd1, fd2],
       FAR_PAST,
       NO_DISCOUNT,
-      [filingAge(62, 0), filingAge(62, 0)]
+      [filingAge(62, 1), filingAge(62, 0)]
     );
 
     expect(npv).toBeGreaterThan(0);
@@ -349,15 +354,16 @@ describe('Earner born on 1st, dependent born on 2nd of month', () => {
 // 6. Earner born on 1st, dependent born on 15th: different earliest filing
 // ==========================================================================
 describe('Earner born on 1st, dependent born on 15th', () => {
-  it('earner earliest filing = 62y0m, dependent earliest = 62y1m', () => {
+  it('earner and dependent both have earliest filing 62y1m', () => {
     const earner = makeRecipient(2000, 1962, 5, 1); // born June 1
     const dependent = makeRecipient(500, 1962, 5, 15); // born June 15
 
     const earliestEarner = earner.birthdate.earliestFilingMonth();
     const earliestDependent = dependent.birthdate.earliestFilingMonth();
 
-    // Born on 1st: 62y0m. Born on 15th: 62y1m.
-    expect(earliestEarner.asMonths()).toBe(62 * 12);
+    // Born on 1st: 62y1m, the calendar birthday month. Born on 15th: 62y1m,
+    // the month after the birthday month.
+    expect(earliestEarner.asMonths()).toBe(62 * 12 + 1);
     expect(earliestDependent.asMonths()).toBe(62 * 12 + 1);
   });
 
@@ -367,8 +373,8 @@ describe('Earner born on 1st, dependent born on 15th', () => {
     const fd1 = finalDateAtAge(earner, 85);
     const fd2 = finalDateAtAge(dependent, 85);
 
-    // With FAR_PAST, earliest filing = 62y0m for earner, 62y1m for dependent.
-    // The optimizer should not try to file the dependent at 62y0m.
+    // With FAR_PAST, earliest filing = 62y1m for both: June for the earner
+    // and July for the dependent.
     const result = optimalStrategyCouple(
       [earner, dependent],
       [fd1, fd2],

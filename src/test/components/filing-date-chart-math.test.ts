@@ -48,9 +48,9 @@ describe('filing-date chart coordinate math', () => {
   );
 
   it('round-trips every month (date -> x -> date) at every canvas width', () => {
-    // Cover a clean year-aligned start (born on the 1st -> age-62 floor is
-    // 62y0m) and a mid-month birth (floor is 62y1m, so startDate is not aligned
-    // to a year boundary), which exercises the dateAtSsaAge floor inside the map.
+    // Cover a birthday on the 1st, whose SSA birth month is the month before
+    // the calendar one, and a mid-month birthday, which exercises the
+    // dateAtSsaAge floor inside the map.
     const birthdates = [
       Birthdate.FromYMD(1960, 0, 1),
       Birthdate.FromYMD(1960, 5, 15),

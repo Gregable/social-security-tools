@@ -37,7 +37,7 @@ export function earliestFilingDate(birthdate: Birthdate): MonthDate {
 
 /**
  * Whether the person is old enough to have filed as of `currentDate`: their
- * earliest filing month (age 62, adjusted for the 1st/2nd-of-month rule) is
+ * earliest filing month (the first month they are 62 throughout) is
  * this month or earlier. The form shows the "already receiving benefits"
  * control only when this is true, so nobody under 62 ever sees it.
  */

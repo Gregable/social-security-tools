@@ -291,9 +291,9 @@ warning.
     Couple if there is no spouse section.
   - A claim is a whole age plus the start month (that month of the year
     birth year + age), so filing months are entered exactly. A filing month
-    outside what Chartplotter accepts (before its first eligible month at 62,
-    for example someone born on the 1st filing in ssa.tools' earliest month,
-    or after age 70) is moved to the nearest accepted month, with a note.
+    outside what Chartplotter accepts (before the first month the person is
+    62 all month, or after age 70) is moved to the nearest accepted month,
+    with a note.
   - Benefits that began before this month need receiving mode, which Guided
     Setup does not set. A second section, "Already receiving benefits", lists
     the settings for the regular Social Security panel: the claim as the

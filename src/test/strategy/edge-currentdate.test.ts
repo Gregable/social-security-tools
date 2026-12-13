@@ -60,7 +60,8 @@ function ageDuration(years: number, months: number): MonthDuration {
 // ===========================================================================
 describe('earliestFiling - not yet 62', () => {
   // When the recipient has not yet turned 62, earliestFiling should return
-  // the base earliest filing age (62y1m for day > 2, 62y0m for day <= 2).
+  // the base earliest filing age (62y0m for someone born on the 2nd, 62y1m
+  // for everyone else).
 
   it('born Jan 15 1970, currentDate Jan 2025 (~age 55): earliest = 62y1m', () => {
     const r = makeRecipient(1000, 1970, 0, 15);
@@ -76,11 +77,11 @@ describe('earliestFiling - not yet 62', () => {
     expect(earliest.asMonths()).toBe(ageDuration(62, 0).asMonths());
   });
 
-  it('born Jan 1 1970, currentDate Jan 2025: earliest = 62y0m (born on 1st)', () => {
+  it('born Jan 1 1970, currentDate Jan 2025: earliest = 62y1m (born on 1st)', () => {
     const r = makeRecipient(1000, 1970, 0, 1);
     const currentDate = monthDate(2025, 0);
     const earliest = earliestFiling(r, currentDate);
-    expect(earliest.asMonths()).toBe(ageDuration(62, 0).asMonths());
+    expect(earliest.asMonths()).toBe(ageDuration(62, 1).asMonths());
   });
 
   it('born Dec 15 1970, currentDate Jan 2025 (~age 54): earliest = 62y1m', () => {

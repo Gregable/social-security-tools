@@ -65,8 +65,8 @@ describe('rcpClaim', () => {
   });
 
   it('moves a filing month before Chartplotter allows to its first month', () => {
-    // Born on the 1st: ssa.tools allows December 2025, Chartplotter starts in
-    // January 2026.
+    // Born on the 1st: December 2025 is a month before they are 62 all month,
+    // so Chartplotter (like ssa.tools) starts in January 2026.
     const r = person('Alex', 2000, Birthdate.FromYMD(1964, 0, 1));
     expect(rcpClaim(r, month(2025, 11))).toEqual({
       age: 62,

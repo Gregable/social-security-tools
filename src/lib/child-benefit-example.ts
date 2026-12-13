@@ -64,10 +64,12 @@ const SURVIVOR_EXAMPLE_DEATH_AGE = MonthDuration.initFromYearsMonths({
  * A parent who turns 62 in the latest year the constants cover, so the
  * family maximum is computed from the latest wage index (this relies on
  * WAGE_INDICES covering MAX_YEAR - 2) and no cost-of-living adjustment has
- * yet applied. Born on the 2nd of the month: only someone born on the 1st
- * or 2nd is 62 for their whole birth month, which the comparison's claim
- * at exactly 62 requires. The birth year gives a full retirement age of 67,
- * which the guide states in prose.
+ * yet applied. Born on the 2nd of the month: only someone born on the 2nd
+ * is 62 for the whole month SSA counts as their 62nd birthday month, which
+ * the comparison's claim at exactly 62 (62y0m) requires. Someone born on the
+ * 1st reaches 62 on the last day of that month and can start a month later.
+ * The birth year gives a full retirement age of 67, which the guide states in
+ * prose.
  */
 export function exampleParent(): Recipient {
   const parent = new Recipient();

@@ -101,7 +101,7 @@ function bruteForcePinned(
 
 describe('isEligibleToHaveFiled', () => {
   // Born 15 March 1964: earliest filing month is the month after turning 62,
-  // April 2026 (see earliestFilingMonth for the 1st/2nd-of-month rule).
+  // April 2026 (see earliestFilingMonth for the whole-month rule).
   const bd = birthdate(1964, 2, 15);
 
   it('is false the month before the earliest filing month', () => {
@@ -118,13 +118,17 @@ describe('isEligibleToHaveFiled', () => {
 
   it('honours the 1st-of-month rule', () => {
     // Born on the 1st: earliest filing month is the birthday month itself.
+    // They reach 62 on the last day of the month before, which is not a
+    // whole month at 62.
     const first = birthdate(1964, 2, 1);
+    expect(isEligibleToHaveFiled(first, monthDate(2026, 1))).toBe(false);
     expect(isEligibleToHaveFiled(first, monthDate(2026, 2))).toBe(true);
   });
 
   it('draws the boundary between the 2nd and the 3rd of the month', () => {
-    // SSA treats a birthday on the 1st or 2nd as attained in the previous
-    // month, so the 2nd is eligible in the birthday month and the 3rd is not.
+    // SSA counts an age as reached the day before the birthday. Born on the
+    // 2nd, that is the 1st, so they are 62 for the whole birthday month; born
+    // on the 3rd, they are not.
     expect(
       isEligibleToHaveFiled(birthdate(1964, 2, 2), monthDate(2026, 2))
     ).toBe(true);
