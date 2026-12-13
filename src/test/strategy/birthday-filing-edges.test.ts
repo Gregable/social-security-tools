@@ -511,7 +511,7 @@ describe('optimalStrategySingle finds valid optimal for all birthday types', () 
     const r = makeRecipient(2000, 1964, 0, 1);
     const finalDate = r.birthdate.dateAtLayAge(age(85, 0));
     const [optAge, optNpv] = optimalStrategySingle(r, finalDate, FAR_PAST, 0);
-    expect(optAge.asMonths()).toBeGreaterThanOrEqual(age(62, 0).asMonths());
+    expect(optAge.asMonths()).toBeGreaterThanOrEqual(age(62, 1).asMonths());
     expect(optAge.asMonths()).toBeLessThanOrEqual(70 * 12);
     expect(optNpv).toBeGreaterThan(0);
   });

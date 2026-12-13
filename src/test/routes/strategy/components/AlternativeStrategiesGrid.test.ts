@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Birthdate } from '$lib/birthday';
 import { MonthDurationRange } from '$lib/month-duration-range';
 import { MonthDuration } from '$lib/month-time';
 
@@ -170,17 +171,13 @@ describe('AlternativeStrategiesGrid', () => {
     it('respects earliest filing age based on birthdate', () => {
       // Someone born on the 2nd can file at exactly 62y0m
       // Everyone else, including those born on the 1st, files from 62y1m
-      const earliest62_0 = MonthDuration.initFromYearsMonths({
-        years: 62,
-        months: 0,
-      });
-      const earliest62_1 = MonthDuration.initFromYearsMonths({
-        years: 62,
-        months: 1,
-      });
+      function earliestFor(day: number): number {
+        return Birthdate.FromYMD(1964, 5, day).earliestFilingMonth().asMonths();
+      }
 
-      expect(earliest62_0.asMonths()).toBe(744);
-      expect(earliest62_1.asMonths()).toBe(745);
+      expect(earliestFor(1)).toBe(745);
+      expect(earliestFor(2)).toBe(744);
+      expect(earliestFor(15)).toBe(745);
     });
 
     it('caps at age 70 or death age, whichever is earlier', () => {

@@ -100,11 +100,12 @@ export function minCapSlider(
   ctx1: RecipientContext
 ): void {
   if (ctx0.r.pia().primaryInsuranceAmount().value() === 0) {
-    // Calculate when the spouse files, but never allow filing before age 62
-    // (the legal minimum). With large age gaps, the spouse may file before
-    // this person turns 62.
+    // Calculate when the spouse files, but never allow filing before this
+    // person's own earliest filing age (the first month they are 62
+    // throughout). With large age gaps, the spouse may file before this
+    // person turns 62.
     ctx0.userFloor = Math.max(
-      62 * 12,
+      ctx0.r.birthdate.earliestFilingMonth().asMonths(),
       ctx0.r.birthdate
         .ageAtSsaDate(
           ctx1.r.birthdate.dateAtSsaAge(new MonthDuration(ctx1.sliderMonths))

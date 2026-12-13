@@ -160,6 +160,13 @@ describe('validateFiledMonth', () => {
     expect(validateFiledMonth(bd, monthDate(2030, 6), now)).toMatch(/future/);
   });
 
+  it('rejects the month before the birthday month for the 1st', () => {
+    // Born March 1: 62 on Feb 28, which is not a whole month at 62.
+    expect(
+      validateFiledMonth(birthdate(1964, 2, 1), monthDate(2026, 1), now)
+    ).toMatch(/March 2026/);
+  });
+
   it('accepts the birthday month for the 1st and 2nd but not the 3rd', () => {
     const birthdayMonth = monthDate(2026, 2);
     expect(
