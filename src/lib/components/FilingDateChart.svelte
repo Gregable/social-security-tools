@@ -1,7 +1,6 @@
 <script lang="ts">
 import { onMount } from 'svelte';
 
-import type { Birthdate } from '$lib/birthday';
 import {
   type ChartLayout,
   type TickItem,
@@ -252,9 +251,17 @@ function updateSlider() {
   customTicks_ = customTicks_;
 }
 
-function userSelectedDate() {
-  const selectedAge = new MonthDuration(sliderMonths_);
-  return recipient.birthdate.dateAtSsaAge(selectedAge);
+/**
+ * The filing date for a slider position. Every part of the chart (the drawing,
+ * the filing date store and the text under the chart) goes through this, so
+ * they agree on the month even for birthdays on the 1st.
+ */
+function filingDateAt(r: Recipient, sliderMonths: number): MonthDate {
+  return r.birthdate.dateAtSsaAge(new MonthDuration(sliderMonths));
+}
+
+function userSelectedDate(): MonthDate {
+  return filingDateAt(recipient, sliderMonths_);
 }
 
 function render() {
@@ -278,24 +285,9 @@ function render() {
   ctx_.restore();
 }
 
-function updateFilingDateString(
-  birthdate: Birthdate,
-  sliderMonths_: number
-): string {
-  const filingDate = birthdate.dateAtLayAge(new MonthDuration(sliderMonths_));
-  return `${filingDate.monthName()} ${filingDate.year()}`;
-}
 // The filing date selected on the slider, kept reactive for the hover text.
 let selectedFilingDate_: MonthDate;
-$: selectedFilingDate_ = $recipient.birthdate.dateAtSsaAge(
-  new MonthDuration(sliderMonths_)
-);
-
-let filingDateString_: string = '';
-$: filingDateString_ = updateFilingDateString(
-  recipient.birthdate,
-  sliderMonths_
-);
+$: selectedFilingDate_ = filingDateAt($recipient, sliderMonths_);
 </script>
 
 <svelte:window bind:innerWidth />
@@ -363,7 +355,6 @@ $: filingDateString_ = updateFilingDateString(
       <FilingDateHoverText
         {recipient}
         filingDate={selectedFilingDate_}
-        filingDateText={filingDateString_}
         hoverDate={selectedDate_}
       />
     {:else}
