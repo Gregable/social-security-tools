@@ -33,32 +33,35 @@ function age(years: number, months: number): MonthDuration {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Born on 1st: earliest filing at 62y0m
+// 1. Born on 1st: earliest filing at 62y1m
 //
-// SSA considers you to "attain" an age the day before your birthday.
-// If born on the 1st, you attain the age on the last day of the prior month,
-// meaning you are 62 for the entire month before your lay birthday month.
+// SSA considers you to "attain" an age the day before your birthday, so
+// someone born on the 1st attains 62 on the last day of the prior month,
+// which is their SSA birth month. Retirement benefits can start only in a
+// month the person is 62 throughout (POMS RS 00615.015), so that month does
+// not count. The first such month is the calendar birthday month: SSA age
+// 62y1m.
 // ---------------------------------------------------------------------------
 
-describe('Born on 1st: earliest filing at 62y0m', () => {
-  it('Jan 1 birth -> earliest filing 62y0m', () => {
+describe('Born on 1st: earliest filing at 62y1m', () => {
+  it('Jan 1 birth -> earliest filing 62y1m', () => {
     const r = makeRecipient(2000, 1964, 0, 1);
     expect(r.birthdate.earliestFilingMonth().asMonths()).toBe(
-      age(62, 0).asMonths()
+      age(62, 1).asMonths()
     );
   });
 
-  it('Feb 1 birth -> earliest filing 62y0m', () => {
+  it('Feb 1 birth -> earliest filing 62y1m', () => {
     const r = makeRecipient(2000, 1964, 1, 1);
     expect(r.birthdate.earliestFilingMonth().asMonths()).toBe(
-      age(62, 0).asMonths()
+      age(62, 1).asMonths()
     );
   });
 
-  it('Dec 1 birth -> earliest filing 62y0m', () => {
+  it('Dec 1 birth -> earliest filing 62y1m', () => {
     const r = makeRecipient(2000, 1964, 11, 1);
     expect(r.birthdate.earliestFilingMonth().asMonths()).toBe(
-      age(62, 0).asMonths()
+      age(62, 1).asMonths()
     );
   });
 });
@@ -132,29 +135,28 @@ describe('Born on 3rd through 31st: earliest filing at 62y1m', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 4. Born on 1st: benefit amount at 62y0m
+// 4. Born on 1st: benefit amount at 62y1m
 //
-// For 1960+ births, NRA = 67y0m = 804 months. Filing at 62y0m = 744 months.
-// That is 60 months early.
-// Reduction: first 36 months at 5/9% each, next 24 months at 5/12% each.
-//   = 36*(5/900) + 24*(5/1200) = 0.20 + 0.10 = 0.30 => 30% reduction
-// Benefit = floor(PIA * 0.70)
+// For 1960+ births, NRA = 67y0m = 804 months. Earliest filing for someone
+// born on the 1st is 62y1m = 745 months, 59 months early: the same reduction
+// as for someone born on the 15th (section 5).
+// Reduction: 36*(5/900) + 23*(5/1200) = 0.20 + 0.095833... = 0.295833...
+// Benefit = floor(PIA * 0.704166...)
 // ---------------------------------------------------------------------------
 
-describe('Born on 1st: benefit amount at 62y0m', () => {
-  it('$2000 PIA, born Jan 1 1964, files at 62y0m -> $1400/mo', () => {
+describe('Born on 1st: benefit amount at 62y1m', () => {
+  it('$2000 PIA, born Jan 1 1964, files at 62y1m -> $1408/mo', () => {
     const r = makeRecipient(2000, 1964, 0, 1);
-    const benefit = benefitAtAge(r, age(62, 0));
-    // PIA = $2000 => 200000 cents. Multiplier = 1 - 0.30 = 0.70.
-    // 200000 * 0.70 = 140000, truncated to the dollar = 140000.
-    expect(benefit.cents()).toBe(140000);
+    const benefit = benefitAtAge(r, r.birthdate.earliestFilingMonth());
+    // 200000 * 0.704166... = 140833.33, truncated to the dollar = 140800.
+    expect(benefit.cents()).toBe(140800);
   });
 
-  it('$1500 PIA, born Jul 1 1964, files at 62y0m -> $1050/mo', () => {
+  it('$1500 PIA, born Jul 1 1964, files at 62y1m -> $1056/mo', () => {
     const r = makeRecipient(1500, 1964, 6, 1);
-    const benefit = benefitAtAge(r, age(62, 0));
-    // 150000 * 0.70 = 105000
-    expect(benefit.cents()).toBe(105000);
+    const benefit = benefitAtAge(r, r.birthdate.earliestFilingMonth());
+    // 150000 * 0.704166... = 105625, truncated to the dollar = 105600.
+    expect(benefit.cents()).toBe(105600);
   });
 });
 
@@ -190,30 +192,32 @@ describe('Born on 15th: benefit amount at 62y1m', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 6. Born on 1st gets 1 more month but lower benefit than born on 15th
+// 6. Born on 1st vs born on 15th
 //
-// Someone born Jan 1 files at 62y0m with 30% reduction.
-// Someone born Jan 15 files at 62y1m with ~29.58% reduction.
-// The Jan 1 person gets 1 extra month of (lower) payments.
+// Both have earliest filing 62y1m, so both take the same ~29.58% reduction.
+// In calendar terms the person born Jan 1 starts in January (their SSA birth
+// month is the prior December) and the person born Jan 15 starts in
+// February, so with the same lay death month the Jan 1 person collects one
+// extra month at the same amount.
 // ---------------------------------------------------------------------------
 
-describe('Born on 1st gets 1 more month but lower monthly benefit than born on 15th', () => {
-  it('monthly benefit for 1st-born is lower than 15th-born', () => {
+describe('Born on 1st vs born on 15th: same reduction, one month earlier', () => {
+  it('monthly benefit at earliest filing is the same', () => {
     const r1 = makeRecipient(2000, 1964, 0, 1);
     const r15 = makeRecipient(2000, 1964, 0, 15);
 
-    const benefit1 = benefitAtAge(r1, age(62, 0));
-    const benefit15 = benefitAtAge(r15, age(62, 1));
+    const benefit1 = benefitAtAge(r1, r1.birthdate.earliestFilingMonth());
+    const benefit15 = benefitAtAge(r15, r15.birthdate.earliestFilingMonth());
 
-    // $1400 vs $1408
-    expect(benefit1.cents()).toBeLessThan(benefit15.cents());
+    expect(benefit1.cents()).toBe(140800);
+    expect(benefit15.cents()).toBe(140800);
   });
 
   it('1st-born collects for 1 extra month at earliest filing', () => {
     const r1 = makeRecipient(2000, 1964, 0, 1);
     const r15 = makeRecipient(2000, 1964, 0, 15);
 
-    // Both die at lay age 85y0m. Compare total NPV (0% discount).
+    // Both die at lay age 85y0m, in January 2049. Compare totals (0% discount).
     const deathAge = age(85, 0);
     const finalDate1 = r1.birthdate.dateAtLayAge(deathAge);
     const finalDate15 = r15.birthdate.dateAtLayAge(deathAge);
@@ -233,17 +237,8 @@ describe('Born on 1st gets 1 more month but lower monthly benefit than born on 1
       r15.birthdate.earliestFilingMonth()
     );
 
-    // Both should be positive
-    expect(npv1).toBeGreaterThan(0);
-    expect(npv15).toBeGreaterThan(0);
-
-    // The 1st-born person collects 1 extra month at earliest filing. With a
-    // $2000 PIA over ~276 months, the extra month of $1400 outweighs the
-    // $8/mo higher benefit the 15th-born gets over 275 months.
-    // (276 * 140000 = 38640000 vs 275 * 140800 = 38720000 -- but the actual
-    // NPV calculation includes the January bump which further benefits the
-    // 1st-born.) Overall the 1st-born comes out slightly ahead.
-    expect(npv1).toBeGreaterThan(npv15);
+    // Jan 2026 start vs Feb 2026 start: exactly one more month of $1408.
+    expect(npv1 - npv15).toBe(140800);
   });
 });
 
@@ -507,7 +502,7 @@ describe('earliestFiling uses earliestFilingMonth when young', () => {
     const r = makeRecipient(2000, 1964, 0, 1);
     const youngDate = MonthDate.initFromYearsMonths({ years: 2020, months: 0 });
     const earliest = earliestFiling(r, youngDate);
-    expect(earliest.asMonths()).toBe(age(62, 0).asMonths());
+    expect(earliest.asMonths()).toBe(age(62, 1).asMonths());
   });
 });
 
@@ -516,7 +511,7 @@ describe('optimalStrategySingle finds valid optimal for all birthday types', () 
     const r = makeRecipient(2000, 1964, 0, 1);
     const finalDate = r.birthdate.dateAtLayAge(age(85, 0));
     const [optAge, optNpv] = optimalStrategySingle(r, finalDate, FAR_PAST, 0);
-    expect(optAge.asMonths()).toBeGreaterThanOrEqual(age(62, 0).asMonths());
+    expect(optAge.asMonths()).toBeGreaterThanOrEqual(age(62, 1).asMonths());
     expect(optAge.asMonths()).toBeLessThanOrEqual(70 * 12);
     expect(optNpv).toBeGreaterThan(0);
   });

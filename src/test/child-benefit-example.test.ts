@@ -20,7 +20,8 @@ describe('exampleParent', () => {
   });
 
   it('can file in the month they turn 62, as the comparison assumes', () => {
-    // Only someone born on the 1st or 2nd is 62 for the whole birth month.
+    // Only someone born on the 2nd is 62 for the whole of their SSA birth
+    // month, so only they can file at exactly 62y0m.
     const earliest = exampleParent().birthdate.earliestFilingMonth();
     expect(earliest.years()).toBe(62);
     expect(earliest.modMonths()).toBe(0);

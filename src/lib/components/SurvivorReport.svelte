@@ -659,7 +659,7 @@ $: {
             <Slider
               bind:value={beforeDeathSliderMonths_}
               floor={62 * 12}
-              userFloor={62 * 12}
+              userFloor={higherEarner.birthdate.earliestFilingMonth().asMonths()}
               ceiling={70 * 12}
               step={1}
               translate={translateSliderLabel(null, null)}

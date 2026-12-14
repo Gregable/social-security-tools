@@ -58,9 +58,11 @@ const SURVIVOR_EXAMPLE_DEATH_AGE = MonthDuration.initFromYearsMonths({
  * example stays current. The PIA is set directly rather than computed from
  * earnings, and a set PIA never has cost-of-living adjustments applied, so
  * the figures are in the guide year's dollars. Born on the 2nd of the
- * month: only someone born on the 1st or 2nd is 62 for their whole birth
- * month, which a claim at exactly 62 requires. The birth year gives a full
- * retirement age of 67, which the guide states in prose.
+ * month: only someone born on the 2nd is 62 for the whole month SSA counts
+ * as their 62nd birthday month, which a claim at exactly 62 (62y0m)
+ * requires. Someone born on the 1st reaches 62 on the last day of that month
+ * and can start a month later. The birth year gives a full retirement age of
+ * 67, which the guide states in prose.
  */
 export function exampleRetiree(): Recipient {
   const retiree = new Recipient();

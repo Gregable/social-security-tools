@@ -209,17 +209,22 @@ export class Birthdate {
   }
 
   /**
-   * Returns the earliest filing month for the given birthdate. Does not take
-   * into account PIA.
+   * Returns the earliest age, in SSA terms, at which retirement benefits can
+   * start. Does not take into account PIA.
    *
-   * @returns the earliest filing month for the given birthdate.
+   * Benefits can start only in a month the person is 62 throughout (POMS
+   * RS 00615.015). A person attains 62 the day before their 62nd birthday, so
+   * the SSA birth month counts only when that day is the 1st, which is when
+   * the person was born on the 2nd. For everyone else, including people born
+   * on the 1st, the first such month is a month later: 62y1m. In calendar
+   * terms, people born on the 1st or 2nd can start in their birthday month and
+   * everyone else in the month after.
+   *
+   * @returns the earliest filing age for the given birthdate.
    */
   earliestFilingMonth(): MonthDuration {
-    const month = MonthDuration.initFromYearsMonths({ years: 62, months: 0 });
-    if (this.layBirthDayOfMonth() > 2) {
-      month.increment();
-    }
-    return month;
+    const months = this.layBirthDayOfMonth() === 2 ? 0 : 1;
+    return MonthDuration.initFromYearsMonths({ years: 62, months });
   }
 
   /**

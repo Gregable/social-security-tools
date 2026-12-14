@@ -220,7 +220,7 @@ describe('Retirement Chartplotter report end', () => {
   });
 
   it('notes a filing month Chartplotter cannot take', () => {
-    // Born on the 1st; ssa.tools' earliest month is December 2027.
+    // Born on the 1st; December 2027 is a month before the earliest month.
     const alex = person('Alex', 2000, Birthdate.FromYMD(1966, 0, 1));
     recipientFilingDate.set(
       MonthDate.initFromYearsMonths({ years: 2027, months: 11 })

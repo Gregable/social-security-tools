@@ -81,6 +81,17 @@ describe('validateLateSpouseFiledMonth', () => {
     ).toMatch(/June 2020/);
   });
 
+  it('starts someone born on the 1st in their birthday month', () => {
+    // Born 1 May 1958: SSA attains 62 on 30 April 2020, not a whole month.
+    const first = Birthdate.FromYMD(1958, 4, 1);
+    expect(validateLateSpouseFiledMonth(first, month(2020, 3), death)).toMatch(
+      /May 2020/
+    );
+    expect(validateLateSpouseFiledMonth(first, month(2020, 4), death)).toBe(
+      null
+    );
+  });
+
   it('rejects the month of death and later', () => {
     // No retirement benefit is payable for the month of death.
     expect(validateLateSpouseFiledMonth(birthdate, death, death)).toMatch(

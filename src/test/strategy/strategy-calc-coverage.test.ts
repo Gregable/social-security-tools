@@ -210,7 +210,7 @@ describe('earliestFiling', () => {
     expect(result.asMonths()).toBe(62 * 12 + 1);
   });
 
-  it('returns 62y0m for person born on 1st or 2nd', () => {
+  it('returns 62y0m for person born on the 2nd', () => {
     const r = makeRecipient(2000, 2, 2, 1000);
     const currentDate = MonthDate.initFromYearsMonths({
       years: 2050,

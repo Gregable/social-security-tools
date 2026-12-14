@@ -47,7 +47,7 @@ export const Default: Story = {
   },
 };
 
-// Recipient who can file right at 62y 0m (born on the 1st or 2nd of the month)
+// Recipient who can file right at 62y 0m (born on the 2nd of the month)
 export const EarlyEligible: Story = {
   args: {
     recipient: createRecipient(1962, 5, 2, 1800),

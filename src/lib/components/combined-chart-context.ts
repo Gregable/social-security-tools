@@ -48,13 +48,7 @@ export function userSelectedDate(personCtx: RecipientContext): MonthDate {
  */
 export function updateSlider(personCtx: RecipientContext): void {
   // We don't want users to select a start date earlier than is allowed.
-  // For those born on the 1st/2nd, that's 62y0m. For everyone else, it's
-  // 62y1m.
-  if (personCtx.r.birthdate.layBirthDayOfMonth() <= 2) {
-    personCtx.userFloor = 62 * 12;
-  } else {
-    personCtx.userFloor = 62 * 12 + 1;
-  }
+  personCtx.userFloor = personCtx.r.birthdate.earliestFilingMonth().asMonths();
 
   personCtx.ticks = [];
 
@@ -106,11 +100,12 @@ export function minCapSlider(
   ctx1: RecipientContext
 ): void {
   if (ctx0.r.pia().primaryInsuranceAmount().value() === 0) {
-    // Calculate when the spouse files, but never allow filing before age 62
-    // (the legal minimum). With large age gaps, the spouse may file before
-    // this person turns 62.
+    // Calculate when the spouse files, but never allow filing before this
+    // person's own earliest filing age (the first month they are 62
+    // throughout). With large age gaps, the spouse may file before this
+    // person turns 62.
     ctx0.userFloor = Math.max(
-      62 * 12,
+      ctx0.r.birthdate.earliestFilingMonth().asMonths(),
       ctx0.r.birthdate
         .ageAtSsaDate(
           ctx1.r.birthdate.dateAtSsaAge(new MonthDuration(ctx1.sliderMonths))

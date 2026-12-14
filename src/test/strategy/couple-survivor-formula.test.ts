@@ -323,7 +323,8 @@ describe('Deceased never filed - died after NRA', () => {
 describe('Deceased filed early - RIB-LIM', () => {
   it('filed at 62y0m (maximum early reduction): RIB-LIM wins over actual', () => {
     // Person born Jan 2, 1962. NRA = 67y0m. Files at 62y0m.
-    // But Birthdate.earliestFilingMonth for day=2 is 62y0m (since day <= 2).
+    // Born on the 2nd, so they are 62 for all of their SSA birth month and
+    // Birthdate.earliestFilingMonth is 62y0m.
     // Early months = 67*12 - 62*12 = 60 months before NRA
     // Reduction: first 36 months at 5/900 each, next 24 at 5/1200 each
     //   = 36*5/900 + 24*5/1200 = 0.2 + 0.1 = 0.3

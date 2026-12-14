@@ -365,7 +365,8 @@ export function earliestFiling(
 
   // 1) Cannot file before they are age 62 for an entire month. Essentially
   //    this means the month after their 62nd birthday, unless born on 1st or
-  //    2nd of the month, then it's the month of their 62nd birthday.
+  //    2nd of the month, then it's the month of their 62nd birthday. In SSA
+  //    ages that is 62y0m for the 2nd and 62y1m for everyone else.
   //    See: https://ssa.tools/guides/1st-and-2nd-of-month
   let earliestMonth = recipient.birthdate.earliestFilingMonth();
 

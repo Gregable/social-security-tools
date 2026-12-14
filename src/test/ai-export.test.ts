@@ -344,7 +344,7 @@ describe('buildCalculatorAiExport (single, earnings-based)', () => {
     // The table ends exactly at age 70.
     expect(benefitRows[benefitRows.length - 1]).toMatch(/\|\s*70y 0m\s*\|/);
     // Use ages that are in the table (it starts at the earliest filing month,
-    // 62y1m for a birthday after the 2nd, not 62y0m).
+    // 62y1m for any birthday but the 2nd, not 62y0m).
     const ages = [
       r.birthdate.earliestFilingMonth(),
       r.normalRetirementAge(),
@@ -353,6 +353,13 @@ describe('buildCalculatorAiExport (single, earnings-based)', () => {
     for (const a of ages) {
       expect(md).toContain(benefitAtAge(r, a).wholeDollars());
     }
+  });
+
+  it('starts the benefit table at 62y1m for a birthday on the 1st', () => {
+    // Born Jan 1, 1960: 62 on Dec 31, 2021, so the first month is January.
+    const md = buildCalculatorAiExport(piaOnlyRecipient());
+    const benefitRows = md.match(/^\|\s*\d+y \d+m\s*\|\s*\$[\d,]+ \|$/gm) ?? [];
+    expect(benefitRows[0]).toMatch(/\|\s*62y 1m\s*\|/);
   });
 
   it('aligns table columns to a fixed width (monospace-readable)', () => {

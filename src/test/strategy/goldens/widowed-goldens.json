@@ -9169,7 +9169,7 @@
     "best": {
      "npvCents": 14837688.116457708,
      "survivorStartMonths": 720,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    },
    {
@@ -9177,7 +9177,7 @@
     "best": {
      "npvCents": 20051021.890994586,
      "survivorStartMonths": 720,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    }
   ],
@@ -9211,7 +9211,7 @@
    "best": {
     "npvCents": 35520040.043615356,
     "survivorStartMonths": 720,
-    "ownStartMonths": 744
+    "ownStartMonths": 745
    }
   }
  },
@@ -11455,7 +11455,7 @@
     "best": {
      "npvCents": 94510612.26095526,
      "survivorStartMonths": 795,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    },
    {
@@ -11463,7 +11463,7 @@
     "best": {
      "npvCents": 17753605.60211367,
      "survivorStartMonths": 720,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    }
   ],
@@ -11497,7 +11497,7 @@
    "best": {
     "npvCents": 78069342.36183417,
     "survivorStartMonths": 768,
-    "ownStartMonths": 744
+    "ownStartMonths": 745
    }
   }
  },
@@ -15946,7 +15946,7 @@
     "best": {
      "npvCents": 14781501.381232167,
      "survivorStartMonths": 720,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    },
    {
@@ -15954,7 +15954,7 @@
     "best": {
      "npvCents": 42037096.16321989,
      "survivorStartMonths": 720,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    }
   ],
@@ -15986,9 +15986,9 @@
     }
    ],
    "best": {
-    "npvCents": 42061615.26655998,
+    "npvCents": 42032805.08350554,
     "survivorStartMonths": 773,
-    "ownStartMonths": 744
+    "ownStartMonths": 745
    }
   }
  },
@@ -16162,7 +16162,7 @@
    "deathMonth": 24171,
    "claim": {
     "kind": "retirement",
-    "startedAt": 24091
+    "startedAt": 24092
    },
    "survivorFiledAt": 24212,
    "ownFiledAt": null,
@@ -16709,7 +16709,7 @@
     "best": {
      "npvCents": 19085700,
      "survivorStartMonths": 729,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    },
    {
@@ -16717,7 +16717,7 @@
     "best": {
      "npvCents": 26517300,
      "survivorStartMonths": 729,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    }
   ],
@@ -16751,7 +16751,7 @@
    "best": {
     "npvCents": 46075920,
     "survivorStartMonths": 729,
-    "ownStartMonths": 744
+    "ownStartMonths": 745
    }
   }
  },
@@ -16785,15 +16785,15 @@
     "best": {
      "npvCents": 21760492.2884404,
      "survivorStartMonths": 720,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    },
    {
     "deathMonth": 24835,
     "best": {
-     "npvCents": 48853145.19100829,
+     "npvCents": 48812966.974368736,
      "survivorStartMonths": 804,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    }
   ],
@@ -16825,9 +16825,9 @@
     }
    ],
    "best": {
-    "npvCents": 30792750.16159395,
+    "npvCents": 30762616.499114282,
     "survivorStartMonths": 804,
-    "ownStartMonths": 744
+    "ownStartMonths": 745
    }
   }
  },
@@ -20503,7 +20503,7 @@
    "deathMonth": 24302,
    "claim": {
     "kind": "retirement",
-    "startedAt": 24117
+    "startedAt": 24118
    },
    "survivorFiledAt": null,
    "ownFiledAt": null,
@@ -26837,15 +26837,15 @@
     "best": {
      "npvCents": 29973500,
      "survivorStartMonths": 720,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    },
    {
     "deathMonth": 24664,
     "best": {
-     "npvCents": 72602800,
+     "npvCents": 72529300,
      "survivorStartMonths": 804,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    }
   ],
@@ -26877,9 +26877,9 @@
     }
    ],
    "best": {
-    "npvCents": 57496502.85714285,
+    "npvCents": 57429302.85714285,
     "survivorStartMonths": 804,
-    "ownStartMonths": 744
+    "ownStartMonths": 745
    }
   }
  },
@@ -36198,9 +36198,9 @@
    {
     "deathMonth": 24629,
     "best": {
-     "npvCents": 62301552.91648041,
+     "npvCents": 62240385.668170586,
      "survivorStartMonths": 788,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    },
    {
@@ -36208,7 +36208,7 @@
     "best": {
      "npvCents": 39634867.03220056,
      "survivorStartMonths": 720,
-     "ownStartMonths": 744
+     "ownStartMonths": 745
     }
    }
   ],
@@ -36242,7 +36242,7 @@
    "best": {
     "npvCents": 31393176.224316932,
     "survivorStartMonths": 720,
-    "ownStartMonths": 744
+    "ownStartMonths": 745
    }
   }
  },
