@@ -54,7 +54,10 @@ import StartOverConfirm from '$lib/components/StartOverConfirm.svelte';
 import StrategyPromo from '$lib/components/StrategyPromo.svelte';
 import SurvivorReport from '$lib/components/SurvivorReport.svelte';
 import { isDemo, recipient, spouse } from '$lib/context';
-import { loadIntroBanner, loadReportEnd } from '$lib/integrations/config';
+import {
+  loadIntroBanner,
+  loadReportEnd,
+} from '$lib/integrations/component-loaders';
 import {
   activeIntegration,
   initializeIntegration,
