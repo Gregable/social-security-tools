@@ -1333,8 +1333,8 @@
 
   .tunable-sticky-outer {
     background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     transition:
       box-shadow 0.15s ease,
       opacity 0.18s ease,
