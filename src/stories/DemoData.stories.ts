@@ -16,11 +16,7 @@ export default meta;
 
 const Template = ({ ..._args }) => ({
   Component: DemoData,
-  // Storybook's Svelte renderer reads `props` without a default.
-  props: {},
-  on: {
-    demo: action('demo'),
-  },
+  props: { ondemo: action('demo') },
 });
 
 export const Default = Template.bind({});

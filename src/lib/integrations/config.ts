@@ -4,9 +4,10 @@
  * This module defines the registry of allowed third-party integrations
  * that can display custom content within the calculator.
  *
- * The root layout reaches this module through `context.ts`, so it must not
- * import integration components, statically or dynamically. Those are loaded
- * by `component-loaders.ts`, which explains why.
+ * The root layout reaches this module through `./context.ts`, so it must not
+ * import Svelte components or CSS, statically or with `import()`;
+ * `component-loaders.ts` explains why. The favicon imports below are fine:
+ * SvelteKit links stylesheets and fonts from a page, not images.
  */
 
 /**

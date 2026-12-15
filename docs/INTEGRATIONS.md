@@ -79,7 +79,13 @@ When an integration is active:
 
 - Central registry of allowed integrations
 - Type-safe configuration for each integration
-- Dynamic component loading functions
+
+#### Component loaders (`src/lib/integrations/component-loaders.ts`)
+
+- `loadIntroBanner` and `loadReportEnd`, which import an integration's
+  components on demand
+- Imported only by the home and calculator pages, so integration styles stay
+  off every other page
 
 #### Context (`src/lib/integrations/context.ts`)
 

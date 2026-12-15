@@ -1,12 +1,15 @@
 /**
  * Loads the Svelte components that belong to a third-party integration.
  *
- * These loaders are kept out of `config.ts` on purpose. The root layout
- * reaches `config.ts` through `context.ts`, and SvelteKit links the styles of
- * every component that the modules behind a page can load. With the loaders
- * in `config.ts`, every integration's stylesheets can end up on every page of
- * the site. Import this module only from the pages that show integration
- * components.
+ * These loaders are kept out of `config.ts` on purpose. Every page loads the
+ * root layout, which imports `config.ts` through `./context.ts`. For each
+ * page, SvelteKit links the stylesheets of what the page's modules import,
+ * one level of `import()` included, when the server build reaches them too.
+ * Whether it does is up to the bundler. With the loaders in `config.ts`, a
+ * Vite 8 build linked every integration's stylesheets from nearly every
+ * page, where Vite 7 linked them only from the two pages that use them.
+ *
+ * Import this module only from pages that show integration components.
  */
 
 import type { ComponentType, SvelteComponent } from 'svelte';

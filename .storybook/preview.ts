@@ -74,9 +74,10 @@ const preview: Preview = {
           name: "Large (> 1024px)",
           styles: { width: "1280px", height: "900px" },
         },
-        // Device widths, for stories of a phone or tablet layout. The three
-        // above sit inside the site's breakpoint ranges, and 640px is too
-        // wide for the layouts that start at 480px and 600px.
+        // Device widths, for stories of a phone or tablet layout. `small`
+        // (640px) is wider than the phone layouts, which apply at 600px and
+        // below or at 480px and below. `tablet` is 768px because the tablet
+        // rules are `max-width: 768px`; any wider and they stop applying.
         phone: {
           name: "Phone (390px)",
           styles: { width: "390px", height: "844px" },
