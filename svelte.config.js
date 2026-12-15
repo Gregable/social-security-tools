@@ -49,7 +49,10 @@ export default {
       })
     ),
     prerender: {
-      handleHttpError: 'warn',
+      // Keep this at 'fail'. With 'warn', a page that throws while it is
+      // prerendered is left out of the build and the build still succeeds,
+      // so the site deploys without that page.
+      handleHttpError: 'fail',
       handleMissingId: ({ id, path }) => {
         // Ignore hash fragments that are URL parameters (contain =)
         if (id.includes('=')) {
