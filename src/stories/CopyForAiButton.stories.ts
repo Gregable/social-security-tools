@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import demo from '$lib/pastes/averagepaste.txt?raw';
 import demo_spouse_low from '$lib/pastes/averagepaste-spouse.txt?raw';
@@ -18,7 +18,7 @@ spouse.markSecond();
 spouse.earningsRecords = parsePaste(demo_spouse_low);
 spouse.birthdate = Birthdate.FromYMD(1950, 6, 1);
 
-const meta: Meta<CopyForAiButton> = {
+const meta: Meta<typeof CopyForAiButton> = {
   component: CopyForAiButton,
   title: 'Report/CopyForAiButton',
   tags: ['autodocs'],

@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import demo from '$lib/pastes/averagepaste.txt?raw';
 import demo_spouse_low from '$lib/pastes/averagepaste-spouse.txt?raw';
@@ -35,7 +35,7 @@ recipientLower.markFirst();
 recipientLower.earningsRecords = parsePaste(demo_spouse_low);
 recipientLower.birthdate = Birthdate.FromYMD(1963, 7, 22);
 
-const meta: Meta<SpousalBenefitDemo> = {
+const meta: Meta<typeof SpousalBenefitDemo> = {
   component: SpousalBenefitDemo,
   title: 'Benefits/SpousalBenefit',
   tags: ['autodocs'],

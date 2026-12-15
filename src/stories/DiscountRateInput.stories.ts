@@ -1,8 +1,8 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import DiscountRateInput from '../routes/strategy/components/DiscountRateInput.svelte';
 
-const meta: Meta<DiscountRateInput> = {
+const meta: Meta<typeof DiscountRateInput> = {
   title: 'Strategy/DiscountRateInput',
   component: DiscountRateInput,
   parameters: {

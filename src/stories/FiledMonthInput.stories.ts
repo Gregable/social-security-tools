@@ -1,12 +1,12 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import { Birthdate } from '../lib/birthday';
 import { Money } from '../lib/money';
 import { MonthDate } from '../lib/month-time';
 import { Recipient } from '../lib/recipient';
 import FiledMonthInput from '../routes/strategy/components/FiledMonthInput.svelte';
 
-const meta: Meta<FiledMonthInput> = {
+const meta: Meta<typeof FiledMonthInput> = {
   title: 'Strategy/FiledMonthInput',
   component: FiledMonthInput,
   parameters: {

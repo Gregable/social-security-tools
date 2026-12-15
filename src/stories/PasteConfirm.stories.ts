@@ -1,10 +1,10 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import { EarningRecord } from '$lib/earning-record';
 import { Money } from '$lib/money';
 import PasteConfirm from '../lib/components/PasteConfirm.svelte';
 
-const meta: Meta<PasteConfirm> = {
+const meta: Meta<typeof PasteConfirm> = {
   component: PasteConfirm,
   title: 'Input/PasteFlow/PasteConfirm',
   tags: ['autodocs'],

@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 
 import { recipient } from '$lib/context';
@@ -21,7 +21,7 @@ r.simulateFutureEarningsYears(5, Money.from(30 * 1000));
 r.birthdate = Birthdate.FromYMD(1950, 6, 1);
 recipient.set(r);
 
-const meta: Meta<IndexedEarningsTable> = {
+const meta: Meta<typeof IndexedEarningsTable> = {
   component: IndexedEarningsTable,
   title: 'Report/IndexedEarnings/IndexedEarningsTable',
   tags: ['autodocs'],

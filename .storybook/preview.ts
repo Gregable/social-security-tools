@@ -1,7 +1,7 @@
 // Must run before any story module loads, so module-level reads of the date
 // (e.g. CURRENT_YEAR in constants.ts) also see the fixed date.
 import "./fixed-clock";
-import type { Preview } from "@storybook/svelte";
+import type { Preview } from "@storybook/sveltekit";
 
 // Mock Treasury API responses to prevent visual churn in Chromatic
 // The real API returns varying rates over time, so we fix it at 2.50% for consistent snapshots
@@ -61,7 +61,7 @@ const preview: Preview = {
       },
     },
     viewport: {
-      viewports: {
+      options: {
         small: {
           name: "Small (< 675px)",
           styles: { width: "640px", height: "900px" },
@@ -73,6 +73,17 @@ const preview: Preview = {
         large: {
           name: "Large (> 1024px)",
           styles: { width: "1280px", height: "900px" },
+        },
+        // Device widths, for stories of a phone or tablet layout. The three
+        // above sit inside the site's breakpoint ranges, and 640px is too
+        // wide for the layouts that start at 480px and 600px.
+        phone: {
+          name: "Phone (390px)",
+          styles: { width: "390px", height: "844px" },
+        },
+        tablet: {
+          name: "Tablet (768px)",
+          styles: { width: "768px", height: "1024px" },
         },
       },
     },

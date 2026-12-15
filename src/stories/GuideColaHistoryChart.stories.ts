@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import { averageCola, colaHistory } from '$lib/cola';
 import ColaHistoryChart from '../routes/guides/cola/ColaHistoryChart.svelte';
 
-const meta: Meta<ColaHistoryChart> = {
+const meta: Meta<typeof ColaHistoryChart> = {
   component: ColaHistoryChart,
   title: 'Guides/ColaHistoryChart',
   tags: ['autodocs'],
@@ -12,7 +12,7 @@ const meta: Meta<ColaHistoryChart> = {
 };
 export default meta;
 
-type Story = StoryObj<ColaHistoryChart>;
+type Story = StoryObj<typeof ColaHistoryChart>;
 
 /** Every adjustment in constants.ts; moves with the annual update. */
 export const FullHistory: Story = {

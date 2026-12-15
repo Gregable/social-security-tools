@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import GuideFooter from '../routes/guides/guide-footer.svelte';
 
-const meta: Meta<GuideFooter> = {
+const meta: Meta<typeof GuideFooter> = {
   component: GuideFooter,
   title: 'Components/GuideFooter',
   tags: ['autodocs'],
@@ -17,7 +17,7 @@ const meta: Meta<GuideFooter> = {
 };
 export default meta;
 
-type Story = StoryObj<GuideFooter>;
+type Story = StoryObj<typeof GuideFooter>;
 
 export const Default: Story = {
   parameters: {
@@ -32,9 +32,6 @@ export const Default: Story = {
 
 export const Mobile: Story = {
   parameters: {
-    viewport: {
-      defaultViewport: 'iphone6',
-    },
     docs: {
       description: {
         story:
@@ -42,17 +39,28 @@ export const Mobile: Story = {
       },
     },
   },
+
+  globals: {
+    viewport: {
+      value: 'phone',
+      isRotated: false,
+    },
+  },
 };
 
 export const Tablet: Story = {
   parameters: {
-    viewport: {
-      defaultViewport: 'ipad',
-    },
     docs: {
       description: {
         story: 'How the guide footer appears on tablet devices.',
       },
+    },
+  },
+
+  globals: {
+    viewport: {
+      value: 'tablet',
+      isRotated: false,
     },
   },
 };

@@ -1,9 +1,9 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 
 import PasteApology from '../lib/components/PasteApology.svelte';
 
-const meta: Meta<PasteApology> = {
+const meta: Meta<typeof PasteApology> = {
   component: PasteApology,
   title: 'Input/PasteFlow/PasteApology',
   tags: ['autodocs'],

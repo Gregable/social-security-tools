@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import TaxableBenefitsCalculator from '../routes/guides/federal-taxes/TaxableBenefitsCalculator.svelte';
 import '../routes/guides/guide-styles.css';
 
-const meta: Meta<TaxableBenefitsCalculator> = {
+const meta: Meta<typeof TaxableBenefitsCalculator> = {
   component: TaxableBenefitsCalculator,
   title: 'Guides/TaxableBenefitsCalculator',
   tags: ['autodocs'],
@@ -12,7 +12,7 @@ const meta: Meta<TaxableBenefitsCalculator> = {
 };
 export default meta;
 
-type Story = StoryObj<TaxableBenefitsCalculator>;
+type Story = StoryObj<typeof TaxableBenefitsCalculator>;
 
 /** The guide's example: provisional income $39,200, single. */
 export const Single: Story = {

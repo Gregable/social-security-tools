@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import EarningsTestCalculator from '../routes/guides/earnings-test/EarningsTestCalculator.svelte';
 import '../routes/guides/guide-styles.css';
 
-const meta: Meta<EarningsTestCalculator> = {
+const meta: Meta<typeof EarningsTestCalculator> = {
   component: EarningsTestCalculator,
   title: 'Guides/EarningsTestCalculator',
   tags: ['autodocs'],
@@ -12,7 +12,7 @@ const meta: Meta<EarningsTestCalculator> = {
 };
 export default meta;
 
-type Story = StoryObj<EarningsTestCalculator>;
+type Story = StoryObj<typeof EarningsTestCalculator>;
 
 /** The guide's Sarah: 63, $1,500 a month, $10,000 over the 2027 limit. */
 export const UnderFullRetirementAge: Story = {

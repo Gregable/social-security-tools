@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import WidowedHeadline from '../routes/strategy/components/WidowedHeadline.svelte';
 import {
   HEADLINE_SCENARIOS,
@@ -6,7 +6,7 @@ import {
   widowedRecommendationFor,
 } from '../test/helpers/widowed-mocks';
 
-const meta: Meta<WidowedHeadline> = {
+const meta: Meta<typeof WidowedHeadline> = {
   title: 'Strategy/WidowedHeadline',
   component: WidowedHeadline,
   parameters: {

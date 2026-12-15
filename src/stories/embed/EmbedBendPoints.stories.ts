@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import BendpointChart from '$lib/components/BendpointChart.svelte';
 import demo0 from '$lib/pastes/averagepaste.txt?raw';
@@ -12,7 +12,7 @@ function happyRecipient(): Recipient {
   return r;
 }
 
-const meta: Meta<BendpointChart> = {
+const meta: Meta<typeof BendpointChart> = {
   component: BendpointChart,
   title: 'Embed/BendPoints',
   tags: ['autodocs'],

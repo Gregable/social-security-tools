@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import { Money } from '../lib/money';
 import { MonthDuration } from '../lib/month-time';
 import { Recipient } from '../lib/recipient';
@@ -12,7 +12,7 @@ import {
   widowedResultsFor,
 } from '../test/helpers/widowed-mocks';
 
-const meta: Meta<StrategyPlotSingle> = {
+const meta: Meta<typeof StrategyPlotSingle> = {
   title: 'Strategy/StrategyPlotSingle',
   component: StrategyPlotSingle,
   parameters: {

@@ -1,9 +1,9 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import { Birthdate } from '$lib/birthday';
 import BirthdateInput from '$lib/components/BirthdateInput.svelte';
 
-const meta: Meta<BirthdateInput> = {
+const meta: Meta<typeof BirthdateInput> = {
   component: BirthdateInput,
   title: 'Input/BirthdateInput',
   tags: ['autodocs'],

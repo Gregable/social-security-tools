@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import demo0 from '$lib/pastes/averagepaste.txt?raw';
 import { Recipient } from '$lib/recipient';
@@ -9,7 +9,7 @@ const recipient = new Recipient();
 recipient.earningsRecords = parsePaste(demo0);
 recipient.birthdate = Birthdate.FromYMD(1950, 6, 1);
 
-const meta: Meta<BendpointChart> = {
+const meta: Meta<typeof BendpointChart> = {
   component: BendpointChart,
   title: 'Report/PIA/BendpointChart',
   tags: ['autodocs'],

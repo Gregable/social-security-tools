@@ -1,8 +1,8 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import ModePicker from '../routes/strategy/components/ModePicker.svelte';
 
-const meta: Meta<ModePicker> = {
+const meta: Meta<typeof ModePicker> = {
   title: 'Strategy/ModePicker',
   component: ModePicker,
   parameters: {

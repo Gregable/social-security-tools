@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import ScenarioDetailSingle from '../routes/strategy/components/ScenarioDetailSingle.svelte';
 import {
   createBucket,
@@ -6,7 +6,7 @@ import {
   createStrategyResult,
 } from '../test/helpers/strategy-mocks';
 
-const meta: Meta<ScenarioDetailSingle> = {
+const meta: Meta<typeof ScenarioDetailSingle> = {
   title: 'Strategy/ScenarioDetailSingle',
   component: ScenarioDetailSingle,
   parameters: {

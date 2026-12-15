@@ -1,7 +1,7 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import Expando from './Expando.demo.svelte';
 
-const meta: Meta<Expando> = {
+const meta: Meta<typeof Expando> = {
   component: Expando,
   title: 'Widgets/Expando',
   tags: ['autodocs'],

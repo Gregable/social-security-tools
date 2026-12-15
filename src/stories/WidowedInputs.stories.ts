@@ -1,11 +1,11 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import { MonthDate } from '../lib/month-time';
 import { Recipient } from '../lib/recipient';
 import { emptyWidowedInput } from '../lib/strategy/calculations/late-spouse';
 import WidowedInputs from '../routes/strategy/components/WidowedInputs.svelte';
 
-const meta: Meta<WidowedInputs> = {
+const meta: Meta<typeof WidowedInputs> = {
   title: 'Strategy/WidowedInputs',
   component: WidowedInputs,
   parameters: {

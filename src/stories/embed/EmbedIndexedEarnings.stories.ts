@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import IndexedEarningsTable from '$lib/components/IndexedEarningsTable.svelte';
 import demo0 from '$lib/pastes/averagepaste.txt?raw';
@@ -12,7 +12,7 @@ function build(): Recipient {
   return r;
 }
 
-const meta: Meta<IndexedEarningsTable> = {
+const meta: Meta<typeof IndexedEarningsTable> = {
   component: IndexedEarningsTable,
   title: 'Embed/IndexedEarnings',
   tags: ['autodocs'],

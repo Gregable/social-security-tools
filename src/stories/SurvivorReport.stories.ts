@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import demo from '$lib/pastes/averagepaste.txt?raw';
 import demo_spouse_low from '$lib/pastes/averagepaste-spouse.txt?raw';
@@ -6,7 +6,7 @@ import { Recipient } from '$lib/recipient';
 import { parsePaste } from '$lib/ssa-parse';
 import SurvivorReportWrapper from './SurvivorReportWrapper.svelte';
 
-const meta: Meta<SurvivorReportWrapper> = {
+const meta: Meta<typeof SurvivorReportWrapper> = {
   component: SurvivorReportWrapper,
   title: 'Report/Survivor/SurvivorReport',
   tags: ['autodocs'],

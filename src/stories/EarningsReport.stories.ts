@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import { EarningRecord } from '$lib/earning-record';
 import { Money } from '$lib/money';
@@ -19,7 +19,7 @@ recipient.birthdate = Birthdate.FromYMD(1950, 6, 1);
 recipient.name = 'Alex';
 recipient.markFirst();
 
-const meta: Meta<EarningsReport> = {
+const meta: Meta<typeof EarningsReport> = {
   component: EarningsReport,
   title: 'Report/Earnings/EarningsReport',
   tags: ['autodocs'],
