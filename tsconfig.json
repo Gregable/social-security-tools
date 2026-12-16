@@ -23,7 +23,8 @@
     "node_modules/@storybook/**/*",
     ".storybook/**/*",
     "**/*.stories.*",
-    "storybook-static/**/*"
+    "storybook-static/**/*",
+    "src/test/components/AllStories.svelte.test.ts"
   ],
   "references": [
     {

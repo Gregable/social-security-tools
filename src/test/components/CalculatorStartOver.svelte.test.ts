@@ -7,6 +7,7 @@ import { START_OVER_EVENT } from '$lib/analytics/start-over';
 import { isDemo, recipient, spouse } from '$lib/context';
 import { clearIntegration } from '$lib/integrations/context';
 import { UrlParams } from '$lib/url-params';
+import { installInertCanvas } from '../helpers/inert-canvas';
 
 vi.mock('posthog-js', () => ({
   default: { capture: vi.fn(), register: vi.fn() },
@@ -63,36 +64,8 @@ vi.mock('$lib/strategy/data', async (importOriginal) => ({
   fetchRecommendedDiscountRate: vi.fn(() => new Promise(() => {})),
 }));
 
-/**
- * happy-dom has no canvas renderer, and the report's charts draw as soon as
- * they mount. This context accepts every drawing call and draws nothing.
- */
-function inertCanvasContext(): CanvasRenderingContext2D {
-  const textMetrics = { width: 0 };
-  const gradient = { addColorStop: () => {} };
-  return new Proxy(
-    {},
-    {
-      get(target: Record<string | symbol, unknown>, property) {
-        if (property in target) return target[property];
-        if (property === 'measureText') return () => textMetrics;
-        if (
-          property === 'createLinearGradient' ||
-          property === 'createRadialGradient'
-        ) {
-          return () => gradient;
-        }
-        return () => {};
-      },
-      set(target: Record<string | symbol, unknown>, property, value) {
-        target[property] = value;
-        return true;
-      },
-    }
-  ) as unknown as CanvasRenderingContext2D;
-}
-HTMLCanvasElement.prototype.getContext = (() =>
-  inertCanvasContext()) as unknown as HTMLCanvasElement['getContext'];
+// The report's charts draw as soon as they mount.
+installInertCanvas();
 
 // The page's <svelte:head> includes an external analytics script. happy-dom
 // does not load scripts, and reports each refusal as an error unless told
