@@ -21,7 +21,7 @@ let recipientEntry: FireproofEntry | null = null;
 let spouseEntry: FireproofEntry | null = null;
 let spousalEntry: FireproofEntry | null = null;
 
-$: context = new IntegrationContext($recipient, $spouse);
+$: context = new IntegrationContext($recipient, spouse ? $spouse : null);
 
 $: {
   const primaryDate = $recipientFilingDate;

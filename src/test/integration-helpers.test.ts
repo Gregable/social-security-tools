@@ -68,6 +68,17 @@ describe('IntegrationContext', () => {
 
       expect(context.isRecipientLowerEarner()).toBe(false);
     });
+
+    // A component's `$spouse` is undefined when its `spouse` prop is null.
+    it('treats an undefined spouse the same as null', () => {
+      const context = new IntegrationContext(higherEarningRecipient, undefined);
+
+      expect(context.spouse).toBeNull();
+      expect(context.higherEarner()).toBe(higherEarningRecipient);
+      expect(context.lowerEarner()).toBeNull();
+      expect(context.isRecipientHigherEarner()).toBe(true);
+      expect(context.isRecipientLowerEarner()).toBe(false);
+    });
   });
 
   describe('when recipient is higher earner', () => {
