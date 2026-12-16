@@ -28,15 +28,16 @@ vi.mock('posthog-js', () => ({
 installInertCanvas();
 
 /**
- * One file's stories share this much time. The slowest file, the filing date
- * chart with 13 stories, takes about 4 seconds; Vitest's default is 5.
+ * One file's stories share this much time. The slowest file, the
+ * alternative strategies grid, takes 6 to 10 seconds; Vitest's default is 5.
  */
 const STORY_FILE_TIMEOUT_MS = 30_000;
 
 /**
  * How many rounds of timers a story may run after it has mounted before the
- * test moves on. A story that renders in steps needs a round per step; one
- * that keeps a timer going forever stops here.
+ * test moves on. A story that renders in steps needs a round per step. For
+ * one that keeps a timer going forever, the test stops here and discards the
+ * timer.
  */
 const TIMER_ROUNDS_PER_STORY = 200;
 
@@ -82,8 +83,8 @@ function staticFilesOnly(input: RequestInfo | URL): Promise<Response> {
  * Finishes what a story started and did not wait for: its requests, its
  * timers, and whatever those lead to. Without this, most of a story that
  * renders in steps would run during later stories, and an error in it would
- * be blamed on one of them or lost. Timers are Vitest's fake ones, so a
- * delay costs no time.
+ * be blamed on one of them or lost. Timers are Vitest's fake ones, so
+ * waiting for them here costs no time.
  */
 async function settle(): Promise<void> {
   for (let round = 0; round < TIMER_ROUNDS_PER_STORY; round++) {
@@ -91,6 +92,8 @@ async function settle(): Promise<void> {
     await vi.runOnlyPendingTimersAsync();
     if (requestsInFlight.size === 0 && vi.getTimerCount() === 0) return;
   }
+  // Still going after every round: do not let it run into the next story.
+  vi.clearAllTimers();
 }
 
 /**
@@ -118,7 +121,8 @@ type StoryModule = Parameters<
   typeof import('@storybook/sveltekit')['composeStories']
 >[0];
 type ComposedStory = {
-  run: () => Promise<void>;
+  run: (context?: { abortSignal?: AbortSignal }) => Promise<void>;
+  load: () => Promise<void>;
   globals?: { viewport?: string | { value?: string } };
   parameters?: { viewport?: { options?: Record<string, unknown> } };
 };
@@ -188,9 +192,10 @@ describe('every Storybook story', () => {
     expect(Object.keys(STORYBOOK_STAND_INS)).toContain('$app/stores');
   });
 
-  it.each(Object.entries(loaders))(
+  it.for(Object.entries(loaders))(
     '%s renders',
-    async (_file, load) => {
+    { timeout: STORY_FILE_TIMEOUT_MS },
+    async ([_file, load], { signal }) => {
       const problems: string[] = [];
       let current = 'while loading';
       const record = (problem: string) => {
@@ -239,19 +244,27 @@ describe('every Storybook story', () => {
       expect(Object.keys(stories).length).toBeGreaterThan(0);
 
       for (const [name, Story] of Object.entries(stories)) {
+        // After a timeout Vitest moves on, but this function keeps running.
+        if (signal.aborted) break;
         current = name;
         try {
-          await Story.run();
+          await Story.run({ abortSignal: signal });
+          await settle();
+          // Storybook unmounts a story only when the next one starts, and
+          // `load` begins with that same clean-up. Calling it here unmounts
+          // this story while its errors are still recorded against it.
+          current = `${name}, while unmounting`;
+          await Story.load();
           await settle();
         } catch (error) {
           record(describeError(error));
         }
+        current = name;
         for (const problem of requestProblems.splice(0)) record(problem);
         const viewport = viewportProblem(Story);
         if (viewport) record(viewport);
       }
       expect(problems).toEqual([]);
-    },
-    STORY_FILE_TIMEOUT_MS
+    }
   );
 });
