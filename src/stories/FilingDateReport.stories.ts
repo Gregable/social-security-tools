@@ -1,11 +1,11 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import demo0 from '$lib/pastes/averagepaste.txt?raw';
 import { Recipient } from '$lib/recipient';
 import { parsePaste } from '$lib/ssa-parse';
 import FilingDate from '../lib/components/FilingDateReport.svelte';
 
-const meta: Meta<FilingDate> = {
+const meta: Meta<typeof FilingDate> = {
   component: FilingDate,
   title: 'Report/FilingDate/FilingDateReport',
   tags: ['autodocs'],

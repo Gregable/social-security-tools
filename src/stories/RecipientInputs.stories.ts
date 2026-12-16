@@ -1,9 +1,9 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import RecipientInputs from '../routes/strategy/components/RecipientInputs.svelte';
 import { createRecipientPair } from '../test/helpers/strategy-mocks';
 
-const meta: Meta<RecipientInputs> = {
+const meta: Meta<typeof RecipientInputs> = {
   title: 'Strategy/RecipientInputs',
   component: RecipientInputs,
   parameters: {

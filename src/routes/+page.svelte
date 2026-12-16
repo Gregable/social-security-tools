@@ -4,7 +4,7 @@ import { onMount } from 'svelte';
 import Header from '$lib/components/Header.svelte';
 import HomeChoice from '$lib/components/HomeChoice.svelte';
 import { latestAnnouncedCola } from '$lib/cola';
-import { loadIntroBanner } from '$lib/integrations/config';
+import { loadIntroBanner } from '$lib/integrations/component-loaders';
 import { activeIntegration } from '$lib/integrations/context';
 import CombinedDemoMp4 from '$lib/videos/combined-demo.mp4';
 import CombinedDemoPoster from '$lib/videos/combined-demo-poster.jpg';

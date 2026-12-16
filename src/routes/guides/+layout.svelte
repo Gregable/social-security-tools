@@ -82,9 +82,6 @@ import './guide-styles.css';
     :global(.guide-page h1) {
       font-size: 2em; /* Smaller heading on mobile */
     }
-    :global(.guide-page p, .guide-page ul, :global(.guide-page ol)) {
-      font-size: 1.1em; /* Slightly smaller text on mobile */
-    }
     :global(.guide-page pre) {
       font-size: 0.9em; /* Even smaller font for pre tags on mobile */
     }

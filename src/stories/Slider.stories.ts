@@ -1,9 +1,9 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 
 import Slider from '../lib/components/Slider.svelte';
 
-const meta: Meta<Slider> = {
+const meta: Meta<typeof Slider> = {
   component: Slider,
   title: 'Widgets/Slider',
   tags: ['autodocs'],

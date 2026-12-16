@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import SponsorAd from '$lib/components/SponsorAd.svelte';
 import { SPONSOR } from '$lib/sponsor';
 
-const meta: Meta<SponsorAd> = {
+const meta: Meta<typeof SponsorAd> = {
   component: SponsorAd,
   title: 'Components/SponsorAd',
   tags: ['autodocs'],
@@ -18,7 +18,7 @@ const meta: Meta<SponsorAd> = {
 };
 export default meta;
 
-type Story = StoryObj<SponsorAd>;
+type Story = StoryObj<typeof SponsorAd>;
 
 export const Default: Story = {};
 
@@ -34,9 +34,10 @@ export const WithChatMobile: Story = {
   args: {
     links: { onSchedule: noop, onChat: noop, chatHref: SPONSOR.chatUrl ?? '' },
   },
-  parameters: {
+  globals: {
     viewport: {
-      defaultViewport: 'iphone6',
+      value: 'phone',
+      isRotated: false,
     },
   },
 };

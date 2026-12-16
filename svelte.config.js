@@ -49,7 +49,12 @@ export default {
       })
     ),
     prerender: {
-      handleHttpError: 'warn',
+      // Keep this at 'fail', SvelteKit's default. With 'warn', a page that
+      // throws while it is prerendered is left out of the build and the
+      // build still succeeds, so the site deploys without that page. A link
+      // to a page that does not exist is treated the same way, so 'fail'
+      // also stops the build on a broken internal link.
+      handleHttpError: 'fail',
       handleMissingId: ({ id, path }) => {
         // Ignore hash fragments that are URL parameters (contain =)
         if (id.includes('=')) {

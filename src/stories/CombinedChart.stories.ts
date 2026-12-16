@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import demo from '$lib/pastes/averagepaste.txt?raw';
 import demo_spouse_low from '$lib/pastes/averagepaste-spouse.txt?raw';
@@ -35,7 +35,7 @@ spouseHighEarner.markSecond();
 spouseHighEarner.earningsRecords = parsePaste(demo_spouse_high);
 spouseHighEarner.birthdate = Birthdate.FromYMD(1954, 6, 1);
 
-const meta: Meta<CombinedChart> = {
+const meta: Meta<typeof CombinedChart> = {
   component: CombinedChart,
   title: 'Report/Combined/CombinedChart',
   tags: ['autodocs'],

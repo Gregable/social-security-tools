@@ -1,9 +1,9 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 
 import AgeRequest from '../lib/components/AgeRequest.svelte';
 
-const meta: Meta<AgeRequest> = {
+const meta: Meta<typeof AgeRequest> = {
   component: AgeRequest,
   title: 'Input/PasteFlow/AgeRequest',
   tags: ['autodocs'],

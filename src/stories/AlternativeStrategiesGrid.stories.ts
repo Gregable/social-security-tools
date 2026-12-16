@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import { Money } from '../lib/money';
 import { MonthDuration } from '../lib/month-time';
 import AlternativeStrategiesGrid from '../routes/strategy/components/AlternativeStrategiesGrid.svelte';
 import { createRecipientPair } from '../test/helpers/strategy-mocks';
 
-const meta: Meta<AlternativeStrategiesGrid> = {
+const meta: Meta<typeof AlternativeStrategiesGrid> = {
   title: 'Strategy/AlternativeStrategiesGrid',
   component: AlternativeStrategiesGrid,
   parameters: {

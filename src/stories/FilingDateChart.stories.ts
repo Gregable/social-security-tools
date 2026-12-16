@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import { recipientFilingDate } from '$lib/context';
 import { Money } from '$lib/money';
@@ -25,7 +25,7 @@ futureRecipient.setPia(Money.from(2135));
 futureRecipient.name = 'Alex';
 futureRecipient.markFirst();
 
-const meta: Meta<FilingDateChart> = {
+const meta: Meta<typeof FilingDateChart> = {
   component: FilingDateChart,
   title: 'Report/FilingDate/FilingDateChart',
   tags: ['autodocs'],
@@ -172,7 +172,7 @@ PastFilingDatesHoverAfter.play = showing(recipient, {
 
 export const Phone = Template.bind({});
 Phone.args = { recipient: futureRecipient };
-Phone.parameters = { viewport: { defaultViewport: 'mobile1' } };
+Phone.globals = { viewport: { value: 'phone', isRotated: false } };
 Phone.play = showing(futureRecipient, {
   filingAge: age(67),
   hoverAge: age(64, 6),

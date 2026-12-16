@@ -1,8 +1,8 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Recipient } from '$lib/recipient';
 import RecipientName from './RecipientName.demo.svelte';
 
-const meta: Meta<RecipientName> = {
+const meta: Meta<typeof RecipientName> = {
   component: RecipientName,
   title: 'Widgets/RecipientName',
 

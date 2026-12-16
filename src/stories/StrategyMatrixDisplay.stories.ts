@@ -1,5 +1,5 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import StrategyMatrixDisplay from '../routes/strategy/components/StrategyMatrixDisplay.svelte';
 import {
   createCoupleCalculationResults,
@@ -7,7 +7,7 @@ import {
   createRecipientPair,
 } from '../test/helpers/strategy-mocks';
 
-const meta: Meta<StrategyMatrixDisplay> = {
+const meta: Meta<typeof StrategyMatrixDisplay> = {
   title: 'Strategy/StrategyMatrixDisplay',
   component: StrategyMatrixDisplay,
   parameters: {

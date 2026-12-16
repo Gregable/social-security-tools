@@ -1,5 +1,5 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import StrategyCell from '../routes/strategy/components/StrategyCell.svelte';
 import {
   createBucket,
@@ -7,7 +7,7 @@ import {
   createStrategyResult,
 } from '../test/helpers/strategy-mocks';
 
-const meta: Meta<StrategyCell> = {
+const meta: Meta<typeof StrategyCell> = {
   title: 'Strategy/StrategyCell',
   component: StrategyCell,
   parameters: {

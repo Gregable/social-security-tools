@@ -1,9 +1,9 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 
 import PastePrompt from '../lib/components/PastePrompt.svelte';
 
-const meta: Meta<PastePrompt> = {
+const meta: Meta<typeof PastePrompt> = {
   component: PastePrompt,
   title: 'Input/PasteFlow/PastePrompt',
 

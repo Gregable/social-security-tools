@@ -1,11 +1,11 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 
 import * as constants from '$lib/constants';
 
 import ZeroEarningsConfirm from '../lib/components/ZeroEarningsConfirm.svelte';
 
-const meta: Meta<ZeroEarningsConfirm> = {
+const meta: Meta<typeof ZeroEarningsConfirm> = {
   component: ZeroEarningsConfirm,
   title: 'Input/PasteFlow/ZeroEarningsConfirm',
   tags: ['autodocs'],

@@ -1,9 +1,9 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 
 import SpouseQuestion from '../lib/components/SpouseQuestion.svelte';
 
-const meta: Meta<SpouseQuestion> = {
+const meta: Meta<typeof SpouseQuestion> = {
   component: SpouseQuestion,
   title: 'Input/PasteFlow/SpouseQuestion',
   tags: ['autodocs'],

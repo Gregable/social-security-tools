@@ -1,8 +1,8 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 import StrategyIntro from '../routes/strategy/components/StrategyIntro.svelte';
 
-const meta: Meta<StrategyIntro> = {
+const meta: Meta<typeof StrategyIntro> = {
   title: 'Strategy/StrategyIntro',
   component: StrategyIntro,
   parameters: {

@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import * as constants from '$lib/constants';
 import { EarningRecord } from '$lib/earning-record';
@@ -6,7 +6,7 @@ import { Money } from '$lib/money';
 import { Recipient } from '$lib/recipient';
 import FutureEarningsSliders from '../lib/components/FutureEarningsSliders.svelte';
 
-const meta: Meta<FutureEarningsSliders> = {
+const meta: Meta<typeof FutureEarningsSliders> = {
   component: FutureEarningsSliders,
   title: 'Report/Earnings/FutureEarningsSliders',
   tags: ['autodocs'],

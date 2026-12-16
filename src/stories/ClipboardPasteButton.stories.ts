@@ -1,10 +1,10 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
+import { action } from 'storybook/actions';
 
 import type { ClipboardTextReader } from '../lib/clipboard-paste';
 import ClipboardPasteButton from '../lib/components/ClipboardPasteButton.svelte';
 
-const meta: Meta<ClipboardPasteButton> = {
+const meta: Meta<typeof ClipboardPasteButton> = {
   component: ClipboardPasteButton,
   title: 'Input/PasteFlow/ClipboardPasteButton',
   tags: ['autodocs'],

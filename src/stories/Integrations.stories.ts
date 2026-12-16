@@ -1,7 +1,7 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import IntegrationsDemo from './Integrations.demo.svelte';
 
-const meta: Meta<IntegrationsDemo> = {
+const meta: Meta<typeof IntegrationsDemo> = {
   component: IntegrationsDemo,
   title: 'Integrations/AllIntroBanners',
   tags: ['autodocs'],

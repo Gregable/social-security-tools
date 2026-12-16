@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 
 import { recipient, spouse } from '$lib/context';
@@ -24,7 +24,7 @@ spouseLowEarner.earningsRecords = parsePaste(demo_spouse_low);
 spouseLowEarner.birthdate = Birthdate.FromYMD(1962, 6, 1);
 spouse.set(spouseLowEarner);
 
-const meta: Meta<App> = {
+const meta: Meta<typeof App> = {
   component: App,
   title: 'Report/Full Report',
   tags: ['autodocs'],

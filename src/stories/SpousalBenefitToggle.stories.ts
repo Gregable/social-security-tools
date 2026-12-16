@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import { MonthDate } from '$lib/month-time';
 import demo from '$lib/pastes/averagepaste.txt?raw';
@@ -43,7 +43,7 @@ const spouseHighFilingAt67 = MonthDate.initFromYearsMonths({
   months: 8,
 });
 
-const meta: Meta<SpousalBenefitToggleDemo> = {
+const meta: Meta<typeof SpousalBenefitToggleDemo> = {
   component: SpousalBenefitToggleDemo,
   title: 'Integrations/SpousalBenefitToggle',
   tags: ['autodocs'],

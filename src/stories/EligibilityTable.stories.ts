@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import EligibilityTable from '$lib/components/EligibilityTable.svelte';
 import { recipient } from '$lib/context';
@@ -19,7 +19,7 @@ r.earningsRecords = [...parsePaste(demo0), incompleteRecord];
 r.birthdate = Birthdate.FromYMD(1950, 6, 1);
 recipient.set(r);
 
-const meta: Meta<EligibilityTable> = {
+const meta: Meta<typeof EligibilityTable> = {
   component: EligibilityTable,
   title: 'Report/Eligibility/EligibilityTable',
   tags: ['autodocs'],

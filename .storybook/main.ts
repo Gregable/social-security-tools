@@ -1,4 +1,4 @@
-import type { StorybookConfig } from "@storybook/svelte-vite";
+import type { StorybookConfig } from "@storybook/sveltekit";
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|ts|tsx|svelte)"],
@@ -6,17 +6,10 @@ const config: StorybookConfig = {
   // (e.g. RecommendedFilingCard loading /data/processed/*.json life tables)
   // work in Storybook and render in Chromatic snapshots.
   staticDirs: ["../static"],
-  addons: [
-    "@storybook/addon-links",
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions",
-  ],
+  addons: ["@storybook/addon-links", "@storybook/addon-docs"],
   framework: {
     name: "@storybook/sveltekit",
     options: {},
-  },
-  docs: {
-    autodocs: "tag",
   },
 };
 export default config;

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import type { CalculationResults } from '../lib/strategy/ui/calculation-results';
 import ScenarioDetailWidowed from '../routes/strategy/components/ScenarioDetailWidowed.svelte';
 import {
@@ -6,7 +6,7 @@ import {
   widowedResultsFor,
 } from '../test/helpers/widowed-mocks';
 
-const meta: Meta<ScenarioDetailWidowed> = {
+const meta: Meta<typeof ScenarioDetailWidowed> = {
   title: 'Strategy/ScenarioDetailWidowed',
   component: ScenarioDetailWidowed,
   parameters: {

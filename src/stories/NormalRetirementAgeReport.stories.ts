@@ -1,11 +1,11 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import demo0 from '$lib/pastes/averagepaste.txt?raw';
 import { Recipient } from '$lib/recipient';
 import { parsePaste } from '$lib/ssa-parse';
 import NormalRetirementAgeReport from '../lib/components/NormalRetirementAgeReport.svelte';
 
-const meta: Meta<NormalRetirementAgeReport> = {
+const meta: Meta<typeof NormalRetirementAgeReport> = {
   component: NormalRetirementAgeReport,
   title: 'Report/PIA/NormalRetirementAgeReport',
   tags: ['autodocs'],

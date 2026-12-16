@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import FilingDateChart from '$lib/components/FilingDateChart.svelte';
 import { Money } from '$lib/money';
@@ -11,7 +11,7 @@ function build(pia: number, dob: [number, number, number]): Recipient {
   return r;
 }
 
-const meta: Meta<FilingDateChart> = {
+const meta: Meta<typeof FilingDateChart> = {
   component: FilingDateChart,
   title: 'Embed/FilingAge',
   tags: ['autodocs'],

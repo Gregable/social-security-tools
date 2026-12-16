@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import { MonthDate } from '$lib/month-time';
 import demo from '$lib/pastes/averagepaste.txt?raw';
@@ -43,7 +43,7 @@ const recipientFilingAt70 = MonthDate.initFromYearsMonths({
   months: 5,
 });
 
-const meta: Meta<ReportEndDemo> = {
+const meta: Meta<typeof ReportEndDemo> = {
   component: ReportEndDemo,
   title: 'Integrations/AllReportEnd',
   tags: ['autodocs'],

@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import CombinedChart from '$lib/components/CombinedChart.svelte';
 import { Money } from '$lib/money';
@@ -23,7 +23,7 @@ function build(
 const recipient = build(3000, [1965, 8, 21], true);
 const spouse = build(2200, [1967, 3, 10], false);
 
-const meta: Meta<CombinedChart> = {
+const meta: Meta<typeof CombinedChart> = {
   component: CombinedChart,
   title: 'Embed/FilingAgeCouple',
   tags: ['autodocs'],

@@ -3,9 +3,12 @@
  *
  * This module defines the registry of allowed third-party integrations
  * that can display custom content within the calculator.
+ *
+ * The root layout reaches this module through `./context.ts`, so it must not
+ * import Svelte components or CSS, statically or with `import()`;
+ * `component-loaders.ts` explains why. The favicon imports below are fine:
+ * SvelteKit links stylesheets and fonts from a page, not images.
  */
-
-import type { ComponentType, SvelteComponent } from 'svelte';
 
 /**
  * Configuration for a single integration.
@@ -225,43 +228,4 @@ export function getIntegrationByRefAlias(
     }
   }
   return null;
-}
-
-/**
- * Dynamically import the IntroBanner component for a given integration.
- */
-export async function loadIntroBanner(
-  integrationId: string
-): Promise<ComponentType<SvelteComponent> | null> {
-  try {
-    const module = await import(
-      `$lib/components/integrations/${integrationId}/IntroBanner.svelte`
-    );
-    return module.default;
-  } catch (e) {
-    console.error(
-      `Failed to load IntroBanner for integration: ${integrationId}`,
-      e
-    );
-    return null;
-  }
-}
-
-/**
- * Dynamically import the ReportEnd component for a given integration.
- * Returns null if the component doesn't exist (some integrations may only have IntroBanner).
- */
-export async function loadReportEnd(
-  integrationId: string
-): Promise<ComponentType<SvelteComponent> | null> {
-  try {
-    const module = await import(
-      `$lib/components/integrations/${integrationId}/ReportEnd.svelte`
-    );
-    return module.default;
-  } catch (_e) {
-    // Silently return null if the ReportEnd component doesn't exist
-    // Some integrations may only have an IntroBanner component
-    return null;
-  }
 }

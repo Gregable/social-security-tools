@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 
 import StartOverConfirm from '../lib/components/StartOverConfirm.svelte';
 
@@ -14,7 +14,7 @@ const meta = {
     onconfirm: () => {},
     oncancel: () => {},
   },
-} satisfies Meta<StartOverConfirm>;
+} satisfies Meta<typeof StartOverConfirm>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

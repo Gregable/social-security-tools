@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/svelte';
+import type { Meta, StoryObj } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import { Money } from '$lib/money';
 import { MonthDuration } from '$lib/month-time';
 import { Recipient } from '$lib/recipient';
 import AlternativeStrategiesRow from '../routes/strategy/components/AlternativeStrategiesRow.svelte';
 
-const meta: Meta<AlternativeStrategiesRow> = {
+const meta: Meta<typeof AlternativeStrategiesRow> = {
   title: 'Strategy/AlternativeStrategiesRow',
   component: AlternativeStrategiesRow,
   parameters: {

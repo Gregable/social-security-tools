@@ -1,4 +1,4 @@
-import type { Meta } from '@storybook/svelte';
+import type { Meta } from '@storybook/sveltekit';
 import { Birthdate } from '$lib/birthday';
 import demo0 from '$lib/pastes/averagepaste.txt?raw';
 import { Recipient } from '$lib/recipient';
@@ -11,7 +11,7 @@ recipient.markFirst();
 recipient.earningsRecords = parsePaste(demo0);
 recipient.birthdate = Birthdate.FromYMD(1950, 6, 1);
 
-const meta: Meta<PiaReport> = {
+const meta: Meta<typeof PiaReport> = {
   component: PiaReport,
   title: 'Report/PIA/PiaReport',
   tags: ['autodocs'],
