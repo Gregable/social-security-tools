@@ -11,7 +11,8 @@
     "resolveJsonModule": true,
     "allowJs": true,
     "checkJs": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "skipLibCheck": true
   },
   "include": [
     "src/**/*.d.ts",
@@ -23,8 +24,7 @@
     "node_modules/@storybook/**/*",
     ".storybook/**/*",
     "**/*.stories.*",
-    "storybook-static/**/*",
-    "src/test/components/AllStories.svelte.test.ts"
+    "storybook-static/**/*"
   ],
   "references": [
     {

@@ -1,6 +1,8 @@
 /**
  * happy-dom has no canvas renderer, and the site's charts draw as soon as
  * they mount. This context accepts every drawing call and draws nothing.
+ * Text measures as zero wide, and any property not yet assigned reads as a
+ * function that returns nothing.
  */
 export function inertCanvasContext(): CanvasRenderingContext2D {
   const textMetrics = { width: 0 };
