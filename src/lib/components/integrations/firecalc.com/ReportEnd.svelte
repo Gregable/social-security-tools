@@ -15,7 +15,7 @@ export let spouse: Recipient | null = null;
 let includeSpousalBenefit = false;
 
 // Context for determining higher/lower earners and their filing dates
-$: context = new IntegrationContext($recipient, $spouse);
+$: context = new IntegrationContext($recipient, spouse ? $spouse : null);
 
 // Calculated values from SpousalBenefitToggle (annual benefits in today's dollars)
 // These are bound from the toggle component when spouse is present

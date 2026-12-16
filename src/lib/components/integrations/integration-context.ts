@@ -35,9 +35,14 @@ export class IntegrationContext {
   private _recipient: Recipient;
   private _spouse: Recipient | null;
 
-  constructor(recipient: Recipient, spouse: Recipient | null) {
+  /**
+   * @param spouse The spouse, or null or undefined if there is none. Svelte
+   *   gives `$spouse` as undefined when the `spouse` store prop is null, so
+   *   both mean "no spouse" and are stored as null.
+   */
+  constructor(recipient: Recipient, spouse: Recipient | null | undefined) {
     this._recipient = recipient;
-    this._spouse = spouse;
+    this._spouse = spouse ?? null;
   }
 
   /**
