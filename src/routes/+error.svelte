@@ -10,7 +10,7 @@ const destinations = [
 ];
 
 // SvelteKit renders this for every error: unknown URLs (in production,
-// Cloudflare Pages serves the 404.html fallback from vite.config.js and the
+// Cloudflare Pages serves the 404.html fallback set in vite.config.js and the
 // client router lands here with status 404) and errors thrown while loading
 // or rendering any page.
 const notFound = $derived(page.status === 404);

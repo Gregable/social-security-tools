@@ -12,17 +12,23 @@ import { reportTopBar } from '$lib/report-top-bar';
 export let integrationComponentsLoaded: boolean = false;
 
 function scrollTo(section: SidebarSection) {
-  return () => {
+  return async () => {
     const element = document.getElementById(section.id);
     if (element) {
       // SvelteKit's pushState, not the browser's: an entry the router did
       // not create is skipped over when Back returns from another page.
       // The entry is marked as part of the report so that Back onto it is
       // not taken for leaving the report.
-      pushState(
-        `#${section.label.replaceAll(' ', '')}`,
-        reportHistoryState({ reportSection: section.id })
-      );
+      try {
+        await pushState(
+          `#${section.label.replaceAll(' ', '')}`,
+          reportHistoryState({ reportSection: section.id })
+        );
+      } catch (error) {
+        // Browsers limit how often history can change. The link still
+        // scrolls to its section.
+        console.error('Could not add a history entry for the section:', error);
+      }
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
@@ -36,7 +42,8 @@ function scrollToHistorySection(sectionId: string | undefined) {
   if (!sectionId) return;
   document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
 }
-// `$:` statements do not see changes to `page`, only to stores.
+// `$:` statements re-run when a variable or store they use changes, not
+// when a property of `page` does, so they read `page` through a store.
 const pageState = toStore(() => page.state);
 $: scrollToHistorySection($pageState.reportSection);
 

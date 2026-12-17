@@ -9,8 +9,9 @@
  * Each story file is loaded the way a fresh Storybook page loads it: with
  * newly evaluated site modules, Storybook's own stand-ins for SvelteKit's
  * `$app` modules, and the project's preview (fixed clock, fixed Treasury
- * rates). Files under static/ are served as Storybook serves them. This runs in happy-dom, so it finds stories that crash, not
- * stories that look wrong; Chromatic covers appearance.
+ * rates). Files under static/ are served as Storybook serves them. This runs
+ * in happy-dom, so it finds stories that crash, not stories that look wrong;
+ * Chromatic covers appearance.
  */
 
 import { readFile } from 'node:fs/promises';
@@ -117,8 +118,9 @@ async function settle(): Promise<void> {
  * The SvelteKit modules that Storybook swaps for its own stand-ins, taken
  * from the Vite plugin Storybook itself uses, so this cannot drift from it.
  * Storybook's SvelteKit preview, which `setProjectAnnotations` from
- * `@storybook/sveltekit` applies, resets them before each story, and a
- * story's own `beforeEach` sets them up.
+ * `@storybook/sveltekit` applies, resets them before each story (for
+ * `page`: an empty `state` and the origin as `url`). A story that needs
+ * other values sets them in its own `beforeEach`.
  */
 const STORYBOOK_STAND_INS: Record<string, string> = Object.assign(
   {},
@@ -181,9 +183,8 @@ async function loadStoryFile(
 
 /**
  * The problem with a story's viewport, if any. Storybook does not report a
- * viewport name that nothing defines. It sizes the story some other way
- * (10.6 uses the first viewport the preview lists), so the snapshot is not
- * of the layout the story is for.
+ * viewport name that nothing defines. It falls back to the first viewport
+ * the preview lists, so the snapshot is not of the layout the story is for.
  */
 function viewportProblem(Story: ComposedStory): string | undefined {
   const declared = Story.globals?.viewport;

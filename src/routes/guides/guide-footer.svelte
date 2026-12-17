@@ -10,7 +10,8 @@ import { chatUrlWithRef, newSponsorRef } from '$lib/sponsor-ref';
 import { guideOffersChat } from './guide-cta-config';
 import { guideSlugFromPath } from './guide-slug';
 
-// `$:` statements do not see changes to `page`, only to stores.
+// `$:` statements re-run when a variable or store they use changes, not
+// when a property of `page` does, so they read `page` through a store.
 const pathname = toStore(() => page.url.pathname);
 
 $: guideSlug = guideSlugFromPath($pathname);

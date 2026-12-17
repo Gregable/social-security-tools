@@ -206,22 +206,27 @@ afterNavigate(() => {
  * The entry is made with SvelteKit's pushState, not the browser's. The
  * router skips over an entry it did not create when Back returns from
  * another page, which would leave that page on screen under this URL.
+ * SvelteKit 3 deprecates pushState for `goto(url, { shallow: true })`, but
+ * that also runs afterNavigate, where the root layout counts page views; see
+ * #686.
  */
-function pushReportEntry() {
+async function pushReportEntry() {
   reportEntryPending = false;
   if (isPasteFlow) return;
   const token = beginReport();
-  // The full current URL, hash included. The hash may hold the person
-  // parameters the report was loaded from, which a reload or a copied link
-  // needs; an empty URL here would drop it.
-  pushState(window.location.href, reportHistoryState()).catch((error) => {
-    // Browsers limit how often history can change. Without the entry, Back
-    // leaves the page as it always did; the report itself is unaffected.
+  try {
+    // The full current URL, hash included. The hash may hold the person
+    // parameters the report was loaded from, which a reload or a copied
+    // link needs; an empty URL here would drop it.
+    await pushState(window.location.href, reportHistoryState());
+  } catch (error) {
+    // Browsers limit how often history can change. The report itself is
+    // unaffected.
     console.error('Could not add a history entry for the report:', error);
-    // The entry is added asynchronously, so by now another report may be
-    // current; leave that one alone.
+    // SvelteKit adds the entry after an await, so by now another report may
+    // be current; leave that one alone.
     if (currentReportToken() === token) endReport();
-  });
+  }
 }
 
 // True while the user is being asked whether to discard their report.
@@ -244,7 +249,7 @@ function handleCalculatorPill() {
   }
 }
 
-function startOver(trigger: StartOverTrigger) {
+async function startOver(trigger: StartOverTrigger) {
   browser &&
     posthog.capture(START_OVER_EVENT, startOverProperties($isDemo, trigger));
   confirmingStartOver = false;
@@ -253,24 +258,28 @@ function startOver(trigger: StartOverTrigger) {
   // a request to start afresh, so they keep nothing.
   leftReport = trigger === 'back' ? reportOnScreen() : null;
   endReport();
+  startedOver = true;
+
+  // Tidy the URL before data entry mounts: data entry reads names and
+  // birthdates from the hash, and its events record the URL. Everything goes
+  // from the hash except the integration: person parameters (pia1, dob1, ...)
+  // describe the report just left, and a reload would load it again. The
+  // entry's state is emptied too, so it no longer counts as part of a report.
+  const hash = entryScreenHash($activeIntegration?.id ?? null);
+  try {
+    await replaceState(
+      `${window.location.pathname}${window.location.search}${hash}`,
+      {}
+    );
+  } catch (error) {
+    // Data entry still shows below, so a failure here cannot leave the
+    // report on screen.
+    console.error('Could not update the URL after starting over:', error);
+  }
 
   // Mounting PasteFlow clears the recipients and the demo flag.
-  startedOver = true;
   isPasteFlow = true;
   window.scrollTo(0, 0);
-
-  // Tidy the URL last, so that a failure here cannot leave the report on
-  // screen. Everything goes from the hash except the integration: person
-  // parameters (pia1, dob1, ...) describe the report just left, and a reload
-  // would load it again. The entry's state is emptied too, so it no longer
-  // counts as part of a report.
-  const hash = entryScreenHash($activeIntegration?.id ?? null);
-  replaceState(
-    `${window.location.pathname}${window.location.search}${hash}`,
-    {}
-  ).catch((error) => {
-    console.error('Could not update the URL after starting over:', error);
-  });
 }
 
 /** The report now showing, or null if it has no history entry to return to. */
@@ -322,7 +331,8 @@ function syncWithHistory(state: App.PageState) {
   // Back went past the report.
   startOver('back');
 }
-// `$:` statements do not see changes to `page`, only to stores.
+// `$:` statements re-run when a variable or store they use changes, not
+// when a property of `page` does, so they read `page` through a store.
 const pageState = toStore(() => page.state);
 $: syncWithHistory($pageState);
 
