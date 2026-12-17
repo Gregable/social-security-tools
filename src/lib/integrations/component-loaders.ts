@@ -1,15 +1,21 @@
 /**
  * Loads the Svelte components that belong to a third-party integration.
  *
- * These loaders are kept out of `config.ts` on purpose. Every page loads the
- * root layout, which imports `config.ts` through `./context.ts`. For each
- * page, SvelteKit links the stylesheets of what the page's modules import,
- * one level of `import()` included, when the server build reaches them too.
- * Whether it does is up to the bundler. With the loaders in `config.ts`, a
- * Vite 8 build linked every integration's stylesheets from nearly every
- * page, where Vite 7 linked them only from the two pages that use them.
+ * For each page, SvelteKit links the stylesheets of what the page's modules
+ * import, one level of `import()` included, when the server build reaches
+ * them too. Whether it does is up to the bundler, so where this module is
+ * imported decides which pages link every integration's stylesheets:
  *
- * Import this module only from pages that show integration components.
+ * - It is kept out of `config.ts`, which every page loads through the root
+ *   layout. With the loaders there, a Vite 8 build linked the stylesheets
+ *   from nearly every page.
+ * - The home page imports it inside `onMount`. With a static import, Vite 8
+ *   put it in a server chunk the home page loads, though the page's server
+ *   code never calls it, and the home page linked them all.
+ *
+ * Import it statically only from the pages in INTEGRATION_CSS_PAGES in
+ * scripts/check-integration-stylesheets.js, which fails `npm run build` when
+ * any other page links integration stylesheets.
  */
 
 import type { ComponentType, SvelteComponent } from 'svelte';
