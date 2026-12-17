@@ -1,16 +1,14 @@
 /**
- * Post-build check: only the pages that show partner integrations link
- * their stylesheets.
+ * Post-build check: only the pages in INTEGRATION_CSS_PAGES link the
+ * stylesheets of partner integrations (src/lib/components/integrations/).
  *
- * Integration components (src/lib/components/integrations/) appear only on
- * the pages in PAGES_WITH_INTEGRATIONS. For each page, SvelteKit links the
- * stylesheets of what the page's modules import, one level of `import()`
- * included, when the server build reaches them too, so how the bundler
- * splits chunks decides which pages link them. Upgrading to Vite 8 once
- * linked every integration's stylesheets from nearly every page, with no
- * failing test and no visible change (see
- * src/lib/integrations/component-loaders.ts). This check makes that fail the
- * build.
+ * For each page, SvelteKit links the stylesheets of what the page's modules
+ * import, one level of `import()` included, when the server build reaches
+ * them too, so how the bundler splits chunks decides which pages link them.
+ * Upgrading to Vite 8 linked every integration's stylesheets from nearly
+ * every page, and later from the home page, with no failing test and no
+ * visible change (see src/lib/integrations/component-loaders.ts). This check
+ * makes that fail the build.
  *
  * Runs after `vite build` as part of `npm run build`.
  */
@@ -23,8 +21,12 @@ const BUILD_DIR = 'build';
 const MANIFEST_PATH = '.svelte-kit/output/client/.vite/manifest.json';
 const INTEGRATIONS_DIR = 'src/lib/components/integrations/';
 
-/** Built pages, relative to BUILD_DIR, that show integration components. */
-const PAGES_WITH_INTEGRATIONS = ['index.html', 'calculator.html'];
+/**
+ * Built pages, relative to BUILD_DIR, that link integration stylesheets: the
+ * calculator, whose report shows integration components. The home page shows
+ * an integration's banner too, but loads it on demand.
+ */
+const INTEGRATION_CSS_PAGES = ['calculator.html'];
 
 /** Stand-in origin for resolving a page's links against the build root. */
 const SITE = new URL('https://build.invalid/');
@@ -106,9 +108,9 @@ async function main() {
         `format or ${INTEGRATIONS_DIR} may have changed.`
     );
   }
-  for (const page of PAGES_WITH_INTEGRATIONS) {
+  for (const page of INTEGRATION_CSS_PAGES) {
     if (!existsSync(path.join(BUILD_DIR, page))) {
-      problems.push(`${page} is missing. Update PAGES_WITH_INTEGRATIONS.`);
+      problems.push(`${page} is missing. Update INTEGRATION_CSS_PAGES.`);
     }
   }
 
@@ -131,7 +133,7 @@ async function main() {
       }
     }
     const linked = stylesheets.filter((s) => integrationCss.has(s));
-    if (PAGES_WITH_INTEGRATIONS.includes(page)) {
+    if (INTEGRATION_CSS_PAGES.includes(page)) {
       if (linked.length === 0) {
         problems.push(
           `${page} links none of the integration stylesheets, so this check ` +
@@ -154,7 +156,7 @@ async function main() {
         console.error(`  - ${stylesheet}`);
       }
       console.error(
-        'Only the pages that show integrations should link their ' +
+        'Only the pages in INTEGRATION_CSS_PAGES should link integration ' +
           'stylesheets. See src/lib/integrations/component-loaders.ts.'
       );
     }
@@ -165,8 +167,8 @@ async function main() {
   console.log(
     `Integration stylesheet check passed: none of the ` +
       `${integrationCss.size} integration stylesheets is linked from the ` +
-      `${pages.length - PAGES_WITH_INTEGRATIONS.length} pages other than ` +
-      `${PAGES_WITH_INTEGRATIONS.join(' and ')}.`
+      `${pages.length - INTEGRATION_CSS_PAGES.length} pages other than ` +
+      `${INTEGRATION_CSS_PAGES.join(' and ')}.`
   );
 }
 
