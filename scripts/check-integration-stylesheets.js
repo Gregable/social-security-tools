@@ -3,11 +3,12 @@
  * their stylesheets.
  *
  * Integration components (src/lib/components/integrations/) appear only on
- * the home page and the calculator. SvelteKit links a page's stylesheets from
- * what the page's modules import, one level of `import()` included, so how
- * the bundler splits chunks decides which pages link them. A bundler change
- * once linked every integration's stylesheets from nearly every page, with
- * no failing test and no visible change (see
+ * the pages in PAGES_WITH_INTEGRATIONS. For each page, SvelteKit links the
+ * stylesheets of what the page's modules import, one level of `import()`
+ * included, when the server build reaches them too, so how the bundler
+ * splits chunks decides which pages link them. Upgrading to Vite 8 once
+ * linked every integration's stylesheets from nearly every page, with no
+ * failing test and no visible change (see
  * src/lib/integrations/component-loaders.ts). This check makes that fail the
  * build.
  *
@@ -28,22 +29,13 @@ const PAGES_WITH_INTEGRATIONS = ['index.html', 'calculator.html'];
 /** Stand-in origin for resolving a page's links against the build root. */
 const SITE = new URL('https://build.invalid/');
 
-/**
- * The parts of a Vite manifest entry this check reads.
- * @typedef {object} ManifestChunk
- * @property {string} [src]
- * @property {boolean} [isEntry]
- * @property {boolean} [isDynamicEntry]
- * @property {string[]} [imports]
- * @property {string[]} [css]
- */
-
-/** @typedef {Record<string, ManifestChunk>} Manifest */
+/** @typedef {import('vite').Manifest} Manifest */
 
 /**
  * @param {Manifest} manifest
  * @param {string[]} roots manifest keys
- * @returns {Set<string>} the roots and every chunk they import statically
+ * @returns {Set<string>} the roots and every chunk they reach through static
+ *   imports
  */
 function staticClosure(manifest, roots) {
   const seen = new Set();
@@ -58,10 +50,12 @@ function staticClosure(manifest, roots) {
 }
 
 /**
- * Stylesheets that only integration components need: those of chunks that
- * integration components import and nothing else does. Dynamic imports are
- * not followed, because the pages with integrations reach every integration
- * component through one.
+ * Stylesheets that only integration components need: the CSS of chunks that
+ * integration components reach through static imports and no other entry
+ * does. Dynamic imports are not followed: the pages with integrations reach
+ * every integration component through one, so following them would count
+ * every integration chunk as shared. Each dynamically imported chunk is an
+ * entry here, so none is skipped.
  *
  * @param {Manifest} manifest
  * @returns {Set<string>} paths relative to BUILD_DIR
@@ -87,7 +81,8 @@ function integrationStylesheets(manifest) {
 /**
  * @param {import('happy-dom').Window} window
  * @param {string} page path relative to BUILD_DIR
- * @returns {string[]} the page's same-site stylesheets, relative to BUILD_DIR
+ * @returns {string[]} the stylesheets the page links from the build, relative
+ *   to BUILD_DIR; links to other origins, such as Google Fonts, are dropped
  */
 function linkedStylesheets(window, page) {
   const html = readFileSync(path.join(BUILD_DIR, page), 'utf8');
@@ -120,28 +115,32 @@ async function main() {
   const pages = readdirSync(BUILD_DIR, { recursive: true, encoding: 'utf8' })
     .filter((file) => path.extname(file) === '.html')
     .sort();
-  const window = new Window({
-    settings: {
-      disableJavaScriptEvaluation: true,
-      disableJavaScriptFileLoading: true,
-      disableCSSFileLoading: true,
-    },
-  });
+  // happy-dom's defaults run no scripts and load no stylesheets.
+  const window = new Window();
   for (const page of pages) {
     const stylesheets = linkedStylesheets(window, page);
+    // If links stopped resolving to build files, or SvelteKit stopped writing
+    // stylesheets as links, no page would match an integration stylesheet and
+    // the check would pass without checking anything. These two checks make
+    // that fail instead.
     for (const stylesheet of stylesheets) {
-      // Proves the links resolve the way the check assumes.
       if (!existsSync(path.join(BUILD_DIR, stylesheet))) {
         problems.push(
           `${page} links ${stylesheet}, which is not in the build.`
         );
       }
     }
-    if (PAGES_WITH_INTEGRATIONS.includes(page)) continue;
-    const leaked = stylesheets.filter((s) => integrationCss.has(s));
-    if (leaked.length > 0) {
-      problems.push(`${page} links ${leaked.length} integration stylesheets.`);
-      for (const stylesheet of leaked) leakedCss.add(stylesheet);
+    const linked = stylesheets.filter((s) => integrationCss.has(s));
+    if (PAGES_WITH_INTEGRATIONS.includes(page)) {
+      if (linked.length === 0) {
+        problems.push(
+          `${page} links none of the integration stylesheets, so this check ` +
+            'cannot see them on other pages either.'
+        );
+      }
+    } else if (linked.length > 0) {
+      problems.push(`${page} links ${linked.length} integration stylesheets.`);
+      for (const stylesheet of linked) leakedCss.add(stylesheet);
     }
   }
   await window.happyDOM.close();
@@ -154,12 +153,14 @@ async function main() {
       for (const stylesheet of [...leakedCss].sort()) {
         console.error(`  - ${stylesheet}`);
       }
+      console.error(
+        'Only the pages that show integrations should link their ' +
+          'stylesheets. See src/lib/integrations/component-loaders.ts.'
+      );
     }
-    console.error(
-      'Only the pages that show integrations should link their stylesheets. ' +
-        'See src/lib/integrations/component-loaders.ts.'
-    );
-    process.exit(1);
+    // Not process.exit(), which can cut off the messages above on a pipe.
+    process.exitCode = 1;
+    return;
   }
   console.log(
     `Integration stylesheet check passed: none of the ` +

@@ -45,13 +45,16 @@ const TIMER_ROUNDS_PER_STORY = 200;
 const realDate = globalThis.Date;
 
 /**
- * Array methods as they are before any Svelte has mounted. Svelte's
- * development build wraps these on `Array.prototype` when it first mounts,
- * and each copy of Svelte keeps the methods it found when it loaded. Without
- * this, every story file after the first gets a Svelte whose own lookups run
- * through the previous copy's slower wrappers. From Svelte 5.57.2 that made
- * the alternative strategies grid take 30 seconds instead of 6. Each story
- * file starts from these, as a fresh page would.
+ * Array methods as they are before this file has loaded any Svelte. Svelte's
+ * development build wraps these on `Array.prototype` to warn about
+ * comparisons with state proxies, and each copy of Svelte keeps the
+ * `includes` and `indexOf` it finds when it loads. Without this, every story
+ * file after the first gets a Svelte whose own lookups go through the
+ * previous copy's wrappers, which scan the whole array again on every miss.
+ * Svelte 5.57.2 added such a lookup for each dependency of a reconnected
+ * derived, and the alternative strategies grid story went from about 6
+ * seconds to past the 30-second timeout. Each story file starts from these,
+ * as a fresh page would.
  */
 const realArrayMethods = {
   includes: Array.prototype.includes,
