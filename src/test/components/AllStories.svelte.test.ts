@@ -9,8 +9,7 @@
  * Each story file is loaded the way a fresh Storybook page loads it: with
  * newly evaluated site modules, Storybook's own stand-ins for SvelteKit's
  * `$app` modules, and the project's preview (fixed clock, fixed Treasury
- * rates, the default page store). Files under static/ are served as Storybook
- * serves them. This runs in happy-dom, so it finds stories that crash, not
+ * rates). Files under static/ are served as Storybook serves them. This runs in happy-dom, so it finds stories that crash, not
  * stories that look wrong; Chromatic covers appearance.
  */
 
@@ -118,8 +117,8 @@ async function settle(): Promise<void> {
  * The SvelteKit modules that Storybook swaps for its own stand-ins, taken
  * from the Vite plugin Storybook itself uses, so this cannot drift from it.
  * Storybook's SvelteKit preview, which `setProjectAnnotations` from
- * `@storybook/sveltekit` applies, fills the stand-ins from
- * `parameters.sveltekit_experimental`.
+ * `@storybook/sveltekit` applies, resets them before each story, and a
+ * story's own `beforeEach` sets them up.
  */
 const STORYBOOK_STAND_INS: Record<string, string> = Object.assign(
   {},
@@ -209,7 +208,7 @@ function describeError(error: unknown): string {
 describe('every Storybook story', () => {
   it('finds the story files and the modules Storybook stands in for', () => {
     expect(Object.keys(loaders).length).toBeGreaterThan(0);
-    expect(Object.keys(STORYBOOK_STAND_INS)).toContain('$app/stores');
+    expect(Object.keys(STORYBOOK_STAND_INS)).toContain('$app/state');
   });
 
   it.for(Object.entries(loaders))(

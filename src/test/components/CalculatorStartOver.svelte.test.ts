@@ -2,12 +2,12 @@ import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pushState, replaceState } from '$app/navigation';
-import { page as routerPage } from '$app/stores';
 import { START_OVER_EVENT } from '$lib/analytics/start-over';
 import { isDemo, recipient, spouse } from '$lib/context';
 import { clearIntegration } from '$lib/integrations/context';
 import { UrlParams } from '$lib/url-params';
 import { installInertCanvas } from '../helpers/inert-canvas';
+import { setPageState } from '../helpers/router-page.svelte';
 
 vi.mock('posthog-js', () => ({
   default: { capture: vi.fn(), register: vi.fn() },
@@ -15,35 +15,28 @@ vi.mock('posthog-js', () => ({
 /**
  * A stand-in for SvelteKit's router, which does not run in a component test.
  * It keeps the two promises the page relies on: pushState and replaceState
- * put the entry's state in `$page.state`, and afterNavigate callbacks run
+ * put the entry's state in `page.state`, and afterNavigate callbacks run
  * once the page has mounted. Each entry's state is also written to
  * `history.state`, so a test can read "the state of the entry I am on" and
- * later move back onto it with `moveTo`.
+ * later move back onto it with `moveTo`. Like SvelteKit's, pushState and
+ * replaceState return promises, but these settle the state at once.
  */
-vi.mock('$app/stores', async () => {
-  const { writable } = await import('svelte/store');
-  return { page: writable<{ state: App.PageState }>({ state: {} }) };
-});
+vi.mock('$app/state', () => import('../helpers/router-page.svelte'));
 vi.mock('$app/navigation', async (importOriginal) => {
-  const { page } = (await import('$app/stores')) as unknown as {
-    page: { set: (value: { state: App.PageState }) => void };
-  };
+  const { setPageState } = await import('../helpers/router-page.svelte');
   return {
     ...(await importOriginal<typeof import('$app/navigation')>()),
     afterNavigate: (callback: () => void) => callback(),
-    pushState: vi.fn((url: string, state: App.PageState) => {
+    pushState: vi.fn(async (url: string, state: App.PageState) => {
       history.pushState(state, '', url || window.location.href);
-      page.set({ state });
+      setPageState(state);
     }),
-    replaceState: vi.fn((url: string, state: App.PageState) => {
+    replaceState: vi.fn(async (url: string, state: App.PageState) => {
       history.replaceState(state, '', url || window.location.href);
-      page.set({ state });
+      setPageState(state);
     }),
   };
 });
-const router = routerPage as unknown as {
-  set: (value: { state: App.PageState }) => void;
-};
 
 // A slide with no duration takes Svelte's synchronous path, so nothing is
 // still animating when the page changes view or unmounts.
@@ -130,7 +123,7 @@ describe('/calculator start over', () => {
    */
   async function mountPage(hash = ''): Promise<HTMLElement> {
     history.replaceState({}, '', `${window.location.pathname}${hash}`);
-    router.set({ state: {} });
+    setPageState({});
     const target = document.createElement('div');
     document.body.appendChild(target);
     const component = mount(CalculatorPage, { target });
@@ -196,7 +189,7 @@ describe('/calculator start over', () => {
    * the report that was showing then.
    */
   function moveTo(state: App.PageState): void {
-    router.set({ state });
+    setPageState(state);
     flushSync();
   }
 
@@ -576,8 +569,10 @@ describe('/calculator start over', () => {
   });
 
   describe('when the browser refuses a history change', () => {
-    function refuse(): never {
-      throw new DOMException('too many history calls', 'SecurityError');
+    function refuse(): Promise<never> {
+      return Promise.reject(
+        new DOMException('too many history calls', 'SecurityError')
+      );
     }
 
     beforeEach(() => {
@@ -589,7 +584,7 @@ describe('/calculator start over', () => {
       vi.mocked(pushState).mockImplementationOnce(refuse);
       loadDemo(page);
       expect(demoBar(page)).not.toBeNull();
-      expect(console.error).toHaveBeenCalledTimes(1);
+      await vi.waitFor(() => expect(console.error).toHaveBeenCalledTimes(1));
       // The report has no entry of its own, so nothing here means "Back
       // went past the report".
       moveTo(ENTRY_SCREEN);
@@ -609,7 +604,7 @@ describe('/calculator start over', () => {
       expect(showsEntryScreen(page)).toBe(true);
       expect(showsReport(page)).toBe(false);
       expect(confirmDialog(page).open).toBe(false);
-      expect(console.error).toHaveBeenCalledTimes(1);
+      await vi.waitFor(() => expect(console.error).toHaveBeenCalledTimes(1));
     });
   });
 

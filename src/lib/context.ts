@@ -6,7 +6,7 @@
  */
 
 import { derived, get, writable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { higherEarningsThan } from './benefit-calculator';
 import { MonthDate } from './month-time';
 import { Recipient, type SerializedRecipient } from './recipient';

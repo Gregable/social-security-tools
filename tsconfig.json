@@ -1,20 +1,17 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
     "target": "ESNext",
     // TypeScript 6 turns strict on by default. This project has never been
     // strict, and turning it on is separate work.
     "strict": false,
     "types": [
+      "$app/types",
       "vitest/globals",
       "node"
     ],
     "useDefineForClassFields": true,
-    "module": "ESNext",
-    "resolveJsonModule": true,
-    "allowJs": true,
-    "checkJs": true,
-    "isolatedModules": true
+    "module": "ESNext"
   },
   "include": [
     "src/**/*.d.ts",

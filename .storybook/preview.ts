@@ -43,16 +43,6 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
 
 const preview: Preview = {
   parameters: {
-    // @storybook/sveltekit mocks the `page` store with whatever this parameter
-    // holds, and leaves it undefined otherwise. Components that read
-    // `$page.state` (the calculator's Back/Forward history, the sidebar) need
-    // a page, so give every story one with no history state, as on a fresh
-    // load. A story can still override it.
-    sveltekit_experimental: {
-      stores: {
-        page: { state: {} },
-      },
-    },
     actions: { argTypesRegex: "^on[A-Z].*" },
     controls: {
       matchers: {

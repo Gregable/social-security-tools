@@ -1,8 +1,9 @@
 <script lang="ts">
 import posthog from 'posthog-js';
 import { onMount } from 'svelte';
-import { browser } from '$app/environment';
-import { page } from '$app/stores';
+import { toStore } from 'svelte/store';
+import { browser } from '$app/env';
+import { page } from '$app/state';
 import SponsorAd from '$lib/components/SponsorAd.svelte';
 import { trackOutboundClick, trackOutboundImpression } from '$lib/analytics/outbound';
 import { DEFAULT_SPONSOR_COPY, SPONSOR, type SponsorCopy } from '$lib/sponsor';
@@ -34,8 +35,11 @@ let ctaElement: HTMLElement;
  */
 let chatRef = '';
 
-$: guideSlug = guideSlugFromPath($page?.url?.pathname ?? '');
-$: offersChat = guideOffersChat($page?.url?.pathname ?? '');
+// `$:` statements do not see changes to `page`, only to stores.
+const pathname = toStore(() => page.url.pathname);
+
+$: guideSlug = guideSlugFromPath($pathname);
+$: offersChat = guideOffersChat($pathname);
 $: chatHref = SPONSOR.chatUrl ? chatUrlWithRef(SPONSOR.chatUrl, chatRef) : '';
 
 function handleChatClick() {

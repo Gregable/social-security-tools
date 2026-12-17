@@ -23,9 +23,10 @@ let leftReport: LeftReport | null = null;
 import posthog from 'posthog-js';
 import type { ComponentType, SvelteComponent } from 'svelte';
 import { onDestroy, onMount } from 'svelte';
-import { browser } from '$app/environment';
+import { toStore } from 'svelte/store';
+import { browser } from '$app/env';
 import { afterNavigate, pushState, replaceState } from '$app/navigation';
-import { page } from '$app/stores';
+import { page } from '$app/state';
 import {
   entryScreenHash,
   START_OVER_EVENT,
@@ -209,18 +210,18 @@ afterNavigate(() => {
 function pushReportEntry() {
   reportEntryPending = false;
   if (isPasteFlow) return;
-  beginReport();
-  try {
-    // The full current URL, hash included. The hash may hold the person
-    // parameters the report was loaded from, which a reload or a copied
-    // link needs; an empty URL here would drop it.
-    pushState(window.location.href, reportHistoryState());
-  } catch (error) {
+  const token = beginReport();
+  // The full current URL, hash included. The hash may hold the person
+  // parameters the report was loaded from, which a reload or a copied link
+  // needs; an empty URL here would drop it.
+  pushState(window.location.href, reportHistoryState()).catch((error) => {
     // Browsers limit how often history can change. Without the entry, Back
     // leaves the page as it always did; the report itself is unaffected.
     console.error('Could not add a history entry for the report:', error);
-    endReport();
-  }
+    // The entry is added asynchronously, so by now another report may be
+    // current; leave that one alone.
+    if (currentReportToken() === token) endReport();
+  });
 }
 
 // True while the user is being asked whether to discard their report.
@@ -264,14 +265,12 @@ function startOver(trigger: StartOverTrigger) {
   // would load it again. The entry's state is emptied too, so it no longer
   // counts as part of a report.
   const hash = entryScreenHash($activeIntegration?.id ?? null);
-  try {
-    replaceState(
-      `${window.location.pathname}${window.location.search}${hash}`,
-      {}
-    );
-  } catch (error) {
+  replaceState(
+    `${window.location.pathname}${window.location.search}${hash}`,
+    {}
+  ).catch((error) => {
     console.error('Could not update the URL after starting over:', error);
-  }
+  });
 }
 
 /** The report now showing, or null if it has no history entry to return to. */
@@ -304,7 +303,7 @@ function restoreReport(report: LeftReport) {
 
 /**
  * Keeps the view in step with the history entry the browser is on. SvelteKit
- * puts the entry's state in `$page.state` whenever Back or Forward moves
+ * puts the entry's state in `page.state` whenever Back or Forward moves
  * between entries of this page, and entries pushed by a report carry its
  * token.
  */
@@ -323,7 +322,9 @@ function syncWithHistory(state: App.PageState) {
   // Back went past the report.
   startOver('back');
 }
-$: syncWithHistory($page.state);
+// `$:` statements do not see changes to `page`, only to stores.
+const pageState = toStore(() => page.state);
+$: syncWithHistory($pageState);
 
 function pasteStarted() {
   // Hide the intro banner once user has entered data

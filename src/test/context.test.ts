@@ -27,8 +27,8 @@ const sessionStorageMock = {
   }),
 };
 
-// Mock $app/environment
-vi.mock('$app/environment', () => ({
+// Mock $app/env
+vi.mock('$app/env', () => ({
   browser: true,
 }));
 

@@ -10,13 +10,8 @@ import { SPONSOR } from '$lib/sponsor';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 
-vi.mock('$app/stores', () => ({
-  page: {
-    subscribe(run: (value: { url: URL }) => void) {
-      run({ url: new URL('https://ssa.tools/guides/spousal-benefits') });
-      return () => {};
-    },
-  },
+vi.mock('$app/state', () => ({
+  page: { url: new URL('https://ssa.tools/guides/spousal-benefits') },
 }));
 
 const { default: InlineCTA } = await import(

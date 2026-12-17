@@ -1,16 +1,20 @@
 <script lang="ts">
 import posthog from 'posthog-js';
 import { onMount } from 'svelte';
-import { browser } from '$app/environment';
-import { page } from '$app/stores';
+import { toStore } from 'svelte/store';
+import { browser } from '$app/env';
+import { page } from '$app/state';
 import { trackOutboundClick, trackOutboundImpression } from '$lib/analytics/outbound';
 import { SPONSOR } from '$lib/sponsor';
 import { chatUrlWithRef, newSponsorRef } from '$lib/sponsor-ref';
 import { guideOffersChat } from './guide-cta-config';
 import { guideSlugFromPath } from './guide-slug';
 
-$: guideSlug = guideSlugFromPath($page?.url?.pathname ?? '');
-$: offersChat = guideOffersChat($page?.url?.pathname ?? '');
+// `$:` statements do not see changes to `page`, only to stores.
+const pathname = toStore(() => page.url.pathname);
+
+$: guideSlug = guideSlugFromPath($pathname);
+$: offersChat = guideOffersChat($pathname);
 
 let footerElement: HTMLElement;
 /** Made on mount, not at render: see the same field in InlineCTA. */

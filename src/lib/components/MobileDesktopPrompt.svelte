@@ -1,7 +1,7 @@
 <script lang="ts">
 import posthog from 'posthog-js';
 import { onDestroy, onMount } from 'svelte';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { claimOncePerSession } from '$lib/analytics/session-once';
 
 const DISMISS_KEY = 'mobileDesktopPromptDismissed';

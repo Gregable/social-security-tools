@@ -1,7 +1,6 @@
 import posthog from 'posthog-js';
-import { get } from 'svelte/store';
-import { browser } from '$app/environment';
-import { page } from '$app/stores';
+import { browser } from '$app/env';
+import { page } from '$app/state';
 import {
   GUIDE_WIDGET_USED,
   guideWidgetProperties,
@@ -19,7 +18,7 @@ export function onceWidgetUsed(widget: string): () => void {
   return () => {
     if (reported || !browser) return;
     reported = true;
-    const slug = guideSlugFromPath(get(page)?.url?.pathname ?? '');
+    const slug = guideSlugFromPath(page.url.pathname);
     posthog.capture(GUIDE_WIDGET_USED, guideWidgetProperties(widget, slug));
   };
 }

@@ -1,8 +1,8 @@
 <script lang="ts">
 import { onDestroy, onMount, tick } from 'svelte';
-import { get } from 'svelte/store';
+import { get, toStore } from 'svelte/store';
 import { pushState } from '$app/navigation';
-import { page } from '$app/stores';
+import { page } from '$app/state';
 import { isStuck } from '$lib/context';
 import { activeIntegration } from '$lib/integrations/context';
 import { reportHistoryState } from '$lib/report-history';
@@ -36,7 +36,9 @@ function scrollToHistorySection(sectionId: string | undefined) {
   if (!sectionId) return;
   document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
 }
-$: scrollToHistorySection($page.state.reportSection);
+// `$:` statements do not see changes to `page`, only to stores.
+const pageState = toStore(() => page.state);
+$: scrollToHistorySection($pageState.reportSection);
 
 let mainColumn: HTMLDivElement;
 
