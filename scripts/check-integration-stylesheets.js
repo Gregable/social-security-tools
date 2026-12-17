@@ -1,0 +1,172 @@
+/**
+ * Post-build check: only the pages that show partner integrations link
+ * their stylesheets.
+ *
+ * Integration components (src/lib/components/integrations/) appear only on
+ * the home page and the calculator. SvelteKit links a page's stylesheets from
+ * what the page's modules import, one level of `import()` included, so how
+ * the bundler splits chunks decides which pages link them. A bundler change
+ * once linked every integration's stylesheets from nearly every page, with
+ * no failing test and no visible change (see
+ * src/lib/integrations/component-loaders.ts). This check makes that fail the
+ * build.
+ *
+ * Runs after `vite build` as part of `npm run build`.
+ */
+
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { Window } from 'happy-dom';
+
+const BUILD_DIR = 'build';
+const MANIFEST_PATH = '.svelte-kit/output/client/.vite/manifest.json';
+const INTEGRATIONS_DIR = 'src/lib/components/integrations/';
+
+/** Built pages, relative to BUILD_DIR, that show integration components. */
+const PAGES_WITH_INTEGRATIONS = ['index.html', 'calculator.html'];
+
+/** Stand-in origin for resolving a page's links against the build root. */
+const SITE = new URL('https://build.invalid/');
+
+/**
+ * The parts of a Vite manifest entry this check reads.
+ * @typedef {object} ManifestChunk
+ * @property {string} [src]
+ * @property {boolean} [isEntry]
+ * @property {boolean} [isDynamicEntry]
+ * @property {string[]} [imports]
+ * @property {string[]} [css]
+ */
+
+/** @typedef {Record<string, ManifestChunk>} Manifest */
+
+/**
+ * @param {Manifest} manifest
+ * @param {string[]} roots manifest keys
+ * @returns {Set<string>} the roots and every chunk they import statically
+ */
+function staticClosure(manifest, roots) {
+  const seen = new Set();
+  const pending = [...roots];
+  while (pending.length > 0) {
+    const key = pending.pop();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    pending.push(...(manifest[key].imports ?? []));
+  }
+  return seen;
+}
+
+/**
+ * Stylesheets that only integration components need: those of chunks that
+ * integration components import and nothing else does. Dynamic imports are
+ * not followed, because the pages with integrations reach every integration
+ * component through one.
+ *
+ * @param {Manifest} manifest
+ * @returns {Set<string>} paths relative to BUILD_DIR
+ */
+function integrationStylesheets(manifest) {
+  const roots = Object.keys(manifest).filter(
+    (key) => manifest[key].isEntry || manifest[key].isDynamicEntry
+  );
+  const isIntegration = (key) =>
+    manifest[key].src?.startsWith(INTEGRATIONS_DIR) ?? false;
+  const fromIntegrations = staticClosure(manifest, roots.filter(isIntegration));
+  const fromElsewhere = staticClosure(
+    manifest,
+    roots.filter((key) => !isIntegration(key))
+  );
+  return new Set(
+    [...fromIntegrations]
+      .filter((key) => !fromElsewhere.has(key))
+      .flatMap((key) => manifest[key].css ?? [])
+  );
+}
+
+/**
+ * @param {import('happy-dom').Window} window
+ * @param {string} page path relative to BUILD_DIR
+ * @returns {string[]} the page's same-site stylesheets, relative to BUILD_DIR
+ */
+function linkedStylesheets(window, page) {
+  const html = readFileSync(path.join(BUILD_DIR, page), 'utf8');
+  const document = new window.DOMParser().parseFromString(html, 'text/html');
+  const pageUrl = new URL(page.split(path.sep).join('/'), SITE);
+  return [...document.querySelectorAll('link[rel~="stylesheet"][href]')]
+    .map((link) => new URL(link.getAttribute('href'), pageUrl))
+    .filter((url) => url.origin === SITE.origin)
+    .map((url) => decodeURIComponent(url.pathname).slice(1));
+}
+
+async function main() {
+  const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
+  const integrationCss = integrationStylesheets(manifest);
+  const problems = [];
+  const leakedCss = new Set();
+
+  if (integrationCss.size === 0) {
+    problems.push(
+      `Found no integration stylesheets in ${MANIFEST_PATH}. The manifest ` +
+        `format or ${INTEGRATIONS_DIR} may have changed.`
+    );
+  }
+  for (const page of PAGES_WITH_INTEGRATIONS) {
+    if (!existsSync(path.join(BUILD_DIR, page))) {
+      problems.push(`${page} is missing. Update PAGES_WITH_INTEGRATIONS.`);
+    }
+  }
+
+  const pages = readdirSync(BUILD_DIR, { recursive: true, encoding: 'utf8' })
+    .filter((file) => path.extname(file) === '.html')
+    .sort();
+  const window = new Window({
+    settings: {
+      disableJavaScriptEvaluation: true,
+      disableJavaScriptFileLoading: true,
+      disableCSSFileLoading: true,
+    },
+  });
+  for (const page of pages) {
+    const stylesheets = linkedStylesheets(window, page);
+    for (const stylesheet of stylesheets) {
+      // Proves the links resolve the way the check assumes.
+      if (!existsSync(path.join(BUILD_DIR, stylesheet))) {
+        problems.push(
+          `${page} links ${stylesheet}, which is not in the build.`
+        );
+      }
+    }
+    if (PAGES_WITH_INTEGRATIONS.includes(page)) continue;
+    const leaked = stylesheets.filter((s) => integrationCss.has(s));
+    if (leaked.length > 0) {
+      problems.push(`${page} links ${leaked.length} integration stylesheets.`);
+      for (const stylesheet of leaked) leakedCss.add(stylesheet);
+    }
+  }
+  await window.happyDOM.close();
+
+  if (problems.length > 0) {
+    console.error('Integration stylesheet check failed:');
+    for (const problem of problems) console.error(`  - ${problem}`);
+    if (leakedCss.size > 0) {
+      console.error('Integration stylesheets linked from those pages:');
+      for (const stylesheet of [...leakedCss].sort()) {
+        console.error(`  - ${stylesheet}`);
+      }
+    }
+    console.error(
+      'Only the pages that show integrations should link their stylesheets. ' +
+        'See src/lib/integrations/component-loaders.ts.'
+    );
+    process.exit(1);
+  }
+  console.log(
+    `Integration stylesheet check passed: none of the ` +
+      `${integrationCss.size} integration stylesheets is linked from the ` +
+      `${pages.length - PAGES_WITH_INTEGRATIONS.length} pages other than ` +
+      `${PAGES_WITH_INTEGRATIONS.join(' and ')}.`
+  );
+}
+
+await main();

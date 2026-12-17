@@ -10,6 +10,8 @@
  * page, where Vite 7 linked them only from the two pages that use them.
  *
  * Import this module only from pages that show integration components.
+ * scripts/check-integration-stylesheets.js fails the build when any other
+ * page links their stylesheets.
  */
 
 import type { ComponentType, SvelteComponent } from 'svelte';

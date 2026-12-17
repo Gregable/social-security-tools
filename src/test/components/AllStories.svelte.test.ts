@@ -44,6 +44,21 @@ const TIMER_ROUNDS_PER_STORY = 200;
 /** The preview replaces Date. Each story file starts from the real one. */
 const realDate = globalThis.Date;
 
+/**
+ * Array methods as they are before any Svelte has mounted. Svelte's
+ * development build wraps these on `Array.prototype` when it first mounts,
+ * and each copy of Svelte keeps the methods it found when it loaded. Without
+ * this, every story file after the first gets a Svelte whose own lookups run
+ * through the previous copy's slower wrappers. From Svelte 5.57.2 that made
+ * the alternative strategies grid take 30 seconds instead of 6. Each story
+ * file starts from these, as a fresh page would.
+ */
+const realArrayMethods = {
+  includes: Array.prototype.includes,
+  indexOf: Array.prototype.indexOf,
+  lastIndexOf: Array.prototype.lastIndexOf,
+};
+
 /** Requests the current story has made that have not been answered yet. */
 const requestsInFlight = new Set<Promise<Response>>();
 /** What went wrong with requests since the last story finished. */
@@ -147,9 +162,11 @@ async function loadStoryFile(
   for (const [module, standIn] of Object.entries(STORYBOOK_STAND_INS)) {
     vi.doMock(module, () => import(/* @vite-ignore */ standIn));
   }
-  // Set before the preview is imported: it wraps the fetch and Date it finds.
+  // Set before the imports below: the preview wraps the fetch and Date it
+  // finds, and Svelte keeps the Array methods it finds.
   globalThis.fetch = staticFilesOnly;
   globalThis.Date = realDate;
+  Object.assign(Array.prototype, realArrayMethods);
 
   const { composeStories, setProjectAnnotations } = await import(
     '@storybook/sveltekit'
