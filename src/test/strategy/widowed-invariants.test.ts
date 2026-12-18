@@ -5,24 +5,24 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import type { DeathProbability } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { earliestFilingDate } from '$lib/strategy/calculations/already-filed';
+import { Birthdate } from '#lib/birthday.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { earliestFilingDate } from '#lib/strategy/calculations/already-filed.ts';
 import {
   earliestSurvivorBenefitDate,
   type LateSpouse,
   type LateSpouseClaim,
   lateSpouseSurvivorBasis,
   type WidowedFiled,
-} from '$lib/strategy/calculations/late-spouse';
+} from '#lib/strategy/calculations/late-spouse.ts';
 import {
   strategySumCentsWidowed,
   type WidowedStrategy,
   widowedSurvivorBenefit,
-} from '$lib/strategy/calculations/widowed-benefits';
+} from '#lib/strategy/calculations/widowed-benefits.ts';
 import {
   createWidowedContext,
   expectedNPVWidowed,
@@ -31,13 +31,13 @@ import {
   widowedExpectedNPVCents,
   widowedHasChoice,
   widowedNPVCents,
-} from '$lib/strategy/calculations/widowed-optimizer';
+} from '#lib/strategy/calculations/widowed-optimizer.ts';
 import {
   type OwnClaimAdvice,
   type WidowedAdvice,
   widowedAlternatives,
   widowedRecommendation,
-} from '$lib/strategy/ui/widowed-advice';
+} from '#lib/strategy/ui/widowed-advice.ts';
 
 const currentDate = MonthDate.initFromYearsMonths({ years: 2026, months: 9 });
 const months = (n: number) => new MonthDuration(n);

@@ -42,11 +42,11 @@
 
 import { resolve } from 'node:path';
 import { describe, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { optimalStrategyCouple } from '$lib/strategy/calculations/strategy-calc';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { optimalStrategyCouple } from '#lib/strategy/calculations/strategy-calc.ts';
 import { goldenMode, readGoldens, writeGoldens } from './golden-modes';
 import {
   drawGridInputs,

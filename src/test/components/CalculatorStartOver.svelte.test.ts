@@ -1,11 +1,11 @@
 import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { START_OVER_EVENT } from '#lib/analytics/start-over.ts';
+import { isDemo, recipient, spouse } from '#lib/context.ts';
+import { clearIntegration } from '#lib/integrations/context.ts';
+import { UrlParams } from '#lib/url-params.ts';
 import { pushState, replaceState } from '$app/navigation';
-import { START_OVER_EVENT } from '$lib/analytics/start-over';
-import { isDemo, recipient, spouse } from '$lib/context';
-import { clearIntegration } from '$lib/integrations/context';
-import { UrlParams } from '$lib/url-params';
 import { installInertCanvas } from '../helpers/inert-canvas';
 import { setPageState } from '../helpers/router-page.svelte';
 
@@ -49,12 +49,12 @@ vi.mock('svelte/transition', async (importOriginal) => ({
 // The report's recommendation card loads mortality tables and the Treasury
 // rate over the network when it mounts. Neither matters here, so both stay
 // pending and the card stays in its loading state.
-vi.mock('$lib/life-tables', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('$lib/life-tables')>()),
+vi.mock('#lib/life-tables.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('#lib/life-tables.ts')>()),
   getDeathProbabilityDistribution: vi.fn(() => new Promise(() => {})),
 }));
-vi.mock('$lib/strategy/data', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('$lib/strategy/data')>()),
+vi.mock('#lib/strategy/data/index.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('#lib/strategy/data/index.ts')>()),
   fetchRecommendedDiscountRate: vi.fn(() => new Promise(() => {})),
 }));
 

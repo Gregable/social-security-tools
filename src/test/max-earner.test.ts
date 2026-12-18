@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { benefitAtAge } from '$lib/benefit-calculator';
-import { MAX_YEAR, MAXIMUM_EARNINGS } from '$lib/constants';
+import { benefitAtAge } from '#lib/benefit-calculator.ts';
+import { MAX_YEAR, MAXIMUM_EARNINGS } from '#lib/constants.ts';
 import {
   createMaxEarnerForBirthYear,
   maximumBenefitInYear,
-} from '$lib/max-earner';
-import { MonthDuration } from '$lib/month-time';
+} from '#lib/max-earner.ts';
+import { MonthDuration } from '#lib/month-time.ts';
 
 describe('createMaxEarnerForBirthYear', () => {
   it('creates a recipient with the correct birth year', () => {

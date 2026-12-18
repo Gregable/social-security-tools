@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { guideDates } from '$lib/guide-dates';
-  import { EARNINGS_TEST_LIMITS, MAX_EARNINGS_TEST_YEAR } from "$lib/constants";
-  import { earningsTest } from "$lib/earnings-test";
-  import { Money } from "$lib/money";
-  import { GuidesSchema } from "$lib/schema-org";
-  import type { SponsorCopy } from "$lib/sponsor";
+  import { guideDates } from '#lib/guide-dates.ts';
+  import { EARNINGS_TEST_LIMITS, MAX_EARNINGS_TEST_YEAR } from "#lib/constants.ts";
+  import { earningsTest } from "#lib/earnings-test.ts";
+  import { Money } from "#lib/money.ts";
+  import { GuidesSchema } from "#lib/schema-org.ts";
+  import type { SponsorCopy } from "#lib/sponsor.ts";
   import GuideFooter from "../guide-footer.svelte";
 import GuideByline from "../GuideByline.svelte";
   import InlineCTA from "../InlineCTA.svelte";

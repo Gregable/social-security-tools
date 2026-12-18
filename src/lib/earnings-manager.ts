@@ -1,10 +1,10 @@
-import { floorToDollarCents } from '$lib/benefit-rounding';
-import * as constants from '$lib/constants';
+import { floorToDollarCents } from '#lib/benefit-rounding.ts';
+import * as constants from '#lib/constants.ts';
 import {
   EarningRecord,
   type SerializedEarningRecord,
-} from '$lib/earning-record';
-import { Money } from '$lib/money';
+} from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
 
 /**
  * Manages earnings records and computes indexed earnings, top-35 years,

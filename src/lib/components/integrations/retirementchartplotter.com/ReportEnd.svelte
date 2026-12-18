@@ -1,7 +1,7 @@
 <script lang="ts">
-import { trackOutboundClick } from '$lib/analytics/outbound';
-import RecipientName from '$lib/components/RecipientName.svelte';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
+import { trackOutboundClick } from '#lib/analytics/outbound.ts';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import {
   buildRcpHousehold,
   type RcpHousehold,
@@ -9,9 +9,9 @@ import {
   RETIREMENT_CHARTPLOTTER_URL,
   rcpGuidedFields,
   rcpReceivingFields,
-} from '$lib/integrations/retirement-chartplotter';
-import { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/integrations/retirement-chartplotter.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { IntegrationContext } from '../integration-context';
 import FieldRow from './FieldRow.svelte';
 import SendButton from './SendButton.svelte';

@@ -1,7 +1,7 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import { GuidesSchema, renderFAQSchema, type FAQItem } from '$lib/schema-org';
-import { MAX_YEAR, MAX_WAGE_INDEX_YEAR, WAGE_INDICES } from '$lib/constants';
+import { guideDates } from '#lib/guide-dates.ts';
+import { GuidesSchema, renderFAQSchema, type FAQItem } from '#lib/schema-org.ts';
+import { MAX_YEAR, MAX_WAGE_INDEX_YEAR, WAGE_INDICES } from '#lib/constants.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

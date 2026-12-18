@@ -1,10 +1,10 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import { GuidesSchema } from '$lib/schema-org';
+import { guideDates } from '#lib/guide-dates.ts';
+import { GuidesSchema } from '#lib/schema-org.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';
-import type { SponsorCopy } from '$lib/sponsor';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 
 const sponsorCopy: SponsorCopy = {
   intro: "If WEP once cut your benefit, your corrected amount and any back pay are worth a second look. You can review them with a Social Security specialist at",

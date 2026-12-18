@@ -4,11 +4,11 @@
 
 import { get } from 'svelte/store';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 // Mock sessionStorage
 const mockSessionStorage: Record<string, string> = {};
@@ -48,7 +48,7 @@ import {
   setHigherEarnerFilingDate,
   spouse,
   spouseFilingDate,
-} from '$lib/context';
+} from '#lib/context.ts';
 
 describe('Context session management', () => {
   beforeEach(() => {

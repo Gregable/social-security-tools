@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
+import { Birthdate } from '#lib/birthday.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
 import {
   type BtfHousehold,
   type BtfHouseholdInputs,
@@ -9,10 +9,10 @@ import {
   btfClaimAgeLabel,
   btfShareSettings,
   buildBtfHousehold,
-} from '$lib/integrations/bridgetofi';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/integrations/bridgetofi.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 /** November 2026. */
 const NOW = MonthDate.initFromYearsMonths({ years: 2026, months: 10 });

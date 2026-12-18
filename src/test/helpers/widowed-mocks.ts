@@ -4,29 +4,29 @@
  * not drift as real time passes.
  */
 
-import { Birthdate } from '$lib/birthday';
-import type { DeathProbability } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   type LateSpouse,
   type LateSpouseClaim,
   NOT_FILED_WIDOWED,
   type WidowedFiled,
-} from '$lib/strategy/calculations/late-spouse';
+} from '#lib/strategy/calculations/late-spouse.ts';
 import {
   createWidowedContext,
   earliestModelableDeathAgeWidowed,
   type WidowedContext,
-} from '$lib/strategy/calculations/widowed-optimizer';
-import type { CalculationResults } from '$lib/strategy/ui/calculation-results';
-import { generateMonthlyBuckets } from '$lib/strategy/ui/grid-sizing';
+} from '#lib/strategy/calculations/widowed-optimizer.ts';
+import type { CalculationResults } from '#lib/strategy/ui/calculation-results.ts';
+import { generateMonthlyBuckets } from '#lib/strategy/ui/grid-sizing.ts';
 import {
   type WidowedRecommendation,
   widowedRecommendation,
-} from '$lib/strategy/ui/widowed-advice';
-import { widowedResultsByDeathAge } from '$lib/strategy/ui/widowed-results';
+} from '#lib/strategy/ui/widowed-advice.ts';
+import { widowedResultsByDeathAge } from '#lib/strategy/ui/widowed-results.ts';
 
 /** October 2026. */
 export const STORY_CURRENT_DATE = MonthDate.initFromYearsMonths({

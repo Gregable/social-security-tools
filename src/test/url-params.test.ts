@@ -3,8 +3,8 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { MonthDate } from '$lib/month-time';
-import { buildStrategyHash, UrlParams } from '$lib/url-params';
+import { MonthDate } from '#lib/month-time.ts';
+import { buildStrategyHash, UrlParams } from '#lib/url-params.ts';
 
 describe('UrlParams', () => {
   describe('Constructor', () => {

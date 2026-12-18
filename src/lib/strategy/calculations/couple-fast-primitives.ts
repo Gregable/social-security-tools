@@ -22,7 +22,7 @@ import {
   reducedSurvivorDimes,
   spousalOriginalBenefitCents,
   widowLimitDimes,
-} from '$lib/benefit-rounding';
+} from '#lib/benefit-rounding.ts';
 
 /**
  * Personal benefit during the filing year, at the dime, in cents.

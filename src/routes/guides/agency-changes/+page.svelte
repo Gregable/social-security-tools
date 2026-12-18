@@ -1,11 +1,11 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import { GuidesSchema } from '$lib/schema-org';
+import { guideDates } from '#lib/guide-dates.ts';
+import { GuidesSchema } from '#lib/schema-org.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';
 import HeroImage from './hero.png';
-import type { SponsorCopy } from '$lib/sponsor';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 
 const sponsorCopy: SponsorCopy = {
   intro: "Longer waits and in-person identity checks make small mistakes expensive to fix. You can get help from a Social Security specialist at",

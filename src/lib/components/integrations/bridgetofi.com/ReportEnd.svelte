@@ -1,14 +1,14 @@
 <script lang="ts">
-import { trackOutboundClick } from '$lib/analytics/outbound';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
+import { trackOutboundClick } from '#lib/analytics/outbound.ts';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import {
   bridgeToFiUrl,
   btfHasZeroPia,
   btfPeople,
   buildBtfHousehold,
-} from '$lib/integrations/bridgetofi';
-import { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/integrations/bridgetofi.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { IntegrationContext } from '../integration-context';
 import SocialSecurityCard from './SocialSecurityCard.svelte';
 

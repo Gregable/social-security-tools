@@ -3,8 +3,8 @@ import {
   entryScreenHash,
   START_OVER_EVENT,
   startOverProperties,
-} from '$lib/analytics/start-over';
-import { UrlParams } from '$lib/url-params';
+} from '#lib/analytics/start-over.ts';
+import { UrlParams } from '#lib/url-params.ts';
 
 describe('start over analytics', () => {
   it('names the event', () => {

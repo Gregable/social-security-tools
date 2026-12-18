@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
-import { buildRcpHousehold } from '$lib/integrations/retirement-chartplotter';
+import { Birthdate } from '#lib/birthday.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
+import { buildRcpHousehold } from '#lib/integrations/retirement-chartplotter.ts';
 import {
   buildRcpMessage,
   isRcpAck,
@@ -10,10 +10,10 @@ import {
   type RcpHandoff,
   saveRcpHandoff,
   sendRcpEstimates,
-} from '$lib/integrations/retirement-chartplotter-handoff';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/integrations/retirement-chartplotter-handoff.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 const WWW = 'https://www.retirementchartplotter.com';
 const PLUS = 'https://plus.retirementchartplotter.com';

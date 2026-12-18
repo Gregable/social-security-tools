@@ -19,7 +19,7 @@
 -->
 
 <script lang="ts">
-import { Recipient } from '$lib/recipient';
+import { Recipient } from '#lib/recipient.ts';
 
 /**
  * Shortened "recipient", to make the tag less verbose.

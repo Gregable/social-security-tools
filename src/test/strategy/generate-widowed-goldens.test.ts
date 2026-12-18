@@ -21,18 +21,18 @@
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it } from 'vitest';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import type {
   LateSpouse,
   LateSpouseClaim,
-} from '$lib/strategy/calculations/late-spouse';
+} from '#lib/strategy/calculations/late-spouse.ts';
 import {
   ownFilingRange,
   strategySumCentsWidowed,
   survivorFilingRange,
   type WidowedStrategy,
-} from '$lib/strategy/calculations/widowed-benefits';
+} from '#lib/strategy/calculations/widowed-benefits.ts';
 import { goldenMode, readGoldens, writeGoldens } from './golden-modes';
 import {
   WIDOWED_GOLDENS_PATH,

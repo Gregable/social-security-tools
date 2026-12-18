@@ -1,17 +1,17 @@
 <script lang="ts">
-  import { guideDates } from '$lib/guide-dates';
+  import { guideDates } from '#lib/guide-dates.ts';
   import {
     MAX_YEAR,
     MAXIMUM_EARNINGS,
     SSA_EARNINGS_YEARS,
-  } from "$lib/constants";
+  } from "#lib/constants.ts";
   import {
     createMaxEarnerForBirthYear,
     maximumBenefitInYear,
-  } from "$lib/max-earner";
-  import { Money } from "$lib/money";
-  import { MonthDuration } from "$lib/month-time";
-  import { GuidesSchema } from "$lib/schema-org";
+  } from "#lib/max-earner.ts";
+  import { Money } from "#lib/money.ts";
+  import { MonthDuration } from "#lib/month-time.ts";
+  import { GuidesSchema } from "#lib/schema-org.ts";
   import GuideFooter from "../guide-footer.svelte";
 import GuideByline from "../GuideByline.svelte";
   import InlineCTA from '../InlineCTA.svelte';

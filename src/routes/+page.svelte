@@ -1,21 +1,21 @@
 <script lang="ts">
 import type { ComponentType, SvelteComponent } from 'svelte';
 import { onMount } from 'svelte';
-import Header from '$lib/components/Header.svelte';
-import HomeChoice from '$lib/components/HomeChoice.svelte';
-import { latestAnnouncedCola } from '$lib/cola';
-import { activeIntegration } from '$lib/integrations/context';
-import CombinedDemoMp4 from '$lib/videos/combined-demo.mp4';
-import CombinedDemoPoster from '$lib/videos/combined-demo-poster.jpg';
-import CopyPasteDemoMp4 from '$lib/videos/copy-paste-demo.mp4';
-import CopyPasteDemoPoster from '$lib/videos/copy-paste-demo-poster.jpg';
-import StrategyDemoMp4 from '$lib/videos/strategy-demo.mp4';
-import StrategyDemoPoster from '$lib/videos/strategy-demo-poster.jpg';
+import Header from '#lib/components/Header.svelte';
+import HomeChoice from '#lib/components/HomeChoice.svelte';
+import { latestAnnouncedCola } from '#lib/cola.ts';
+import { activeIntegration } from '#lib/integrations/context.ts';
+import CombinedDemoMp4 from '#lib/videos/combined-demo.mp4';
+import CombinedDemoPoster from '#lib/videos/combined-demo-poster.jpg';
+import CopyPasteDemoMp4 from '#lib/videos/copy-paste-demo.mp4';
+import CopyPasteDemoPoster from '#lib/videos/copy-paste-demo-poster.jpg';
+import StrategyDemoMp4 from '#lib/videos/strategy-demo.mp4';
+import StrategyDemoPoster from '#lib/videos/strategy-demo-poster.jpg';
 import {
   WebSiteSchema,
   OrganizationSchema,
   renderWebsiteSocialMeta,
-} from '$lib/schema-org';
+} from '#lib/schema-org.ts';
 
 const title = 'SSA.tools: A Social Security Calculator';
 const latestCola = latestAnnouncedCola();
@@ -41,7 +41,7 @@ onMount(() => {
       // Imported here rather than at the top so that the page does not link
       // every integration's stylesheets; see component-loaders.ts.
       const { loadIntroBanner } = await import(
-        '$lib/integrations/component-loaders'
+        '#lib/integrations/component-loaders.ts'
       );
       IntroBannerComponent = await loadIntroBanner(integration.id);
     } else {

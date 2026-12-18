@@ -5,11 +5,11 @@ import {
   type ChartLayout,
   type TickItem,
   translateSliderLabel,
-} from '$lib/components/chart-utils';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/components/chart-utils.ts';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import FilingDateHoverText from './FilingDateHoverText.svelte';
 import RecipientName from './RecipientName.svelte';
 import Slider from './Slider.svelte';

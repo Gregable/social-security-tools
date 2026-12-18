@@ -6,7 +6,7 @@
     whether they reach full retirement age that year, expected earnings from
     work, and their monthly benefit. Shows the limit that applies, how much
     is withheld, how that plays out as whole checks, and the net for the
-    year. All arithmetic is in $lib/earnings-test; the props only seed the
+    year. All arithmetic is in #lib/earnings-test.ts; the props only seed the
     fields, so the prerendered page shows the guide's example.
 
     Reports "Guide Widget: Used" once, on the first change, with no values.
@@ -16,9 +16,9 @@
 -->
 
 <script lang="ts">
-import { EARNINGS_TEST_LIMITS, MAX_EARNINGS_TEST_YEAR } from '$lib/constants';
-import { type EarningsTestPeriod, earningsTest } from '$lib/earnings-test';
-import { Money } from '$lib/money';
+import { EARNINGS_TEST_LIMITS, MAX_EARNINGS_TEST_YEAR } from '#lib/constants.ts';
+import { type EarningsTestPeriod, earningsTest } from '#lib/earnings-test.ts';
+import { Money } from '#lib/money.ts';
 import { onceWidgetUsed } from '../widget-usage';
 
 interface Props {

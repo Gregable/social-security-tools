@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { NoChoiceReasons } from '$lib/components/recommended-filing-card';
+import type { NoChoiceReasons } from '#lib/components/recommended-filing-card.ts';
 import ScenarioDetail from '../../routes/strategy/components/ScenarioDetail.svelte';
 import {
   createBucket,

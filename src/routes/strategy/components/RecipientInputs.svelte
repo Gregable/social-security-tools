@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { Birthdate } from "$lib/birthday";
-  import BirthdateInput from "$lib/components/BirthdateInput.svelte";
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import { currentMonthDate } from "$lib/components/recommended-filing-card";
-  import { Money } from "$lib/money";
-  import type { Recipient } from "$lib/recipient";
+  import { Birthdate } from "#lib/birthday.ts";
+  import BirthdateInput from "#lib/components/BirthdateInput.svelte";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import { currentMonthDate } from "#lib/components/recommended-filing-card.ts";
+  import { Money } from "#lib/money.ts";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     type AlreadyFiledInput,
     isEligibleToHaveFiled,
-  } from "$lib/strategy/calculations/already-filed";
+  } from "#lib/strategy/calculations/already-filed.ts";
   import { onMount } from "svelte";
   import FiledMonthInput from "./FiledMonthInput.svelte";
 

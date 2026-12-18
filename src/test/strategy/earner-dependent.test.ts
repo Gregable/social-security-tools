@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
-import { classifyEarnerDependent } from '$lib/strategy/calculations/earner-dependent';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { classifyEarnerDependent } from '#lib/strategy/calculations/earner-dependent.ts';
 
 function makeRecipient(piaDollars: number): Recipient {
   const r = new Recipient();

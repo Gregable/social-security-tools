@@ -17,7 +17,7 @@ import { resolve } from 'node:path';
 import { parse } from 'svelte/compiler';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { SPONSOR } from '$lib/sponsor';
+import { SPONSOR } from '#lib/sponsor.ts';
 import { GUIDE_CTA_TYPES } from '../../routes/guides/guide-cta-config';
 
 const guidesDir = resolve(__dirname, '../../routes/guides');

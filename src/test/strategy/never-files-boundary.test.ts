@@ -4,12 +4,12 @@ import {
   filedBeforeDeath,
   survivorBenefit,
   widowLimitFloor,
-} from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { optimalStrategyCoupleOptimized } from '$lib/strategy/calculations/strategy-calc';
+} from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { optimalStrategyCoupleOptimized } from '#lib/strategy/calculations/strategy-calc.ts';
 
 /**
  * A filing month at or after the death month is not a filing at all. The

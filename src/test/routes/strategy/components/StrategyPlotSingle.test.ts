@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import type { DeathAgeBucket } from '$lib/strategy/ui';
-import { CalculationResults } from '$lib/strategy/ui/calculation-results';
-import { deathAgeAxisRange, type PlotPoint } from '$lib/strategy/ui/plot-range';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { CalculationResults } from '#lib/strategy/ui/calculation-results.ts';
+import type { DeathAgeBucket } from '#lib/strategy/ui/index.ts';
+import {
+  deathAgeAxisRange,
+  type PlotPoint,
+} from '#lib/strategy/ui/plot-range.ts';
 
 /**
  * Tests for StrategyPlotSingle component logic.

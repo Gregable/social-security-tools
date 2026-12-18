@@ -1,16 +1,16 @@
 <script lang="ts">
 import { onDestroy, onMount } from 'svelte';
 import { get } from 'svelte/store';
-import * as constants from '$lib/constants';
+import * as constants from '#lib/constants.ts';
 import {
   isFirstStuck,
   isSecondStuck,
   firstFutureEarningsEditable,
   secondFutureEarningsEditable,
-} from '$lib/context';
-import { reportTopBar } from '$lib/report-top-bar';
-import { Money } from '$lib/money';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/context.ts';
+import { reportTopBar } from '#lib/report-top-bar.ts';
+import { Money } from '#lib/money.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import RecipientName from './RecipientName.svelte';
 import Slider from './Slider.svelte';
 

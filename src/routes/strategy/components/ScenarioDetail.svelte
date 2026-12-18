@@ -1,21 +1,21 @@
 <script lang="ts">
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import type { NoChoiceReasons } from "$lib/components/recommended-filing-card";
-  import { MonthDate, type MonthDuration } from "$lib/month-time";
-  import type { Recipient } from "$lib/recipient";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import type { NoChoiceReasons } from "#lib/components/recommended-filing-card.ts";
+  import { MonthDate, type MonthDuration } from "#lib/month-time.ts";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     type AlreadyFiled,
     NOT_FILED,
-  } from "$lib/strategy/calculations/already-filed";
-  import { filedBeforeDeath } from "$lib/benefit-calculator";
-  import { BenefitType } from "$lib/strategy/calculations/benefit-period";
-  import { strategySumPeriodsCouple } from "$lib/strategy/calculations/strategy-calc";
+  } from "#lib/strategy/calculations/already-filed.ts";
+  import { filedBeforeDeath } from "#lib/benefit-calculator.ts";
+  import { BenefitType } from "#lib/strategy/calculations/benefit-period.ts";
+  import { strategySumPeriodsCouple } from "#lib/strategy/calculations/strategy-calc.ts";
   import {
     NEVER_FILES_DETAIL,
     NEVER_FILES_LABEL,
     type StrategyResult,
-  } from "$lib/strategy/ui";
+  } from "#lib/strategy/ui/index.ts";
   import AlternativeStrategiesGrid from "./AlternativeStrategiesGrid.svelte";
 
   export let recipients: [Recipient, Recipient];

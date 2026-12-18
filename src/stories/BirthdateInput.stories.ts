@@ -1,7 +1,7 @@
 import type { Meta } from '@storybook/sveltekit';
 import { action } from 'storybook/actions';
-import { Birthdate } from '$lib/birthday';
-import BirthdateInput from '$lib/components/BirthdateInput.svelte';
+import { Birthdate } from '#lib/birthday.ts';
+import BirthdateInput from '#lib/components/BirthdateInput.svelte';
 
 const meta: Meta<typeof BirthdateInput> = {
   component: BirthdateInput,

@@ -22,11 +22,11 @@
  * plan file including its tax tables, so the report lists values to enter.
  */
 
-import { benefitOnDate } from '$lib/benefit-calculator';
-import type { IntegrationContext } from '$lib/components/integrations/integration-context';
-import type { Money } from '$lib/money';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { benefitOnDate } from '#lib/benefit-calculator.ts';
+import type { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
+import type { Money } from '#lib/money.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 export const RETIREMENT_CHARTPLOTTER_URL =
   'https://www.retirementchartplotter.com/#planner';

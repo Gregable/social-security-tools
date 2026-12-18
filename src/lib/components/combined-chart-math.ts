@@ -1,11 +1,11 @@
 import {
   allBenefitsOnDate as allBenefitsOnDate_,
   allBenefitsOnDateNominal as allBenefitsOnDateNominal_,
-} from '$lib/benefit-calculator';
-import type { ChartLayout } from '$lib/components/chart-utils';
-import type { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/benefit-calculator.ts';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
+import type { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import {
   type RecipientContext,
   userSelectedDate,

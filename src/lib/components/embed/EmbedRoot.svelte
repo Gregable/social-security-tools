@@ -2,18 +2,18 @@
   import posthog from 'posthog-js';
   import { onMount } from 'svelte';
   import { browser } from '$app/env';
-  import { recipient, spouse } from '$lib/context';
-  import { UrlParams } from '$lib/url-params';
+  import { recipient, spouse } from '#lib/context.ts';
+  import { UrlParams } from '#lib/url-params.ts';
   import {
     parseRecipient,
     parseRecipientFromEarnings,
-  } from '$lib/url-hydrate';
+  } from '#lib/url-hydrate.ts';
   import {
     describeRequires,
     validateRequires,
     type EmbedRequires,
   } from './embed-root-validate';
-  import type { Recipient } from '$lib/recipient';
+  import type { Recipient } from '#lib/recipient.ts';
 
   export let widget: string;
   export let requires: EmbedRequires;

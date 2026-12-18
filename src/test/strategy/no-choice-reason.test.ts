@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
+import { Birthdate } from '#lib/birthday.ts';
 import {
   filingChoices,
   noChoiceReason,
   noChoiceReasons,
   spousalOnlyAdvice,
-} from '$lib/components/recommended-filing-card';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { noChoiceVariant } from '$lib/strategy/ui/no-choice';
+} from '#lib/components/recommended-filing-card.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { noChoiceVariant } from '#lib/strategy/ui/no-choice.ts';
 
 /** October 2026. */
 const currentDate = MonthDate.initFromYearsMonths({ years: 2026, months: 9 });

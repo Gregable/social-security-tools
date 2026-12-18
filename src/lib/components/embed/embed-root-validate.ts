@@ -1,4 +1,4 @@
-import type { UrlParams } from '$lib/url-params';
+import type { UrlParams } from '#lib/url-params.ts';
 
 export type EmbedRequires =
   | 'recipient-pia-and-dob'

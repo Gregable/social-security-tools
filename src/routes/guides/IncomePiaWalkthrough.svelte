@@ -1,6 +1,6 @@
 <script lang="ts">
-import { incomePiaExample } from '$lib/income-pia-example';
-import { Money } from '$lib/money';
+import { incomePiaExample } from '#lib/income-pia-example.ts';
+import { Money } from '#lib/money.ts';
 
 /** The steady annual salary the guide is about, in whole dollars. */
 export let annualIncome: number;

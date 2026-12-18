@@ -15,9 +15,9 @@
  * the figures do not reach Retirement Figures' server logs.
  */
 
-import type { IntegrationContext } from '$lib/components/integrations/integration-context';
-import type { Money } from '$lib/money';
-import type { Recipient } from '$lib/recipient';
+import type { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
+import type { Money } from '#lib/money.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 export const RETIREMENT_FIGURES_CALCULATOR_URL =
   'https://retirementfigures.com/social-security-calculator/';

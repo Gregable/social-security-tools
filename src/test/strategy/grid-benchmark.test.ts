@@ -7,12 +7,12 @@
  */
 
 import { describe, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { optimalStrategyCoupleFast } from '$lib/strategy/calculations/optimal-strategy-fast';
-import { optimalStrategyCoupleOptimized } from '$lib/strategy/calculations/strategy-calc';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { optimalStrategyCoupleFast } from '#lib/strategy/calculations/optimal-strategy-fast.ts';
+import { optimalStrategyCoupleOptimized } from '#lib/strategy/calculations/strategy-calc.ts';
 
 function buildRecipient(
   year: number,

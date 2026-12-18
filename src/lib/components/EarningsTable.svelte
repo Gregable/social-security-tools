@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { EarningRecord } from '$lib/earning-record';
+import type { EarningRecord } from '#lib/earning-record.ts';
 
 export let earningsRecords: ReadonlyArray<EarningRecord> = [];
 

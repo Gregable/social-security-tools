@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { guideDates } from "$lib/guide-dates";
-  import { GuidesSchema } from "$lib/schema-org";
+  import { guideDates } from "#lib/guide-dates.ts";
+  import { GuidesSchema } from "#lib/schema-org.ts";
   import GuideFooter from "../guide-footer.svelte";
   import GuideByline from "../GuideByline.svelte";
   import SiteLink from "./SiteLink.svelte";

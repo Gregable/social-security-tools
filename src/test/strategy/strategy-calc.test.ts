@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   optimalStrategyCouple,
   strategySumTotalPeriodsCouple,
-} from '$lib/strategy/calculations';
+} from '#lib/strategy/calculations/index.ts';
 
 /**
  * Given PIA, birthdate, final age year, and strategy age year, returns the

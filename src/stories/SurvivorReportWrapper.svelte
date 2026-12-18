@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { higherEarningsThan } from '$lib/benefit-calculator';
-  import { Recipient } from '$lib/recipient';
-  import SurvivorReport from '$lib/components/SurvivorReport.svelte';
+  import { higherEarningsThan } from '#lib/benefit-calculator.ts';
+  import { Recipient } from '#lib/recipient.ts';
+  import SurvivorReport from '#lib/components/SurvivorReport.svelte';
 
   export let recipient: Recipient;
   export let spouse: Recipient;

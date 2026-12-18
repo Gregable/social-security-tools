@@ -1,10 +1,10 @@
 <script lang="ts">
-import { allBenefitsOnDate, benefitOnDate } from '$lib/benefit-calculator';
-import RecipientName from '$lib/components/RecipientName.svelte';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import { Money } from '$lib/money';
-import type { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { allBenefitsOnDate, benefitOnDate } from '#lib/benefit-calculator.ts';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import type { IntegrationContext } from './integration-context';
 
 /**

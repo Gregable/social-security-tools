@@ -9,7 +9,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getIntegration, INTEGRATIONS } from '$lib/integrations/config';
+import { getIntegration, INTEGRATIONS } from '#lib/integrations/config.ts';
 
 describe('Integration configuration invariants', () => {
   const allIntegrationIds = Object.keys(INTEGRATIONS);

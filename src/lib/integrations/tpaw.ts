@@ -9,10 +9,10 @@
  * benefit maps to one entry owned by the person who receives it.
  */
 
-import type { IntegrationContext } from '$lib/components/integrations/integration-context';
-import type { Money } from '$lib/money';
-import { MonthDate, type MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import type { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
+import type { Money } from '#lib/money.ts';
+import { MonthDate, type MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 /** The two people in a TPAW plan, as TPAW labels them. */
 export type TpawPerson = 'you' | 'partner';

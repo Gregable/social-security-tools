@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { PrimaryInsuranceAmount } from '$lib/pia';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { PrimaryInsuranceAmount } from '#lib/pia.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   optimalStrategyCouple,
   optimalStrategyCoupleOptimized,
-} from '$lib/strategy/calculations/strategy-calc';
+} from '#lib/strategy/calculations/strategy-calc.ts';
 
 // Helper function to generate a random number within a range
 function getRandomNumber(min: number, max: number): number {

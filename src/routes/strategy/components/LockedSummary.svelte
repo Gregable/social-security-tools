@@ -1,10 +1,10 @@
 <script lang="ts">
   import posthog from "posthog-js";
-  import { assertNever } from "$lib/assert-never";
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import type { Recipient } from "$lib/recipient";
-  import type { LateSpouse } from "$lib/strategy/calculations/late-spouse";
-  import type { StrategyMode } from "$lib/strategy/ui";
+  import { assertNever } from "#lib/assert-never.ts";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import type { Recipient } from "#lib/recipient.ts";
+  import type { LateSpouse } from "#lib/strategy/calculations/late-spouse.ts";
+  import type { StrategyMode } from "#lib/strategy/ui/index.ts";
 
   export let recipients: [Recipient, Recipient];
   export let mode: StrategyMode;

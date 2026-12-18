@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { filedBeforeDeath } from "$lib/benefit-calculator";
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import { MonthDate, MonthDuration } from "$lib/month-time";
-  import type { Recipient } from "$lib/recipient";
-  import { BenefitType } from "$lib/strategy/calculations/benefit-period";
-  import { strategySumPeriodsCouple } from "$lib/strategy/calculations/strategy-calc";
+  import { filedBeforeDeath } from "#lib/benefit-calculator.ts";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import { MonthDate, MonthDuration } from "#lib/month-time.ts";
+  import type { Recipient } from "#lib/recipient.ts";
+  import { BenefitType } from "#lib/strategy/calculations/benefit-period.ts";
+  import { strategySumPeriodsCouple } from "#lib/strategy/calculations/strategy-calc.ts";
   import {
     NEVER_FILES_DETAIL,
     NEVER_FILES_LABEL,
     type StrategyResult,
-  } from "$lib/strategy/ui";
+  } from "#lib/strategy/ui/index.ts";
 
   // Props
   export let recipients: [Recipient, Recipient];

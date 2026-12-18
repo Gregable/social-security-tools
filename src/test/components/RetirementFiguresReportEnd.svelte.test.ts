@@ -1,10 +1,10 @@
 import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import ReportEnd from '$lib/components/integrations/retirementfigures.com/ReportEnd.svelte';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import ReportEnd from '#lib/components/integrations/retirementfigures.com/ReportEnd.svelte';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 

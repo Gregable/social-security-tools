@@ -9,17 +9,17 @@
 -->
 
 <script lang="ts">
-  import { Birthdate } from "$lib/birthday";
-  import BirthdateInput from "$lib/components/BirthdateInput.svelte";
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import { currentMonthDate } from "$lib/components/recommended-filing-card";
-  import { Money } from "$lib/money";
-  import type { Recipient } from "$lib/recipient";
+  import { Birthdate } from "#lib/birthday.ts";
+  import BirthdateInput from "#lib/components/BirthdateInput.svelte";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import { currentMonthDate } from "#lib/components/recommended-filing-card.ts";
+  import { Money } from "#lib/money.ts";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     earliestFilingDate,
     isEligibleToHaveFiled,
     validateFiledMonth,
-  } from "$lib/strategy/calculations/already-filed";
+  } from "#lib/strategy/calculations/already-filed.ts";
   import {
     earliestSurvivorBenefitDate,
     isEligibleToHaveFiledForSurvivor,
@@ -28,7 +28,7 @@
     validateLateSpouseFiledMonth,
     validateSurvivorFiledMonth,
     type WidowedInput,
-  } from "$lib/strategy/calculations/late-spouse";
+  } from "#lib/strategy/calculations/late-spouse.ts";
   import { onMount } from "svelte";
   import MonthYearInput from "./MonthYearInput.svelte";
   import ReceivingSinceInput from "./ReceivingSinceInput.svelte";

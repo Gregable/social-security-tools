@@ -1,10 +1,10 @@
 import posthog from 'posthog-js';
-import { browser } from '$app/env';
-import { page } from '$app/state';
 import {
   GUIDE_WIDGET_USED,
   guideWidgetProperties,
-} from '$lib/analytics/guide-widget';
+} from '#lib/analytics/guide-widget.ts';
+import { browser } from '$app/env';
+import { page } from '$app/state';
 import { guideSlugFromPath } from './guide-slug';
 
 /**

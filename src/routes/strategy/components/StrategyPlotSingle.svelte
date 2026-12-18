@@ -1,17 +1,17 @@
 <script lang="ts">
-  import { filedBeforeDeath } from "$lib/benefit-calculator";
-  import HowToReadChart from "$lib/components/HowToReadChart.svelte";
-  import { MonthDuration } from "$lib/month-time";
-  import type { Recipient } from "$lib/recipient";
+  import { filedBeforeDeath } from "#lib/benefit-calculator.ts";
+  import HowToReadChart from "#lib/components/HowToReadChart.svelte";
+  import { MonthDuration } from "#lib/month-time.ts";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     type CalculationResults,
     NEVER_FILES_LABEL,
     type StrategyResult,
-  } from "$lib/strategy/ui";
+  } from "#lib/strategy/ui/index.ts";
   import {
     deathAgeAxisRange,
     type PlotSeries,
-  } from "$lib/strategy/ui/plot-range";
+  } from "#lib/strategy/ui/plot-range.ts";
   import { onMount } from "svelte";
 
   /** The single mode line: the optimal filing age. */

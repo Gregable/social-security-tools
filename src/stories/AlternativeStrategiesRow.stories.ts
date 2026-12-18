@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import AlternativeStrategiesRow from '../routes/strategy/components/AlternativeStrategiesRow.svelte';
 
 const meta: Meta<typeof AlternativeStrategiesRow> = {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_YEAR } from '$lib/constants';
-import { MonthDuration } from '$lib/month-time';
+import { MAX_YEAR } from '#lib/constants.ts';
+import { MonthDuration } from '#lib/month-time.ts';
 import {
   costFreeMonths,
   EXAMPLE_PIA,
@@ -9,7 +9,7 @@ import {
   maxRetroactiveMonths,
   paybackRows,
   retroactiveChoice,
-} from '$lib/retroactive-retirement-example';
+} from '#lib/retroactive-retirement-example.ts';
 
 const age = (years: number, months = 0) =>
   MonthDuration.initFromYearsMonths({ years, months });

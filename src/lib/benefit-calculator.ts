@@ -7,11 +7,11 @@ import {
   spousalOriginalBenefitCents,
   widowLimitDimes,
   widowLimitFloorDimes,
-} from '$lib/benefit-rounding';
-import * as constants from '$lib/constants';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/benefit-rounding.ts';
+import * as constants from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 /**
  * 82.5% of a PIA as a survivor would be paid it, truncated to the dollar:

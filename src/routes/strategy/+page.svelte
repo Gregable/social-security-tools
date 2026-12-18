@@ -2,53 +2,53 @@
   import { onDestroy, onMount, tick } from "svelte";
   import { slide } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
-  import Header from "$lib/components/Header.svelte";
-  import { getDeathProbabilityDistribution } from "$lib/life-tables";
-  import { Birthdate } from "$lib/birthday";
-  import { Money } from "$lib/money";
-  import { MonthDate } from "$lib/month-time";
-  import { Recipient } from "$lib/recipient";
+  import Header from "#lib/components/Header.svelte";
+  import { getDeathProbabilityDistribution } from "#lib/life-tables.ts";
+  import { Birthdate } from "#lib/birthday.ts";
+  import { Money } from "#lib/money.ts";
+  import { MonthDate } from "#lib/month-time.ts";
+  import { Recipient } from "#lib/recipient.ts";
   import {
     type AlreadyFiled,
     type AlreadyFiledInput,
     isEligibleToHaveFiled,
     NOT_FILED,
-  } from "$lib/strategy/calculations/already-filed";
+  } from "#lib/strategy/calculations/already-filed.ts";
   import {
     emptyWidowedInput,
     type WidowedInput,
     widowedSnapshot,
-  } from "$lib/strategy/calculations/late-spouse";
+  } from "#lib/strategy/calculations/late-spouse.ts";
   import {
     createWidowedContext,
     earliestModelableDeathAgeWidowed,
     type WidowedContext,
-  } from "$lib/strategy/calculations/widowed-optimizer";
+  } from "#lib/strategy/calculations/widowed-optimizer.ts";
   import {
     strategyShareUrl,
     widowedInputFromParams,
-  } from "$lib/strategy/ui/share-url";
-  import type { StrategyMode } from "$lib/strategy/ui/strategy-mode";
-  import { nothingToPlanProblem } from "$lib/strategy/ui/nothing-to-plan";
+  } from "#lib/strategy/ui/share-url.ts";
+  import type { StrategyMode } from "#lib/strategy/ui/strategy-mode.ts";
+  import { nothingToPlanProblem } from "#lib/strategy/ui/nothing-to-plan.ts";
   import {
     type WidowedRecommendation,
     widowedRecommendation,
-  } from "$lib/strategy/ui/widowed-advice";
+  } from "#lib/strategy/ui/widowed-advice.ts";
   import {
     WIDOWED_PLOT_SERIES,
     widowedResultsByDeathAge,
-  } from "$lib/strategy/ui/widowed-results";
-  import { optimalStrategyCoupleFast } from "$lib/strategy/calculations/optimal-strategy-fast";
+  } from "#lib/strategy/ui/widowed-results.ts";
+  import { optimalStrategyCoupleFast } from "#lib/strategy/calculations/optimal-strategy-fast.ts";
   import {
     earliestModelableDeathAge,
     optimalStrategySingle,
-  } from "$lib/strategy/calculations/strategy-calc";
+  } from "#lib/strategy/calculations/strategy-calc.ts";
   import {
     anyChoiceLeft,
     currentMonthDate,
     type NoChoiceReasons,
     noChoiceReasons,
-  } from "$lib/components/recommended-filing-card";
+  } from "#lib/components/recommended-filing-card.ts";
   import {
     CalculationResults,
     CalculationStatus,
@@ -57,10 +57,10 @@
     generateMonthlyBuckets,
     generateThreeYearBuckets,
     isWidowedResult,
-  } from "$lib/strategy/ui";
+  } from "#lib/strategy/ui/index.ts";
   import { writable } from "svelte/store";
   import posthog from "posthog-js";
-  import { UrlParams } from "$lib/url-params";
+  import { UrlParams } from "#lib/url-params.ts";
   import LockedSummary from "./components/LockedSummary.svelte";
   import ModePicker from "./components/ModePicker.svelte";
   import StrategyIntro from "./components/StrategyIntro.svelte";
@@ -79,13 +79,13 @@
     expectedNPVCoupleOptimized,
     type FilingAgeResult,
     type CoupleFilingAgeResult,
-  } from "$lib/strategy/calculations/expected-npv";
-  import OptimalStrategyHeadline from "$lib/components/OptimalStrategyHeadline.svelte";
+  } from "#lib/strategy/calculations/expected-npv.ts";
+  import OptimalStrategyHeadline from "#lib/components/OptimalStrategyHeadline.svelte";
   import {
     WebApplicationSchema,
     renderActionSchema,
     renderWebsiteSocialMeta,
-  } from "$lib/schema-org";
+  } from "#lib/schema-org.ts";
 
   const pageTitle =
     "Social Security Filing Strategy Optimizer - SSA.tools";

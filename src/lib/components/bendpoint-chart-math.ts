@@ -1,6 +1,6 @@
-import * as constants from '$lib/constants';
-import { Money } from '$lib/money';
-import type { Recipient } from '$lib/recipient';
+import * as constants from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 /**
  * Mutable bounds state for the bendpoint chart viewport.

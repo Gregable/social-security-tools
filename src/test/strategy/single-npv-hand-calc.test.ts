@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   strategySumCentsCouple,
   strategySumCentsSingle,
   strategySumPeriodsSingle,
-} from '$lib/strategy/calculations';
+} from '#lib/strategy/calculations/index.ts';
 
 /**
  * Hand-calculated verification tests for strategySumCentsSingle at 0% discount.

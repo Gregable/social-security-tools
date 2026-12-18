@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { colaAdjustedDimes } from '$lib/benefit-rounding';
-import { COLA } from '$lib/constants';
-import { Money } from '$lib/money';
+import { colaAdjustedDimes } from '#lib/benefit-rounding.ts';
+import { COLA } from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
 
 describe('colaAdjustedDimes', () => {
   it('applies the COLA as an exact fraction and truncates to the dime', () => {

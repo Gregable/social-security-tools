@@ -1,9 +1,9 @@
 <script lang="ts">
 import { onMount } from 'svelte';
 import SponsorAd from './SponsorAd.svelte';
-import { Recipient } from '$lib/recipient';
-import { trackOutboundClick, outboundImpression } from '$lib/analytics/outbound';
-import { SPONSOR } from '$lib/sponsor';
+import { Recipient } from '#lib/recipient.ts';
+import { trackOutboundClick, outboundImpression } from '#lib/analytics/outbound.ts';
+import { SPONSOR } from '#lib/sponsor.ts';
 
 export let recipient: Recipient = new Recipient();
 

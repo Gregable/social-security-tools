@@ -1,10 +1,10 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import FilingDateHoverText from '$lib/components/FilingDateHoverText.svelte';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import FilingDateHoverText from '#lib/components/FilingDateHoverText.svelte';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 describe('FilingDateHoverText', () => {
   let cleanup: (() => void) | null = null;

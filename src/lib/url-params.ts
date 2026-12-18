@@ -12,7 +12,7 @@
  * server-side processing and maintain client-side privacy.
  */
 
-import { MonthDate } from '$lib/month-time';
+import { MonthDate } from '#lib/month-time.ts';
 
 export type Gender = 'male' | 'female' | 'blended';
 

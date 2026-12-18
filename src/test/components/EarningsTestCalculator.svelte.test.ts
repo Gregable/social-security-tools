@@ -1,7 +1,7 @@
 import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GUIDE_WIDGET_USED } from '$lib/analytics/guide-widget';
+import { GUIDE_WIDGET_USED } from '#lib/analytics/guide-widget.ts';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 

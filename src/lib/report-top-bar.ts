@@ -12,8 +12,8 @@
  */
 
 import { derived, type Readable } from 'svelte/store';
-import { isDemo } from '$lib/context';
-import { activeIntegration } from '$lib/integrations/context';
+import { isDemo } from '#lib/context.ts';
+import { activeIntegration } from '#lib/integrations/context.ts';
 
 export const reportTopBar: Readable<boolean> = derived(
   [isDemo, activeIntegration],

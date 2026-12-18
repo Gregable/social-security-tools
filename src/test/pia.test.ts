@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import { benefitOnDateNominal } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import demo0 from '$lib/pastes/averagepaste.txt?raw';
-import { applyColas, type PiaInput, PrimaryInsuranceAmount } from '$lib/pia';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+import { benefitOnDateNominal } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import demo0 from '#lib/pastes/averagepaste.txt?raw';
+import { applyColas, type PiaInput, PrimaryInsuranceAmount } from '#lib/pia.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 
 import * as constants from '../lib/constants';
 
@@ -213,8 +213,8 @@ describe('pendingColaAdjustment', () => {
     vi.setSystemTime(date);
     vi.resetModules();
     try {
-      const fresh = await import('$lib/max-earner');
-      const constantsNow = await import('$lib/constants');
+      const fresh = await import('#lib/max-earner.ts');
+      const constantsNow = await import('#lib/constants.ts');
       return {
         currentYear: constantsNow.CURRENT_YEAR,
         maxColaYear: constantsNow.MAX_COLA_YEAR,
@@ -247,9 +247,9 @@ describe('pendingColaAdjustment', () => {
     vi.setSystemTime(date);
     vi.resetModules();
     try {
-      const { Recipient: FreshRecipient } = await import('$lib/recipient');
-      const { Birthdate: FreshBirthdate } = await import('$lib/birthday');
-      const { Money: FreshMoney } = await import('$lib/money');
+      const { Recipient: FreshRecipient } = await import('#lib/recipient.ts');
+      const { Birthdate: FreshBirthdate } = await import('#lib/birthday.ts');
+      const { Money: FreshMoney } = await import('#lib/money.ts');
       const r = new FreshRecipient();
       r.birthdate = FreshBirthdate.FromYMD(1960, 3, 15);
       r.setPia(FreshMoney.from(2500));

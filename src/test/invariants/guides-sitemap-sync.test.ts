@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GUIDE_DATES } from '$lib/guide-dates';
+import { GUIDE_DATES } from '#lib/guide-dates.ts';
 
 const guidesDir = resolve(__dirname, '../../routes/guides');
 

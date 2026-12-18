@@ -1,7 +1,7 @@
 import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SPONSOR } from '$lib/sponsor';
+import { SPONSOR } from '#lib/sponsor.ts';
 import { isLinkTo, refOnChatLink, SPONSOR_REF_PATTERN } from './sponsor-links';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));

@@ -1,8 +1,8 @@
-import { Birthdate } from '$lib/birthday';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
-import type { EarningsEntry } from '$lib/url-params';
+import { Birthdate } from '#lib/birthday.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
+import type { EarningsEntry } from '#lib/url-params.ts';
 
 export function parseDob(dob: string | null): Birthdate | null {
   if (!dob) return null;

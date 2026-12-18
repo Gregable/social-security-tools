@@ -1,15 +1,15 @@
 <script lang="ts">
-import { filedBeforeDeath } from '$lib/benefit-calculator';
-import RecipientName from '$lib/components/RecipientName.svelte';
-import type { MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
-import type { CellPosition, StrategyResult } from '$lib/strategy/ui';
+import { filedBeforeDeath } from '#lib/benefit-calculator.ts';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import type { MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
+import type { CellPosition, StrategyResult } from '#lib/strategy/ui/index.ts';
 import {
   getFilingAge,
   getFilingDate,
   NEVER_FILES_DETAIL,
   NEVER_FILES_LABEL,
-} from '$lib/strategy/ui';
+} from '#lib/strategy/ui/index.ts';
 
 // Props
 export let rowIndex: number;

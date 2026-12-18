@@ -7,7 +7,7 @@ import {
   MAXIMUM_EARNINGS,
   TAX_RATES,
   WAGE_INDICES,
-} from '$lib/constants';
+} from '#lib/constants.ts';
 
 describe('constants.ts', () => {
   // The first year for earnings_per_credit is 1978.

@@ -1,23 +1,23 @@
-import type { DeathProbability } from '$lib/life-tables';
-import { getDeathProbabilityDistribution } from '$lib/life-tables';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { getDeathProbabilityDistribution } from '#lib/life-tables.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import {
   type AlreadyFiled,
   NOT_FILED,
-} from '$lib/strategy/calculations/already-filed';
+} from '#lib/strategy/calculations/already-filed.ts';
 import type {
   CoupleFilingAgeResult,
   FilingAgeResult,
-} from '$lib/strategy/calculations/expected-npv';
+} from '#lib/strategy/calculations/expected-npv.ts';
 import {
   expectedNPVCoupleOptimized,
   expectedNPVSingle,
-} from '$lib/strategy/calculations/expected-npv';
-import { filingAgeRange } from '$lib/strategy/calculations/strategy-calc';
-import { fetchRecommendedDiscountRate } from '$lib/strategy/data';
-import type { StrategyMode } from '$lib/strategy/ui/strategy-mode';
-import { buildStrategyHash } from '$lib/url-params';
+} from '#lib/strategy/calculations/expected-npv.ts';
+import { filingAgeRange } from '#lib/strategy/calculations/strategy-calc.ts';
+import { fetchRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
+import type { StrategyMode } from '#lib/strategy/ui/strategy-mode.ts';
+import { buildStrategyHash } from '#lib/url-params.ts';
 
 /**
  * Discount rate used until the live 20-year Treasury rate arrives, and when

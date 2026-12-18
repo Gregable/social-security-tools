@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
+import { Birthdate } from '#lib/birthday.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
 import {
   buildRsHousehold,
   type RsHousehold,
@@ -11,10 +11,10 @@ import {
   rsFields,
   rsFullRetirementAge,
   rsPlanFields,
-} from '$lib/integrations/retirement-scenario';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/integrations/retirement-scenario.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 const NOW = MonthDate.initFromYearsMonths({ years: 2026, months: 10 });
 

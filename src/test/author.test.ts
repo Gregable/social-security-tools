@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AUTHOR, authorBio, authorPerson, authorSameAs } from '$lib/author';
-import { sitemapEntries } from '$lib/sitemap';
+import { AUTHOR, authorBio, authorPerson, authorSameAs } from '#lib/author.ts';
+import { sitemapEntries } from '#lib/sitemap.ts';
 
 describe('AUTHOR', () => {
   it('has an absolute profile URL on ssa.tools built from its path', () => {

@@ -1,11 +1,11 @@
 <script lang="ts">
-import { trackOutboundClick } from '$lib/analytics/outbound';
-import RecipientName from '$lib/components/RecipientName.svelte';
+import { trackOutboundClick } from '#lib/analytics/outbound.ts';
+import RecipientName from '#lib/components/RecipientName.svelte';
 import {
   retirementFiguresPeople,
   retirementFiguresUrl,
-} from '$lib/integrations/retirement-figures';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/integrations/retirement-figures.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { IntegrationContext } from '../integration-context';
 
 export let recipient: Recipient;

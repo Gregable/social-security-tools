@@ -6,14 +6,14 @@
   pictures of how the settings should be, not controls.
 -->
 <script lang="ts">
-import RecipientName from '$lib/components/RecipientName.svelte';
+import RecipientName from '#lib/components/RecipientName.svelte';
 import {
   type BtfHousehold,
   type BtfPerson,
   btfClaimAge,
   btfHasZeroPia,
   btfPeople,
-} from '$lib/integrations/bridgetofi';
+} from '#lib/integrations/bridgetofi.ts';
 import PersonFields from './PersonFields.svelte';
 
 export let household: BtfHousehold;

@@ -3,10 +3,10 @@ import {
   dollarLineIncrement,
   renderHorizontalLine,
   renderTextInWhiteBox,
-} from '$lib/components/chart-utils';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/components/chart-utils.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import type { RecipientContext } from './combined-chart-context';
 import { userSelectedDate } from './combined-chart-context';
 import {

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { type ChartLayout, translateSliderLabel } from "$lib/components/chart-utils";
-  import { recipientFilingDate, spouseFilingDate } from "$lib/context";
-  import { activeIntegration } from "$lib/integrations/context";
-  import { MonthDate, MonthDuration } from "$lib/month-time";
-  import { Recipient } from "$lib/recipient";
+  import { type ChartLayout, translateSliderLabel } from "#lib/components/chart-utils.ts";
+  import { recipientFilingDate, spouseFilingDate } from "#lib/context.ts";
+  import { activeIntegration } from "#lib/integrations/context.ts";
+  import { MonthDate, MonthDuration } from "#lib/month-time.ts";
+  import { Recipient } from "#lib/recipient.ts";
   import { onMount } from "svelte";
   import RecipientName from "./RecipientName.svelte";
   import Slider from "./Slider.svelte";

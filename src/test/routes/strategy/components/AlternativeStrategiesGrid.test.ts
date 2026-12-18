@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { MonthDurationRange } from '$lib/month-duration-range';
-import { MonthDuration } from '$lib/month-time';
+import { Birthdate } from '#lib/birthday.ts';
+import { MonthDurationRange } from '#lib/month-duration-range.ts';
+import { MonthDuration } from '#lib/month-time.ts';
 
 /**
  * Tests for AlternativeStrategiesGrid component logic.

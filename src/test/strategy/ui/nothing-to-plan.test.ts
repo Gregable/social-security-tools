@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nothingToPlanProblem } from '$lib/strategy/ui/nothing-to-plan';
+import { nothingToPlanProblem } from '#lib/strategy/ui/nothing-to-plan.ts';
 
 describe('nothingToPlanProblem', () => {
   it('stops a single person with a $0 PIA, and points to the other modes', () => {

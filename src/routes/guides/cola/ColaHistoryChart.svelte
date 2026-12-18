@@ -16,7 +16,7 @@
 -->
 
 <script lang="ts">
-import type { AnnualCola } from '$lib/cola';
+import type { AnnualCola } from '#lib/cola.ts';
 
 interface Props {
   history: AnnualCola[];

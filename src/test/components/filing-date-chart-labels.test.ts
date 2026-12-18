@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ChartLayout } from '$lib/components/chart-utils';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
 import {
   fitsAbove,
   hoverPhase,
   lineLabel,
   lineLabelsCollide,
   overlaps,
-} from '$lib/components/filing-date-chart-labels';
-import { MonthDate } from '$lib/month-time';
+} from '#lib/components/filing-date-chart-labels.ts';
+import { MonthDate } from '#lib/month-time.ts';
 
 // The chart area of this layout runs from y = 120 down to the $0 line at
 // y = 412.

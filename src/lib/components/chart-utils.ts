@@ -1,5 +1,5 @@
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
 
 /**
  * Layout geometry shared by all canvas chart components.

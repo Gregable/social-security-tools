@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
+import { Birthdate } from '#lib/birthday.ts';
 import {
   breakEven,
   claimAgeRows,
@@ -8,10 +8,10 @@ import {
   discountedBreakEvens,
   EXAMPLE_PIA,
   exampleRetiree,
-} from '$lib/break-even-example';
-import { MAX_YEAR } from '$lib/constants';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/break-even-example.ts';
+import { MAX_YEAR } from '#lib/constants.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 const age = (years: number, months = 0) =>
   MonthDuration.initFromYearsMonths({ years, months });

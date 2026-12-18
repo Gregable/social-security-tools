@@ -1,14 +1,14 @@
 <script lang="ts">
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import { filedBeforeDeath } from "$lib/benefit-calculator";
-  import type { Recipient } from "$lib/recipient";
-  import { strategySumPeriodsSingle } from "$lib/strategy/calculations/strategy-calc";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import { filedBeforeDeath } from "#lib/benefit-calculator.ts";
+  import type { Recipient } from "#lib/recipient.ts";
+  import { strategySumPeriodsSingle } from "#lib/strategy/calculations/strategy-calc.ts";
   import {
     NEVER_FILES_DETAIL,
     NEVER_FILES_LABEL,
     type StrategyResult,
-  } from "$lib/strategy/ui";
+  } from "#lib/strategy/ui/index.ts";
   import AlternativeStrategiesRow from "./AlternativeStrategiesRow.svelte";
 
   export let recipient: Recipient;

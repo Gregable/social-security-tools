@@ -1,4 +1,4 @@
-import type { NoChoiceReason } from '$lib/components/recommended-filing-card';
+import type { NoChoiceReason } from '#lib/components/recommended-filing-card.ts';
 
 /**
  * Which explanation NoFilingDecisionPanel gives when nobody in the scenario

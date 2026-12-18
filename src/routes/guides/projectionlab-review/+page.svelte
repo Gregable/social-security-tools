@@ -2,10 +2,10 @@
   import {
     outboundImpression,
     trackOutboundClick,
-  } from "$lib/analytics/outbound";
-  import { guideDates } from "$lib/guide-dates";
-  import type { FAQItem } from "$lib/schema-org";
-  import { GuidesSchema, renderFAQSchema } from "$lib/schema-org";
+  } from "#lib/analytics/outbound.ts";
+  import { guideDates } from "#lib/guide-dates.ts";
+  import type { FAQItem } from "#lib/schema-org.ts";
+  import { GuidesSchema, renderFAQSchema } from "#lib/schema-org.ts";
   import GuideFooter from "../guide-footer.svelte";
   import GuideByline from "../GuideByline.svelte";
 

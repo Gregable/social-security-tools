@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { NOT_FILED_WIDOWED } from '$lib/strategy/calculations/late-spouse';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { NOT_FILED_WIDOWED } from '#lib/strategy/calculations/late-spouse.ts';
 import {
   createWidowedContext,
   optimalStrategyWidowed,
   widowedBenefitUse,
-} from '$lib/strategy/calculations/widowed-optimizer';
+} from '#lib/strategy/calculations/widowed-optimizer.ts';
 import {
   CalculationStatus,
   type StrategyResult,
-} from '$lib/strategy/ui/calculation-results';
-import { generateMonthlyBuckets } from '$lib/strategy/ui/grid-sizing';
+} from '#lib/strategy/ui/calculation-results.ts';
+import { generateMonthlyBuckets } from '#lib/strategy/ui/grid-sizing.ts';
 import {
   WIDOWED_PLOT_SERIES,
   widowedResultsByDeathAge,
-} from '$lib/strategy/ui/widowed-results';
+} from '#lib/strategy/ui/widowed-results.ts';
 
 function makeRecipient(pia: number, year: number, monthIndex: number) {
   const r = new Recipient();

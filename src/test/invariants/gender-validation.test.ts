@@ -7,7 +7,7 @@
  * array that could diverge.
  */
 import { describe, expect, it } from 'vitest';
-import type { GenderOption } from '$lib/life-tables';
+import type { GenderOption } from '#lib/life-tables.ts';
 
 // We test against the known valid values to ensure they're accepted
 // and various invalid values to ensure they're rejected

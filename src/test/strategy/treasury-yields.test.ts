@@ -14,7 +14,7 @@ import {
   fetchLatest20YearTreasuryYield,
   fetchRecommendedDiscountRate,
   getRecommendedDiscountRate,
-} from '$lib/strategy/data';
+} from '#lib/strategy/data/index.ts';
 
 // Mock global fetch
 const mockFetch = vi.fn();

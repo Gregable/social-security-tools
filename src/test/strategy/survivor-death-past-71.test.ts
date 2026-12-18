@@ -7,11 +7,11 @@
  * the maximum delayed benefit (as if filed at 70), not $0.
  */
 import { describe, expect, it } from 'vitest';
-import { survivorBenefit } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { survivorBenefit } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 function makeRecipient(
   piaDollars: number,

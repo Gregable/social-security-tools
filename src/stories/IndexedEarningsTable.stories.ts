@@ -1,12 +1,12 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
+import { Birthdate } from '#lib/birthday.ts';
 
-import { recipient } from '$lib/context';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import demo0 from '$lib/pastes/averagepaste.txt?raw';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+import { recipient } from '#lib/context.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import demo0 from '#lib/pastes/averagepaste.txt?raw';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 import IndexedEarningsTable from '../lib/components/IndexedEarningsTable.svelte';
 
 const r = new Recipient();

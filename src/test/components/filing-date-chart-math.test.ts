@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { Birthdate } from '$lib/birthday';
-import type { ChartLayout } from '$lib/components/chart-utils';
-import { canvasX, dateX } from '$lib/components/filing-date-chart-math';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
+import { canvasX, dateX } from '#lib/components/filing-date-chart-math.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 /**
  * Invariants behind the fix for issue #561.

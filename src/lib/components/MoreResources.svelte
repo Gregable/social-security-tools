@@ -1,8 +1,8 @@
 <script lang="ts">
-import BlueskyImg from '$lib/images/bluesky.jpg';
-import GithubImg from '$lib/images/github.svg';
-import KoFiImg from '$lib/images/kofi.png';
-import { trackOutboundClick, outboundImpression } from '$lib/analytics/outbound';
+import BlueskyImg from '#lib/images/bluesky.jpg';
+import GithubImg from '#lib/images/github.svg';
+import KoFiImg from '#lib/images/kofi.png';
+import { trackOutboundClick, outboundImpression } from '#lib/analytics/outbound.ts';
 </script>
 
 <div class="container pageBreakAvoid pageBreakBefore">

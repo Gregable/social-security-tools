@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { Birthdate } from '$lib/birthday';
+import { Birthdate } from '#lib/birthday.ts';
 import {
   buildCalculatorExport,
   localIsoDate,
-} from '$lib/components/copy-for-ai';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+} from '#lib/components/copy-for-ai.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 /**
  * Tests for the importable logic behind the "Copy for AI assistant" button

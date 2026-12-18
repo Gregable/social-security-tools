@@ -1,5 +1,5 @@
-import { AUTHOR } from '$lib/author';
-import { GUIDE_DATES, GUIDE_SLUGS, type IsoDay } from '$lib/guide-dates';
+import { AUTHOR } from '#lib/author.ts';
+import { GUIDE_DATES, GUIDE_SLUGS, type IsoDay } from '#lib/guide-dates.ts';
 
 export const SITE_URL = 'https://ssa.tools';
 

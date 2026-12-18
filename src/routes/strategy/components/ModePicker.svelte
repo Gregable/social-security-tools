@@ -3,7 +3,7 @@
     STRATEGY_MODE_LABELS,
     STRATEGY_MODES,
     type StrategyMode,
-  } from "$lib/strategy/ui";
+  } from "#lib/strategy/ui/index.ts";
   import ModeIcon from "./ModeIcon.svelte";
 
   export let onselect: (mode: StrategyMode) => void;

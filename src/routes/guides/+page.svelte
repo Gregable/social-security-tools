@@ -1,5 +1,5 @@
 <script lang="ts">
-import { renderWebsiteSocialMeta } from '$lib/schema-org';
+import { renderWebsiteSocialMeta } from '#lib/schema-org.ts';
 
 const pageTitle = 'Social Security Guides & Resources - SSA.tools';
 const pageDescription =

@@ -4,9 +4,9 @@ import {
   claimAgeRows,
   EXAMPLE_PIA,
   exampleRetiree,
-} from '$lib/break-even-example';
-import { guideDates } from '$lib/guide-dates';
-import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
+} from '#lib/break-even-example.ts';
+import { guideDates } from '#lib/guide-dates.ts';
+import { type FAQItem, GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

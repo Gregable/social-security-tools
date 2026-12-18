@@ -2,7 +2,7 @@
 import {
   type OutboundDestination,
   trackOutboundClick,
-} from '$lib/analytics/outbound';
+} from '#lib/analytics/outbound.ts';
 
 /** The tool's own site, linked directly beside its integration link. */
 export let href: string;

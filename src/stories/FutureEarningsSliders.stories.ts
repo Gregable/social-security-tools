@@ -1,9 +1,9 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
-import * as constants from '$lib/constants';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import * as constants from '#lib/constants.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 import FutureEarningsSliders from '../lib/components/FutureEarningsSliders.svelte';
 
 const meta: Meta<typeof FutureEarningsSliders> = {

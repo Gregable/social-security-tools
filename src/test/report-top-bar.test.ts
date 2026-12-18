@@ -1,9 +1,9 @@
 import { get } from 'svelte/store';
 import { afterEach, describe, expect, it } from 'vitest';
-import { isDemo } from '$lib/context';
-import { getIntegration } from '$lib/integrations/config';
-import { activeIntegration } from '$lib/integrations/context';
-import { reportTopBar } from '$lib/report-top-bar';
+import { isDemo } from '#lib/context.ts';
+import { getIntegration } from '#lib/integrations/config.ts';
+import { activeIntegration } from '#lib/integrations/context.ts';
+import { reportTopBar } from '#lib/report-top-bar.ts';
 
 describe('reportTopBar', () => {
   afterEach(() => {

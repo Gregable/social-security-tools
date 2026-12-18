@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vitest } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 describe('IntegrationContext', () => {
   // Create test recipients with different earnings

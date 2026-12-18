@@ -1,7 +1,7 @@
 <script lang="ts">
-  import BendpointChart from '$lib/components/BendpointChart.svelte';
-  import EmbedRoot from '$lib/components/embed/EmbedRoot.svelte';
-  import { recipient } from '$lib/context';
+  import BendpointChart from '#lib/components/BendpointChart.svelte';
+  import EmbedRoot from '#lib/components/embed/EmbedRoot.svelte';
+  import { recipient } from '#lib/context.ts';
 </script>
 
 <svelte:head>

@@ -1,9 +1,9 @@
 <script lang="ts">
-import RecipientName from '$lib/components/RecipientName.svelte';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { IntegrationContext } from '../integration-context';
 
 export let recipient: Recipient;

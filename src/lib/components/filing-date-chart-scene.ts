@@ -1,6 +1,6 @@
-import type { ChartLayout } from '$lib/components/chart-utils';
-import type { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import {
   placeFilingDateLabel,
   renderFilingDateLabel,

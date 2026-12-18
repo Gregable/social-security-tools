@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import Slider from '$lib/components/Slider.svelte';
+import Slider from '#lib/components/Slider.svelte';
 
 describe('Slider drawAttention', () => {
   let cleanup: (() => void) | null = null;

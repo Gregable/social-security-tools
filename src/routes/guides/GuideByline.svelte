@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { AUTHOR } from "$lib/author";
+  import { AUTHOR } from "#lib/author.ts";
 
   /**
    * Byline shown under every guide's title: the author, linked to the author

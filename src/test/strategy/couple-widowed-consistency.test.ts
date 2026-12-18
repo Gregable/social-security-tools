@@ -8,29 +8,29 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { filedBeforeDeath } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import type { DeathProbability } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { filedBeforeDeath } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   type AlreadyFiled,
   earliestFilingDate,
-} from '$lib/strategy/calculations/already-filed';
-import { BenefitType } from '$lib/strategy/calculations/benefit-period';
+} from '#lib/strategy/calculations/already-filed.ts';
+import { BenefitType } from '#lib/strategy/calculations/benefit-period.ts';
 import {
   expectedNPVCouple,
   expectedNPVCoupleOptimized,
-} from '$lib/strategy/calculations/expected-npv';
-import type { LateSpouseClaim } from '$lib/strategy/calculations/late-spouse';
-import { optimalStrategyCoupleFast } from '$lib/strategy/calculations/optimal-strategy-fast';
+} from '#lib/strategy/calculations/expected-npv.ts';
+import type { LateSpouseClaim } from '#lib/strategy/calculations/late-spouse.ts';
+import { optimalStrategyCoupleFast } from '#lib/strategy/calculations/optimal-strategy-fast.ts';
 import {
   optimalStrategyCouple,
   optimalStrategyCoupleOptimized,
   strategySumPeriodsCouple,
-} from '$lib/strategy/calculations/strategy-calc';
-import { widowedSurvivorBenefit } from '$lib/strategy/calculations/widowed-benefits';
+} from '#lib/strategy/calculations/strategy-calc.ts';
+import { widowedSurvivorBenefit } from '#lib/strategy/calculations/widowed-benefits.ts';
 
 // Seedable PRNG (mulberry32), as in the golden generators.
 function mulberry32(seed: number) {

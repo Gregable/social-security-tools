@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { Money } from '$lib/money';
+import { Money } from '#lib/money.ts';
 
 test('can be constructed from a float', () => {
   const money = Money.from(123.45);

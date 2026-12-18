@@ -7,15 +7,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   loadIntroBanner,
   loadReportEnd,
-} from '$lib/integrations/component-loaders';
-import { getIntegration, INTEGRATIONS } from '$lib/integrations/config';
+} from '#lib/integrations/component-loaders.ts';
+import { getIntegration, INTEGRATIONS } from '#lib/integrations/config.ts';
 import {
   activeIntegration,
   clearIntegration,
   initializeIntegration,
   parseIntegrationFromHash,
-} from '$lib/integrations/context';
-import { loadRcpHandoff } from '$lib/integrations/retirement-chartplotter-handoff';
+} from '#lib/integrations/context.ts';
+import { loadRcpHandoff } from '#lib/integrations/retirement-chartplotter-handoff.ts';
 
 describe('Integration Configuration', () => {
   it('should have Open Social Security registered', async () => {

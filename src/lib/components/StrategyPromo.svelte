@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { Recipient } from "$lib/recipient";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     anyFilingChoice,
     buildStrategyUrl,
     filingChoices,
-  } from "$lib/components/recommended-filing-card";
-  import { nothingToPlanProblem } from "$lib/strategy/ui/nothing-to-plan";
-  import RecommendedFilingCard from "$lib/components/RecommendedFilingCard.svelte";
+  } from "#lib/components/recommended-filing-card.ts";
+  import { nothingToPlanProblem } from "#lib/strategy/ui/nothing-to-plan.ts";
+  import RecommendedFilingCard from "#lib/components/RecommendedFilingCard.svelte";
 
   export let recipient: Recipient;
   export let spouse: Recipient | null = null;

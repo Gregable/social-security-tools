@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { Birthdate } from '$lib/birthday';
-import type { ChartLayout } from '$lib/components/chart-utils';
-import { canvasX } from '$lib/components/filing-date-chart-math';
-import { renderSelectedDateVerticalLine } from '$lib/components/filing-date-chart-renderer';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
+import { canvasX } from '#lib/components/filing-date-chart-math.ts';
+import { renderSelectedDateVerticalLine } from '#lib/components/filing-date-chart-renderer.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import { recordingContext } from './recording-context';
 
 /**

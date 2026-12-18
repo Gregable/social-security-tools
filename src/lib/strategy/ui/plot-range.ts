@@ -1,4 +1,4 @@
-import type { MonthDuration } from '$lib/month-time';
+import type { MonthDuration } from '#lib/month-time.ts';
 import type { StrategyResult } from './calculation-results.js';
 
 /** One point of a filing-age-by-death-age line; null leaves a gap. */

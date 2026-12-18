@@ -8,7 +8,7 @@
  * couple-goldens.json holds exactly what drawCoupleInputs() draws.
  */
 
-import type { DeathProbability } from '$lib/life-tables';
+import type { DeathProbability } from '#lib/life-tables.ts';
 import { drawInputs } from './golden-sampling';
 
 export const COUPLE_GOLDENS_FILE = 'goldens/couple-goldens.json';

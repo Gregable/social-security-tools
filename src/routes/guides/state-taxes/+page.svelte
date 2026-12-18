@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { guideDates } from '$lib/guide-dates';
-  import { GuidesSchema, renderFAQSchema } from "$lib/schema-org";
+  import { guideDates } from '#lib/guide-dates.ts';
+  import { GuidesSchema, renderFAQSchema } from "#lib/schema-org.ts";
   import GuideFooter from "../guide-footer.svelte";
 import GuideByline from "../GuideByline.svelte";
   import InlineCTA from "../InlineCTA.svelte";
   import HeroImage from "./state-taxes.jpg";
-import type { SponsorCopy } from '$lib/sponsor';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 
 const sponsorCopy: SponsorCopy = {
   intro: "Keeping your income under a state threshold takes planning several years ahead. You can map that out with a Social Security specialist at",

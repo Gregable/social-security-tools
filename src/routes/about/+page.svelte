@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { AUTHOR } from "$lib/author";
-  import Header from "$lib/components/Header.svelte";
-  import KoFiImg from "$lib/images/kofi.png";
-  import { renderWebsiteSocialMeta } from "$lib/schema-org";
-  import { trackOutboundClick, outboundImpression } from "$lib/analytics/outbound";
+  import { AUTHOR } from "#lib/author.ts";
+  import Header from "#lib/components/Header.svelte";
+  import KoFiImg from "#lib/images/kofi.png";
+  import { renderWebsiteSocialMeta } from "#lib/schema-org.ts";
+  import { trackOutboundClick, outboundImpression } from "#lib/analytics/outbound.ts";
 
   const pageTitle = "About - Social Security Calculator | SSA.tools";
   const pageDescription =

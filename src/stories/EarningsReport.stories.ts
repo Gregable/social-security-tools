@@ -1,10 +1,10 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import demo0 from '$lib/pastes/averagepaste.txt?raw';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+import { Birthdate } from '#lib/birthday.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import demo0 from '#lib/pastes/averagepaste.txt?raw';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 import EarningsReport from '../lib/components/EarningsReport.svelte';
 
 const recipient = new Recipient();

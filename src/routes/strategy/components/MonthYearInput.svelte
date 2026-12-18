@@ -17,8 +17,8 @@
 -->
 
 <script lang="ts">
-  import { ALL_MONTHS_FULL } from "$lib/constants";
-  import { MonthDate } from "$lib/month-time";
+  import { ALL_MONTHS_FULL } from "#lib/constants.ts";
+  import { MonthDate } from "#lib/month-time.ts";
   import { onMount } from "svelte";
 
   /** Prefix for the element ids, so two instances on a page stay distinct. */

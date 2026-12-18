@@ -5,12 +5,12 @@
 -->
 <script lang="ts">
 import { onMount } from 'svelte';
-import SpousalBenefitToggle from '$lib/components/integrations/SpousalBenefitToggle.svelte';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import { Money } from '$lib/money';
-import type { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
+import SpousalBenefitToggle from '#lib/components/integrations/SpousalBenefitToggle.svelte';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
 
 export let recipient: Recipient;
 export let spouse: Recipient;

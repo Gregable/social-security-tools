@@ -2,10 +2,10 @@
 import {
   baseSpousalBenefit,
   higherEarningsThan,
-} from '$lib/benefit-calculator';
-import HorizCurlyImg from '$lib/images/horiz-curly.png';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+} from '#lib/benefit-calculator.ts';
+import HorizCurlyImg from '#lib/images/horiz-curly.png';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 import Expando from './Expando.svelte';
 import RName from './RecipientName.svelte';
 

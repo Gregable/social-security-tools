@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
+import { Birthdate } from '#lib/birthday.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
 import {
   buildRcpHousehold,
   type RcpField,
@@ -11,10 +11,10 @@ import {
   rcpGuidedFields,
   rcpLatestClaimMonth,
   rcpReceivingFields,
-} from '$lib/integrations/retirement-chartplotter';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/integrations/retirement-chartplotter.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 /** months is the 0-based month index: 0 = January. */
 function month(years: number, months: number): MonthDate {

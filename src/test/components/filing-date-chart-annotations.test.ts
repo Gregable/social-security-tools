@@ -1,24 +1,24 @@
 import { describe, expect, it } from 'vitest';
 
-import { benefitOnDateNominal } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import type { ChartLayout } from '$lib/components/chart-utils';
+import { benefitOnDateNominal } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
 import {
   placeFilingDateLabel,
   renderFilingDateLabel,
   renderFilingDateLine,
   selectedDateLabelText,
-} from '$lib/components/filing-date-chart-annotations';
+} from '#lib/components/filing-date-chart-annotations.ts';
 import {
   canvasX,
   canvasY,
   maxRenderedYDollars,
-} from '$lib/components/filing-date-chart-math';
-import { renderYearVerticalLines } from '$lib/components/filing-date-chart-renderer';
-import { Money } from '$lib/money';
-import type { MonthDate } from '$lib/month-time';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/components/filing-date-chart-math.ts';
+import { renderYearVerticalLines } from '#lib/components/filing-date-chart-renderer.ts';
+import { Money } from '#lib/money.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import { asCanvasContext, recordingContext } from './recording-context';
 
 // The chart area of this layout runs from y = 120 down to the $0 line at

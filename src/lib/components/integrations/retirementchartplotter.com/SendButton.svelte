@@ -1,13 +1,13 @@
 <script lang="ts">
 import posthog from 'posthog-js';
 import { onMount } from 'svelte';
-import type { RcpHousehold } from '$lib/integrations/retirement-chartplotter';
+import type { RcpHousehold } from '#lib/integrations/retirement-chartplotter.ts';
 import {
   buildRcpMessage,
   loadRcpHandoff,
   type RcpHandoff,
   sendRcpEstimates,
-} from '$lib/integrations/retirement-chartplotter-handoff';
+} from '#lib/integrations/retirement-chartplotter-handoff.ts';
 
 let {
   household,

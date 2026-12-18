@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { benefitAtAge } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { benefitAtAge } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   strategySumCentsCouple,
   strategySumCentsSingle,
   strategySumPeriodsCouple,
   strategySumPeriodsSingle,
-} from '$lib/strategy/calculations';
+} from '#lib/strategy/calculations/index.ts';
 
 /**
  * Cross-check tests for NPV calculations against independently computed

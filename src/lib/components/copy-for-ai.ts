@@ -2,8 +2,8 @@ import {
   buildCalculatorAiExport,
   buildCoupleCalculatorAiExport,
   type CalculatorAiExportOptions,
-} from '$lib/ai-export';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/ai-export.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 /**
  * Formats a Date as `YYYY-MM-DD` using its LOCAL calendar parts.

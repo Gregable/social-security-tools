@@ -12,7 +12,7 @@
 -->
 
 <script lang="ts">
-import type { NoChoiceVariant } from "$lib/strategy/ui/no-choice";
+import type { NoChoiceVariant } from "#lib/strategy/ui/no-choice.ts";
 
 /**
  * Why nobody in the scenario has a filing age left to choose. Each

@@ -4,10 +4,10 @@ import { onMount } from 'svelte';
 import { toStore } from 'svelte/store';
 import { browser } from '$app/env';
 import { page } from '$app/state';
-import SponsorAd from '$lib/components/SponsorAd.svelte';
-import { trackOutboundClick, trackOutboundImpression } from '$lib/analytics/outbound';
-import { DEFAULT_SPONSOR_COPY, SPONSOR, type SponsorCopy } from '$lib/sponsor';
-import { chatUrlWithRef, newSponsorRef } from '$lib/sponsor-ref';
+import SponsorAd from '#lib/components/SponsorAd.svelte';
+import { trackOutboundClick, trackOutboundImpression } from '#lib/analytics/outbound.ts';
+import { DEFAULT_SPONSOR_COPY, SPONSOR, type SponsorCopy } from '#lib/sponsor.ts';
+import { chatUrlWithRef, newSponsorRef } from '#lib/sponsor-ref.ts';
 import {
   type GuideCTAType,
   type GuideSponsorPlacement,

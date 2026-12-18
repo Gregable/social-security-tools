@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import type { DeathProbability } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { expectedNPVSingle } from '#lib/strategy/calculations/expected-npv.ts';
 import {
   optimalStrategySingle,
   strategySumCentsSingle,
-} from '$lib/strategy/calculations';
-import { expectedNPVSingle } from '$lib/strategy/calculations/expected-npv';
+} from '#lib/strategy/calculations/index.ts';
 
 function makeRecipient(piaDollars: number, birthYear: number): Recipient {
   const r = new Recipient();

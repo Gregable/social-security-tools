@@ -9,14 +9,14 @@
  * use them before any `Recipient` exists.
  */
 
-import { assertNever } from '$lib/assert-never';
+import { assertNever } from '#lib/assert-never.ts';
 import {
   type SurvivorBenefitBasis,
   survivorBenefitBasis,
-} from '$lib/benefit-calculator';
-import type { Birthdate } from '$lib/birthday';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/benefit-calculator.ts';
+import type { Birthdate } from '#lib/birthday.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { earliestFilingDate, validateFiledMonth } from './already-filed';
 
 /** What the late spouse was receiving on their own record when they died. */

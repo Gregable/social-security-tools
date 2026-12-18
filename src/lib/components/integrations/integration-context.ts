@@ -10,11 +10,11 @@ import {
   benefitOnDate,
   higherEarningsThan,
   spousalBenefitOnDate,
-} from '$lib/benefit-calculator';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import { Money } from '$lib/money';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/benefit-calculator.ts';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 /** A spousal benefit and the month it begins. */
 export interface SpousalBenefitInfo {

@@ -2,10 +2,10 @@
 import posthog from 'posthog-js';
 import { onMount } from 'svelte';
 import { browser } from '$app/env';
-import { outboundImpression, trackOutboundClick } from '$lib/analytics/outbound';
-import { activeIntegration } from '$lib/integrations/context';
-import { SPONSOR } from '$lib/sponsor';
-import { chatUrlWithRef, newSponsorRef } from '$lib/sponsor-ref';
+import { outboundImpression, trackOutboundClick } from '#lib/analytics/outbound.ts';
+import { activeIntegration } from '#lib/integrations/context.ts';
+import { SPONSOR } from '#lib/sponsor.ts';
+import { chatUrlWithRef, newSponsorRef } from '#lib/sponsor-ref.ts';
 
 // The homepage offers only the sponsor's live chat, as a test of whether
 // chat draws more clicks here than the scheduling link did. Impressions

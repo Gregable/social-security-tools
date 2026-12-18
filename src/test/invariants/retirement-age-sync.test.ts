@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
   FULL_RETIREMENT_AGE,
   FULL_RETIREMENT_AGE_SURVIVOR,
-} from '$lib/constants';
+} from '#lib/constants.ts';
 
 describe('Retirement age bracket invariants', () => {
   describe('FULL_RETIREMENT_AGE coverage', () => {

@@ -1,15 +1,15 @@
-import type { Birthdate } from '$lib/birthday';
-import type { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import type { Birthdate } from '#lib/birthday.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import {
   type AlreadyFiled,
   isEligibleToHaveFiled,
-} from '$lib/strategy/calculations/already-filed';
+} from '#lib/strategy/calculations/already-filed.ts';
 import {
   isEligibleToHaveFiledForSurvivor,
   type WidowedInput,
-} from '$lib/strategy/calculations/late-spouse';
-import { buildStrategyHash, type UrlParams } from '$lib/url-params';
+} from '#lib/strategy/calculations/late-spouse.ts';
+import { buildStrategyHash, type UrlParams } from '#lib/url-params.ts';
 import type { StrategyMode } from './strategy-mode.js';
 
 /**

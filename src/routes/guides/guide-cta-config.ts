@@ -1,4 +1,4 @@
-import { SPONSOR } from '$lib/sponsor';
+import { SPONSOR } from '#lib/sponsor.ts';
 import { guideSlugFromPath } from './guide-slug';
 
 export type GuideCTAType = 'calculator' | 'sponsor';

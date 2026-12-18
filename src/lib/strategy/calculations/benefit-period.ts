@@ -1,5 +1,5 @@
-import type { Money } from '$lib/money';
-import type { MonthDate } from '$lib/month-time';
+import type { Money } from '#lib/money.ts';
+import type { MonthDate } from '#lib/month-time.ts';
 
 /**
  * Enum representing the different types of benefits.

@@ -6,23 +6,23 @@
 -->
 <script lang="ts">
 import { onMount } from 'svelte';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import type { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 // ReportEnd components for each integration
-import FiCalcReportEnd from '$lib/components/integrations/ficalc.app/ReportEnd.svelte';
-import CFireSimReportEnd from '$lib/components/integrations/cfiresim.com/ReportEnd.svelte';
-import FireCalcReportEnd from '$lib/components/integrations/firecalc.com/ReportEnd.svelte';
-import LinoptReportEnd from '$lib/components/integrations/linopt.com/ReportEnd.svelte';
-import OpenSSReportEnd from '$lib/components/integrations/opensocialsecurity.com/ReportEnd.svelte';
-import OwlPlannerReportEnd from '$lib/components/integrations/owlplanner.streamlit.app/ReportEnd.svelte';
-import FIREProofReportEnd from '$lib/components/integrations/fireproofme.com/ReportEnd.svelte';
-import RetirementFiguresReportEnd from '$lib/components/integrations/retirementfigures.com/ReportEnd.svelte';
-import RetirementScenarioReportEnd from '$lib/components/integrations/retirementscenario.com/ReportEnd.svelte';
-import RetirementChartplotterReportEnd from '$lib/components/integrations/retirementchartplotter.com/ReportEnd.svelte';
-import TpawReportEnd from '$lib/components/integrations/tpawplanner.com/ReportEnd.svelte';
-import BridgeToFiReportEnd from '$lib/components/integrations/bridgetofi.com/ReportEnd.svelte';
+import FiCalcReportEnd from '#lib/components/integrations/ficalc.app/ReportEnd.svelte';
+import CFireSimReportEnd from '#lib/components/integrations/cfiresim.com/ReportEnd.svelte';
+import FireCalcReportEnd from '#lib/components/integrations/firecalc.com/ReportEnd.svelte';
+import LinoptReportEnd from '#lib/components/integrations/linopt.com/ReportEnd.svelte';
+import OpenSSReportEnd from '#lib/components/integrations/opensocialsecurity.com/ReportEnd.svelte';
+import OwlPlannerReportEnd from '#lib/components/integrations/owlplanner.streamlit.app/ReportEnd.svelte';
+import FIREProofReportEnd from '#lib/components/integrations/fireproofme.com/ReportEnd.svelte';
+import RetirementFiguresReportEnd from '#lib/components/integrations/retirementfigures.com/ReportEnd.svelte';
+import RetirementScenarioReportEnd from '#lib/components/integrations/retirementscenario.com/ReportEnd.svelte';
+import RetirementChartplotterReportEnd from '#lib/components/integrations/retirementchartplotter.com/ReportEnd.svelte';
+import TpawReportEnd from '#lib/components/integrations/tpawplanner.com/ReportEnd.svelte';
+import BridgeToFiReportEnd from '#lib/components/integrations/bridgetofi.com/ReportEnd.svelte';
 
 export let recipientData: Recipient;
 export let spouseData: Recipient | null = null;

@@ -3,11 +3,11 @@ import {
   benefitAtAge,
   benefitOnDate,
   survivorBenefit,
-} from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 /**
  * Creates a Recipient in PIA-only mode with the given PIA and birthdate.

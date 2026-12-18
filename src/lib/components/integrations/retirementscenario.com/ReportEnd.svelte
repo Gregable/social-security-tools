@@ -1,7 +1,7 @@
 <script lang="ts">
-import { trackOutboundClick } from '$lib/analytics/outbound';
-import RecipientName from '$lib/components/RecipientName.svelte';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
+import { trackOutboundClick } from '#lib/analytics/outbound.ts';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import {
   buildRsHousehold,
   type RsHousehold,
@@ -9,9 +9,9 @@ import {
   retirementScenarioUrl,
   rsClaimAge,
   rsFields,
-} from '$lib/integrations/retirement-scenario';
-import { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/integrations/retirement-scenario.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import CopyButton from '../CopyButton.svelte';
 import { IntegrationContext } from '../integration-context';
 

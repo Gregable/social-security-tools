@@ -8,24 +8,24 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import type { DeathProbability } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   type AlreadyFiled,
   NOT_FILED,
-} from '$lib/strategy/calculations/already-filed';
+} from '#lib/strategy/calculations/already-filed.ts';
 import {
   expectedNPVCouple,
   expectedNPVCoupleOptimized,
-} from '$lib/strategy/calculations/expected-npv';
-import { optimalStrategyCoupleFast } from '$lib/strategy/calculations/optimal-strategy-fast';
+} from '#lib/strategy/calculations/expected-npv.ts';
+import { optimalStrategyCoupleFast } from '#lib/strategy/calculations/optimal-strategy-fast.ts';
 import {
   optimalStrategyCouple,
   optimalStrategyCoupleOptimized,
-} from '$lib/strategy/calculations/strategy-calc';
+} from '#lib/strategy/calculations/strategy-calc.ts';
 
 function makeRecipient(pia: number, birthdate: Birthdate): Recipient {
   const r = new Recipient();

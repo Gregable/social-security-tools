@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/sveltekit';
-import SponsorAd from '$lib/components/SponsorAd.svelte';
-import { SPONSOR } from '$lib/sponsor';
+import SponsorAd from '#lib/components/SponsorAd.svelte';
+import { SPONSOR } from '#lib/sponsor.ts';
 
 const meta: Meta<typeof SponsorAd> = {
   component: SponsorAd,

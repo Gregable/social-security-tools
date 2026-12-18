@@ -3,11 +3,11 @@ import {
   eligibleForSpousalBenefit,
   spousalBenefitOnDate,
   survivorBenefit,
-} from '$lib/benefit-calculator';
-import { MAX_BENEFIT_AGE_MONTHS } from '$lib/benefit-rounding';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/benefit-calculator.ts';
+import { MAX_BENEFIT_AGE_MONTHS } from '#lib/benefit-rounding.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import {
   type AlreadyFiled,
   NOT_FILED,

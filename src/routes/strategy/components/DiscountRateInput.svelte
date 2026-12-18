@@ -1,7 +1,7 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import InfoTip from '$lib/components/InfoTip.svelte';
-import { getRecommendedDiscountRate } from '$lib/strategy/data';
+import InfoTip from '#lib/components/InfoTip.svelte';
+import { getRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
 
 export let discountRatePercent: number;
 export let isStuck: boolean = false;

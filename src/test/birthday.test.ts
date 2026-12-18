@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { MonthDate, MonthDuration } from '$lib/month-time';
+import { Birthdate } from '#lib/birthday.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
 
 describe('Birthdate Initialization', () => {
   it('FromLayBirthdate', () => {

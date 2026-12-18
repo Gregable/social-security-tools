@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { MonthDate } from '$lib/month-time';
+import { MonthDate } from '#lib/month-time.ts';
 import {
   type WidowedContext,
   widowedAmounts,
   widowedHasChoice,
-} from '$lib/strategy/calculations/widowed-optimizer';
+} from '#lib/strategy/calculations/widowed-optimizer.ts';
 import {
   HEADLINE_SCENARIOS,
   widowedContextFor,

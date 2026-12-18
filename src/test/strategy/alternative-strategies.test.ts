@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   calculateAlternativeStrategies,
   formatFilingAgeDisplay,
   getStrategyColor,
-} from '$lib/strategy/calculations/alternative-strategies';
+} from '#lib/strategy/calculations/alternative-strategies.ts';
 
 describe('getStrategyColor', () => {
   it('returns dark green for optimal', () => {

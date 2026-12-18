@@ -20,8 +20,8 @@
  * Do not add fields that could identify a person or reveal an amount.
  */
 
-import type { ClipboardReadResult } from '$lib/clipboard-paste';
-import { detectWrongSsaPage, type WrongSsaPage } from '$lib/wrong-ssa-page';
+import type { ClipboardReadResult } from '#lib/clipboard-paste.ts';
+import { detectWrongSsaPage, type WrongSsaPage } from '#lib/wrong-ssa-page.ts';
 
 /** How the paste box's contents got there. */
 export type PasteSource = 'clipboard_button' | 'paste_box';

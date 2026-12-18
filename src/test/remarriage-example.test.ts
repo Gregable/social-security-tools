@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_YEAR } from '$lib/constants';
-import type { MonthDuration } from '$lib/month-time';
+import { MAX_YEAR } from '#lib/constants.ts';
+import type { MonthDuration } from '#lib/month-time.ts';
 import {
   DIVORCED_EXAMPLE,
   divorcedRemarriage,
   REMARRIAGE_SAFE_AGE,
   WIDOW_EXAMPLE,
   widowRemarriage,
-} from '$lib/remarriage-example';
+} from '#lib/remarriage-example.ts';
 
 const ym = (d: MonthDuration) => [d.years(), d.modMonths()];
 

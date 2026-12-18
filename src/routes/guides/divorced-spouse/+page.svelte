@@ -1,10 +1,10 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import { GuidesSchema, renderFAQSchema } from '$lib/schema-org';
+import { guideDates } from '#lib/guide-dates.ts';
+import { GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';
-import type { SponsorCopy } from '$lib/sponsor';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 
 const sponsorCopy: SponsorCopy = {
   intro: "Claims like this one turn on dates and documents from a marriage that ended years ago. You can walk through yours with a Social Security specialist at",

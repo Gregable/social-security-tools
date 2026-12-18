@@ -4,8 +4,8 @@
   Used only in Storybook stories.
 -->
 <script lang="ts">
-import SpousalBenefit from '$lib/components/SpousalBenefit.svelte';
-import { Recipient } from '$lib/recipient';
+import SpousalBenefit from '#lib/components/SpousalBenefit.svelte';
+import { Recipient } from '#lib/recipient.ts';
 
 export let recipientData: Recipient;
 export let spouseData: Recipient;

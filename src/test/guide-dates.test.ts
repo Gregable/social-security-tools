@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GUIDE_DATES, GUIDE_SLUGS, guideDates } from '$lib/guide-dates';
+import { GUIDE_DATES, GUIDE_SLUGS, guideDates } from '#lib/guide-dates.ts';
 
 const slugs = GUIDE_SLUGS;
 

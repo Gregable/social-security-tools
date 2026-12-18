@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { allBenefitsOnDate } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
+import { allBenefitsOnDate } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
 import {
   buildTpawIncomeEntries,
   formatTpawAge,
@@ -13,10 +13,10 @@ import {
   tpawLabel,
   tpawPeople,
   tpawStartText,
-} from '$lib/integrations/tpaw';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/integrations/tpaw.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 const NOW = MonthDate.initFromYearsMonths({ years: 2026, months: 10 });
 

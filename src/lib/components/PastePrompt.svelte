@@ -12,7 +12,7 @@
     page, a link to the earnings record instead; a reset button brings the
     box back.
     Sends "Paste Flow:" link, help, parse-failure and reset events
-    (see $lib/analytics/paste-flow).
+    (see #lib/analytics/paste-flow.ts).
 
   @example
     <PastePrompt onpaste={handlePaste} isSpouse={false} name="" />
@@ -36,16 +36,16 @@ import {
   type PasteFlowLink,
   type PasteSource,
   selectAllShortcut,
-} from '$lib/analytics/paste-flow';
-import ClipboardPasteButton from '$lib/components/ClipboardPasteButton.svelte';
-import Expando from '$lib/components/Expando.svelte';
-import EarningsRecordLinkImage from '$lib/images/earnings-record-link.png';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
-import { detectWrongSsaPage, type WrongSsaPage } from '$lib/wrong-ssa-page';
-import CopyPasteDemoMp4 from '$lib/videos/copy-paste-demo.mp4';
-import CopyPasteDemoPoster from '$lib/videos/copy-paste-demo-poster.jpg';
+} from '#lib/analytics/paste-flow.ts';
+import ClipboardPasteButton from '#lib/components/ClipboardPasteButton.svelte';
+import Expando from '#lib/components/Expando.svelte';
+import EarningsRecordLinkImage from '#lib/images/earnings-record-link.png';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
+import { detectWrongSsaPage, type WrongSsaPage } from '#lib/wrong-ssa-page.ts';
+import CopyPasteDemoMp4 from '#lib/videos/copy-paste-demo.mp4';
+import CopyPasteDemoPoster from '#lib/videos/copy-paste-demo-poster.jpg';
 
 // Called with the new Recipient, and how it was entered, after a successful
 // paste, a PIA entry, or a skip.

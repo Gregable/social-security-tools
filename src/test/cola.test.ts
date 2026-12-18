@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { averageCola, colaHistory, latestAnnouncedCola } from '$lib/cola';
+import { averageCola, colaHistory, latestAnnouncedCola } from '#lib/cola.ts';
 import {
   COLA,
   CURRENT_YEAR,
   MAX_COLA_YEAR,
   MEDICARE_PART_B_PREMIUM,
-} from '$lib/constants';
+} from '#lib/constants.ts';
 
 describe('colaHistory', () => {
   const history = colaHistory();

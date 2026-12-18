@@ -1,8 +1,8 @@
 import { readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GUIDE_DATES, GUIDE_SLUGS } from '$lib/guide-dates';
-import { renderSitemap, SITE_URL, sitemapEntries } from '$lib/sitemap';
+import { GUIDE_DATES, GUIDE_SLUGS } from '#lib/guide-dates.ts';
+import { renderSitemap, SITE_URL, sitemapEntries } from '#lib/sitemap.ts';
 import { GET } from '../routes/sitemap.xml/+server';
 
 const entries = sitemapEntries();

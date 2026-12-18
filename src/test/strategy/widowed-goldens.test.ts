@@ -12,12 +12,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import type { LateSpouseClaim } from '$lib/strategy/calculations/late-spouse';
-import type { WidowedStrategy } from '$lib/strategy/calculations/widowed-benefits';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import type { LateSpouseClaim } from '#lib/strategy/calculations/late-spouse.ts';
+import type { WidowedStrategy } from '#lib/strategy/calculations/widowed-benefits.ts';
 import {
   createWidowedContext,
   expectedNPVWidowed,
@@ -26,7 +26,7 @@ import {
   type WidowedResult,
   widowedExpectedNPVCents,
   widowedNPVCents,
-} from '$lib/strategy/calculations/widowed-optimizer';
+} from '#lib/strategy/calculations/widowed-optimizer.ts';
 import {
   WIDOWED_GOLDENS_PATH,
   type WidowedGoldenCase,

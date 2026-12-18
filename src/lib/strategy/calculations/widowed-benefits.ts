@@ -9,10 +9,10 @@
  * survivor benefit over it (RS 00615.020): the larger of the two each month.
  */
 
-import { reducedSurvivorBenefit } from '$lib/benefit-calculator';
-import type { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { reducedSurvivorBenefit } from '#lib/benefit-calculator.ts';
+import type { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { BenefitPeriod, BenefitType } from './benefit-period.js';
 import {
   earliestSurvivorBenefitDate,

@@ -1,15 +1,15 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
+import { guideDates } from '#lib/guide-dates.ts';
 import {
   type AnnualCola,
   averageCola,
   colaHistory,
   latestAnnouncedCola,
-} from '$lib/cola';
-import { CURRENT_YEAR, MEDICARE_PART_B_PREMIUM } from '$lib/constants';
-import { Money } from '$lib/money';
-import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
-import type { SponsorCopy } from '$lib/sponsor';
+} from '#lib/cola.ts';
+import { CURRENT_YEAR, MEDICARE_PART_B_PREMIUM } from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
+import { type FAQItem, GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

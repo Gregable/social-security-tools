@@ -1,4 +1,4 @@
-import { renderSitemap, sitemapEntries } from '$lib/sitemap';
+import { renderSitemap, sitemapEntries } from '#lib/sitemap.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;

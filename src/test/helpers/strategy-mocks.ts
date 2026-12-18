@@ -5,15 +5,15 @@
  * multiple test files and Storybook stories.
  */
 
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   CalculationResults,
   type StrategyResult,
-} from '$lib/strategy/ui/calculation-results';
-import type { DeathAgeBucket } from '$lib/strategy/ui/grid-sizing';
+} from '#lib/strategy/ui/calculation-results.ts';
+import type { DeathAgeBucket } from '#lib/strategy/ui/grid-sizing.ts';
 
 // =============================================================================
 // Recipient Factories

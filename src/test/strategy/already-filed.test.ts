@@ -9,27 +9,27 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { filingChoices } from '$lib/components/recommended-filing-card';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { filingChoices } from '#lib/components/recommended-filing-card.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   isEligibleToHaveFiled,
   NOT_FILED,
   validateFiledMonth,
-} from '$lib/strategy/calculations/already-filed';
+} from '#lib/strategy/calculations/already-filed.ts';
 import {
   expectedNPVCouple,
   expectedNPVCoupleOptimized,
-} from '$lib/strategy/calculations/expected-npv';
-import { optimalStrategyCoupleFast } from '$lib/strategy/calculations/optimal-strategy-fast';
+} from '#lib/strategy/calculations/expected-npv.ts';
+import { optimalStrategyCoupleFast } from '#lib/strategy/calculations/optimal-strategy-fast.ts';
 import {
   filingAgeRange,
   optimalStrategyCouple,
   optimalStrategyCoupleOptimized,
   strategySumCentsCouple,
-} from '$lib/strategy/calculations/strategy-calc';
+} from '#lib/strategy/calculations/strategy-calc.ts';
 
 function birthdate(year: number, monthIndex: number, day: number): Birthdate {
   return Birthdate.FromYMD(year, monthIndex, day);

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
   import posthog from "posthog-js";
-  import type { Recipient } from "$lib/recipient";
-  import { buildCalculatorExport, localIsoDate } from "$lib/components/copy-for-ai";
+  import type { Recipient } from "#lib/recipient.ts";
+  import { buildCalculatorExport, localIsoDate } from "#lib/components/copy-for-ai.ts";
 
   export let recipient: Recipient;
   export let spouse: Recipient | null = null;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
 
 import * as constants from '../lib/constants';
 

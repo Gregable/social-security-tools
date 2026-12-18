@@ -1,17 +1,17 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
+import { guideDates } from '#lib/guide-dates.ts';
 import {
   MAX_YEAR,
   MAXIMUM_EARNINGS,
   SSA_EARNINGS_YEARS,
-} from '$lib/constants';
-import { Money } from '$lib/money';
+} from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
 import {
   exampleWorker,
   recomputationExample,
-} from '$lib/recomputation-example';
-import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
-import type { SponsorCopy } from '$lib/sponsor';
+} from '#lib/recomputation-example.ts';
+import { type FAQItem, GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

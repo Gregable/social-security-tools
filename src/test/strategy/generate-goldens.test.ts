@@ -17,11 +17,11 @@
 
 import { resolve } from 'node:path';
 import { describe, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { expectedNPVCouple } from '$lib/strategy/calculations/expected-npv';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { expectedNPVCouple } from '#lib/strategy/calculations/expected-npv.ts';
 import {
   COUPLE_GOLDEN_CASES,
   COUPLE_GOLDENS_FILE,

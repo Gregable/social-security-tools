@@ -4,7 +4,7 @@ import {
   SLIDER_HINT_DWELL_MS,
   SLIDER_HINT_REARM_MS,
   SliderHint,
-} from '$lib/components/slider-hint';
+} from '#lib/components/slider-hint.ts';
 
 describe('SliderHint', () => {
   let shown: number;

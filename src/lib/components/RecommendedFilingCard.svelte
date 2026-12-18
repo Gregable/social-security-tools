@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
-  import OptimalStrategyHeadline from "$lib/components/OptimalStrategyHeadline.svelte";
+  import OptimalStrategyHeadline from "#lib/components/OptimalStrategyHeadline.svelte";
   import {
     buildStrategyUrl,
     currentMonthDate,
@@ -12,10 +12,10 @@
     loadDiscountRateAssumption,
     recommendedFromDistributions,
     type RecommendedFiling,
-  } from "$lib/components/recommended-filing-card";
-  import type { DeathProbability } from "$lib/life-tables";
-  import type { MonthDate } from "$lib/month-time";
-  import type { Recipient } from "$lib/recipient";
+  } from "#lib/components/recommended-filing-card.ts";
+  import type { DeathProbability } from "#lib/life-tables.ts";
+  import type { MonthDate } from "#lib/month-time.ts";
+  import type { Recipient } from "#lib/recipient.ts";
 
   export let recipient: Recipient;
   export let spouse: Recipient | null = null;

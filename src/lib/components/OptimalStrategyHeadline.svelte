@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { benefitAtAge } from "$lib/benefit-calculator";
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import RecipientName from "$lib/components/RecipientName.svelte";
+  import { benefitAtAge } from "#lib/benefit-calculator.ts";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import RecipientName from "#lib/components/RecipientName.svelte";
   import {
     anyFilingChoice,
     DEFAULT_DISCOUNT_RATE_ASSUMPTION,
@@ -10,19 +10,19 @@
     type NoChoiceReasons,
     type OtherSpouseStart,
     spousalOnlyAdvice,
-  } from "$lib/components/recommended-filing-card";
-  import { Money } from "$lib/money";
-  import type { MonthDate, MonthDuration } from "$lib/month-time";
-  import type { Recipient } from "$lib/recipient";
+  } from "#lib/components/recommended-filing-card.ts";
+  import { Money } from "#lib/money.ts";
+  import type { MonthDate, MonthDuration } from "#lib/month-time.ts";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     type AlreadyFiled,
     isEligibleToHaveFiled,
     NOT_FILED,
-  } from "$lib/strategy/calculations/already-filed";
+  } from "#lib/strategy/calculations/already-filed.ts";
   import type {
     FilingAgeResult,
     CoupleFilingAgeResult,
-  } from "$lib/strategy/calculations/expected-npv";
+  } from "#lib/strategy/calculations/expected-npv.ts";
 
   interface Props {
     isSingle: boolean;

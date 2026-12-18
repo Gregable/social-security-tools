@@ -11,7 +11,7 @@
 -->
 
 <script lang="ts">
-  import type { MonthDate } from "$lib/month-time";
+  import type { MonthDate } from "#lib/month-time.ts";
   import { onMount } from "svelte";
   import MonthYearInput from "./MonthYearInput.svelte";
 

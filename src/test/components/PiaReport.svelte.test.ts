@@ -1,9 +1,9 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import PiaReport from '$lib/components/PiaReport.svelte';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import PiaReport from '#lib/components/PiaReport.svelte';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 describe('PiaReport', () => {
   const cleanups: (() => void)[] = [];
