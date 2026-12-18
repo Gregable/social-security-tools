@@ -2,48 +2,42 @@ import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pushState, replaceState } from '$app/navigation';
-import { page as routerPage } from '$app/stores';
 import { START_OVER_EVENT } from '$lib/analytics/start-over';
 import { isDemo, recipient, spouse } from '$lib/context';
 import { clearIntegration } from '$lib/integrations/context';
 import { UrlParams } from '$lib/url-params';
 import { installInertCanvas } from '../helpers/inert-canvas';
+import { setPageState } from '../helpers/router-page.svelte';
 
 vi.mock('posthog-js', () => ({
   default: { capture: vi.fn(), register: vi.fn() },
 }));
 /**
  * A stand-in for SvelteKit's router, which does not run in a component test.
- * It keeps the two promises the page relies on: pushState and replaceState
- * put the entry's state in `$page.state`, and afterNavigate callbacks run
- * once the page has mounted. Each entry's state is also written to
- * `history.state`, so a test can read "the state of the entry I am on" and
- * later move back onto it with `moveTo`.
+ * As in SvelteKit, pushState and replaceState change the history entry and
+ * `page.state` only after an await, so the page's own updates come first.
+ * Each entry's state is also written to `history.state`, so a test can read
+ * "the state of the entry I am on" and later move back onto it with
+ * `moveTo`. afterNavigate runs its callback at once, while the page mounts.
  */
-vi.mock('$app/stores', async () => {
-  const { writable } = await import('svelte/store');
-  return { page: writable<{ state: App.PageState }>({ state: {} }) };
-});
+vi.mock('$app/state', () => import('../helpers/router-page.svelte'));
 vi.mock('$app/navigation', async (importOriginal) => {
-  const { page } = (await import('$app/stores')) as unknown as {
-    page: { set: (value: { state: App.PageState }) => void };
-  };
+  const { setPageState } = await import('../helpers/router-page.svelte');
   return {
     ...(await importOriginal<typeof import('$app/navigation')>()),
     afterNavigate: (callback: () => void) => callback(),
-    pushState: vi.fn((url: string, state: App.PageState) => {
+    pushState: vi.fn(async (url: string, state: App.PageState) => {
+      await Promise.resolve();
       history.pushState(state, '', url || window.location.href);
-      page.set({ state });
+      setPageState(state);
     }),
-    replaceState: vi.fn((url: string, state: App.PageState) => {
+    replaceState: vi.fn(async (url: string, state: App.PageState) => {
+      await Promise.resolve();
       history.replaceState(state, '', url || window.location.href);
-      page.set({ state });
+      setPageState(state);
     }),
   };
 });
-const router = routerPage as unknown as {
-  set: (value: { state: App.PageState }) => void;
-};
 
 // A slide with no duration takes Svelte's synchronous path, so nothing is
 // still animating when the page changes view or unmounts.
@@ -130,7 +124,7 @@ describe('/calculator start over', () => {
    */
   async function mountPage(hash = ''): Promise<HTMLElement> {
     history.replaceState({}, '', `${window.location.pathname}${hash}`);
-    router.set({ state: {} });
+    setPageState({});
     const target = document.createElement('div');
     document.body.appendChild(target);
     const component = mount(CalculatorPage, { target });
@@ -138,9 +132,18 @@ describe('/calculator start over', () => {
       unmount(component);
       target.remove();
     };
-    await Promise.resolve();
-    flushSync();
+    await settle();
     return target;
+  }
+
+  /**
+   * Waits for the page to finish reacting to the last action. History
+   * changes come after an await, and the page's reactions to them a few
+   * microtasks later; a zero-length timeout lets all of them run.
+   */
+  async function settle(): Promise<void> {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    flushSync();
   }
 
   /** Leaves the page, as following a link to another page would. */
@@ -162,15 +165,15 @@ describe('/calculator start over', () => {
     );
   }
 
-  function clickButton(scope: ParentNode, label: string): void {
+  async function clickButton(scope: ParentNode, label: string): Promise<void> {
     const button = findButton(scope, label);
     if (!button) throw new Error(`no button labelled "${label}"`);
     button.click();
-    flushSync();
+    await settle();
   }
 
   /** Clicks the header's Calculator pill; true if the page handled it. */
-  function clickCalculatorPill(page: HTMLElement): boolean {
+  async function clickCalculatorPill(page: HTMLElement): Promise<boolean> {
     const link = [...page.querySelectorAll('nav a')].find(
       (candidate) => candidate.textContent?.trim() === 'Calculator'
     );
@@ -186,7 +189,7 @@ describe('/calculator start over', () => {
       new MouseEvent('click', { bubbles: true, cancelable: true })
     );
     document.removeEventListener('click', record);
-    flushSync();
+    await settle();
     return handled;
   }
 
@@ -195,9 +198,9 @@ describe('/calculator start over', () => {
    * reports it. A state taken from `history.state` earlier is an entry of
    * the report that was showing then.
    */
-  function moveTo(state: App.PageState): void {
-    router.set({ state });
-    flushSync();
+  async function moveTo(state: App.PageState): Promise<void> {
+    setPageState(state);
+    await settle();
   }
 
   /** The entry the data entry screen was first shown on. */
@@ -230,8 +233,8 @@ describe('/calculator start over', () => {
       .map(([, properties]) => properties);
   }
 
-  function loadDemo(page: HTMLElement): void {
-    clickButton(page, 'Try the Demo');
+  async function loadDemo(page: HTMLElement): Promise<void> {
+    await clickButton(page, 'Try the Demo');
     expect(showsReport(page)).toBe(true);
   }
 
@@ -240,14 +243,14 @@ describe('/calculator start over', () => {
       const page = await mountPage();
       expect(showsEntryScreen(page)).toBe(true);
       expect(demoBar(page)).toBeNull();
-      loadDemo(page);
+      await loadDemo(page);
       expect(demoBar(page)).not.toBeNull();
     });
 
     it('returns to data entry from the bar without asking', async () => {
       const page = await mountPage();
-      loadDemo(page);
-      clickButton(page, 'Enter your own data');
+      await loadDemo(page);
+      await clickButton(page, 'Enter your own data');
       expect(showsEntryScreen(page)).toBe(true);
       expect(showsReport(page)).toBe(false);
       expect(demoBar(page)).toBeNull();
@@ -257,8 +260,8 @@ describe('/calculator start over', () => {
 
     it('returns to data entry from the Calculator pill without asking', async () => {
       const page = await mountPage();
-      loadDemo(page);
-      expect(clickCalculatorPill(page)).toBe(true);
+      await loadDemo(page);
+      expect(await clickCalculatorPill(page)).toBe(true);
       expect(showsEntryScreen(page)).toBe(true);
       expect(confirmDialog(page).open).toBe(false);
       expect(startOverEvents()).toEqual([{ is_demo: true, trigger: 'nav' }]);
@@ -266,41 +269,41 @@ describe('/calculator start over', () => {
 
     it('returns to data entry when Back leaves the report', async () => {
       const page = await mountPage();
-      loadDemo(page);
-      moveTo(ENTRY_SCREEN);
+      await loadDemo(page);
+      await moveTo(ENTRY_SCREEN);
       expect(showsEntryScreen(page)).toBe(true);
       expect(startOverEvents()).toEqual([{ is_demo: true, trigger: 'back' }]);
     });
 
     it('stays on the report when Back moves within it', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       // Showing the report pushed an entry whose state is now current.
-      moveTo(history.state);
+      await moveTo(history.state);
       expect(showsReport(page)).toBe(true);
       expect(startOverEvents()).toEqual([]);
     });
 
     it('marks sidebar section entries as part of the report', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const sectionLink = page.querySelector<HTMLElement>('.sideBar li');
       if (!sectionLink) throw new Error('the sidebar has no section links');
       const reportState = history.state;
       sectionLink.click();
-      flushSync();
+      await settle();
       expect(history.state).not.toEqual(reportState);
-      moveTo(history.state);
+      await moveTo(history.state);
       expect(showsReport(page)).toBe(true);
     });
 
     it('does not mistake an earlier report for the current one', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const firstReportState = history.state;
-      clickButton(page, 'Enter your own data');
-      loadDemo(page);
-      moveTo(firstReportState);
+      await clickButton(page, 'Enter your own data');
+      await loadDemo(page);
+      await moveTo(firstReportState);
       expect(showsEntryScreen(page)).toBe(true);
     });
   });
@@ -314,7 +317,7 @@ describe('/calculator start over', () => {
 
     it('asks before the Calculator pill discards the report', async () => {
       const page = await mountPage(REAL_DATA_HASH);
-      expect(clickCalculatorPill(page)).toBe(true);
+      expect(await clickCalculatorPill(page)).toBe(true);
       expect(confirmDialog(page).open).toBe(true);
       expect(showsReport(page)).toBe(true);
       expect(startOverEvents()).toEqual([]);
@@ -322,8 +325,8 @@ describe('/calculator start over', () => {
 
     it('keeps the report when the user declines', async () => {
       const page = await mountPage(REAL_DATA_HASH);
-      clickCalculatorPill(page);
-      clickButton(confirmDialog(page), 'Keep my report');
+      await clickCalculatorPill(page);
+      await clickButton(confirmDialog(page), 'Keep my report');
       expect(confirmDialog(page).open).toBe(false);
       expect(showsReport(page)).toBe(true);
       expect(startOverEvents()).toEqual([]);
@@ -331,8 +334,8 @@ describe('/calculator start over', () => {
 
     it('returns to data entry, and stays there, when the user confirms', async () => {
       const page = await mountPage(REAL_DATA_HASH);
-      clickCalculatorPill(page);
-      clickButton(confirmDialog(page), 'Start over');
+      await clickCalculatorPill(page);
+      await clickButton(confirmDialog(page), 'Start over');
       // The URL no longer describes a person, or data entry would load the
       // same report again as soon as it appeared.
       expect(new UrlParams().hasValidRecipientParams()).toBe(false);
@@ -344,13 +347,59 @@ describe('/calculator start over', () => {
 
     it('returns to data entry on Back without asking', async () => {
       const page = await mountPage(REAL_DATA_HASH);
-      moveTo(ENTRY_SCREEN);
+      await moveTo(ENTRY_SCREEN);
       // Forward brings the report back, so Back discards nothing.
       expect(confirmDialog(page).open).toBe(false);
       expect(showsEntryScreen(page)).toBe(true);
       expect(showsReport(page)).toBe(false);
       expect(new UrlParams().hasValidRecipientParams()).toBe(false);
       expect(startOverEvents()).toEqual([{ is_demo: false, trigger: 'back' }]);
+    });
+  });
+
+  describe('data entry after starting over', () => {
+    const NAMED_DATA_HASH = '#pia1=2000&dob1=1965-06-02&name1=Alex';
+
+    /** Enters a PIA on the data entry screen, which then asks for a birthdate. */
+    async function enterPia(page: HTMLElement, amount: number): Promise<void> {
+      const input = page.querySelector<HTMLInputElement>('#piaInput');
+      if (!input) throw new Error('data entry has no PIA field');
+      input.value = String(amount);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      flushSync();
+      const submit = page.querySelector<HTMLButtonElement>('.piaEntry button');
+      if (!submit) throw new Error('data entry has no PIA button');
+      submit.click();
+      await settle();
+    }
+
+    /** What the birthdate question's month, day and year fields hold. */
+    function birthdateFields(page: HTMLElement): string[] {
+      return ['month', 'day', 'year'].map((part) => {
+        const field = page.querySelector<HTMLInputElement>(
+          `#birthdate-${part}`
+        );
+        if (!field) throw new Error(`no birthdate ${part} field`);
+        return field.value;
+      });
+    }
+
+    // Data entry fills its questions from names and birthdates in the URL.
+    // Those in the URL now belong to the report just left, so they must be
+    // gone before data entry appears.
+    it('asks for a new birthdate after confirming', async () => {
+      const page = await mountPage(NAMED_DATA_HASH);
+      await clickCalculatorPill(page);
+      await clickButton(confirmDialog(page), 'Start over');
+      await enterPia(page, 1500);
+      expect(birthdateFields(page)).toEqual(['', '', '']);
+    });
+
+    it('asks for a new birthdate after Back', async () => {
+      const page = await mountPage(NAMED_DATA_HASH);
+      await moveTo(ENTRY_SCREEN);
+      await enterPia(page, 1500);
+      expect(birthdateFields(page)).toEqual(['', '', '']);
     });
   });
 
@@ -364,11 +413,11 @@ describe('/calculator start over', () => {
 
     it('shows the demo report again', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const reportState = history.state;
-      moveTo(ENTRY_SCREEN);
+      await moveTo(ENTRY_SCREEN);
       expect(showsEntryScreen(page)).toBe(true);
-      moveTo(reportState);
+      await moveTo(reportState);
       expect(showsReport(page)).toBe(true);
       expect(demoBar(page)).not.toBeNull();
       expect(showsEntryScreen(page)).toBe(false);
@@ -376,11 +425,11 @@ describe('/calculator start over', () => {
 
     it('shows both people of a couple again', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const reportState = history.state;
       expect(reportNames(page)).toEqual(['Alex', 'Chris']);
-      moveTo(ENTRY_SCREEN);
-      moveTo(reportState);
+      await moveTo(ENTRY_SCREEN);
+      await moveTo(reportState);
       expect(reportNames(page)).toEqual(['Alex', 'Chris']);
     });
 
@@ -389,8 +438,8 @@ describe('/calculator start over', () => {
       const reportState = history.state;
       const before = reportedPia(page);
       expect(before).toContain('$2,000');
-      moveTo(ENTRY_SCREEN);
-      moveTo(reportState);
+      await moveTo(ENTRY_SCREEN);
+      await moveTo(reportState);
       expect(showsReport(page)).toBe(true);
       expect(demoBar(page)).toBeNull();
       expect(reportedPia(page)).toBe(before);
@@ -398,62 +447,62 @@ describe('/calculator start over', () => {
 
     it('lands on a sidebar section entry of the report it left', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const sectionLink = page.querySelector<HTMLElement>('.sideBar li');
       if (!sectionLink) throw new Error('the sidebar has no section links');
       const reportState = history.state;
       sectionLink.click();
-      flushSync();
+      await settle();
       const sectionState = history.state;
       expect(sectionState).not.toEqual(reportState);
-      moveTo(ENTRY_SCREEN);
-      moveTo(sectionState);
+      await moveTo(ENTRY_SCREEN);
+      await moveTo(sectionState);
       expect(showsReport(page)).toBe(true);
     });
 
     it('lets Back leave the restored report again', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const reportState = history.state;
-      moveTo(ENTRY_SCREEN);
-      moveTo(reportState);
+      await moveTo(ENTRY_SCREEN);
+      await moveTo(reportState);
       // Still within the restored report.
-      moveTo(reportState);
+      await moveTo(reportState);
       expect(showsReport(page)).toBe(true);
-      moveTo(ENTRY_SCREEN);
+      await moveTo(ENTRY_SCREEN);
       expect(showsEntryScreen(page)).toBe(true);
     });
 
     it('does not bring back a report the user chose to start over from', async () => {
       const page = await mountPage(REAL_DATA_HASH);
       const reportState = history.state;
-      clickCalculatorPill(page);
-      clickButton(confirmDialog(page), 'Start over');
-      moveTo(reportState);
+      await clickCalculatorPill(page);
+      await clickButton(confirmDialog(page), 'Start over');
+      await moveTo(reportState);
       expect(showsEntryScreen(page)).toBe(true);
       expect(showsReport(page)).toBe(false);
     });
 
     it('does not bring back a demo left with the bar button', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const reportState = history.state;
-      clickButton(page, 'Enter your own data');
-      moveTo(reportState);
+      await clickButton(page, 'Enter your own data');
+      await moveTo(reportState);
       expect(showsEntryScreen(page)).toBe(true);
     });
 
     it('forgets the report it left once a new report is shown', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const firstReportState = history.state;
-      moveTo(ENTRY_SCREEN);
-      loadDemo(page);
+      await moveTo(ENTRY_SCREEN);
+      await loadDemo(page);
       // The first report's entry is no longer the report on screen.
-      moveTo(firstReportState);
+      await moveTo(firstReportState);
       expect(showsEntryScreen(page)).toBe(true);
       // And it is not restored either.
-      moveTo(firstReportState);
+      await moveTo(firstReportState);
       expect(showsEntryScreen(page)).toBe(true);
     });
   });
@@ -461,28 +510,28 @@ describe('/calculator start over', () => {
   describe('Back from another page of the site', () => {
     it('shows the report that was left by following a link', async () => {
       const first = await mountPage();
-      loadDemo(first);
+      await loadDemo(first);
       const reportState = history.state;
       // A link in the report leads to another page; Back returns to the
       // report's history entry, where the page mounts afresh.
       unmountPage();
       const page = await mountPage();
       expect(showsEntryScreen(page)).toBe(true);
-      moveTo(reportState);
+      await moveTo(reportState);
       expect(showsReport(page)).toBe(true);
       expect(demoBar(page)).not.toBeNull();
       expect(reportNames(page)).toEqual(['Alex', 'Chris']);
       // And Back from there leaves the report as usual.
-      moveTo(ENTRY_SCREEN);
+      await moveTo(ENTRY_SCREEN);
       expect(showsEntryScreen(page)).toBe(true);
     });
 
     it('shows data entry on an entry that is not the report', async () => {
       const first = await mountPage();
-      loadDemo(first);
+      await loadDemo(first);
       unmountPage();
       const page = await mountPage();
-      moveTo(ENTRY_SCREEN);
+      await moveTo(ENTRY_SCREEN);
       expect(showsEntryScreen(page)).toBe(true);
       expect(showsReport(page)).toBe(false);
     });
@@ -491,12 +540,12 @@ describe('/calculator start over', () => {
   describe('a report of real data after a demo', () => {
     it('is not treated as sample data', async () => {
       const first = await mountPage();
-      loadDemo(first);
+      await loadDemo(first);
       unmountPage();
       const page = await mountPage(REAL_DATA_HASH);
       expect(showsReport(page)).toBe(true);
       expect(demoBar(page)).toBeNull();
-      clickCalculatorPill(page);
+      await clickCalculatorPill(page);
       expect(confirmDialog(page).open).toBe(true);
     });
   });
@@ -508,7 +557,7 @@ describe('/calculator start over', () => {
 
     it('shifts the sliders and every section under the demo bar', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       expect(page.querySelector('.sliders.with-top-bar')).not.toBeNull();
       expect(
         page.querySelector('[data-sidebarsection]:not(.with-top-bar)')
@@ -533,12 +582,12 @@ describe('/calculator start over', () => {
     it('are made through the router, so Back from another page finds them', async () => {
       const page = await mountPage();
       expect(pushState).not.toHaveBeenCalled();
-      loadDemo(page);
+      await loadDemo(page);
       expect(pushState).toHaveBeenCalledTimes(1);
       const sectionLink = page.querySelector<HTMLElement>('.sideBar li');
       if (!sectionLink) throw new Error('the sidebar has no section links');
       sectionLink.click();
-      flushSync();
+      await settle();
       expect(pushState).toHaveBeenCalledTimes(2);
       // Both entries belong to the same report.
       const [reportEntry, sectionEntry] = vi
@@ -551,16 +600,16 @@ describe('/calculator start over', () => {
 
     it('scrolls to a section when Back lands on its entry', async () => {
       const page = await mountPage();
-      loadDemo(page);
+      await loadDemo(page);
       const links = page.querySelectorAll<HTMLElement>('.sideBar li');
       links[1].click();
-      flushSync();
+      await settle();
       const firstSection = history.state as App.PageState;
       links[2].click();
-      flushSync();
+      await settle();
       const scrolled = vi.mocked(Element.prototype.scrollIntoView);
       scrolled.mockClear();
-      moveTo(firstSection);
+      await moveTo(firstSection);
       expect(scrolled).toHaveBeenCalledTimes(1);
       const target = scrolled.mock.contexts[0] as Element;
       expect(target.id).toBe(firstSection.reportSection);
@@ -568,16 +617,18 @@ describe('/calculator start over', () => {
 
     it('empties the entry state when starting over in place', async () => {
       const page = await mountPage();
-      loadDemo(page);
-      clickButton(page, 'Enter your own data');
+      await loadDemo(page);
+      await clickButton(page, 'Enter your own data');
       expect(replaceState).toHaveBeenCalledTimes(1);
       expect(vi.mocked(replaceState).mock.calls[0][1]).toEqual({});
     });
   });
 
   describe('when the browser refuses a history change', () => {
-    function refuse(): never {
-      throw new DOMException('too many history calls', 'SecurityError');
+    function refuse(): Promise<never> {
+      return Promise.reject(
+        new DOMException('too many history calls', 'SecurityError')
+      );
     }
 
     beforeEach(() => {
@@ -587,23 +638,23 @@ describe('/calculator start over', () => {
     it('still shows the report, and leaves Back alone', async () => {
       const page = await mountPage();
       vi.mocked(pushState).mockImplementationOnce(refuse);
-      loadDemo(page);
+      await loadDemo(page);
       expect(demoBar(page)).not.toBeNull();
       expect(console.error).toHaveBeenCalledTimes(1);
       // The report has no entry of its own, so nothing here means "Back
       // went past the report".
-      moveTo(ENTRY_SCREEN);
+      await moveTo(ENTRY_SCREEN);
       expect(showsReport(page)).toBe(true);
       // The bar still leads back to data entry.
-      clickButton(page, 'Enter your own data');
+      await clickButton(page, 'Enter your own data');
       expect(showsEntryScreen(page)).toBe(true);
     });
 
     it('still starts over, without reloading the report from the URL', async () => {
       const page = await mountPage(REAL_DATA_HASH);
       vi.mocked(replaceState).mockImplementationOnce(refuse);
-      clickCalculatorPill(page);
-      clickButton(confirmDialog(page), 'Start over');
+      await clickCalculatorPill(page);
+      await clickButton(confirmDialog(page), 'Start over');
       // The URL could not be tidied, so it still describes the report.
       expect(new UrlParams().hasValidRecipientParams()).toBe(true);
       expect(showsEntryScreen(page)).toBe(true);
@@ -616,14 +667,14 @@ describe('/calculator start over', () => {
   describe('on the data entry screen', () => {
     it('leaves the Calculator pill as an ordinary link', async () => {
       const page = await mountPage();
-      expect(clickCalculatorPill(page)).toBe(false);
+      expect(await clickCalculatorPill(page)).toBe(false);
       expect(showsEntryScreen(page)).toBe(true);
       expect(startOverEvents()).toEqual([]);
     });
 
     it('ignores Back', async () => {
       const page = await mountPage();
-      moveTo(ENTRY_SCREEN);
+      await moveTo(ENTRY_SCREEN);
       expect(showsEntryScreen(page)).toBe(true);
       expect(startOverEvents()).toEqual([]);
     });
@@ -643,7 +694,7 @@ describe('/calculator start over', () => {
         flushSync();
         expect(page.querySelector('.intro-banner')).not.toBeNull();
       });
-      loadDemo(page);
+      await loadDemo(page);
       await vi.waitFor(() => {
         flushSync();
         expect(integrationSection(page)).not.toBeNull();
@@ -659,8 +710,8 @@ describe('/calculator start over', () => {
         flushSync();
         expect(page.querySelector('.intro-banner')).not.toBeNull();
       });
-      loadDemo(page);
-      clickButton(page, 'Enter your own data');
+      await loadDemo(page);
+      await clickButton(page, 'Enter your own data');
       expect(new UrlParams().getIntegration()).toBe('opensocialsecurity.com');
       expect(showsEntryScreen(page)).toBe(true);
       // Showing the report reloaded the integration's components.

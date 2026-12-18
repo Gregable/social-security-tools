@@ -6,15 +6,14 @@ import { isLinkTo, refOnChatLink } from './sponsor-links';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 
-// The guide path the mocked page store reports. Set it before mounting:
-// the store emits once on subscribe and never again.
+// The guide path the mocked page reports. Set it before mounting: the
+// components read it when they mount, and the mock never tells them it changed.
 const pagePath = vi.hoisted(() => ({ value: '/guides/survivor-benefits' }));
 
-vi.mock('$app/stores', () => ({
+vi.mock('$app/state', () => ({
   page: {
-    subscribe(run: (value: { url: URL }) => void) {
-      run({ url: new URL(`https://ssa.tools${pagePath.value}`) });
-      return () => {};
+    get url() {
+      return new URL(`https://ssa.tools${pagePath.value}`);
     },
   },
 }));

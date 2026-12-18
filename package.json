@@ -21,12 +21,12 @@
   "devDependencies": {
     "@biomejs/biome": "^2.2.6",
     "@opentelemetry/api": "^1.9.0",
-    "@storybook/addon-docs": "^10.6.10",
-    "@storybook/addon-links": "^10.6.10",
-    "@storybook/svelte": "^10.6.10",
-    "@storybook/sveltekit": "^10.6.10",
-    "@sveltejs/adapter-static": "^3.0.8",
-    "@sveltejs/kit": "^2.70.1",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/addon-links": "^11.0.7",
+    "@storybook/svelte": "^11.0.7",
+    "@storybook/sveltekit": "^11.0.7",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^24.5.2",
     "@types/react": "^19.3.4",
@@ -37,7 +37,7 @@
     "posthog-js": "^1.77.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "storybook": "^10.6.10",
+    "storybook": "^11.0.7",
     "svelte": "^5.61.1",
     "svelte-check": "^4.8.1",
     "terser": "^5.51.4",
@@ -48,7 +48,7 @@
   },
   "type": "module",
   "engines": {
-    "node": "^22.0.0"
+    "node": "^22.17.0"
   },
   "dependencies": {
     "@rrweb/types": "^2.0.0-alpha.18"

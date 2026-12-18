@@ -1,7 +1,7 @@
 <script lang="ts">
 import posthog from 'posthog-js';
 import { onMount } from 'svelte';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { outboundImpression, trackOutboundClick } from '$lib/analytics/outbound';
 import { activeIntegration } from '$lib/integrations/context';
 import { SPONSOR } from '$lib/sponsor';

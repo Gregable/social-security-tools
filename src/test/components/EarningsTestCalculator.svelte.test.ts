@@ -5,13 +5,8 @@ import { GUIDE_WIDGET_USED } from '$lib/analytics/guide-widget';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 
-vi.mock('$app/stores', () => ({
-  page: {
-    subscribe(run: (value: { url: URL }) => void) {
-      run({ url: new URL('https://ssa.tools/guides/earnings-test') });
-      return () => {};
-    },
-  },
+vi.mock('$app/state', () => ({
+  page: { url: new URL('https://ssa.tools/guides/earnings-test') },
 }));
 
 const { default: EarningsTestCalculator } = await import(

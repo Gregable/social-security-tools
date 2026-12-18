@@ -1,7 +1,7 @@
 <script lang="ts">
   import posthog from 'posthog-js';
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { recipient, spouse } from '$lib/context';
   import { UrlParams } from '$lib/url-params';
   import {
