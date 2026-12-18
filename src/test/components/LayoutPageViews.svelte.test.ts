@@ -100,6 +100,8 @@ describe('root layout page views', () => {
 
   it('counts Back from another page onto an entry a shallow goto made', () => {
     // SvelteKit marks this navigation shallow, but it loads the page again.
+    // The payload is built by hand from Kit 3.5's client.js, where navigate()
+    // passes `shallow: !!popped?.shallow`; recheck it when upgrading Kit.
     navigate(toCalculator('popstate', true));
     expect(pageViews()).toEqual(['Page View: Calculator']);
   });
