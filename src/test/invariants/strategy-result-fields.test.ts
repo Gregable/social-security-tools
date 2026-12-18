@@ -6,7 +6,7 @@
  * names change, so these tests document and verify the expected field names.
  */
 import { describe, expect, it } from 'vitest';
-import type { StrategyResult } from '$lib/strategy/ui/calculation-results';
+import type { StrategyResult } from '#lib/strategy/ui/calculation-results.ts';
 
 describe('StrategyResult field access invariants', () => {
   // These are the fields accessed via dynamic string interpolation in UI code

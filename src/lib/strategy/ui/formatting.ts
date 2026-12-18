@@ -1,6 +1,6 @@
-import { Birthdate } from '$lib/birthday';
-import { MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 /**
  * Convert date string to formatted birthdate

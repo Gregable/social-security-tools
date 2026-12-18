@@ -4,9 +4,9 @@ import {
   EXAMPLE_PIA,
   exampleParent,
   familyPayout,
-} from '$lib/child-benefit-example';
-import { MAX_YEAR } from '$lib/constants';
-import { Money } from '$lib/money';
+} from '#lib/child-benefit-example.ts';
+import { MAX_YEAR } from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
 
 describe('exampleParent', () => {
   it('turns 62 in the latest year the constants cover', () => {

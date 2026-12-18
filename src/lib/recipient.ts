@@ -1,15 +1,18 @@
-import { Birthdate, type SerializedBirthdate } from '$lib/birthday';
-import * as constants from '$lib/constants';
+import { Birthdate, type SerializedBirthdate } from '#lib/birthday.ts';
+import * as constants from '#lib/constants.ts';
 import {
   EarningRecord,
   type SerializedEarningRecord,
-} from '$lib/earning-record';
-import { EarningsManager } from '$lib/earnings-manager';
-import type { GenderOption } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import { type PiaInput, PrimaryInsuranceAmount } from '$lib/pia';
-import { type RecipientColors, recipientColors } from '$lib/recipient-colors';
+} from '#lib/earning-record.ts';
+import { EarningsManager } from '#lib/earnings-manager.ts';
+import type { GenderOption } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { type PiaInput, PrimaryInsuranceAmount } from '#lib/pia.ts';
+import {
+  type RecipientColors,
+  recipientColors,
+} from '#lib/recipient-colors.ts';
 
 export type { GenderOption };
 export type { RecipientColors };

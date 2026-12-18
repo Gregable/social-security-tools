@@ -18,7 +18,7 @@
     STRATEGY_MODE_LABELS,
     STRATEGY_MODES,
     type StrategyMode,
-  } from "$lib/strategy/ui";
+  } from "#lib/strategy/ui/index.ts";
   import assumptionsPanel from "../images/assumptions-panel.png";
   import coupleRecommendation from "../images/couple-recommendation.png";
   import singleDeathAgeChart from "../images/single-death-age-chart.png";

@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import {
-  optimalStrategySingle,
-  strategySumCentsSingle,
-} from '$lib/strategy/calculations';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   type AlternativeResult,
   calculateAlternativeStrategies,
   getStrategyColor,
   type YearGroup,
-} from '$lib/strategy/calculations/alternative-strategies';
+} from '#lib/strategy/calculations/alternative-strategies.ts';
+import {
+  optimalStrategySingle,
+  strategySumCentsSingle,
+} from '#lib/strategy/calculations/index.ts';
 
 /**
  * Helper: create a Recipient with a given birthdate and PIA.

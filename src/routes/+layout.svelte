@@ -3,7 +3,7 @@ import posthog from 'posthog-js';
 import { onMount } from 'svelte';
 import { afterNavigate } from '$app/navigation';
 import { browser } from '$app/env';
-import { initializeIntegration, activeIntegration } from '$lib/integrations/context';
+import { initializeIntegration, activeIntegration } from '#lib/integrations/context.ts';
 import '../app.css';
 
 onMount(() => {

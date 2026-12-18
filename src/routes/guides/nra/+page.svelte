@@ -1,7 +1,7 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import { GuidesSchema } from '$lib/schema-org';
-import { FULL_RETIREMENT_AGE } from '$lib/constants';
+import { guideDates } from '#lib/guide-dates.ts';
+import { GuidesSchema } from '#lib/schema-org.ts';
+import { FULL_RETIREMENT_AGE } from '#lib/constants.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

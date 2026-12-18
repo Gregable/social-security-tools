@@ -5,7 +5,7 @@ import {
   generateDeathAgeRange,
   generateOneYearBuckets,
   generateThreeYearBuckets,
-} from '$lib/strategy/ui/grid-sizing';
+} from '#lib/strategy/ui/grid-sizing.ts';
 
 /**
  * Tests for grid sizing utility functions.

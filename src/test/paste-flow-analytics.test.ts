@@ -7,8 +7,8 @@ import {
   type PasteOutcome,
   parseSuccessProperties,
   selectAllShortcut,
-} from '$lib/analytics/paste-flow';
-import { claimOncePerSession } from '$lib/analytics/session-once';
+} from '#lib/analytics/paste-flow.ts';
+import { claimOncePerSession } from '#lib/analytics/session-once.ts';
 
 describe('selectAllShortcut', () => {
   it('uses Cmd on a Mac', () => {

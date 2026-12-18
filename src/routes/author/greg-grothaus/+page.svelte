@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { AUTHOR, authorBio } from "$lib/author";
-  import Header from "$lib/components/Header.svelte";
-  import { renderProfilePageSchema, renderWebsiteSocialMeta } from "$lib/schema-org";
+  import { AUTHOR, authorBio } from "#lib/author.ts";
+  import Header from "#lib/components/Header.svelte";
+  import { renderProfilePageSchema, renderWebsiteSocialMeta } from "#lib/schema-org.ts";
 
   const pageTitle = `${AUTHOR.name} - Author of the SSA.tools Guides`;
   const pageDescription =

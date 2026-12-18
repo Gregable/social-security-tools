@@ -7,8 +7,8 @@
 
 import posthog from 'posthog-js';
 import { writable } from 'svelte/store';
+import { UrlParams } from '#lib/url-params.ts';
 import { browser } from '$app/env';
-import { UrlParams } from '$lib/url-params';
 import {
   getIntegration,
   getIntegrationByRefAlias,

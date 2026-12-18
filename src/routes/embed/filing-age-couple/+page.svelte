@@ -1,7 +1,7 @@
 <script lang="ts">
-  import CombinedChart from '$lib/components/CombinedChart.svelte';
-  import EmbedRoot from '$lib/components/embed/EmbedRoot.svelte';
-  import { recipient, spouse } from '$lib/context';
+  import CombinedChart from '#lib/components/CombinedChart.svelte';
+  import EmbedRoot from '#lib/components/embed/EmbedRoot.svelte';
+  import { recipient, spouse } from '#lib/context.ts';
 </script>
 
 <svelte:head>

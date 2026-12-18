@@ -1,6 +1,6 @@
 <script lang="ts">
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import type { Recipient } from "$lib/recipient";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import type { Recipient } from "#lib/recipient.ts";
 
   export let recipient: Recipient;
   export let spouse: Recipient | null = null;

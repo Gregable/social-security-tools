@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/sveltekit';
-import { averageCola, colaHistory } from '$lib/cola';
+import { averageCola, colaHistory } from '#lib/cola.ts';
 import ColaHistoryChart from '../routes/guides/cola/ColaHistoryChart.svelte';
 
 const meta: Meta<typeof ColaHistoryChart> = {

@@ -7,7 +7,7 @@
   has a distinct accessible name.
 -->
 <script lang="ts">
-import type { RcpField } from '$lib/integrations/retirement-chartplotter';
+import type { RcpField } from '#lib/integrations/retirement-chartplotter.ts';
 import CopyButton from '../CopyButton.svelte';
 
 export let field: RcpField;

@@ -6,7 +6,7 @@ import {
   getLifeTableData,
   isLifeTableDataAvailable,
   LifeTableError,
-} from '$lib/life-tables';
+} from '#lib/life-tables.ts';
 
 // Helper to build a minimal recipient-like object without importing Recipient (avoids potential circular deps in unit tests)
 function makeRecipient(

@@ -39,16 +39,16 @@
  * form is provided.
  */
 
-import { eligibleForSpousalBenefit } from '$lib/benefit-calculator';
+import { eligibleForSpousalBenefit } from '#lib/benefit-calculator.ts';
 import {
   benefitCentsAtAge,
   benefitDimesAtAge,
   floorToDollarCents,
   MAX_BENEFIT_AGE_MONTHS,
-} from '$lib/benefit-rounding';
-import type { DeathProbability } from '$lib/life-tables';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/benefit-rounding.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { type AlreadyFiled, NOT_FILED } from './already-filed';
 import {
   filingYearCents,

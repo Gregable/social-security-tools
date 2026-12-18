@@ -1,6 +1,6 @@
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { strategySumCentsSingle } from './strategy-calc';
 
 export interface AlternativeResult {

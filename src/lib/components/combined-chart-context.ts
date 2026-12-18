@@ -1,7 +1,7 @@
-import type { TickItem } from '$lib/components/chart-utils';
-import { translateSliderLabel } from '$lib/components/chart-utils';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import type { TickItem } from '#lib/components/chart-utils.ts';
+import { translateSliderLabel } from '#lib/components/chart-utils.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 /**
  * Per-recipient UI state for the combined chart.

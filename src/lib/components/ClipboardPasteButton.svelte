@@ -6,7 +6,7 @@
     "or paste into the box below" line. Hands non-blank clipboard text to
     ontext; explains an empty clipboard or a failed read in its own message.
     Sends "Paste Flow: Clipboard Read" for every completed read (see
-    $lib/analytics/paste-flow).
+    #lib/analytics/paste-flow.ts).
 
     The button stays enabled while a read waits on the browser's prompt, so a
     prompt that never settles cannot lock it; each click starts a new read and
@@ -32,13 +32,13 @@ import { onDestroy, onMount } from 'svelte';
 import {
   clipboardReadProperties,
   PASTE_FLOW_EVENTS,
-} from '$lib/analytics/paste-flow';
+} from '#lib/analytics/paste-flow.ts';
 import {
   type ClipboardReadResult,
   type ClipboardTextReader,
   canReadClipboard,
   readClipboardText,
-} from '$lib/clipboard-paste';
+} from '#lib/clipboard-paste.ts';
 
 interface Props {
   ontext: (text: string) => void;

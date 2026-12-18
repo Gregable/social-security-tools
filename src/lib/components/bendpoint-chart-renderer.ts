@@ -1,5 +1,5 @@
-import { Money } from '$lib/money';
-import type { Recipient } from '$lib/recipient';
+import { Money } from '#lib/money.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { type BendpointBounds, canvasX, canvasY } from './bendpoint-chart-math';
 
 /**

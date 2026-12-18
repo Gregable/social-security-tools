@@ -1,9 +1,9 @@
-import { benefitAtAge } from '$lib/benefit-calculator';
-import type { Birthdate } from '$lib/birthday';
-import type { ChartLayout } from '$lib/components/chart-utils';
-import type { Money } from '$lib/money';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { benefitAtAge } from '#lib/benefit-calculator.ts';
+import type { Birthdate } from '#lib/birthday.ts';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
+import type { Money } from '#lib/money.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 /**
  * Returns the maximum dollars displayed on the chart (benefit at age 70).

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AUTHOR, authorBio, authorSameAs } from '$lib/author';
-import { GuidesSchema, renderProfilePageSchema } from '$lib/schema-org';
+import { AUTHOR, authorBio, authorSameAs } from '#lib/author.ts';
+import { GuidesSchema, renderProfilePageSchema } from '#lib/schema-org.ts';
 
 function parseJsonLd(html: string): Record<string, unknown> {
   const start = html.indexOf('>') + 1;

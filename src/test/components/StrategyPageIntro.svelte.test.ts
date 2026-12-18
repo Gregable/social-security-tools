@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildStrategyHash } from '$lib/url-params';
+import { buildStrategyHash } from '#lib/url-params.ts';
 import StrategyPage from '../../routes/strategy/+page.svelte';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));

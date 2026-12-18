@@ -40,11 +40,11 @@
  * `filedBeforeDeath` for that model limitation.
  */
 
-import { benefitOnDateOptimized } from '$lib/benefit-calculator';
-import type { DeathProbability } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { type MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { benefitOnDateOptimized } from '#lib/benefit-calculator.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import {
   type LateSpouse,
   lateSpouseProblem,

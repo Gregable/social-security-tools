@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import StartOverConfirm from '$lib/components/StartOverConfirm.svelte';
+import StartOverConfirm from '#lib/components/StartOverConfirm.svelte';
 
 /**
  * The question asked before a report built from the user's own data is

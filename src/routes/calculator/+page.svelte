@@ -1,5 +1,5 @@
 <script module lang="ts">
-import type { Recipient } from '$lib/recipient';
+import type { Recipient } from '#lib/recipient.ts';
 
 /**
  * A report the user has moved away from, kept so that Back or Forward onto
@@ -32,37 +32,37 @@ import {
   START_OVER_EVENT,
   type StartOverTrigger,
   startOverProperties,
-} from '$lib/analytics/start-over';
-import CombinedChart from '$lib/components/CombinedChart.svelte';
-import CombinedHeading from '$lib/components/CombinedHeading.svelte';
-import CopyForAiButton from '$lib/components/CopyForAiButton.svelte';
-import DemoBar from '$lib/components/DemoBar.svelte';
-import EarningsReport from '$lib/components/EarningsReport.svelte';
-import EligibilityReport from '$lib/components/EligibilityReport.svelte';
-import FilingDateReport from '$lib/components/FilingDateReport.svelte';
-import Header from '$lib/components/Header.svelte';
-import IndexedEarningsReport from '$lib/components/IndexedEarningsReport.svelte';
-import MoreResources from '$lib/components/MoreResources.svelte';
-import NormalRetirementAgeReport from '$lib/components/NormalRetirementAgeReport.svelte';
-import PasteFlow from '$lib/components/PasteFlow.svelte';
-import PiaReport from '$lib/components/PiaReport.svelte';
-import RecipientName from '$lib/components/RecipientName.svelte';
-import Sidebar from '$lib/components/Sidebar.svelte';
-import SidebarSection from '$lib/components/SidebarSection.svelte';
-import Sponsor from '$lib/components/Sponsor.svelte';
-import SpousalReport from '$lib/components/SpousalReport.svelte';
-import StartOverConfirm from '$lib/components/StartOverConfirm.svelte';
-import StrategyPromo from '$lib/components/StrategyPromo.svelte';
-import SurvivorReport from '$lib/components/SurvivorReport.svelte';
-import { isDemo, recipient, spouse } from '$lib/context';
+} from '#lib/analytics/start-over.ts';
+import CombinedChart from '#lib/components/CombinedChart.svelte';
+import CombinedHeading from '#lib/components/CombinedHeading.svelte';
+import CopyForAiButton from '#lib/components/CopyForAiButton.svelte';
+import DemoBar from '#lib/components/DemoBar.svelte';
+import EarningsReport from '#lib/components/EarningsReport.svelte';
+import EligibilityReport from '#lib/components/EligibilityReport.svelte';
+import FilingDateReport from '#lib/components/FilingDateReport.svelte';
+import Header from '#lib/components/Header.svelte';
+import IndexedEarningsReport from '#lib/components/IndexedEarningsReport.svelte';
+import MoreResources from '#lib/components/MoreResources.svelte';
+import NormalRetirementAgeReport from '#lib/components/NormalRetirementAgeReport.svelte';
+import PasteFlow from '#lib/components/PasteFlow.svelte';
+import PiaReport from '#lib/components/PiaReport.svelte';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import Sidebar from '#lib/components/Sidebar.svelte';
+import SidebarSection from '#lib/components/SidebarSection.svelte';
+import Sponsor from '#lib/components/Sponsor.svelte';
+import SpousalReport from '#lib/components/SpousalReport.svelte';
+import StartOverConfirm from '#lib/components/StartOverConfirm.svelte';
+import StrategyPromo from '#lib/components/StrategyPromo.svelte';
+import SurvivorReport from '#lib/components/SurvivorReport.svelte';
+import { isDemo, recipient, spouse } from '#lib/context.ts';
 import {
   loadIntroBanner,
   loadReportEnd,
-} from '$lib/integrations/component-loaders';
+} from '#lib/integrations/component-loaders.ts';
 import {
   activeIntegration,
   initializeIntegration,
-} from '$lib/integrations/context';
+} from '#lib/integrations/context.ts';
 import {
   beginReport,
   currentReportToken,
@@ -70,12 +70,12 @@ import {
   reportHistoryState,
   reportTokenOf,
   resumeReport,
-} from '$lib/report-history';
+} from '#lib/report-history.ts';
 import {
   WebApplicationSchema,
   renderActionSchema,
   renderWebsiteSocialMeta,
-} from '$lib/schema-org';
+} from '#lib/schema-org.ts';
 
 const pageTitle = 'Social Security Calculator - SSA.tools';
 const pageDescription =

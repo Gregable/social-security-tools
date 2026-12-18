@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parsePaste } from '$lib/ssa-parse';
-import { detectWrongSsaPage } from '$lib/wrong-ssa-page';
+import { parsePaste } from '#lib/ssa-parse.ts';
+import { detectWrongSsaPage } from '#lib/wrong-ssa-page.ts';
 
 /**
  * A synthetic stand-in for a copy of the my Social Security home page: the

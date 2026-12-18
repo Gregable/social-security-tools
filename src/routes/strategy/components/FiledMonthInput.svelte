@@ -12,15 +12,15 @@
 -->
 
 <script lang="ts">
-  import type { Birthdate } from "$lib/birthday";
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import type { MonthDate } from "$lib/month-time";
-  import type { Recipient } from "$lib/recipient";
+  import type { Birthdate } from "#lib/birthday.ts";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import type { MonthDate } from "#lib/month-time.ts";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     earliestFilingDate,
     validateFiledMonth,
-  } from "$lib/strategy/calculations/already-filed";
+  } from "#lib/strategy/calculations/already-filed.ts";
   import ReceivingSinceInput from "./ReceivingSinceInput.svelte";
 
   /** Whose benefits these are; names the checkbox label. */

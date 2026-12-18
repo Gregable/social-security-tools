@@ -1,6 +1,6 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import { Recipient } from '$lib/recipient';
+import { Recipient } from '#lib/recipient.ts';
 import {
   type BendpointBounds,
   calcChartHeight,

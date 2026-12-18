@@ -1,24 +1,25 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import StrategyPromo from '$lib/components/StrategyPromo.svelte';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import StrategyPromo from '#lib/components/StrategyPromo.svelte';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 // The recommendation card inside the promo loads mortality tables and the
 // Treasury rate when it mounts; neither matters to the promo's own text.
-vi.mock('$lib/life-tables', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('$lib/life-tables')>();
+vi.mock('#lib/life-tables.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('#lib/life-tables.ts')>();
   return { ...actual, getDeathProbabilityDistribution: vi.fn() };
 });
 
-vi.mock('$lib/strategy/data', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('$lib/strategy/data')>();
+vi.mock('#lib/strategy/data/index.ts', async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import('#lib/strategy/data/index.ts')>();
   return { ...actual, fetchRecommendedDiscountRate: vi.fn() };
 });
 
-import { getDeathProbabilityDistribution } from '$lib/life-tables';
-import { fetchRecommendedDiscountRate } from '$lib/strategy/data';
+import { getDeathProbabilityDistribution } from '#lib/life-tables.ts';
+import { fetchRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
 
 function recipient(pia: number, birthYear: number): Recipient {
   const r = new Recipient();

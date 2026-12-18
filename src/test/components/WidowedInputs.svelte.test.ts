@@ -1,10 +1,10 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import type { WidowedInput } from '$lib/strategy/calculations/late-spouse';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import type { WidowedInput } from '#lib/strategy/calculations/late-spouse.ts';
 import WidowedInputs from '../../routes/strategy/components/WidowedInputs.svelte';
 
 /**

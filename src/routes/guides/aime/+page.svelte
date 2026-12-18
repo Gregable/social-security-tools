@@ -1,17 +1,17 @@
 <script lang="ts">
-  import { guideDates } from '$lib/guide-dates';
-  import { aimeTableRows } from "$lib/aime-examples";
-  import { Birthdate } from "$lib/birthday";
+  import { guideDates } from '#lib/guide-dates.ts';
+  import { aimeTableRows } from "#lib/aime-examples.ts";
+  import { Birthdate } from "#lib/birthday.ts";
   import {
     MAX_WAGE_INDEX_YEAR,
     MAX_YEAR,
     SSA_EARNINGS_YEARS,
     WAGE_INDICES,
-  } from "$lib/constants";
-  import { createMaxEarnerForBirthYear } from "$lib/max-earner";
-  import { Money } from "$lib/money";
-  import { Recipient } from "$lib/recipient";
-  import { GuidesSchema, renderFAQSchema, type FAQItem } from "$lib/schema-org";
+  } from "#lib/constants.ts";
+  import { createMaxEarnerForBirthYear } from "#lib/max-earner.ts";
+  import { Money } from "#lib/money.ts";
+  import { Recipient } from "#lib/recipient.ts";
+  import { GuidesSchema, renderFAQSchema, type FAQItem } from "#lib/schema-org.ts";
   import GuideFooter from "../guide-footer.svelte";
 import GuideByline from "../GuideByline.svelte";
   import InlineCTA from "../InlineCTA.svelte";

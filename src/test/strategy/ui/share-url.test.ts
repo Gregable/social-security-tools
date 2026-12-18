@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   emptyWidowedInput,
   type WidowedInput,
-} from '$lib/strategy/calculations/late-spouse';
+} from '#lib/strategy/calculations/late-spouse.ts';
 import {
   type StrategyShareInputs,
   strategyShareUrl,
   widowedInputFromParams,
-} from '$lib/strategy/ui/share-url';
-import { UrlParams } from '$lib/url-params';
+} from '#lib/strategy/ui/share-url.ts';
+import { UrlParams } from '#lib/url-params.ts';
 
 const month = (years: number, monthIndex: number) =>
   MonthDate.initFromYearsMonths({ years, months: monthIndex });

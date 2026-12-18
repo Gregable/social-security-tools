@@ -3,7 +3,7 @@ import {
   chatUrlWithRef,
   newSponsorRef,
   SPONSOR_REF_ALPHABET,
-} from '$lib/sponsor-ref';
+} from '#lib/sponsor-ref.ts';
 
 describe('newSponsorRef', () => {
   it('is six characters from the unambiguous alphabet', () => {

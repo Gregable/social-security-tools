@@ -1,18 +1,18 @@
 <script lang="ts">
-import RecipientName from '$lib/components/RecipientName.svelte';
-import type { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import type { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import type {
   CalculationResults,
   CellPosition,
   CellSelectionDetail,
   DeathAgeBucket,
-} from '$lib/strategy/ui';
+} from '#lib/strategy/ui/index.ts';
 import {
   createBorderRemovalFunctions,
   getMonthYearColor,
-} from '$lib/strategy/ui';
+} from '#lib/strategy/ui/index.ts';
 import StrategyCell from './StrategyCell.svelte';
 
 // Props

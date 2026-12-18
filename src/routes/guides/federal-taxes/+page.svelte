@@ -1,12 +1,12 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
+import { guideDates } from '#lib/guide-dates.ts';
 import {
   BENEFIT_TAXATION_THRESHOLDS,
   taxableBenefits,
-} from '$lib/benefit-taxation';
-import { Money } from '$lib/money';
-import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
-import type { SponsorCopy } from '$lib/sponsor';
+} from '#lib/benefit-taxation.ts';
+import { Money } from '#lib/money.ts';
+import { type FAQItem, GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

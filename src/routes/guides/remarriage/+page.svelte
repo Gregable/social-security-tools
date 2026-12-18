@@ -1,14 +1,14 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
+import { guideDates } from '#lib/guide-dates.ts';
 import {
   DIVORCED_EXAMPLE,
   divorcedRemarriage,
   REMARRIAGE_SAFE_AGE,
   WIDOW_EXAMPLE,
   widowRemarriage,
-} from '$lib/remarriage-example';
-import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
-import type { SponsorCopy } from '$lib/sponsor';
+} from '#lib/remarriage-example.ts';
+import { type FAQItem, GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

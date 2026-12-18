@@ -1,8 +1,8 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import type { MonthDuration } from '$lib/month-time';
-import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
-import type { SponsorCopy } from '$lib/sponsor';
+import { guideDates } from '#lib/guide-dates.ts';
+import type { MonthDuration } from '#lib/month-time.ts';
+import { type FAQItem, GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 import {
   EXAMPLE_PIA,
   exampleRetiree,
@@ -15,7 +15,7 @@ import {
   withdrawal,
   withdrawalRows,
   withdrawOrSuspend,
-} from '$lib/withdraw-suspend-example';
+} from '#lib/withdraw-suspend-example.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

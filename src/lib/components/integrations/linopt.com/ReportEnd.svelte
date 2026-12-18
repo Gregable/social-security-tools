@@ -1,10 +1,10 @@
 <script lang="ts">
-import { benefitOnDate } from '$lib/benefit-calculator';
-import { CURRENT_YEAR } from '$lib/constants';
-import { recipientFilingDate } from '$lib/context';
-import { Money } from '$lib/money';
-import type { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+import { benefitOnDate } from '#lib/benefit-calculator.ts';
+import { CURRENT_YEAR } from '#lib/constants.ts';
+import { recipientFilingDate } from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import { IntegrationContext } from '../integration-context';
 import SpousalBenefitToggle from '../SpousalBenefitToggle.svelte';
 

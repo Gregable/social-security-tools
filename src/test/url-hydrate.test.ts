@@ -4,7 +4,7 @@ import {
   parseDob,
   parseRecipient,
   parseRecipientFromEarnings,
-} from '$lib/url-hydrate';
+} from '#lib/url-hydrate.ts';
 
 describe('parseDob', () => {
   it('parses a valid YYYY-MM-DD string', () => {

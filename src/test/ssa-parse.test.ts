@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dollarStringToMoney, parsePaste } from '$lib/ssa-parse';
+import { dollarStringToMoney, parsePaste } from '#lib/ssa-parse.ts';
 
 describe('dollarStringToMoney', () => {
   it('Parses Number', () => {

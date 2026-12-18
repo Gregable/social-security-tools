@@ -1,5 +1,5 @@
-import type { ChartLayout } from '$lib/components/chart-utils';
-import type { MonthDate } from '$lib/month-time';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
+import type { MonthDate } from '#lib/month-time.ts';
 
 /**
  * Placement rules for the rotated labels on the filing date chart: the label

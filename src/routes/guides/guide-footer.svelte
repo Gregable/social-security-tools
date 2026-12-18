@@ -4,9 +4,9 @@ import { onMount } from 'svelte';
 import { toStore } from 'svelte/store';
 import { browser } from '$app/env';
 import { page } from '$app/state';
-import { trackOutboundClick, trackOutboundImpression } from '$lib/analytics/outbound';
-import { SPONSOR } from '$lib/sponsor';
-import { chatUrlWithRef, newSponsorRef } from '$lib/sponsor-ref';
+import { trackOutboundClick, trackOutboundImpression } from '#lib/analytics/outbound.ts';
+import { SPONSOR } from '#lib/sponsor.ts';
+import { chatUrlWithRef, newSponsorRef } from '#lib/sponsor-ref.ts';
 import { guideOffersChat } from './guide-cta-config';
 import { guideSlugFromPath } from './guide-slug';
 

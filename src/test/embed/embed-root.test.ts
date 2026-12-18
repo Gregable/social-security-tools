@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { validateRequires } from '$lib/components/embed/embed-root-validate';
-import { UrlParams } from '$lib/url-params';
+import { validateRequires } from '#lib/components/embed/embed-root-validate.ts';
+import { UrlParams } from '#lib/url-params.ts';
 
 describe('validateRequires', () => {
   it('passes recipient-pia-and-dob when both are present', () => {

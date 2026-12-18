@@ -1,7 +1,7 @@
 <script lang="ts">
-import { trackOutboundClick } from '$lib/analytics/outbound';
-import RecipientName from '$lib/components/RecipientName.svelte';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
+import { trackOutboundClick } from '#lib/analytics/outbound.ts';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import {
   buildTpawIncomeEntries,
   type TpawIncomeEntry,
@@ -11,9 +11,9 @@ import {
   tpawLabel,
   tpawPeople,
   tpawStartText,
-} from '$lib/integrations/tpaw';
-import { MonthDate } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/integrations/tpaw.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import CopyButton from '../CopyButton.svelte';
 import { IntegrationContext } from '../integration-context';
 

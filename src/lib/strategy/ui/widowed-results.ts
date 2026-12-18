@@ -1,9 +1,9 @@
-import { Money } from '$lib/money';
+import { Money } from '#lib/money.ts';
 import {
   optimalStrategyWidowed,
   type WidowedContext,
   widowedBenefitUse,
-} from '$lib/strategy/calculations/widowed-optimizer';
+} from '#lib/strategy/calculations/widowed-optimizer.ts';
 import { CalculationResults } from './calculation-results.js';
 import type { DeathAgeBucket } from './grid-sizing.js';
 import type { PlotSeries } from './plot-range.js';

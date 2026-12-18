@@ -1,7 +1,7 @@
 <script lang="ts">
-  import EmbedRoot from '$lib/components/embed/EmbedRoot.svelte';
-  import FilingDateChart from '$lib/components/FilingDateChart.svelte';
-  import { recipient } from '$lib/context';
+  import EmbedRoot from '#lib/components/embed/EmbedRoot.svelte';
+  import FilingDateChart from '#lib/components/FilingDateChart.svelte';
+  import { recipient } from '#lib/context.ts';
 </script>
 
 <svelte:head>

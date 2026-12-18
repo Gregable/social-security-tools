@@ -1,9 +1,9 @@
 import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { INTEGRATIONS } from '$lib/integrations/config';
-import { activeIntegration } from '$lib/integrations/context';
-import { SPONSOR } from '$lib/sponsor';
+import { INTEGRATIONS } from '#lib/integrations/config.ts';
+import { activeIntegration } from '#lib/integrations/context.ts';
+import { SPONSOR } from '#lib/sponsor.ts';
 import { isLinkTo, refOnChatLink, SPONSOR_REF_PATTERN } from './sponsor-links';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
@@ -17,7 +17,7 @@ class NoopIntersectionObserver {
 vi.stubGlobal('IntersectionObserver', NoopIntersectionObserver);
 
 const { default: HomeChoice } = await import(
-  '$lib/components/HomeChoice.svelte'
+  '#lib/components/HomeChoice.svelte'
 );
 
 describe('homepage sponsor option', () => {

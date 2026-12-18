@@ -7,7 +7,7 @@
     color of whatever contains it.
 -->
 <script lang="ts">
-  import type { StrategyMode } from "$lib/strategy/ui";
+  import type { StrategyMode } from "#lib/strategy/ui/index.ts";
 
   export let mode: StrategyMode;
   /** Width and height in CSS pixels. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MonthDuration } from '$lib/month-time';
-import type { DeathAgeBucket } from '$lib/strategy/ui/grid-sizing';
+import { MonthDuration } from '#lib/month-time.ts';
+import type { DeathAgeBucket } from '#lib/strategy/ui/grid-sizing.ts';
 
 /**
  * Tests for StrategyMatrix component logic.

@@ -1,7 +1,7 @@
-import type { Money } from '$lib/money';
-import type { MonthDate, MonthDuration } from '$lib/month-time';
-import type { WidowedStrategy } from '$lib/strategy/calculations/widowed-benefits';
-import type { WidowedBenefitUse } from '$lib/strategy/calculations/widowed-optimizer';
+import type { Money } from '#lib/money.ts';
+import type { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { WidowedStrategy } from '#lib/strategy/calculations/widowed-benefits.ts';
+import type { WidowedBenefitUse } from '#lib/strategy/calculations/widowed-optimizer.ts';
 import type { DeathAgeBucket } from './grid-sizing.js';
 
 export interface CellSelectionDetail {

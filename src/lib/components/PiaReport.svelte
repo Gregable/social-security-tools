@@ -1,6 +1,6 @@
 <script lang="ts">
-import * as constants from '$lib/constants';
-import { Recipient } from '$lib/recipient';
+import * as constants from '#lib/constants.ts';
+import { Recipient } from '#lib/recipient.ts';
 import BendpointChart from './BendpointChart.svelte';
 import Expando from './Expando.svelte';
 import RName from './RecipientName.svelte';

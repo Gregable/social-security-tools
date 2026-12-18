@@ -1,7 +1,7 @@
 <script lang="ts">
-import * as constants from '$lib/constants';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import * as constants from '#lib/constants.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import Expando from './Expando.svelte';
 import FilingDateChart from './FilingDateChart.svelte';
 import RName from './RecipientName.svelte';

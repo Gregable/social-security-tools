@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { AUTHOR } from '$lib/author';
+import { AUTHOR } from '#lib/author.ts';
 import GuideByline from '../../routes/guides/GuideByline.svelte';
 
 let target: HTMLElement;

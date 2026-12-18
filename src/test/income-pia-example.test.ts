@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
+import { Birthdate } from '#lib/birthday.ts';
 import {
   AFTER_BENDPOINT2_MULTIPLIER,
   BEFORE_BENDPOINT1_MULTIPLIER,
   BEFORE_BENDPOINT2_MULTIPLIER,
   MAX_YEAR,
-} from '$lib/constants';
-import { incomePiaExample } from '$lib/income-pia-example';
-import { Money } from '$lib/money';
-import { PrimaryInsuranceAmount } from '$lib/pia';
+} from '#lib/constants.ts';
+import { incomePiaExample } from '#lib/income-pia-example.ts';
+import { Money } from '#lib/money.ts';
+import { PrimaryInsuranceAmount } from '#lib/pia.ts';
 
 /**
  * The income guides render these exact figures. When a constants update

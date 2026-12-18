@@ -1,6 +1,6 @@
 import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
-import { SPONSOR } from '$lib/sponsor';
+import { SPONSOR } from '#lib/sponsor.ts';
 
 // Guides and the homepage are prerendered at build time, so whatever the
 // server render puts in a chat link is shared by every reader. A ref made

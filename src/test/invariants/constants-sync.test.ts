@@ -16,7 +16,7 @@ import {
   MAXIMUM_EARNINGS,
   TAX_RATES,
   WAGE_INDICES,
-} from '$lib/constants';
+} from '#lib/constants.ts';
 
 describe('Constants synchronization invariants', () => {
   describe('Year range completeness', () => {

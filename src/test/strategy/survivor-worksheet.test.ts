@@ -21,14 +21,14 @@ import {
   benefitOnDate,
   reducedSurvivorBenefit,
   survivorBenefit,
-} from '$lib/benefit-calculator';
-import { benefitDimesAtAge } from '$lib/benefit-rounding';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { earliestFilingDate } from '$lib/strategy/calculations/already-filed';
-import { widowedSurvivorBenefit } from '$lib/strategy/calculations/widowed-benefits';
+} from '#lib/benefit-calculator.ts';
+import { benefitDimesAtAge } from '#lib/benefit-rounding.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { earliestFilingDate } from '#lib/strategy/calculations/already-filed.ts';
+import { widowedSurvivorBenefit } from '#lib/strategy/calculations/widowed-benefits.ts';
 
 /** The three amounts the worksheet compares. */
 type WorksheetAmount = 'reducedWib' | 'pct825' | 'rib';

@@ -5,7 +5,7 @@
  * [year, month index 0-11, day].
  */
 
-import type { DeathProbability } from '$lib/life-tables';
+import type { DeathProbability } from '#lib/life-tables.ts';
 
 /** Relative to src/test/strategy. */
 export const WIDOWED_GOLDENS_PATH = 'goldens/widowed-goldens.json';

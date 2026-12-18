@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Recipient } from '$lib/recipient';
+import { Recipient } from '#lib/recipient.ts';
 import Expando from './Expando.svelte';
 import IndexedEarningsTable from './IndexedEarningsTable.svelte';
 import RecipientName from './RecipientName.svelte';

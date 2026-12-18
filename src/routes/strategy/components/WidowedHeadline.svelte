@@ -9,12 +9,12 @@
 -->
 
 <script lang="ts">
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import { Money } from "$lib/money";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import { Money } from "#lib/money.ts";
   import {
     type OwnClaimAdvice,
     type WidowedRecommendation,
-  } from "$lib/strategy/ui/widowed-advice";
+  } from "#lib/strategy/ui/widowed-advice.ts";
 
   interface Props {
     recommendation: WidowedRecommendation;

@@ -1,13 +1,13 @@
-import { benefitOnDateNominal } from '$lib/benefit-calculator';
+import { benefitOnDateNominal } from '#lib/benefit-calculator.ts';
 import {
   type ChartLayout,
   dollarLineIncrement,
   renderHorizontalLine,
   renderTextInWhiteBox,
-} from '$lib/components/chart-utils';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
+} from '#lib/components/chart-utils.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import {
   LINE_DASH,
   LINE_LABEL_FONT,

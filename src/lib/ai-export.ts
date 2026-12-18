@@ -6,17 +6,17 @@ import {
   spousalOriginalBenefit,
   survivorBenefit,
   widowLimitFloor,
-} from '$lib/benefit-calculator';
+} from '#lib/benefit-calculator.ts';
 import {
   AFTER_BENDPOINT2_MULTIPLIER,
   BEFORE_BENDPOINT1_MULTIPLIER,
   BEFORE_BENDPOINT2_MULTIPLIER,
   MAX_WAGE_INDEX_YEAR,
-} from '$lib/constants';
-import type { EarningRecord } from '$lib/earning-record';
-import { MonthDuration } from '$lib/month-time';
-import type { Recipient } from '$lib/recipient';
-import { buildStrategyHash, type Gender } from '$lib/url-params';
+} from '#lib/constants.ts';
+import type { EarningRecord } from '#lib/earning-record.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
+import { buildStrategyHash, type Gender } from '#lib/url-params.ts';
 
 /**
  * Options for the AI-export builders.

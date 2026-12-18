@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { Birthdate } from '$lib/birthday';
+import { Birthdate } from '#lib/birthday.ts';
 import {
   anyChoiceLeft,
   anyFilingChoice,
@@ -12,28 +12,29 @@ import {
   loadDeathDistributions,
   loadDiscountRateAssumption,
   recommendedFromDistributions,
-} from '$lib/components/recommended-filing-card';
-import type { DeathProbability } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/components/recommended-filing-card.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   expectedNPVCoupleOptimized,
   expectedNPVSingle,
-} from '$lib/strategy/calculations/expected-npv';
+} from '#lib/strategy/calculations/expected-npv.ts';
 
-vi.mock('$lib/life-tables', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('$lib/life-tables')>();
+vi.mock('#lib/life-tables.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('#lib/life-tables.ts')>();
   return { ...actual, getDeathProbabilityDistribution: vi.fn() };
 });
 
-vi.mock('$lib/strategy/data', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('$lib/strategy/data')>();
+vi.mock('#lib/strategy/data/index.ts', async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import('#lib/strategy/data/index.ts')>();
   return { ...actual, fetchRecommendedDiscountRate: vi.fn() };
 });
 
-import { getDeathProbabilityDistribution } from '$lib/life-tables';
-import { fetchRecommendedDiscountRate } from '$lib/strategy/data';
+import { getDeathProbabilityDistribution } from '#lib/life-tables.ts';
+import { fetchRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
 
 // Filing window is fixed at 62-70 when "now" is before the birthdate, matching
 // the existing expected-npv tests (FAR_PAST removes the "filing in the past"

@@ -1,9 +1,9 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
-import BendpointChart from '$lib/components/BendpointChart.svelte';
-import demo0 from '$lib/pastes/averagepaste.txt?raw';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+import { Birthdate } from '#lib/birthday.ts';
+import BendpointChart from '#lib/components/BendpointChart.svelte';
+import demo0 from '#lib/pastes/averagepaste.txt?raw';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 
 function happyRecipient(): Recipient {
   const r = new Recipient();

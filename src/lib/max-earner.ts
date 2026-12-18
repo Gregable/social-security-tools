@@ -1,10 +1,10 @@
-import { benefitAtAge } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { MAX_YEAR, MAXIMUM_EARNINGS } from '$lib/constants';
-import { EarningRecord } from '$lib/earning-record';
-import type { Money } from '$lib/money';
-import type { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { benefitAtAge } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { MAX_YEAR, MAXIMUM_EARNINGS } from '#lib/constants.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import type { Money } from '#lib/money.ts';
+import type { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 /**
  * Creates a Recipient with maximum earnings for every year starting at age 22.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MonthDate, MonthDuration } from '$lib/month-time';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
 
 describe('MonthDate Initialization', () => {
   it('constructor from months', () => {

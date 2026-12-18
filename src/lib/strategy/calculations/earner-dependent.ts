@@ -1,5 +1,5 @@
-import { higherEarningsThan } from '$lib/benefit-calculator';
-import type { Recipient } from '$lib/recipient';
+import { higherEarningsThan } from '#lib/benefit-calculator.ts';
+import type { Recipient } from '#lib/recipient.ts';
 
 export interface EarnerDependentClassification {
   readonly earner: Recipient;

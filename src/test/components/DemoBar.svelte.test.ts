@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import DemoBar from '$lib/components/DemoBar.svelte';
+import DemoBar from '#lib/components/DemoBar.svelte';
 
 /**
  * The bar across the top of a demo report. It says the figures are sample

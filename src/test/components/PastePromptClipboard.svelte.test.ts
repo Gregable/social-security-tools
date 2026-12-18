@@ -1,8 +1,8 @@
 import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import PastePrompt from '$lib/components/PastePrompt.svelte';
-import type { Recipient } from '$lib/recipient';
+import PastePrompt from '#lib/components/PastePrompt.svelte';
+import type { Recipient } from '#lib/recipient.ts';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 

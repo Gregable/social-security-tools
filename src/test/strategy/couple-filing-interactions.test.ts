@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { spousalBenefitOnDate, survivorBenefit } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import {
+  spousalBenefitOnDate,
+  survivorBenefit,
+} from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   BenefitType,
   strategySumCentsCouple,
   strategySumPeriodsCouple,
-} from '$lib/strategy/calculations';
-import { optimalStrategyCouple } from '$lib/strategy/calculations/strategy-calc';
+} from '#lib/strategy/calculations/index.ts';
+import { optimalStrategyCouple } from '#lib/strategy/calculations/strategy-calc.ts';
 
 // ---------------------------------------------------------------------------
 // Helpers

@@ -3,9 +3,9 @@ import {
   EARNINGS_TEST_LIMITS,
   MAX_EARNINGS_TEST_YEAR,
   MAX_YEAR,
-} from '$lib/constants';
-import { earningsTest, earningsTestLimit } from '$lib/earnings-test';
-import { Money } from '$lib/money';
+} from '#lib/constants.ts';
+import { earningsTest, earningsTestLimit } from '#lib/earnings-test.ts';
+import { Money } from '#lib/money.ts';
 
 describe('EARNINGS_TEST_LIMITS', () => {
   it('covers the latest year the constants cover', () => {

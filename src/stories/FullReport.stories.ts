@@ -1,11 +1,11 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
+import { Birthdate } from '#lib/birthday.ts';
 
-import { recipient, spouse } from '$lib/context';
-import demo from '$lib/pastes/averagepaste.txt?raw';
-import demo_spouse_low from '$lib/pastes/averagepaste-spouse.txt?raw';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+import { recipient, spouse } from '#lib/context.ts';
+import demo from '#lib/pastes/averagepaste.txt?raw';
+import demo_spouse_low from '#lib/pastes/averagepaste-spouse.txt?raw';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 import App from '../routes/calculator/+page.svelte';
 
 const r = new Recipient();

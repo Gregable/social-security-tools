@@ -1,11 +1,11 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import { GuidesSchema } from '$lib/schema-org';
+import { guideDates } from '#lib/guide-dates.ts';
+import { GuidesSchema } from '#lib/schema-org.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';
 import lifeTable from './life-table.png';
-import type { SponsorCopy } from '$lib/sponsor';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 
 const sponsorCopy: SponsorCopy = {
   intro: "A life table describes a cohort, not you. If you'd rather not plan on the average, you can talk it through with a Social Security specialist at",

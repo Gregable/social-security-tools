@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { filedBeforeDeath } from "$lib/benefit-calculator";
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import { Money } from "$lib/money";
-  import { MonthDurationRange } from "$lib/month-duration-range";
-  import { MonthDate, MonthDuration } from "$lib/month-time";
-  import type { Recipient } from "$lib/recipient";
+  import { filedBeforeDeath } from "#lib/benefit-calculator.ts";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import { Money } from "#lib/money.ts";
+  import { MonthDurationRange } from "#lib/month-duration-range.ts";
+  import { MonthDate, MonthDuration } from "#lib/month-time.ts";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     type AlreadyFiled,
     NOT_FILED,
-  } from "$lib/strategy/calculations/already-filed";
-  import { strategySumCentsCouple } from "$lib/strategy/calculations/strategy-calc";
-  import { NEVER_FILES_LABEL } from "$lib/strategy/ui";
+  } from "#lib/strategy/calculations/already-filed.ts";
+  import { strategySumCentsCouple } from "#lib/strategy/calculations/strategy-calc.ts";
+  import { NEVER_FILES_LABEL } from "#lib/strategy/ui/index.ts";
 
   export let recipients: [Recipient, Recipient];
   export let deathAge1: MonthDuration;

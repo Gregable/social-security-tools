@@ -5,17 +5,17 @@ import {
   buildCoupleCalculatorAiExport,
   renderTable,
   wrapText,
-} from '$lib/ai-export';
+} from '#lib/ai-export.ts';
 import {
   benefitAtAge,
   eligibleForSpousalBenefit,
-} from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { MAX_COLA_YEAR } from '$lib/constants';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { MAX_COLA_YEAR } from '#lib/constants.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 /**
  * Tests for the "Copy for AI assistant" markdown export (issue #553). The
@@ -153,13 +153,15 @@ describe('buildCalculatorAiExport (single, earnings-based)', () => {
     vi.setSystemTime(new Date(MAX_COLA_YEAR, 9, 15));
     vi.resetModules();
     try {
-      const constants = await import('$lib/constants');
+      const constants = await import('#lib/constants.ts');
       expect(constants.CURRENT_YEAR).toBe(MAX_COLA_YEAR);
-      const { buildCalculatorAiExport: build } = await import('$lib/ai-export');
-      const { Recipient: FreshRecipient } = await import('$lib/recipient');
-      const { Birthdate: FreshBirthdate } = await import('$lib/birthday');
+      const { buildCalculatorAiExport: build } = await import(
+        '#lib/ai-export.ts'
+      );
+      const { Recipient: FreshRecipient } = await import('#lib/recipient.ts');
+      const { Birthdate: FreshBirthdate } = await import('#lib/birthday.ts');
       const { EarningRecord: FreshRecord } = await import(
-        '$lib/earning-record'
+        '#lib/earning-record.ts'
       );
       const r = new FreshRecipient();
       r.birthdate = FreshBirthdate.FromYMD(1958, 8, 21);

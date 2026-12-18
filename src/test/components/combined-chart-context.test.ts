@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
+import { Birthdate } from '#lib/birthday.ts';
 import {
   minCapSlider,
   RecipientContext,
   updateSlider,
-} from '$lib/components/combined-chart-context';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+} from '#lib/components/combined-chart-context.ts';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 function contextFor(
   month: number,

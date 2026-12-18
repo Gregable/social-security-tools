@@ -1,11 +1,11 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
-import { MonthDate } from '$lib/month-time';
-import demo from '$lib/pastes/averagepaste.txt?raw';
-import demo_spouse_low from '$lib/pastes/averagepaste-spouse.txt?raw';
-import demo_spouse_high from '$lib/pastes/averagepaste-spouse-2.txt?raw';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+import { Birthdate } from '#lib/birthday.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import demo from '#lib/pastes/averagepaste.txt?raw';
+import demo_spouse_low from '#lib/pastes/averagepaste-spouse.txt?raw';
+import demo_spouse_high from '#lib/pastes/averagepaste-spouse-2.txt?raw';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 import SpousalBenefitToggleDemo from './SpousalBenefitToggle.demo.svelte';
 
 // Set up test recipients

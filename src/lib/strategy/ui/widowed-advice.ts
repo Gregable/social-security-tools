@@ -6,10 +6,10 @@
  * tested.
  */
 
-import type { DeathProbability } from '$lib/life-tables';
-import type { Money } from '$lib/money';
-import type { MonthDate, MonthDuration } from '$lib/month-time';
-import type { WidowedStrategy } from '$lib/strategy/calculations/widowed-benefits';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import type { Money } from '#lib/money.ts';
+import type { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import type { WidowedStrategy } from '#lib/strategy/calculations/widowed-benefits.ts';
 import {
   expectedNPVWidowed,
   type WidowedBenefitUse,
@@ -19,7 +19,7 @@ import {
   widowedHasChoice,
   widowedHorizon,
   widowedNPVCents,
-} from '$lib/strategy/calculations/widowed-optimizer';
+} from '#lib/strategy/calculations/widowed-optimizer.ts';
 
 /** What to do about one of a widow(er)'s two benefits. */
 export type WidowedClaimAdvice =

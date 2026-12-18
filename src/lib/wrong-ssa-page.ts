@@ -3,7 +3,7 @@
  * record, so the paste step can say where to go instead of showing a generic
  * parse error. Meant for pastes parsePaste() has already rejected; it does not
  * check that itself. The result is also sent to analytics as wrong_page (see
- * $lib/analytics/paste-flow), so a match must depend only on fixed page text.
+ * #lib/analytics/paste-flow.ts), so a match must depend only on fixed page text.
  */
 
 /** An ssa.gov page that people copy by mistake. */

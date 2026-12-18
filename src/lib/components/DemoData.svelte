@@ -16,11 +16,11 @@
 -->
 
 <script lang="ts">
-import { Birthdate } from '$lib/birthday';
-import demoPaste from '$lib/pastes/averagepaste.txt?raw';
-import demoSpousePaste from '$lib/pastes/averagepaste-spouse.txt?raw';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+import { Birthdate } from '#lib/birthday.ts';
+import demoPaste from '#lib/pastes/averagepaste.txt?raw';
+import demoSpousePaste from '#lib/pastes/averagepaste-spouse.txt?raw';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 
 export let ondemo:
   | ((detail: { recipient: Recipient; spouse: Recipient | null; demoType?: string }) => void)

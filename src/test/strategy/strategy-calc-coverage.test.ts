@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   BenefitType,
   optimalStrategyCouple,
@@ -11,13 +11,13 @@ import {
   strategySumCentsSingle,
   strategySumPeriodsCouple,
   strategySumPeriodsSingle,
-} from '$lib/strategy/calculations';
+} from '#lib/strategy/calculations/index.ts';
 import {
   createOptimizationContext,
   earliestFiling,
   optimalStrategyCoupleOptimized,
   strategySumPeriodsOptimized,
-} from '$lib/strategy/calculations/strategy-calc';
+} from '#lib/strategy/calculations/strategy-calc.ts';
 
 /** Creates a Recipient with PIA only (no earnings records). */
 function makeRecipient(

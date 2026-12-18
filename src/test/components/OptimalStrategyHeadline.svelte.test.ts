@@ -1,15 +1,15 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import OptimalStrategyHeadline from '$lib/components/OptimalStrategyHeadline.svelte';
-import type { NoChoiceReasons } from '$lib/components/recommended-filing-card';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import OptimalStrategyHeadline from '#lib/components/OptimalStrategyHeadline.svelte';
+import type { NoChoiceReasons } from '#lib/components/recommended-filing-card.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   type AlreadyFiled,
   NOT_FILED,
-} from '$lib/strategy/calculations/already-filed';
+} from '#lib/strategy/calculations/already-filed.ts';
 
 /** October 2026. */
 const currentDate = MonthDate.initFromYearsMonths({ years: 2026, months: 9 });

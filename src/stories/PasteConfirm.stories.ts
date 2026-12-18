@@ -1,7 +1,7 @@
 import type { Meta } from '@storybook/sveltekit';
 import { action } from 'storybook/actions';
-import { EarningRecord } from '$lib/earning-record';
-import { Money } from '$lib/money';
+import { EarningRecord } from '#lib/earning-record.ts';
+import { Money } from '#lib/money.ts';
 import PasteConfirm from '../lib/components/PasteConfirm.svelte';
 
 const meta: Meta<typeof PasteConfirm> = {

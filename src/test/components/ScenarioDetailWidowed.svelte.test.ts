@@ -1,13 +1,13 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { createWidowedContext } from '$lib/strategy/calculations/widowed-optimizer';
-import { isWidowedResult } from '$lib/strategy/ui';
-import { generateMonthlyBuckets } from '$lib/strategy/ui/grid-sizing';
-import { widowedResultsByDeathAge } from '$lib/strategy/ui/widowed-results';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { createWidowedContext } from '#lib/strategy/calculations/widowed-optimizer.ts';
+import { generateMonthlyBuckets } from '#lib/strategy/ui/grid-sizing.ts';
+import { isWidowedResult } from '#lib/strategy/ui/index.ts';
+import { widowedResultsByDeathAge } from '#lib/strategy/ui/widowed-results.ts';
 import ScenarioDetailWidowed from '../../routes/strategy/components/ScenarioDetailWidowed.svelte';
 
 function recipient(pia: number, birthdate: Birthdate): Recipient {

@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import * as benefitCalc from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import type { BenefitPeriod } from '$lib/strategy/calculations/benefit-period';
+import * as benefitCalc from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import type { BenefitPeriod } from '#lib/strategy/calculations/benefit-period.ts';
 import {
   PersonalBenefitPeriods,
   sumBenefitPeriods,
-} from '$lib/strategy/calculations/recipient-personal-benefits';
+} from '#lib/strategy/calculations/recipient-personal-benefits.ts';
 
 describe('PersonalBenefitPeriods and sumBenefitPeriods', () => {
   let recipient: Recipient;

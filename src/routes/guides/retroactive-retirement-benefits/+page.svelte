@@ -1,7 +1,7 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import { MAX_YEAR } from '$lib/constants';
-import { MonthDuration } from '$lib/month-time';
+import { guideDates } from '#lib/guide-dates.ts';
+import { MAX_YEAR } from '#lib/constants.ts';
+import { MonthDuration } from '#lib/month-time.ts';
 import {
   costFreeMonths,
   EXAMPLE_PIA,
@@ -11,9 +11,9 @@ import {
   type Payback,
   paybackRows,
   retroactiveChoice,
-} from '$lib/retroactive-retirement-example';
-import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
-import type { SponsorCopy } from '$lib/sponsor';
+} from '#lib/retroactive-retirement-example.ts';
+import { type FAQItem, GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

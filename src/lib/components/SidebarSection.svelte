@@ -4,7 +4,7 @@ let uniqid: number = 0;
 </script>
 
 <script lang="ts">
-  import { reportTopBar } from "$lib/report-top-bar";
+  import { reportTopBar } from "#lib/report-top-bar.ts";
 
   /**
    * The label to show in the sidebar for this section.

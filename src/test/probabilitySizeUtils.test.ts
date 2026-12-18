@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateGridTemplates } from '$lib/strategy/ui';
+import { calculateGridTemplates } from '#lib/strategy/ui/index.ts';
 
 describe('calculateGridTemplates', () => {
   const testCases = [

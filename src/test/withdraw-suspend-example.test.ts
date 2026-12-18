@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { widowLimitFloorDimes } from '$lib/benefit-rounding';
-import { Birthdate } from '$lib/birthday';
-import { MAX_YEAR } from '$lib/constants';
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { widowLimitFloorDimes } from '#lib/benefit-rounding.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { MAX_YEAR } from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   EXAMPLE_PIA,
   exampleRetiree,
@@ -17,7 +17,7 @@ import {
   withdrawal,
   withdrawalRows,
   withdrawOrSuspend,
-} from '$lib/withdraw-suspend-example';
+} from '#lib/withdraw-suspend-example.ts';
 
 const age = (years: number, months = 0) =>
   MonthDuration.initFromYearsMonths({ years, months });

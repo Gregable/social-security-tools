@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import CopyButton from '$lib/components/integrations/CopyButton.svelte';
+import CopyButton from '#lib/components/integrations/CopyButton.svelte';
 
 describe('CopyButton', () => {
   const cleanups: Array<() => void> = [];

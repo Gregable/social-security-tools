@@ -1,8 +1,8 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
-import FilingDateChart from '$lib/components/FilingDateChart.svelte';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import FilingDateChart from '#lib/components/FilingDateChart.svelte';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 function build(pia: number, dob: [number, number, number]): Recipient {
   const r = new Recipient();

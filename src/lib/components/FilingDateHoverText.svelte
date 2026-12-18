@@ -13,9 +13,9 @@
 -->
 
 <script lang="ts">
-import { benefitOnDateNominal } from '$lib/benefit-calculator';
-import type { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { benefitOnDateNominal } from '#lib/benefit-calculator.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import { hoverPhase } from './filing-date-chart-labels';
 import RecipientName from './RecipientName.svelte';
 

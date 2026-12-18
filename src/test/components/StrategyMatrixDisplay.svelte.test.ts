@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { NoChoiceReasons } from '$lib/components/recommended-filing-card';
+import type { NoChoiceReasons } from '#lib/components/recommended-filing-card.ts';
 import StrategyMatrixDisplay from '../../routes/strategy/components/StrategyMatrixDisplay.svelte';
 import {
   createCoupleCalculationResults,

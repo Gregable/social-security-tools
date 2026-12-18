@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { StrategyMode } from '$lib/strategy/ui';
+import type { StrategyMode } from '#lib/strategy/ui/index.ts';
 import StrategyIntro from '../../routes/strategy/components/StrategyIntro.svelte';
 
 describe('StrategyIntro', () => {

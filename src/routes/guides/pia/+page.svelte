@@ -1,20 +1,20 @@
 <script lang="ts">
-  import { guideDates } from '$lib/guide-dates';
-  import { aboveSecondBendExampleAime, aimeTableRows } from "$lib/aime-examples";
-  import { Birthdate } from "$lib/birthday";
-  import BendpointChart from "$lib/components/BendpointChart.svelte";
+  import { guideDates } from '#lib/guide-dates.ts';
+  import { aboveSecondBendExampleAime, aimeTableRows } from "#lib/aime-examples.ts";
+  import { Birthdate } from "#lib/birthday.ts";
+  import BendpointChart from "#lib/components/BendpointChart.svelte";
   import {
     AFTER_BENDPOINT2_MULTIPLIER,
     BEFORE_BENDPOINT1_MULTIPLIER,
     BEFORE_BENDPOINT2_MULTIPLIER,
     MAX_YEAR,
     SSA_EARNINGS_YEARS,
-  } from "$lib/constants";
-  import { Money } from "$lib/money";
-  import averagePaste from "$lib/pastes/averagepaste.txt?raw";
-  import { Recipient } from "$lib/recipient";
-  import { GuidesSchema, renderFAQSchema, type FAQItem } from "$lib/schema-org";
-  import { parsePaste } from "$lib/ssa-parse";
+  } from "#lib/constants.ts";
+  import { Money } from "#lib/money.ts";
+  import averagePaste from "#lib/pastes/averagepaste.txt?raw";
+  import { Recipient } from "#lib/recipient.ts";
+  import { GuidesSchema, renderFAQSchema, type FAQItem } from "#lib/schema-org.ts";
+  import { parsePaste } from "#lib/ssa-parse.ts";
   import GuideFooter from "../guide-footer.svelte";
 import GuideByline from "../GuideByline.svelte";
   import InlineCTA from "../InlineCTA.svelte";

@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   optimalStrategySingle,
   strategySumCentsCouple,
   strategySumCentsSingle,
-} from '$lib/strategy/calculations';
+} from '#lib/strategy/calculations/index.ts';
 import {
   optimalStrategyCouple,
   optimalStrategyCoupleOptimized,
-} from '$lib/strategy/calculations/strategy-calc';
+} from '#lib/strategy/calculations/strategy-calc.ts';
 
 /**
  * Creates a Recipient with a given PIA and birthdate.

@@ -8,14 +8,14 @@ import {
   benefitOnDateNominal,
   eligibleForSpousalBenefit,
   spousalBenefitOnDate,
-} from '$lib/benefit-calculator';
-import { benefitCentsAtAge } from '$lib/benefit-rounding';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import demo0 from '$lib/pastes/averagepaste.txt?raw';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+} from '#lib/benefit-calculator.ts';
+import { benefitCentsAtAge } from '#lib/benefit-rounding.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import demo0 from '#lib/pastes/averagepaste.txt?raw';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 
 import * as constants from '../lib/constants';
 

@@ -1,13 +1,13 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
+import { guideDates } from '#lib/guide-dates.ts';
 import {
   colaGrowthExample,
   EXAMPLE_PIA,
   medicareDeductionExample,
   spousalExample,
   stopWorkingExample,
-} from '$lib/estimate-differences-example';
-import { type FAQItem, GuidesSchema, renderFAQSchema } from '$lib/schema-org';
+} from '#lib/estimate-differences-example.ts';
+import { type FAQItem, GuidesSchema, renderFAQSchema } from '#lib/schema-org.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';

@@ -7,9 +7,9 @@ import {
   MAX_RETROACTIVE_MONTHS,
   monthlyPayment,
   REPEAL_FIRST_MONTH,
-} from '$lib/gpo-example';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
+} from '#lib/gpo-example.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
 
 const month = (years: number, months: number) =>
   MonthDate.initFromYearsMonths({ years, months });

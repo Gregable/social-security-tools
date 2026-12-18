@@ -1,5 +1,5 @@
-import { SPONSOR } from '$lib/sponsor';
-import { SPONSOR_REF_ALPHABET } from '$lib/sponsor-ref';
+import { SPONSOR } from '#lib/sponsor.ts';
+import { SPONSOR_REF_ALPHABET } from '#lib/sponsor-ref.ts';
 
 /** A ref as newSponsorRef makes it. */
 export const SPONSOR_REF_PATTERN = new RegExp(`^[${SPONSOR_REF_ALPHABET}]{6}$`);

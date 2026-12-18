@@ -1,7 +1,7 @@
 <script lang="ts">
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import RecipientName from "$lib/components/RecipientName.svelte";
-  import type { Recipient } from "$lib/recipient";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import RecipientName from "#lib/components/RecipientName.svelte";
+  import type { Recipient } from "#lib/recipient.ts";
   import DiscountRateInput from "./DiscountRateInput.svelte";
 
   export let recipients: [Recipient, Recipient];

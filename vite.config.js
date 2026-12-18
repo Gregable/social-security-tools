@@ -43,13 +43,6 @@ export const kitConfig = {
     script: true,
   }),
 
-  // SvelteKit 3 no longer defines `$lib`, and its `alias` option is
-  // deprecated (it warns on every run). This keeps the existing imports
-  // working until #685 moves them to `#lib` subpath imports.
-  alias: {
-    $lib: 'src/lib',
-  },
-
   adapter: requireFullPrerender(
     adapter({
       pages: 'build',

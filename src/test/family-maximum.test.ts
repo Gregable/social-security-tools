@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_WAGE_INDEX_YEAR } from '$lib/constants';
-import { familyMaximum, familyMaximumBendPoints } from '$lib/family-maximum';
-import { Money } from '$lib/money';
+import { MAX_WAGE_INDEX_YEAR } from '#lib/constants.ts';
+import { familyMaximum, familyMaximumBendPoints } from '#lib/family-maximum.ts';
+import { Money } from '#lib/money.ts';
 
 /**
  * The published bend points come from https://www.ssa.gov/oact/cola/familymax.html.

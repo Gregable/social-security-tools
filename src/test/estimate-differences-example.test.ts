@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { benefitAtAge } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
+import { benefitAtAge } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
 import {
   COLA,
   MAX_COLA_YEAR,
   MAX_YEAR,
   MEDICARE_PART_B_PREMIUM,
-} from '$lib/constants';
+} from '#lib/constants.ts';
 import {
   colaGrowthExample,
   EXAMPLE_PIA,
   medicareDeductionExample,
   spousalExample,
   stopWorkingExample,
-} from '$lib/estimate-differences-example';
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import { applyColas } from '$lib/pia';
-import { Recipient } from '$lib/recipient';
+} from '#lib/estimate-differences-example.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { applyColas } from '#lib/pia.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 describe('applyColas', () => {
   it('returns the PIA unchanged over an empty range', () => {

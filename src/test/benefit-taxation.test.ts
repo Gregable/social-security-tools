@@ -3,8 +3,8 @@ import {
   BENEFIT_TAXATION_THRESHOLDS,
   type TaxableBenefitsInput,
   taxableBenefits,
-} from '$lib/benefit-taxation';
-import { Money } from '$lib/money';
+} from '#lib/benefit-taxation.ts';
+import { Money } from '#lib/money.ts';
 
 /**
  * The federal-taxes guide renders these figures and writes prose around

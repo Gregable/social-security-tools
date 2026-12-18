@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   earliestSurvivorBenefitDate,
   emptyWidowedInput,
@@ -16,7 +16,7 @@ import {
   type WidowedInput,
   type WidowedSnapshot,
   widowedSnapshot,
-} from '$lib/strategy/calculations/late-spouse';
+} from '#lib/strategy/calculations/late-spouse.ts';
 
 const month = (years: number, monthIndex: number) =>
   MonthDate.initFromYearsMonths({ years, months: monthIndex });

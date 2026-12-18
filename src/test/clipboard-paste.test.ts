@@ -3,7 +3,7 @@ import {
   type ClipboardTextReader,
   canReadClipboard,
   readClipboardText,
-} from '$lib/clipboard-paste';
+} from '#lib/clipboard-paste.ts';
 
 function resolvingWith(text: string): ClipboardTextReader {
   return { readText: () => Promise.resolve(text) };

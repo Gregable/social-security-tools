@@ -1,6 +1,6 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import Header from '$lib/components/Header.svelte';
+import Header from '#lib/components/Header.svelte';
 
 /**
  * A page can take over a click on its own pill in the header, which

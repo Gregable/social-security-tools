@@ -1,7 +1,7 @@
 import type { Meta } from '@storybook/sveltekit';
 import { action } from 'storybook/actions';
 
-import * as constants from '$lib/constants';
+import * as constants from '#lib/constants.ts';
 
 import ZeroEarningsConfirm from '../lib/components/ZeroEarningsConfirm.svelte';
 

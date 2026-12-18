@@ -1,5 +1,5 @@
-import * as constants from '$lib/constants';
-import { Money } from '$lib/money';
+import * as constants from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
 
 /**
  * EarningRecord class

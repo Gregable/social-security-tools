@@ -1,6 +1,6 @@
 <script lang="ts">
-import { guideDates } from '$lib/guide-dates';
-import { GuidesSchema } from '$lib/schema-org';
+import { guideDates } from '#lib/guide-dates.ts';
+import { GuidesSchema } from '#lib/schema-org.ts';
 import GuideFooter from '../guide-footer.svelte';
 import GuideByline from '../GuideByline.svelte';
 import InlineCTA from '../InlineCTA.svelte';
@@ -10,7 +10,7 @@ import CovidAimeImage from './covid-aime.jpg';
 import CovidEarningsImage from './covid-earnings.jpg';
 import CovidPiaImage from './covid-pia.jpg';
 import CovidPia2Image from './covid-pia-2.jpg';
-import type { SponsorCopy } from '$lib/sponsor';
+import type { SponsorCopy } from '#lib/sponsor.ts';
 
 const sponsorCopy: SponsorCopy = {
   intro: "If you were born around 1960, you're close enough to filing that your actual record matters more than any forecast. You can go through it with a Social Security specialist at",

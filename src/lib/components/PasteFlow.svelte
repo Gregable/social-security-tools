@@ -6,19 +6,19 @@ import {
   type EntrySource,
   PASTE_FLOW_EVENTS,
   parseSuccessProperties,
-} from '$lib/analytics/paste-flow';
-import type { Birthdate } from '$lib/birthday';
-import { isDemo, recipient, spouse } from '$lib/context';
-import type { EarningRecord } from '$lib/earning-record';
-import { activeIntegration } from '$lib/integrations/context';
-import { Recipient } from '$lib/recipient';
-import { UrlParams } from '$lib/url-params';
+} from '#lib/analytics/paste-flow.ts';
+import type { Birthdate } from '#lib/birthday.ts';
+import { isDemo, recipient, spouse } from '#lib/context.ts';
+import type { EarningRecord } from '#lib/earning-record.ts';
+import { activeIntegration } from '#lib/integrations/context.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { UrlParams } from '#lib/url-params.ts';
 import {
   parseDob,
   parseRecipient,
   parseRecipientFromEarnings,
-} from '$lib/url-hydrate';
-import * as constants from '$lib/constants';
+} from '#lib/url-hydrate.ts';
+import * as constants from '#lib/constants.ts';
 import AgeRequest from './AgeRequest.svelte';
 import DemoData from './DemoData.svelte';
 import MobileDesktopPrompt from './MobileDesktopPrompt.svelte';

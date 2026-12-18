@@ -1,5 +1,5 @@
 <script lang="ts">
-  import EmbedFooter from '$lib/components/embed/EmbedFooter.svelte';
+  import EmbedFooter from '#lib/components/embed/EmbedFooter.svelte';
 </script>
 
 <slot />

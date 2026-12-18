@@ -1,13 +1,13 @@
 import posthog from 'posthog-js';
 import { flushSync, mount, tick, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import ReportEnd from '$lib/components/integrations/retirementchartplotter.com/ReportEnd.svelte';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import { saveRcpHandoff } from '$lib/integrations/retirement-chartplotter-handoff';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import ReportEnd from '#lib/components/integrations/retirementchartplotter.com/ReportEnd.svelte';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import { saveRcpHandoff } from '#lib/integrations/retirement-chartplotter-handoff.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 

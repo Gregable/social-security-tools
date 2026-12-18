@@ -1,11 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-import { MAX_YEAR, MAXIMUM_EARNINGS, SSA_EARNINGS_YEARS } from '$lib/constants';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
+import {
+  MAX_YEAR,
+  MAXIMUM_EARNINGS,
+  SSA_EARNINGS_YEARS,
+} from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
 import {
   exampleWorker,
   recomputationExample,
-} from '$lib/recomputation-example';
+} from '#lib/recomputation-example.ts';
 
 const wage = Money.from(60_000);
 const zero = Money.from(0);
@@ -19,9 +23,9 @@ async function figuresBuiltOn(date: Date): Promise<{
   vi.setSystemTime(date);
   vi.resetModules();
   try {
-    const constants = await import('$lib/constants');
+    const constants = await import('#lib/constants.ts');
     const { recomputationExample: build } = await import(
-      '$lib/recomputation-example'
+      '#lib/recomputation-example.ts'
     );
     const examples = [
       build({ careerYears: 35, wage }),

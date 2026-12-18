@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { Birthdate } from '$lib/birthday';
-import type { ChartLayout } from '$lib/components/chart-utils';
-import { canvasX } from '$lib/components/filing-date-chart-math';
+import { Birthdate } from '#lib/birthday.ts';
+import type { ChartLayout } from '#lib/components/chart-utils.ts';
+import { canvasX } from '#lib/components/filing-date-chart-math.ts';
 import {
   type FilingDateChartScene,
   renderFilingDateChart,
-} from '$lib/components/filing-date-chart-scene';
-import { Money } from '$lib/money';
-import type { MonthDate } from '$lib/month-time';
-import { MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/components/filing-date-chart-scene.ts';
+import { Money } from '#lib/money.ts';
+import type { MonthDate } from '#lib/month-time.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import { asCanvasContext, recordingContext } from './recording-context';
 
 const layout: ChartLayout = {

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
+import { Birthdate } from '#lib/birthday.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
 import {
   retirementFiguresPeople,
   retirementFiguresUrl,
-} from '$lib/integrations/retirement-figures';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+} from '#lib/integrations/retirement-figures.ts';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 const BASE = 'https://retirementfigures.com/social-security-calculator/';
 

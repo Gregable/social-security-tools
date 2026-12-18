@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 import {
   createBorderRemovalFunctions,
   getFilingAge,
   getFilingDate,
-} from '$lib/strategy/ui/formatting';
+} from '#lib/strategy/ui/formatting.ts';
 
 /**
  * Tests for formatting utility functions.

@@ -9,13 +9,13 @@
  * such a change fails there rather than silently.
  */
 
-import { Birthdate } from '$lib/birthday';
-import type { DeathProbability } from '$lib/life-tables';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { earliestFilingDate } from '$lib/strategy/calculations/already-filed';
-import { earliestSurvivorBenefitDate } from '$lib/strategy/calculations/late-spouse';
+import { Birthdate } from '#lib/birthday.ts';
+import type { DeathProbability } from '#lib/life-tables.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { earliestFilingDate } from '#lib/strategy/calculations/already-filed.ts';
+import { earliestSurvivorBenefitDate } from '#lib/strategy/calculations/late-spouse.ts';
 import { drawInputs } from './golden-sampling';
 import type {
   WidowedGoldenClaim,

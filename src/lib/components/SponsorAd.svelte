@@ -15,8 +15,8 @@ export interface SponsorAdLinks {
 </script>
 
 <script lang="ts">
-import SponsorLogo from '$lib/images/social-security-advisors.png';
-import { DEFAULT_SPONSOR_COPY, SPONSOR, type SponsorCopy } from '$lib/sponsor';
+import SponsorLogo from '#lib/images/social-security-advisors.png';
+import { DEFAULT_SPONSOR_COPY, SPONSOR, type SponsorCopy } from '#lib/sponsor.ts';
 
 export let animated = false;
 export let isVisible = true;

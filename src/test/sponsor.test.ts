@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SPONSOR_COPY, SPONSOR } from '$lib/sponsor';
+import { DEFAULT_SPONSOR_COPY, SPONSOR } from '#lib/sponsor.ts';
 import {
   CHAT_TRIAL_GUIDES,
   GUIDE_CTA_TYPES,

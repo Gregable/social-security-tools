@@ -1,17 +1,17 @@
 import posthog from 'posthog-js';
 import { flushSync, mount, tick, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { IntegrationContext } from '$lib/components/integrations/integration-context';
-import SendButton from '$lib/components/integrations/retirementchartplotter.com/SendButton.svelte';
+import { Birthdate } from '#lib/birthday.ts';
+import { IntegrationContext } from '#lib/components/integrations/integration-context.ts';
+import SendButton from '#lib/components/integrations/retirementchartplotter.com/SendButton.svelte';
 import {
   buildRcpHousehold,
   type RcpHousehold,
-} from '$lib/integrations/retirement-chartplotter';
-import { saveRcpHandoff } from '$lib/integrations/retirement-chartplotter-handoff';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/integrations/retirement-chartplotter.ts';
+import { saveRcpHandoff } from '#lib/integrations/retirement-chartplotter-handoff.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 

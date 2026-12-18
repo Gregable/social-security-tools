@@ -1,7 +1,7 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
-import type { AnnualCola } from '$lib/cola';
-import { averageCola, colaHistory } from '$lib/cola';
+import type { AnnualCola } from '#lib/cola.ts';
+import { averageCola, colaHistory } from '#lib/cola.ts';
 import ColaHistoryChart from '../../routes/guides/cola/ColaHistoryChart.svelte';
 
 describe('ColaHistoryChart', () => {

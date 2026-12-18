@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Recipient } from '$lib/recipient';
+import { Recipient } from '#lib/recipient.ts';
 import RecipientName from './RecipientName.demo.svelte';
 
 const meta: Meta<typeof RecipientName> = {

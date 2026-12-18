@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { deathAgeAxisRange, type PlotPoint } from '$lib/strategy/ui/plot-range';
+import {
+  deathAgeAxisRange,
+  type PlotPoint,
+} from '#lib/strategy/ui/plot-range.ts';
 
 /** One point per death age, filing at 62 through `fromAge`, then 70. */
 function step(fromAge: number, toAge: number): PlotPoint[] {

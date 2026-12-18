@@ -8,14 +8,14 @@
 -->
 
 <script lang="ts">
-  import InfoTip from "$lib/components/InfoTip.svelte";
-  import { Money } from "$lib/money";
-  import type { MonthDuration } from "$lib/month-time";
-  import { BenefitType } from "$lib/strategy/calculations/benefit-period";
-  import { strategySumPeriodsWidowed } from "$lib/strategy/calculations/widowed-benefits";
-  import type { WidowedContext } from "$lib/strategy/calculations/widowed-optimizer";
-  import type { WidowedStrategyResult } from "$lib/strategy/ui";
-  import { widowedAlternatives } from "$lib/strategy/ui/widowed-advice";
+  import InfoTip from "#lib/components/InfoTip.svelte";
+  import { Money } from "#lib/money.ts";
+  import type { MonthDuration } from "#lib/month-time.ts";
+  import { BenefitType } from "#lib/strategy/calculations/benefit-period.ts";
+  import { strategySumPeriodsWidowed } from "#lib/strategy/calculations/widowed-benefits.ts";
+  import type { WidowedContext } from "#lib/strategy/calculations/widowed-optimizer.ts";
+  import type { WidowedStrategyResult } from "#lib/strategy/ui/index.ts";
+  import { widowedAlternatives } from "#lib/strategy/ui/widowed-advice.ts";
 
   export let context: WidowedContext;
   export let result: WidowedStrategyResult;

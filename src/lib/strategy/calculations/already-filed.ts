@@ -10,8 +10,8 @@
  * `Recipient`.
  */
 
-import type { Birthdate } from '$lib/birthday';
-import type { MonthDate } from '$lib/month-time';
+import type { Birthdate } from '#lib/birthday.ts';
+import type { MonthDate } from '#lib/month-time.ts';
 
 /**
  * Per recipient, the month benefits actually started, or null if the

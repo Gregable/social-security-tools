@@ -6,7 +6,7 @@ import {
   reportHistoryState,
   reportTokenOf,
   resumeReport,
-} from '$lib/report-history';
+} from '#lib/report-history.ts';
 
 describe('report history state', () => {
   afterEach(() => {

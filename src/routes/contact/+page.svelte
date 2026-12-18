@@ -1,8 +1,8 @@
 <script lang="ts">
-import Header from '$lib/components/Header.svelte';
-import KoFiImg from '$lib/images/kofi.png';
-import { renderWebsiteSocialMeta } from '$lib/schema-org';
-import { trackOutboundClick, outboundImpression } from '$lib/analytics/outbound';
+import Header from '#lib/components/Header.svelte';
+import KoFiImg from '#lib/images/kofi.png';
+import { renderWebsiteSocialMeta } from '#lib/schema-org.ts';
+import { trackOutboundClick, outboundImpression } from '#lib/analytics/outbound.ts';
 
 const pageTitle = 'Contact - Social Security Calculator | SSA.tools';
 const pageDescription =

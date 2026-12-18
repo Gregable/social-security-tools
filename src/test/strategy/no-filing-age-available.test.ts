@@ -18,11 +18,11 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { optimalStrategyCoupleFast } from '$lib/strategy/calculations/optimal-strategy-fast';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { optimalStrategyCoupleFast } from '#lib/strategy/calculations/optimal-strategy-fast.ts';
 import {
   earliestFiling,
   earliestModelableDeathAge,
@@ -30,8 +30,8 @@ import {
   optimalStrategyCouple,
   optimalStrategyCoupleOptimized,
   optimalStrategySingle,
-} from '$lib/strategy/calculations/strategy-calc';
-import { generateMonthlyBuckets } from '$lib/strategy/ui';
+} from '#lib/strategy/calculations/strategy-calc.ts';
+import { generateMonthlyBuckets } from '#lib/strategy/ui/index.ts';
 
 function makeRecipient(
   piaDollars: number,

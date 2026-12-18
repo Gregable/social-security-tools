@@ -3,10 +3,10 @@ import { onDestroy, onMount, tick } from 'svelte';
 import { get, toStore } from 'svelte/store';
 import { pushState } from '$app/navigation';
 import { page } from '$app/state';
-import { isStuck } from '$lib/context';
-import { activeIntegration } from '$lib/integrations/context';
-import { reportHistoryState } from '$lib/report-history';
-import { reportTopBar } from '$lib/report-top-bar';
+import { isStuck } from '#lib/context.ts';
+import { activeIntegration } from '#lib/integrations/context.ts';
+import { reportHistoryState } from '#lib/report-history.ts';
+import { reportTopBar } from '#lib/report-top-bar.ts';
 
 // Optional prop to trigger rescan when integration components are loaded
 export let integrationComponentsLoaded: boolean = false;

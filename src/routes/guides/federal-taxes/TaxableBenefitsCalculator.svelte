@@ -6,7 +6,7 @@
     income tax from their filing status, adjusted gross income before
     benefits, tax-exempt interest, and annual benefits. Shows provisional
     income, which band it lands in, the taxable dollars, and a bar of the
-    taxable share. All arithmetic is in $lib/benefit-taxation; the props
+    taxable share. All arithmetic is in #lib/benefit-taxation.ts; the props
     only seed the fields, so the prerendered page shows the guide's example.
 
     Reports "Guide Widget: Used" once, on the first change, with no values.
@@ -16,8 +16,8 @@
 -->
 
 <script lang="ts">
-import { type FilingStatus, taxableBenefits } from '$lib/benefit-taxation';
-import { Money } from '$lib/money';
+import { type FilingStatus, taxableBenefits } from '#lib/benefit-taxation.ts';
+import { Money } from '#lib/money.ts';
 import { onceWidgetUsed } from '../widget-usage';
 
 interface Props {

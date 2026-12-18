@@ -1,16 +1,16 @@
 <script lang="ts">
-import HowToReadChart from '$lib/components/HowToReadChart.svelte';
-import RecipientName from '$lib/components/RecipientName.svelte';
-import type { NoChoiceReasons } from '$lib/components/recommended-filing-card';
-import type { Recipient } from '$lib/recipient';
+import HowToReadChart from '#lib/components/HowToReadChart.svelte';
+import RecipientName from '#lib/components/RecipientName.svelte';
+import type { NoChoiceReasons } from '#lib/components/recommended-filing-card.ts';
+import type { Recipient } from '#lib/recipient.ts';
 import NoFilingDecisionPanel from './NoFilingDecisionPanel.svelte';
 import type {
   CalculationResults,
   CellPosition,
   CellSelectionDetail,
-} from '$lib/strategy/ui';
-import { CalculationStatus } from '$lib/strategy/ui';
-import { type NoChoiceVariant, noChoiceVariant } from '$lib/strategy/ui/no-choice';
+} from '#lib/strategy/ui/index.ts';
+import { CalculationStatus } from '#lib/strategy/ui/index.ts';
+import { type NoChoiceVariant, noChoiceVariant } from '#lib/strategy/ui/no-choice.ts';
 import StrategyMatrix from './StrategyMatrix.svelte';
 
 // Props

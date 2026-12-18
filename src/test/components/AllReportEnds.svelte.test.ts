@@ -9,19 +9,19 @@
 import type { Component } from 'svelte';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { recipientFilingDate, spouseFilingDate } from '$lib/context';
-import { INTEGRATIONS } from '$lib/integrations/config';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { Birthdate } from '#lib/birthday.ts';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
+import { INTEGRATIONS } from '#lib/integrations/config.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 
 type ReportEndProps = { recipient: Recipient; spouse: Recipient | null };
 
 const modules = import.meta.glob<{ default: Component<ReportEndProps> }>(
-  '$lib/components/integrations/*/ReportEnd.svelte',
+  '/src/lib/components/integrations/*/ReportEnd.svelte',
   { eager: true }
 );
 

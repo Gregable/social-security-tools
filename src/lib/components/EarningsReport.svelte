@@ -1,11 +1,11 @@
 <script lang="ts">
-import * as constants from '$lib/constants';
+import * as constants from '#lib/constants.ts';
 import {
   firstFutureEarningsEditable,
   secondFutureEarningsEditable,
-} from '$lib/context';
-import { Money } from '$lib/money';
-import { Recipient } from '$lib/recipient';
+} from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import { Recipient } from '#lib/recipient.ts';
 import EarningsTable from './EarningsTable.svelte';
 import Expando from './Expando.svelte';
 import FutureEarningsSliders from './FutureEarningsSliders.svelte';

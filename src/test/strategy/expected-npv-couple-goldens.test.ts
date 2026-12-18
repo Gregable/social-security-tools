@@ -10,11 +10,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { expectedNPVCoupleOptimized } from '$lib/strategy/calculations/expected-npv';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { expectedNPVCoupleOptimized } from '#lib/strategy/calculations/expected-npv.ts';
 
 const GOLDENS_PATH = resolve(__dirname, 'goldens/couple-goldens.json');
 

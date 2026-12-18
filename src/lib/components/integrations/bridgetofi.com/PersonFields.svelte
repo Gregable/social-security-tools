@@ -10,7 +10,7 @@ import {
   btfAmountInput,
   type BtfPerson,
   btfClaimAgeLabel,
-} from '$lib/integrations/bridgetofi';
+} from '#lib/integrations/bridgetofi.ts';
 import CopyButton from '../CopyButton.svelte';
 
 export let person: BtfPerson;

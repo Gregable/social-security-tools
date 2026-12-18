@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { filedBeforeDeath } from "$lib/benefit-calculator";
-  import { Money } from "$lib/money";
-  import { MonthDuration } from "$lib/month-time";
-  import type { Recipient } from "$lib/recipient";
+  import { filedBeforeDeath } from "#lib/benefit-calculator.ts";
+  import { Money } from "#lib/money.ts";
+  import { MonthDuration } from "#lib/month-time.ts";
+  import type { Recipient } from "#lib/recipient.ts";
   import {
     calculateAlternativeStrategies,
     formatFilingAgeDisplay,
     getStrategyColor,
     type YearGroup,
-  } from "$lib/strategy/calculations/alternative-strategies";
-  import { NEVER_FILES_DETAIL, NEVER_FILES_LABEL } from "$lib/strategy/ui";
+  } from "#lib/strategy/calculations/alternative-strategies.ts";
+  import { NEVER_FILES_DETAIL, NEVER_FILES_LABEL } from "#lib/strategy/ui/index.ts";
 
   export let recipient: Recipient;
   export let deathAge: MonthDuration;

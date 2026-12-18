@@ -1,11 +1,11 @@
 import type { Meta } from '@storybook/sveltekit';
-import { Birthdate } from '$lib/birthday';
-import { recipientFilingDate } from '$lib/context';
-import { Money } from '$lib/money';
-import { MonthDuration } from '$lib/month-time';
-import demo0 from '$lib/pastes/averagepaste.txt?raw';
-import { Recipient } from '$lib/recipient';
-import { parsePaste } from '$lib/ssa-parse';
+import { Birthdate } from '#lib/birthday.ts';
+import { recipientFilingDate } from '#lib/context.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import demo0 from '#lib/pastes/averagepaste.txt?raw';
+import { Recipient } from '#lib/recipient.ts';
+import { parsePaste } from '#lib/ssa-parse.ts';
 import FilingDateChart from '../lib/components/FilingDateChart.svelte';
 
 // A recipient whose filing dates are all in the past, so the shaded area

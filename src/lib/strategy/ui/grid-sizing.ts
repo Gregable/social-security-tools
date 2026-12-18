@@ -123,7 +123,7 @@ export function generateDeathAgeRange(deathAgeRangeStart: number): number[] {
   return deathAgeRange;
 }
 
-import { MonthDuration } from '$lib/month-time';
+import { MonthDuration } from '#lib/month-time.ts';
 
 export interface CellPosition {
   readonly rowIndex: number;

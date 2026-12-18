@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { benefitAtAge } from '$lib/benefit-calculator';
-import { Birthdate } from '$lib/birthday';
-import { Money } from '$lib/money';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
-import { BenefitType } from '$lib/strategy/calculations/benefit-period';
-import type { LateSpouse } from '$lib/strategy/calculations/late-spouse';
+import { benefitAtAge } from '#lib/benefit-calculator.ts';
+import { Birthdate } from '#lib/birthday.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
+import { BenefitType } from '#lib/strategy/calculations/benefit-period.ts';
+import type { LateSpouse } from '#lib/strategy/calculations/late-spouse.ts';
 import {
   ownFilingRange,
   strategySumCentsWidowed,
   strategySumPeriodsWidowed,
   survivorFilingRange,
   widowedSurvivorBenefit,
-} from '$lib/strategy/calculations/widowed-benefits';
+} from '#lib/strategy/calculations/widowed-benefits.ts';
 
 const month = (years: number, monthIndex: number) =>
   MonthDate.initFromYearsMonths({ years, months: monthIndex });

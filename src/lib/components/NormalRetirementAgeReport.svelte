@@ -1,9 +1,9 @@
 <script lang="ts">
-import { benefitOnDateNominal } from '$lib/benefit-calculator';
-import * as constants from '$lib/constants';
-import { Money } from '$lib/money';
-import { MonthDate } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+import { benefitOnDateNominal } from '#lib/benefit-calculator.ts';
+import * as constants from '#lib/constants.ts';
+import { Money } from '#lib/money.ts';
+import { MonthDate } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import RName from './RecipientName.svelte';
 
 export let recipient: Recipient = new Recipient();

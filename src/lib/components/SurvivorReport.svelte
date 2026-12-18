@@ -4,13 +4,13 @@ import {
   higherEarningsThan,
   survivorBenefit,
   widowLimitFloor,
-} from '$lib/benefit-calculator';
+} from '#lib/benefit-calculator.ts';
 import {
   higherEarnerFilingDate,
   setHigherEarnerFilingDate,
-} from '$lib/context';
-import { MonthDate, MonthDuration } from '$lib/month-time';
-import { Recipient } from '$lib/recipient';
+} from '#lib/context.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
+import { Recipient } from '#lib/recipient.ts';
 import Expando from './Expando.svelte';
 import RName from './RecipientName.svelte';
 import Slider from './Slider.svelte';

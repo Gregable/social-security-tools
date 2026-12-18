@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { aboveSecondBendExampleAime, aimeTableRows } from '$lib/aime-examples';
-import { Money } from '$lib/money';
+import {
+  aboveSecondBendExampleAime,
+  aimeTableRows,
+} from '#lib/aime-examples.ts';
+import { Money } from '#lib/money.ts';
 
 const dollars = (...values: number[]): Money[] => values.map(Money.from);
 const rows = (aimes: Money[]): number[] =>
