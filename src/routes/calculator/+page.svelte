@@ -25,7 +25,7 @@ import type { ComponentType, SvelteComponent } from 'svelte';
 import { onDestroy, onMount } from 'svelte';
 import { toStore } from 'svelte/store';
 import { browser } from '$app/env';
-import { afterNavigate, pushState, replaceState } from '$app/navigation';
+import { afterNavigate, goto } from '$app/navigation';
 import { page } from '$app/state';
 import {
   entryScreenHash,
@@ -76,6 +76,7 @@ import {
   renderActionSchema,
   renderWebsiteSocialMeta,
 } from '#lib/schema-org.ts';
+import { isShallowGoto } from '#lib/shallow-navigation.ts';
 
 const pageTitle = 'Social Security Calculator - SSA.tools';
 const pageDescription =
@@ -185,13 +186,15 @@ function pasteDone() {
   }
 }
 
-// SvelteKit's pushState cannot be called until its router has started, and a
+// SvelteKit's goto cannot be called until its router has started, and a
 // report loaded from the URL is ready before that, while the page is still
 // mounting. The router runs afterNavigate callbacks as the last step before
-// it is started, so one microtask later it is.
+// it is started, so one microtask later it is. The page's own shallow gotos
+// run afterNavigate too; by then the router has long started.
 let routerReady = false;
 let reportEntryPending = false;
-afterNavigate(() => {
+afterNavigate((navigation) => {
+  if (isShallowGoto(navigation)) return;
   queueMicrotask(() => {
     routerReady = true;
     if (reportEntryPending) pushReportEntry();
@@ -203,12 +206,10 @@ afterNavigate(() => {
  * browser's Back button returns to data entry instead of leaving the page.
  * See syncWithHistory.
  *
- * The entry is made with SvelteKit's pushState, not the browser's. The
- * router skips over an entry it did not create when Back returns from
- * another page, which would leave that page on screen under this URL.
- * SvelteKit 3 deprecates pushState for `goto(url, { shallow: true })`, but
- * that also runs afterNavigate, where the root layout counts page views; see
- * #686.
+ * The entry is made with SvelteKit's shallow goto, not the browser's
+ * pushState. The router skips over an entry it did not create when Back
+ * returns from another page, which would leave that page on screen under
+ * this URL.
  */
 async function pushReportEntry() {
   reportEntryPending = false;
@@ -218,7 +219,10 @@ async function pushReportEntry() {
     // The full current URL, hash included. The hash may hold the person
     // parameters the report was loaded from, which a reload or a copied
     // link needs; an empty URL here would drop it.
-    await pushState(window.location.href, reportHistoryState());
+    await goto(window.location.href, {
+      shallow: true,
+      state: reportHistoryState(),
+    });
   } catch (error) {
     // Browsers limit how often history can change. The report itself is
     // unaffected.
@@ -267,9 +271,9 @@ async function startOver(trigger: StartOverTrigger) {
   // entry's state is emptied too, so it no longer counts as part of a report.
   const hash = entryScreenHash($activeIntegration?.id ?? null);
   try {
-    await replaceState(
+    await goto(
       `${window.location.pathname}${window.location.search}${hash}`,
-      {}
+      { shallow: true, replace: true, state: {} }
     );
   } catch (error) {
     // Data entry still shows below, so a failure here cannot leave the

@@ -5,7 +5,12 @@ import { START_OVER_EVENT } from '#lib/analytics/start-over.ts';
 import { isDemo, recipient, spouse } from '#lib/context.ts';
 import { clearIntegration } from '#lib/integrations/context.ts';
 import { UrlParams } from '#lib/url-params.ts';
-import { pushState, replaceState } from '$app/navigation';
+import type {
+  AfterNavigate,
+  GotoOptions,
+  NavigationType,
+} from '$app/navigation';
+import { goto } from '$app/navigation';
 import { installInertCanvas } from '../helpers/inert-canvas';
 import { setPageState } from '../helpers/router-page.svelte';
 
@@ -14,27 +19,37 @@ vi.mock('posthog-js', () => ({
 }));
 /**
  * A stand-in for SvelteKit's router, which does not run in a component test.
- * As in SvelteKit, pushState and replaceState change the history entry and
- * `page.state` only after an await, so the page's own updates come first.
- * Each entry's state is also written to `history.state`, so a test can read
- * "the state of the entry I am on" and later move back onto it with
- * `moveTo`. afterNavigate runs its callback at once, while the page mounts.
+ * As in SvelteKit, a shallow goto changes the history entry and `page.state`
+ * only after an await, so the page's own updates come first, and then runs
+ * the afterNavigate callbacks. Each entry's state is also written to
+ * `history.state`, so a test can read "the state of the entry I am on" and
+ * later move back onto it with `moveTo`. afterNavigate also runs its callback
+ * at once, as for entering the page while it mounts.
  */
 vi.mock('$app/state', () => import('../helpers/router-page.svelte'));
 vi.mock('$app/navigation', async (importOriginal) => {
   const { setPageState } = await import('../helpers/router-page.svelte');
+  const { onDestroy } = await import('svelte');
+  type Callback = (navigation: AfterNavigate) => void;
+  const callbacks = new Set<Callback>();
+  const navigation = (type: NavigationType, shallow: boolean) =>
+    ({ type, shallow }) as AfterNavigate;
   return {
     ...(await importOriginal<typeof import('$app/navigation')>()),
-    afterNavigate: (callback: () => void) => callback(),
-    pushState: vi.fn(async (url: string, state: App.PageState) => {
+    afterNavigate: (callback: Callback) => {
+      callbacks.add(callback);
+      onDestroy(() => callbacks.delete(callback));
+      callback(navigation('enter', false));
+    },
+    goto: vi.fn(async (url: string, options: GotoOptions = {}) => {
+      if (!options.shallow)
+        throw new Error('the page only makes shallow gotos');
       await Promise.resolve();
-      history.pushState(state, '', url || window.location.href);
+      const state = options.state ?? {};
+      const change = options.replace ? history.replaceState : history.pushState;
+      change.call(history, state, '', url || window.location.href);
       setPageState(state);
-    }),
-    replaceState: vi.fn(async (url: string, state: App.PageState) => {
-      await Promise.resolve();
-      history.replaceState(state, '', url || window.location.href);
-      setPageState(state);
+      for (const callback of callbacks) callback(navigation('goto', true));
     }),
   };
 });
@@ -112,8 +127,7 @@ describe('/calculator start over', () => {
     clearIntegration();
     window.sessionStorage.clear();
     history.replaceState(null, '', window.location.pathname);
-    vi.mocked(pushState).mockClear();
-    vi.mocked(replaceState).mockClear();
+    vi.mocked(goto).mockClear();
     vi.restoreAllMocks();
   });
 
@@ -581,18 +595,21 @@ describe('/calculator start over', () => {
 
     it('are made through the router, so Back from another page finds them', async () => {
       const page = await mountPage();
-      expect(pushState).not.toHaveBeenCalled();
+      expect(goto).not.toHaveBeenCalled();
       await loadDemo(page);
-      expect(pushState).toHaveBeenCalledTimes(1);
+      expect(goto).toHaveBeenCalledTimes(1);
       const sectionLink = page.querySelector<HTMLElement>('.sideBar li');
       if (!sectionLink) throw new Error('the sidebar has no section links');
       sectionLink.click();
       await settle();
-      expect(pushState).toHaveBeenCalledTimes(2);
-      // Both entries belong to the same report.
-      const [reportEntry, sectionEntry] = vi
-        .mocked(pushState)
-        .mock.calls.map(([, state]) => state);
+      expect(goto).toHaveBeenCalledTimes(2);
+      // Both are new entries of this page, and belong to the same report.
+      const options = vi.mocked(goto).mock.calls.map(([, opts]) => opts);
+      for (const opts of options) {
+        expect(opts).toMatchObject({ shallow: true });
+        expect(opts?.replace).toBeFalsy();
+      }
+      const [reportEntry, sectionEntry] = options.map((opts) => opts?.state);
       expect(reportEntry.calculatorReport).toBeDefined();
       expect(sectionEntry.calculatorReport).toBe(reportEntry.calculatorReport);
       expect(sectionEntry.reportSection).toBeDefined();
@@ -619,8 +636,12 @@ describe('/calculator start over', () => {
       const page = await mountPage();
       await loadDemo(page);
       await clickButton(page, 'Enter your own data');
-      expect(replaceState).toHaveBeenCalledTimes(1);
-      expect(vi.mocked(replaceState).mock.calls[0][1]).toEqual({});
+      expect(goto).toHaveBeenCalledTimes(2);
+      expect(vi.mocked(goto).mock.calls[1][1]).toEqual({
+        shallow: true,
+        replace: true,
+        state: {},
+      });
     });
   });
 
@@ -637,7 +658,7 @@ describe('/calculator start over', () => {
 
     it('still shows the report, and leaves Back alone', async () => {
       const page = await mountPage();
-      vi.mocked(pushState).mockImplementationOnce(refuse);
+      vi.mocked(goto).mockImplementationOnce(refuse);
       await loadDemo(page);
       expect(demoBar(page)).not.toBeNull();
       expect(console.error).toHaveBeenCalledTimes(1);
@@ -652,7 +673,7 @@ describe('/calculator start over', () => {
 
     it('still starts over, without reloading the report from the URL', async () => {
       const page = await mountPage(REAL_DATA_HASH);
-      vi.mocked(replaceState).mockImplementationOnce(refuse);
+      vi.mocked(goto).mockImplementationOnce(refuse);
       await clickCalculatorPill(page);
       await clickButton(confirmDialog(page), 'Start over');
       // The URL could not be tidied, so it still describes the report.

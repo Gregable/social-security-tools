@@ -4,6 +4,7 @@ import { onMount } from 'svelte';
 import { afterNavigate } from '$app/navigation';
 import { browser } from '$app/env';
 import { initializeIntegration, activeIntegration } from '#lib/integrations/context.ts';
+import { isShallowGoto } from '#lib/shallow-navigation.ts';
 import '../app.css';
 
 onMount(() => {
@@ -20,8 +21,11 @@ onMount(() => {
   }
 });
 
-// Track page views on navigation
-afterNavigate(({ to }) => {
+// Track page views on navigation. A shallow goto only adds or changes a
+// history entry of the page on screen, so it is not a page view.
+afterNavigate((navigation) => {
+  if (isShallowGoto(navigation)) return;
+  const { to } = navigation;
   if (browser && to?.url) {
     const pathname = to.url.pathname;
     let eventName = 'Page View';
