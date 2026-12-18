@@ -17,7 +17,7 @@
  * token current (`resumeReport`).
  *
  * This module holds no user data and touches neither the DOM nor the
- * browser's history; callers pass the state to SvelteKit's `pushState`.
+ * browser's history; callers pass the state to SvelteKit's shallow `goto`.
  */
 
 let currentToken: string | null = null;

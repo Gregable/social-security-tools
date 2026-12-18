@@ -1,7 +1,7 @@
 <script lang="ts">
 import { onDestroy, onMount, tick } from 'svelte';
 import { get, toStore } from 'svelte/store';
-import { pushState } from '$app/navigation';
+import { goto } from '$app/navigation';
 import { page } from '$app/state';
 import { isStuck } from '#lib/context.ts';
 import { activeIntegration } from '#lib/integrations/context.ts';
@@ -15,15 +15,16 @@ function scrollTo(section: SidebarSection) {
   return async () => {
     const element = document.getElementById(section.id);
     if (element) {
-      // SvelteKit's pushState, not the browser's: an entry the router did
-      // not create is skipped over when Back returns from another page.
+      // SvelteKit's shallow goto, not the browser's pushState: an entry the
+      // router did not create is skipped over when Back returns from
+      // another page.
       // The entry is marked as part of the report so that Back onto it is
       // not taken for leaving the report.
       try {
-        await pushState(
-          `#${section.label.replaceAll(' ', '')}`,
-          reportHistoryState({ reportSection: section.id })
-        );
+        await goto(`#${section.label.replaceAll(' ', '')}`, {
+          shallow: true,
+          state: reportHistoryState({ reportSection: section.id }),
+        });
       } catch (error) {
         // Browsers limit how often history can change. The link still
         // scrolls to its section.
