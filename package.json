@@ -32,7 +32,7 @@
     "@types/react": "^19.3.4",
     "@typescript-eslint/types": "^8.57.0",
     "@vitest/coverage-v8": "^4.1.11",
-    "chromatic": "^13.3.5",
+    "chromatic": "^19.0.3",
     "happy-dom": "^21.0.4",
     "posthog-js": "^1.77.0",
     "react": "^19.1.1",
