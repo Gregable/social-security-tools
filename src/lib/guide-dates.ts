@@ -33,7 +33,7 @@ export const GUIDE_DATES = {
   aime: { published: '2025-09-19', updated: '2026-10-14' },
   'benefit-estimate-differences': {
     published: '2026-10-16',
-    updated: '2026-10-16',
+    updated: '2026-12-20',
   },
   'break-even-age': { published: '2026-10-11', updated: '2026-10-11' },
   'child-benefits': { published: '2026-10-10', updated: '2026-10-14' },
@@ -41,7 +41,7 @@ export const GUIDE_DATES = {
     published: '2026-11-27',
     updated: '2026-11-27',
   },
-  cola: { published: '2026-09-10', updated: '2026-10-14' },
+  cola: { published: '2026-09-10', updated: '2026-12-20' },
   'covid-awi-drop': { published: '2020-12-01', updated: '2020-12-01' },
   'delayed-january-bump': { published: '2023-12-29', updated: '2026-09-17' },
   'delayed-retirement-credits': {

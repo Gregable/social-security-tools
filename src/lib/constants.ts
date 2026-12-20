@@ -536,6 +536,7 @@ export const MEDICARE_PART_B_PREMIUM: { [key: number]: Money } = {
   2024: Money.from(174.7),
   2025: Money.from(185.0),
   2026: Money.from(202.9),
+  2027: Money.from(209.4),
 };
 
 /**

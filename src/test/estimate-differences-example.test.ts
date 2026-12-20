@@ -164,10 +164,10 @@ describe('medicareDeductionExample', () => {
   });
 
   it('matches the published figures', () => {
-    expect(example.premiumYear).toBe(2026);
-    expect(example.premium.string()).toBe('$202.90');
-    expect(example.deposit.string()).toBe('$1,797.00');
-    expect(example.deposit.wholeDollars()).toBe('$1,797');
+    expect(example.premiumYear).toBe(2027);
+    expect(example.premium.string()).toBe('$209.40');
+    expect(example.deposit.string()).toBe('$1,790.00');
+    expect(example.deposit.wholeDollars()).toBe('$1,790');
   });
 });
 
