@@ -530,12 +530,15 @@ export const MAX_COLA_YEAR: number = Math.max(...Object.keys(COLA).map(Number));
  * CMS rather than SSA and announced each November, one month after the COLA.
  * Higher earners pay income-related surcharges on top of these amounts.
  *
- * Values from https://www.cms.gov/newsroom/fact-sheets
+ * Values from CMS's annual Federal Register notice, "Medicare Part B Monthly
+ * Actuarial Rates, Premium Rates, and Annual Deductible" (2027: CMS-8094-N,
+ * https://www.federalregister.gov/d/2026-23601).
  */
 export const MEDICARE_PART_B_PREMIUM: { [key: number]: Money } = {
   2024: Money.from(174.7),
   2025: Money.from(185.0),
   2026: Money.from(202.9),
+  2027: Money.from(209.4),
 };
 
 /**
