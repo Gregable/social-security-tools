@@ -278,7 +278,7 @@ export const TAX_RATES: { [key: number]: number } = {
   1977: 0.04375,
   1978: 0.04275,
   1979: 0.0433,
-  1980: 0.052,
+  1980: 0.0452,
   1981: 0.047,
   1982: 0.04575,
   1983: 0.04775,
@@ -314,9 +314,9 @@ export const TAX_RATES: { [key: number]: number } = {
   2013: 0.053,
   2014: 0.053,
   2015: 0.053,
-  2016: 0.0515,
-  2017: 0.0515,
-  2018: 0.0515,
+  2016: 0.05015,
+  2017: 0.05015,
+  2018: 0.05015,
   2019: 0.053,
   2020: 0.053,
   2021: 0.053,
@@ -591,7 +591,7 @@ export const ALL_MONTHS_FULL: string[] = [
  * Full retirement age (FRA) for each year of birth.
  * - `minYear` and `maxYear` are inclusive.
  * - `ageYears` and `ageMonths` are the age at FRA.
- * - `delatedIncreaseAnnual` is the increase amount every year after full
+ * - `delayedIncreaseAnnual` is the increase amount every year after full
  *   retirement age. This is a percentage of the PIA, e.g. 0.065 = 6.5%.
  */
 export const FULL_RETIREMENT_AGE: Array<{
@@ -605,10 +605,67 @@ export const FULL_RETIREMENT_AGE: Array<{
    * https://www.ssa.gov/planners/retire/agereduction.html
    * https://www.ssa.gov/planners/retire/delayret.html
    * https://www.ssa.gov/oact/quickcalc/early_late.html
+   * https://www.law.cornell.edu/cfr/text/20/404.313
    */
   [
     {
       minYear: 0,
+      maxYear: 1916,
+      ageYears: 65,
+      ageMonths: 0,
+      delayedIncreaseAnnual: 0.01,
+    },
+    {
+      minYear: 1917,
+      maxYear: 1924,
+      ageYears: 65,
+      ageMonths: 0,
+      delayedIncreaseAnnual: 0.03,
+    },
+    {
+      minYear: 1925,
+      maxYear: 1926,
+      ageYears: 65,
+      ageMonths: 0,
+      delayedIncreaseAnnual: 0.035,
+    },
+    {
+      minYear: 1927,
+      maxYear: 1928,
+      ageYears: 65,
+      ageMonths: 0,
+      delayedIncreaseAnnual: 0.04,
+    },
+    {
+      minYear: 1929,
+      maxYear: 1930,
+      ageYears: 65,
+      ageMonths: 0,
+      delayedIncreaseAnnual: 0.045,
+    },
+    {
+      minYear: 1931,
+      maxYear: 1932,
+      ageYears: 65,
+      ageMonths: 0,
+      delayedIncreaseAnnual: 0.05,
+    },
+    {
+      minYear: 1933,
+      maxYear: 1934,
+      ageYears: 65,
+      ageMonths: 0,
+      delayedIncreaseAnnual: 0.055,
+    },
+    {
+      minYear: 1935,
+      maxYear: 1936,
+      ageYears: 65,
+      ageMonths: 0,
+      delayedIncreaseAnnual: 0.06,
+    },
+    {
+      minYear: 1937,
       maxYear: 1937,
       ageYears: 65,
       ageMonths: 0,

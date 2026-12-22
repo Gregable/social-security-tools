@@ -179,7 +179,7 @@
    {
     "deathMonth": 24348,
     "best": {
-     "npvCents": 11864398.139662672,
+     "npvCents": 11640489.41428693,
      "survivorStartMonths": 1091,
      "ownStartMonths": 977
     }
@@ -187,7 +187,7 @@
    {
     "deathMonth": 24398,
     "best": {
-     "npvCents": 32377652.732693724,
+     "npvCents": 31766611.290161528,
      "survivorStartMonths": 1091,
      "ownStartMonths": 977
     }
@@ -221,7 +221,7 @@
     }
    ],
    "best": {
-    "npvCents": 24630876.810719304,
+    "npvCents": 24166035.00697553,
     "survivorStartMonths": 1091,
     "ownStartMonths": 977
    }
@@ -712,7 +712,7 @@
    {
     "deathMonth": 24369,
     "best": {
-     "npvCents": 24549807.615458984,
+     "npvCents": 24084612.980042003,
      "survivorStartMonths": 1003,
      "ownStartMonths": 1003
     }
@@ -720,7 +720,7 @@
    {
     "deathMonth": 24444,
     "best": {
-     "npvCents": 60246361.30612966,
+     "npvCents": 59104752.193667345,
      "survivorStartMonths": 1003,
      "ownStartMonths": 1003
     }
@@ -754,7 +754,7 @@
     }
    ],
    "best": {
-    "npvCents": 58699551.8704,
+    "npvCents": 57587253.27078506,
     "survivorStartMonths": 1003,
     "ownStartMonths": 1003
    }
@@ -1017,7 +1017,7 @@
    {
     "deathMonth": 24409,
     "best": {
-     "npvCents": 42912873.44055794,
+     "npvCents": 41293358.04913114,
      "survivorStartMonths": 1071,
      "ownStartMonths": 1071
     }
@@ -1025,7 +1025,7 @@
    {
     "deathMonth": 24442,
     "best": {
-     "npvCents": 58036625.44124493,
+     "npvCents": 55846345.44755577,
      "survivorStartMonths": 1071,
      "ownStartMonths": 1071
     }
@@ -1059,7 +1059,7 @@
     }
    ],
    "best": {
-    "npvCents": 34898191.693830535,
+    "npvCents": 33581147.31880379,
     "survivorStartMonths": 1071,
     "ownStartMonths": 1071
    }
@@ -5433,7 +5433,7 @@
    {
     "deathMonth": 24386,
     "best": {
-     "npvCents": 22803000,
+     "npvCents": 22374000,
      "survivorStartMonths": 1087,
      "ownStartMonths": 1087
     }
@@ -5441,7 +5441,7 @@
    {
     "deathMonth": 24366,
     "best": {
-     "npvCents": 15893000,
+     "npvCents": 15594000,
      "survivorStartMonths": 1087,
      "ownStartMonths": 1087
     }
@@ -5475,7 +5475,7 @@
     }
    ],
    "best": {
-    "npvCents": 18887333.333333332,
+    "npvCents": 18532000,
     "survivorStartMonths": 1087,
     "ownStartMonths": 1087
    }
@@ -7795,7 +7795,7 @@
    {
     "deathMonth": 24346,
     "best": {
-     "npvCents": 11733800,
+     "npvCents": 11512800,
      "survivorStartMonths": 1088,
      "ownStartMonths": 1088
     }
@@ -7803,7 +7803,7 @@
    {
     "deathMonth": 24354,
     "best": {
-     "npvCents": 15344200,
+     "npvCents": 15055200,
      "survivorStartMonths": 1088,
      "ownStartMonths": 1088
     }
@@ -7837,7 +7837,7 @@
     }
    ],
    "best": {
-    "npvCents": 27749446.341463417,
+    "npvCents": 27226800,
     "survivorStartMonths": 1088,
     "ownStartMonths": 1088
    }
@@ -10464,7 +10464,7 @@
    {
     "deathMonth": 24390,
     "best": {
-     "npvCents": 18637187.38191588,
+     "npvCents": 18146735.08239178,
      "survivorStartMonths": 1066,
      "ownStartMonths": 1066
     }
@@ -10472,7 +10472,7 @@
    {
     "deathMonth": 24436,
     "best": {
-     "npvCents": 28293097.503328096,
+     "npvCents": 27548542.305872098,
      "survivorStartMonths": 1066,
      "ownStartMonths": 1066
     }
@@ -10506,7 +10506,7 @@
     }
    ],
    "best": {
-    "npvCents": 14290738.352253973,
+    "npvCents": 13914666.290352553,
     "survivorStartMonths": 1066,
     "ownStartMonths": 1066
    }
@@ -11301,7 +11301,7 @@
    {
     "deathMonth": 24455,
     "best": {
-     "npvCents": 12380905.101895034,
+     "npvCents": 11916233.934601225,
      "survivorStartMonths": 1056,
      "ownStartMonths": 1056
     }
@@ -11309,7 +11309,7 @@
    {
     "deathMonth": 24396,
     "best": {
-     "npvCents": 7791316.187470755,
+     "npvCents": 7498898.148741661,
      "survivorStartMonths": 1056,
      "ownStartMonths": 1056
     }
@@ -11343,7 +11343,7 @@
     }
    ],
    "best": {
-    "npvCents": 5965843.726349366,
+    "npvCents": 5741937.998504728,
     "survivorStartMonths": 1056,
     "ownStartMonths": 1056
    }
@@ -12748,7 +12748,7 @@
    {
     "deathMonth": 24416,
     "best": {
-     "npvCents": 39688811.38101116,
+     "npvCents": 39033124.40954939,
      "survivorStartMonths": 963,
      "ownStartMonths": 988
     }
@@ -12756,7 +12756,7 @@
    {
     "deathMonth": 24431,
     "best": {
-     "npvCents": 44606958.640786506,
+     "npvCents": 43870020.43075758,
      "survivorStartMonths": 963,
      "ownStartMonths": 988
     }
@@ -12790,7 +12790,7 @@
     }
    ],
    "best": {
-    "npvCents": 33812366.46103144,
+    "npvCents": 33253762.476902135,
     "survivorStartMonths": 963,
     "ownStartMonths": 988
    }
@@ -14499,7 +14499,7 @@
    {
     "deathMonth": 24398,
     "best": {
-     "npvCents": 35911200,
+     "npvCents": 35232600,
      "survivorStartMonths": 854,
      "ownStartMonths": 1083
     }
@@ -14507,7 +14507,7 @@
    {
     "deathMonth": 24365,
     "best": {
-     "npvCents": 20718000,
+     "npvCents": 20326500,
      "survivorStartMonths": 854,
      "ownStartMonths": 1083
     }
@@ -14541,7 +14541,7 @@
     }
    ],
    "best": {
-    "npvCents": 30891354.838709675,
+    "npvCents": 30307612.903225802,
     "survivorStartMonths": 854,
     "ownStartMonths": 1083
    }
@@ -14651,7 +14651,7 @@
    {
     "deathMonth": 24355,
     "best": {
-     "npvCents": 6271843.675086162,
+     "npvCents": 6150648.628224593,
      "survivorStartMonths": 988,
      "ownStartMonths": 988
     }
@@ -14659,7 +14659,7 @@
    {
     "deathMonth": 24454,
     "best": {
-     "npvCents": 21750893.624483403,
+     "npvCents": 21330586.501304977,
      "survivorStartMonths": 988,
      "ownStartMonths": 988
     }
@@ -14693,7 +14693,7 @@
     }
    ],
    "best": {
-    "npvCents": 15397708.19836255,
+    "npvCents": 15100167.94332173,
     "survivorStartMonths": 988,
     "ownStartMonths": 988
    }
@@ -15564,7 +15564,7 @@
    {
     "deathMonth": 24424,
     "best": {
-     "npvCents": 28142400,
+     "npvCents": 27612000,
      "survivorStartMonths": 1077,
      "ownStartMonths": 1077
     }
@@ -15572,7 +15572,7 @@
    {
     "deathMonth": 24406,
     "best": {
-     "npvCents": 23271600,
+     "npvCents": 22833000,
      "survivorStartMonths": 1077,
      "ownStartMonths": 1077
     }
@@ -15606,7 +15606,7 @@
     }
    ],
    "best": {
-    "npvCents": 19161405.405405406,
+    "npvCents": 18800270.270270273,
     "survivorStartMonths": 1077,
     "ownStartMonths": 1077
    }
@@ -17544,7 +17544,7 @@
    {
     "deathMonth": 24408,
     "best": {
-     "npvCents": 33060671.876583904,
+     "npvCents": 32434765.952706832,
      "survivorStartMonths": 1026,
      "ownStartMonths": 1026
     }
@@ -17552,7 +17552,7 @@
    {
     "deathMonth": 24449,
     "best": {
-     "npvCents": 46535017.65556781,
+     "npvCents": 45654014.89412746,
      "survivorStartMonths": 1026,
      "ownStartMonths": 1026
     }
@@ -17586,7 +17586,7 @@
     }
    ],
    "best": {
-    "npvCents": 39916798.74938683,
+    "npvCents": 39161092.3652965,
     "survivorStartMonths": 1026,
     "ownStartMonths": 1026
    }
@@ -19142,7 +19142,7 @@
    {
     "deathMonth": 24428,
     "best": {
-     "npvCents": 36627801.72794543,
+     "npvCents": 34997606.608786166,
      "survivorStartMonths": 1010,
      "ownStartMonths": 1068
     }
@@ -19150,7 +19150,7 @@
    {
     "deathMonth": 24397,
     "best": {
-     "npvCents": 26447720.818225812,
+     "npvCents": 25270610.990259703,
      "survivorStartMonths": 1010,
      "ownStartMonths": 1068
     }
@@ -19184,7 +19184,7 @@
     }
    ],
    "best": {
-    "npvCents": 25343498.714986216,
+    "npvCents": 24215534.546826266,
     "survivorStartMonths": 1010,
     "ownStartMonths": 1068
    }
@@ -19522,7 +19522,7 @@
    {
     "deathMonth": 24361,
     "best": {
-     "npvCents": 11893035.938269123,
+     "npvCents": 11788357.896835472,
      "survivorStartMonths": 1077,
      "ownStartMonths": 803
     }
@@ -19530,7 +19530,7 @@
    {
     "deathMonth": 24351,
     "best": {
-     "npvCents": 9029468.406013625,
+     "npvCents": 8949994.41191872,
      "survivorStartMonths": 1077,
      "ownStartMonths": 803
     }
@@ -19564,7 +19564,7 @@
     }
    ],
    "best": {
-    "npvCents": 16089904.533776151,
+    "npvCents": 15948287.22914576,
     "survivorStartMonths": 1077,
     "ownStartMonths": 803
    }
@@ -24700,7 +24700,7 @@
    {
     "deathMonth": 24452,
     "best": {
-     "npvCents": 59967600,
+     "npvCents": 57710400,
      "survivorStartMonths": 1011,
      "ownStartMonths": 1011
     }
@@ -24708,7 +24708,7 @@
    {
     "deathMonth": 24491,
     "best": {
-     "npvCents": 77685300,
+     "npvCents": 74761200,
      "survivorStartMonths": 1011,
      "ownStartMonths": 1011
     }
@@ -24742,7 +24742,7 @@
     }
    ],
    "best": {
-    "npvCents": 44612260,
+    "npvCents": 42933040,
     "survivorStartMonths": 1011,
     "ownStartMonths": 1011
    }
@@ -27901,7 +27901,7 @@
    {
     "deathMonth": 24339,
     "best": {
-     "npvCents": 10028200,
+     "npvCents": 9838200,
      "survivorStartMonths": 1080,
      "ownStartMonths": 1080
     }
@@ -27909,7 +27909,7 @@
    {
     "deathMonth": 24424,
     "best": {
-     "npvCents": 54891200,
+     "npvCents": 53851200,
      "survivorStartMonths": 1080,
      "ownStartMonths": 1080
     }
@@ -27943,7 +27943,7 @@
     }
    ],
    "best": {
-    "npvCents": 30929080,
+    "npvCents": 30343080,
     "survivorStartMonths": 1080,
     "ownStartMonths": 1080
    }
@@ -34752,7 +34752,7 @@
    {
     "deathMonth": 24345,
     "best": {
-     "npvCents": 5018881.707088706,
+     "npvCents": 4924139.990449567,
      "survivorStartMonths": 1027,
      "ownStartMonths": 1027
     }
@@ -34760,7 +34760,7 @@
    {
     "deathMonth": 24476,
     "best": {
-     "npvCents": 27483514.44994271,
+     "npvCents": 26964706.57794476,
      "survivorStartMonths": 1027,
      "ownStartMonths": 1027
     }
@@ -34794,7 +34794,7 @@
     }
    ],
    "best": {
-    "npvCents": 11940240.4910134,
+    "npvCents": 11714843.889295338,
     "survivorStartMonths": 1027,
     "ownStartMonths": 1027
    }
@@ -35589,7 +35589,7 @@
    {
     "deathMonth": 24410,
     "best": {
-     "npvCents": 17312267.799396582,
+     "npvCents": 16982653.00788925,
      "survivorStartMonths": 1086,
      "ownStartMonths": 1086
     }
@@ -35597,7 +35597,7 @@
    {
     "deathMonth": 24413,
     "best": {
-     "npvCents": 17787281.926089436,
+     "npvCents": 17448623.16159444,
      "survivorStartMonths": 1086,
      "ownStartMonths": 1086
     }
@@ -35631,7 +35631,7 @@
     }
    ],
    "best": {
-    "npvCents": 9760793.08952286,
+    "npvCents": 9574953.671115674,
     "survivorStartMonths": 1086,
     "ownStartMonths": 1086
    }

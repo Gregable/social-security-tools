@@ -61,7 +61,7 @@ Docker Hub:
 docker run -p 4173:4173 gregable/ssa-tools:latest
 ```
 
-Then load <https://localhost:4173/> in your browser.
+Then load <http://localhost:4173/> in your browser.
 
 ## Star History
 

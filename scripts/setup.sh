@@ -3,7 +3,11 @@
 # Setup script for SSA Tools development environment
 echo "🔧 Setting up SSA Tools development environment..."
 
-# Check if nvm is installed
+# nvm is a shell function, which a script does not inherit, so load it first
+NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+    . "$NVM_DIR/nvm.sh" --no-use
+fi
 if ! command -v nvm &> /dev/null; then
     echo "❌ NVM is not installed. Please install NVM first:"
     echo "   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash"
