@@ -56,7 +56,8 @@
       const s = parseRecipientFromEarnings(
         params.getSpouseEarnings(),
         params.getSpouseDob(),
-        params.getSpouseName()
+        params.getSpouseName(),
+        'Spouse'
       );
       if (s) return s;
     }
@@ -64,7 +65,8 @@
       const s = parseRecipient(
         params.getSpousePia(),
         params.getSpouseDob(),
-        params.getSpouseName()
+        params.getSpouseName(),
+        'Spouse'
       );
       if (s) return s;
     }

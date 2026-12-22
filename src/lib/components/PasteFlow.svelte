@@ -177,13 +177,14 @@ function handleHashPaste(urlParams: UrlParams = new UrlParams()) {
     const earnings = urlParams.getSpouseEarnings();
     const dob = urlParams.getSpouseDob();
     const name = urlParams.getSpouseName();
-    recipient2 = parseRecipientFromEarnings(earnings, dob, name);
+    recipient2 = parseRecipientFromEarnings(earnings, dob, name, 'Spouse');
   } else if (urlParams.hasValidSpouseParams()) {
     const spouseParams = urlParams.getSpouseParams();
     recipient2 = parseRecipient(
       spouseParams.pia,
       spouseParams.dob,
-      spouseParams.name
+      spouseParams.name,
+      'Spouse'
     );
   }
 

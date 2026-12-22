@@ -347,6 +347,9 @@ describe('Integration Context', () => {
 
   it('should migrate ?ref=projectionlab to integration hash', () => {
     const replaceState = vi.fn();
+    // SvelteKit's own bookkeeping for this history entry. Without it, Back
+    // onto the entry changes the URL but not the page.
+    const state = { 'sveltekit:metadata': { index: 1 } };
     (globalThis as any).window = {
       location: {
         hash: '',
@@ -362,7 +365,7 @@ describe('Integration Context', () => {
           delete mockSessionStorage[key];
         },
       },
-      history: { replaceState },
+      history: { replaceState, state },
     };
 
     initializeIntegration();
@@ -370,7 +373,7 @@ describe('Integration Context', () => {
     const storeValue = get(activeIntegration);
     expect(storeValue?.id).toBe('projectionlab.com');
     expect(replaceState).toHaveBeenCalledWith(
-      null,
+      state,
       '',
       '/#integration=projectionlab.com'
     );

@@ -1,5 +1,4 @@
 <script lang="ts">
-import { benefitOnDate } from '#lib/benefit-calculator.ts';
 import { CURRENT_YEAR } from '#lib/constants.ts';
 import { recipientFilingDate } from '#lib/context.ts';
 import { Money } from '#lib/money.ts';
@@ -30,20 +29,17 @@ let spouseAnnualBenefit: Money;
 
 // For single-person case, calculate values directly
 $: if (spouse === null) {
-  const recipientValue = $recipient;
   recipientBenefitCalculationDate = $recipientFilingDate!;
-  recipientAnnualBenefit = benefitOnDate(
-      recipientValue,
-      recipientBenefitCalculationDate,
-      recipientBenefitCalculationDate
-    )
+  recipientAnnualBenefit = context
+    .getHigherEarnerPersonalBenefit($recipientFilingDate)
     .times(12);
 }
 
 // Format annual benefit for Linopt (with inflation adjustment, in thousands)
 function formatForLinopt(
   annualBenefit: Money,
-  calculationDate: MonthDate
+  calculationDate: MonthDate,
+  inflationRate: number
 ): string {
   let dollars = annualBenefit.roundToDollar().value();
 
@@ -55,15 +51,25 @@ function formatForLinopt(
   return (dollars / 1000).toFixed(3);
 }
 
-// Reactive formatted values (recalculate when inflation rate or benefits change)
+// Reactive formatted values. The inflation rate is passed in, though the
+// function could read it itself: Svelte reruns a statement only for the
+// variables named in it.
 $: recipientYearlySS =
   recipientAnnualBenefit && recipientBenefitCalculationDate
-    ? formatForLinopt(recipientAnnualBenefit, recipientBenefitCalculationDate)
+    ? formatForLinopt(
+        recipientAnnualBenefit,
+        recipientBenefitCalculationDate,
+        inflationRate
+      )
     : '0.000';
 
 $: spouseYearlySS =
   spouse !== null && spouseAnnualBenefit && spouseBenefitCalculationDate
-    ? formatForLinopt(spouseAnnualBenefit, spouseBenefitCalculationDate)
+    ? formatForLinopt(
+        spouseAnnualBenefit,
+        spouseBenefitCalculationDate,
+        inflationRate
+      )
     : '0.000';
 </script>
 

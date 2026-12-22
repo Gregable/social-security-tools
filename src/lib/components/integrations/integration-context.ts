@@ -4,14 +4,11 @@
  * and their filing dates based on recipient and spouse data.
  */
 
-import { get } from 'svelte/store';
 import {
-  allBenefitsOnDate,
   benefitOnDate,
   higherEarningsThan,
   spousalBenefitOnDate,
 } from '#lib/benefit-calculator.ts';
-import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import { Money } from '#lib/money.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
@@ -27,9 +24,22 @@ export interface SpousalBenefitInfo {
   readonly startDate: MonthDate;
 }
 
+/** The lower earner's own and spousal benefits, as one amount and start. */
+export interface CombinedBenefitInfo {
+  /** Monthly amount in today's dollars, after all delayed credits apply. */
+  readonly monthlyBenefit: Money;
+  /** The first month in which everything in monthlyBenefit is paid. */
+  readonly startDate: MonthDate;
+}
+
 /**
  * Context class for integration components that need to work with
  * recipient/spouse pairs and their filing dates.
+ *
+ * Filing dates are always passed in, never read from the filing date stores
+ * here. Svelte reruns a `$:` statement only for the stores and variables
+ * named in it, so a store read inside one of these methods would leave the
+ * component showing old figures after a filing date moves.
  */
 export class IntegrationContext {
   private _recipient: Recipient;
@@ -87,30 +97,32 @@ export class IntegrationContext {
   }
 
   /**
-   * Returns the filing date for the higher earner.
+   * Returns whichever of the two filing dates is the higher earner's.
    * If there is no spouse, returns the recipient's filing date.
-   * If there is a spouse, returns the filing date of whichever has higher earnings.
    */
-  higherEarnerFilingDate(): MonthDate | null {
-    if (this._spouse === null) {
-      return get(recipientFilingDate);
-    }
-    return higherEarningsThan(this._recipient, this._spouse)
-      ? get(recipientFilingDate)
-      : get(spouseFilingDate);
+  higherEarnerFilingDate(
+    recipientFilingDate: MonthDate | null,
+    spouseFilingDate: MonthDate | null
+  ): MonthDate | null {
+    return this.isRecipientHigherEarner()
+      ? recipientFilingDate
+      : spouseFilingDate;
   }
 
   /**
-   * Returns the filing date for the lower earner.
+   * Returns whichever of the two filing dates is the lower earner's.
    * Returns null if there is no spouse (single-user case).
    */
-  lowerEarnerFilingDate(): MonthDate | null {
+  lowerEarnerFilingDate(
+    recipientFilingDate: MonthDate | null,
+    spouseFilingDate: MonthDate | null
+  ): MonthDate | null {
     if (this._spouse === null) {
       return null;
     }
-    return higherEarningsThan(this._recipient, this._spouse)
-      ? get(spouseFilingDate)
-      : get(recipientFilingDate);
+    return this.isRecipientHigherEarner()
+      ? spouseFilingDate
+      : recipientFilingDate;
   }
 
   /**
@@ -158,33 +170,41 @@ export class IntegrationContext {
   }
 
   /**
-   * Get the lower earner's combined benefit (personal + spousal, in today's dollars).
-   * Returns the rounded monthly benefit amount.
+   * Get the lower earner's combined benefit (personal + spousal, in today's
+   * dollars), for tools that take one amount and one start per person.
    *
-   * @param filingDate The date when benefits begin for the lower earner
-   * @returns Monthly benefit as Money (rounded to whole dollars)
+   * Both are being paid from the later of the two filing dates, so the
+   * combined benefit starts then. The personal part is still the one for the
+   * lower earner's own filing date. When there is no spousal benefit, this is
+   * the personal benefit from the lower earner's own filing date.
+   *
+   * @returns The combined benefit, or null if there is no spouse or the lower
+   *   earner has no filing date
    */
-  getLowerEarnerCombinedBenefit(filingDate: MonthDate): Money {
-    const lowerEarner = this.lowerEarner();
-    if (lowerEarner === null) {
-      return Money.zero();
-    }
-
-    const higherEarner = this.higherEarner();
-    const higherEarnerFilingDate = this.higherEarnerFilingDate();
-    if (higherEarnerFilingDate === null) {
-      return Money.zero();
-    }
-
-    const evaluationDate = filingDate.addDuration(MonthDuration.OneYear());
-    const monthlyBenefit = allBenefitsOnDate(
-      lowerEarner,
-      higherEarner,
-      higherEarnerFilingDate,
-      filingDate,
-      evaluationDate
+  getLowerEarnerCombinedBenefit(
+    recipientFilingDate: MonthDate | null,
+    spouseFilingDate: MonthDate | null
+  ): CombinedBenefitInfo | null {
+    const filingDate = this.lowerEarnerFilingDate(
+      recipientFilingDate,
+      spouseFilingDate
     );
-    return monthlyBenefit.roundToDollar();
+    if (filingDate === null) {
+      return null;
+    }
+
+    const personalBenefit = this.getLowerEarnerPersonalBenefit(filingDate);
+    const spousal = this.getLowerEarnerSpousalBenefit(
+      recipientFilingDate,
+      spouseFilingDate
+    );
+    if (spousal === null) {
+      return { monthlyBenefit: personalBenefit, startDate: filingDate };
+    }
+    return {
+      monthlyBenefit: personalBenefit.plus(spousal.monthlyBenefit),
+      startDate: spousal.startDate,
+    };
   }
 
   /**
@@ -213,11 +233,20 @@ export class IntegrationContext {
    * Returns the lower earner's spousal benefit information, including
    * the monthly benefit (in today's dollars) and the month the spousal
    * benefit begins. Returns null when a spousal benefit does not apply
-   * for the current filing selections.
+   * for these filing dates.
    */
-  getLowerEarnerSpousalBenefit(): SpousalBenefitInfo | null {
-    const higherFilingDate = this.higherEarnerFilingDate();
-    const lowerFilingDate = this.lowerEarnerFilingDate();
+  getLowerEarnerSpousalBenefit(
+    recipientFilingDate: MonthDate | null,
+    spouseFilingDate: MonthDate | null
+  ): SpousalBenefitInfo | null {
+    const higherFilingDate = this.higherEarnerFilingDate(
+      recipientFilingDate,
+      spouseFilingDate
+    );
+    const lowerFilingDate = this.lowerEarnerFilingDate(
+      recipientFilingDate,
+      spouseFilingDate
+    );
 
     if (higherFilingDate === null || lowerFilingDate === null) {
       return null;
@@ -228,8 +257,8 @@ export class IntegrationContext {
   /**
    * The lower earner's spousal benefit for the given filing dates, payable
    * from the later of the two. Returns null when there is no spouse or the
-   * spousal benefit would be $0. getLowerEarnerSpousalBenefit calls this
-   * with the dates in the global filing date stores.
+   * spousal benefit would be $0. getLowerEarnerSpousalBenefit is the same for
+   * dates given by person rather than by earner.
    *
    * The amount is the one payable a year after the start, matching the
    * personal benefit methods above. When the lower earner files for their

@@ -43,10 +43,17 @@ export function earningsEntriesToRecords(
   return records;
 }
 
+/**
+ * A person from a link's PIA and birthdate, or null if either is unusable.
+ *
+ * @param defaultName The name to show when the link gives none. Pass
+ *   'Spouse' for the second person, so a couple are not both called 'Self'.
+ */
 export function parseRecipient(
   pia: number | null,
   dob: string | null,
-  name: string | null
+  name: string | null,
+  defaultName: 'Self' | 'Spouse' = 'Self'
 ): Recipient | null {
   if (pia === null || !dob) return null;
 
@@ -56,15 +63,17 @@ export function parseRecipient(
   const r = new Recipient();
   r.setPia(Money.from(pia));
   r.birthdate = birthdate;
-  r.name = name || 'Self';
+  r.name = name || defaultName;
 
   return r;
 }
 
+/** Like parseRecipient, for a link that gives earnings instead of a PIA. */
 export function parseRecipientFromEarnings(
   earnings: EarningsEntry[] | null,
   dob: string | null,
-  name: string | null
+  name: string | null,
+  defaultName: 'Self' | 'Spouse' = 'Self'
 ): Recipient | null {
   if (!earnings || earnings.length === 0 || !dob) return null;
 
@@ -74,7 +83,7 @@ export function parseRecipientFromEarnings(
   const r = new Recipient();
   r.earningsRecords = earningsEntriesToRecords(earnings);
   r.birthdate = birthdate;
-  r.name = name || 'Self';
+  r.name = name || defaultName;
 
   return r;
 }
