@@ -372,15 +372,21 @@ export function expectedNPVCoupleOptimized(
 
   // ── Suffix sums over dep death distribution (enables O(1) inner loop) ──
   // cumP[j]     = Σ_{i>=j} P(i)                              (tail probability)
-  // cumPdkF2[j] = Σ_{i>=j} P(i) * dkF[ddE[i]+2-curEpoch]    (for NPV decomposition)
-  // cumPdd[j]   = Σ_{i>=j} P(i) * ddE[i]                     (for mRate=0 case)
+  // cumPdkF2[j] = Σ_{i>=j} P(i) * dkF[end[i]+2-curEpoch]    (for NPV decomposition)
+  // cumPdd[j]   = Σ_{i>=j} P(i) * end[i]                     (for mRate=0 case)
+  //
+  // end[i] is ddE[i], but never before last month. The first modelled death
+  // is six months into the age reached this calendar year, which late in the
+  // year can be months ago. Nothing is payable from now on in that case, just
+  // as for a death last month, whose period here has a length of zero.
   const cumP = new Float64Array(nDD + 1);
   const cumPdkF2 = new Float64Array(nDD + 1);
   const cumPdd = new Float64Array(nDD + 1);
   for (let i = nDD - 1; i >= 0; i--) {
+    const end = ddE[i] < curEpoch - 1 ? curEpoch - 1 : ddE[i];
     cumP[i] = cumP[i + 1] + ddP[i];
-    cumPdkF2[i] = cumPdkF2[i + 1] + ddP[i] * dkF[ddE[i] + 2 - curEpoch];
-    cumPdd[i] = cumPdd[i + 1] + ddP[i] * ddE[i];
+    cumPdkF2[i] = cumPdkF2[i + 1] + ddP[i] * dkF[end + 2 - curEpoch];
+    cumPdd[i] = cumPdd[i + 1] + ddP[i] * end;
   }
 
   // ── Pre-compute dep personal NPV table + probability-weighted suffix sums ──
