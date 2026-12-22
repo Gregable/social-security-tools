@@ -844,12 +844,13 @@ describe('Spousal benefit is zero when not eligible', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 12. Earner never has spousal or survivor periods
+// 12. Earner never has spousal periods, and survivor periods only when larger
 // ---------------------------------------------------------------------------
 
-describe('Earner never has spousal or survivor periods', () => {
-  it('higher earner only has Personal benefit periods (200 scenarios)', () => {
+describe('Earner never has spousal periods, and survivor periods only when larger', () => {
+  it('higher earner has Personal periods, then at most one larger Survivor period (200 scenarios)', () => {
     const rng = createRng(8888);
+    let survivors = 0;
 
     for (let i = 0; i < 200; i++) {
       const pia1 = randInt(rng, 0, 4000);
@@ -879,18 +880,29 @@ describe('Earner never has spousal or survivor periods', () => {
         [strat1, strat2]
       );
 
-      const earnerNonPersonal = periods.filter(
-        (p) =>
-          p.recipientIndex === earnerIndex &&
-          p.benefitType !== BenefitType.Personal
+      const earnerPeriods = periods.filter(
+        (p) => p.recipientIndex === earnerIndex
       );
+      const own = earnerPeriods.filter(
+        (p) => p.benefitType === BenefitType.Personal
+      );
+      const survivor = earnerPeriods.filter(
+        (p) => p.benefitType === BenefitType.Survivor
+      );
+      const label = `Scenario ${i} (PIA1=$${pia1}, PIA2=$${pia2})`;
 
-      expect(
-        earnerNonPersonal.length,
-        `Scenario ${i}: earner (index ${earnerIndex}) has ${earnerNonPersonal.length} ` +
-          `non-Personal periods (PIA1=$${pia1}, PIA2=$${pia2})`
-      ).toBe(0);
+      expect(own.length + survivor.length, label).toBe(earnerPeriods.length);
+      expect(survivor.length, label).toBeLessThanOrEqual(1);
+      for (const period of survivor) {
+        survivors++;
+        const dependentDeath = earnerIndex === 0 ? fd2 : fd1;
+        expect(period.startDate.greaterThan(dependentDeath), label).toBe(true);
+        for (const { amount } of own) {
+          expect(period.amount.greaterThan(amount), label).toBe(true);
+        }
+      }
     }
+    expect(survivors).toBeGreaterThan(0);
   });
 });
 

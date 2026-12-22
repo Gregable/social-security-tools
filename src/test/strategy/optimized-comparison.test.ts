@@ -10,10 +10,10 @@ import {
   strategySumPeriodsCouple,
 } from '#lib/strategy/calculations/index.ts';
 import {
+  couplePeriods,
   createOptimizationContext,
   optimalStrategyCouple,
   optimalStrategyCoupleOptimized,
-  strategySumPeriodsOptimized,
 } from '#lib/strategy/calculations/strategy-calc.ts';
 
 // ---------------------------------------------------------------------------
@@ -272,7 +272,7 @@ describe('Period structure matches between optimized and non-optimized', () => {
       dependentStratDate = earnerStratDate;
     }
 
-    const optPeriods = strategySumPeriodsOptimized(
+    const optPeriods = couplePeriods(
       context,
       earnerStratDate,
       dependentStratDate
@@ -407,7 +407,7 @@ describe('NPV matches for every filing age pair in a small grid', () => {
           dependentStratDate = earnerStratDate;
         }
 
-        const optPeriods = strategySumPeriodsOptimized(
+        const optPeriods = couplePeriods(
           ctx,
           earnerStratDate,
           dependentStratDate
@@ -488,7 +488,7 @@ describe('NPV matches for every filing age pair in a small grid', () => {
           dependentStratDate = earnerStratDate;
         }
 
-        const optPeriods = strategySumPeriodsOptimized(
+        const optPeriods = couplePeriods(
           ctx,
           earnerStratDate,
           dependentStratDate

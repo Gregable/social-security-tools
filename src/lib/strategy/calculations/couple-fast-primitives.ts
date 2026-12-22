@@ -23,6 +23,47 @@ import {
   spousalOriginalBenefitCents,
   widowLimitDimes,
 } from '#lib/benefit-rounding.ts';
+import { MonthDuration } from '#lib/month-time.ts';
+import type { Recipient } from '#lib/recipient.ts';
+
+/**
+ * What the fast paths need to know about one spouse. Ages are in months and
+ * dates in epoch months.
+ */
+export interface RecipientFacts {
+  readonly piaCents: number;
+  readonly nra: number;
+  readonly delayedRetirementIncrease: number;
+  /** The month of SSA age 0. */
+  readonly ssaBirth: number;
+  readonly nraEpoch: number;
+  readonly age70Epoch: number;
+  readonly survivorNra: number;
+}
+
+export function recipientFacts(recipient: Recipient): RecipientFacts {
+  const nra = recipient.normalRetirementAge().asMonths();
+  const ssaBirth = recipient.birthdate
+    .dateAtSsaAge(new MonthDuration(0))
+    .monthsSinceEpoch();
+  const survivorNra = recipient.survivorNormalRetirementAge().asMonths();
+  // survivorCentsCalc divides by (survivorNra - 720). It is 780 to 804 months
+  // for everyone; this guards against a mistake in the data.
+  if (survivorNra <= 720) {
+    throw new Error(
+      `survivorNormalRetirementAge must exceed 720 months; got ${survivorNra}`
+    );
+  }
+  return {
+    piaCents: recipient.pia().primaryInsuranceAmount().cents(),
+    nra,
+    delayedRetirementIncrease: recipient.delayedRetirementIncrease(),
+    ssaBirth,
+    nraEpoch: ssaBirth + nra,
+    age70Epoch: ssaBirth + MAX_BENEFIT_AGE_MONTHS,
+    survivorNra,
+  };
+}
 
 /**
  * Personal benefit during the filing year, at the dime, in cents.
@@ -97,10 +138,9 @@ export function filingYearCents(
 /**
  * Spousal benefit in cents for a given filing pair.
  *
- * Replicates spousalBenefitOnDate (benefit-calculator.ts) at the spousal
- * period's start date. The original benefit is half the earner's PIA,
- * truncated to the dime, and the amount paid is its excess over the
- * dependent's own PIA:
+ * Replicates spousalBenefitOnDate (benefit-calculator.ts). The original
+ * benefit is half the earner's PIA, truncated to the dime, and the amount
+ * paid is its excess over the dependent's own PIA:
  *
  *   - If the spousal period starts before the dependent's NRA, the excess is
  *     reduced for age.
@@ -108,9 +148,10 @@ export function filingYearCents(
  *     amount paid is the original benefit minus the dependent's own benefit
  *     with credits, at the dime.
  *
- * `depFYDimes` and `depPJDimes` are the dependent's own benefit at the dime
- * during the filing year and from the following January (filingYearDimes and
- * benefitDimesAtAge).
+ * `depPersonalDimes` is the dependent's own benefit at the dime, in the months
+ * the amount is for: filingYearDimes during the filing year, and
+ * benefitDimesAtAge from the following January. With delayed credits the two
+ * differ, and so does the spousal benefit.
  *
  * Returns 0 if the dependent has higher earnings or the excess is non-positive.
  */
@@ -120,8 +161,7 @@ export function spousalCentsForPair(
   depFilingEpoch: number,
   depNraEpoch: number,
   spousalStartEpoch: number,
-  depFYDimes: number,
-  depPJDimes: number
+  depPersonalDimes: number
 ): number {
   const original = spousalOriginalBenefitCents(earnerPiaCents);
   const excess = original - depPiaCents;
@@ -129,10 +169,7 @@ export function spousalCentsForPair(
 
   if (spousalStartEpoch >= depNraEpoch) {
     if (depFilingEpoch <= depNraEpoch) return floorToDollarCents(excess);
-    const startYear = Math.floor(spousalStartEpoch / 12);
-    const filingYear = Math.floor(depFilingEpoch / 12);
-    const personal = startYear > filingYear ? depPJDimes : depFYDimes;
-    const payable = original - personal;
+    const payable = original - depPersonalDimes;
     return payable <= 0 ? 0 : floorToDollarCents(payable);
   }
 
@@ -141,70 +178,70 @@ export function spousalCentsForPair(
   );
 }
 
+/** A recipient's own benefit, at the dime, when they file in `filingEpoch`. */
+function ownBenefitDimes(facts: RecipientFacts, filingEpoch: number): number {
+  return benefitDimesAtAge(
+    facts.piaCents,
+    facts.nra,
+    facts.delayedRetirementIncrease,
+    filingEpoch - facts.ssaBirth
+  );
+}
+
 /**
  * Survivor benefit in cents. Replicates survivorBenefit (benefit-calculator.ts).
+ * Either spouse can be the survivor.
  *
  * Base (what the survivor's age reduction applies to), at the dime:
- *   1. Earner died before filing and before NRA: the earner's PIA.
- *   2. Earner died before filing but after NRA: benefit as if the earner
- *      filed at min(death age, 70).
- *   3. Earner filed at or after NRA: the earner's benefit at filing.
- *   4. Earner filed before NRA: the earner's PIA.
+ *   1. Deceased died before filing and before NRA: their PIA.
+ *   2. Deceased died before filing but after NRA: their benefit as if they
+ *      had filed at min(death age, 70).
+ *   3. Deceased filed at or after NRA: their benefit at filing.
+ *   4. Deceased filed before NRA: their PIA.
  *
  * The base is reduced if the survivor starts collecting before their own
  * survivor-NRA (71.5% at age 60, linearly to 100% at NRA). In case 4 the
  * result is then capped at the widow(er)'s limit, max(82.5% of PIA, the
- * earner's reduced benefit); the cap applies after the age reduction, never
+ * deceased's reduced benefit); the cap applies after the age reduction, never
  * before it. Only the final amount is truncated to the dollar.
  */
 export function survivorCentsCalc(
-  earnerPiaCents: number,
-  earnerNra: number,
-  earnerDelayedRetirementIncrease: number,
-  earnerSsaBirth: number,
-  earnerNraEpoch: number,
-  earnerFilingEpoch: number,
-  earnerDeathEpoch: number,
-  earner70Epoch: number,
-  depSurvNra: number,
-  survStartEpoch: number,
-  depSsaBirth: number
+  deceased: RecipientFacts,
+  deceasedFilingEpoch: number,
+  deceasedDeathEpoch: number,
+  survivor: RecipientFacts,
+  survStartEpoch: number
 ): number {
   let base: number;
   let limit = Number.POSITIVE_INFINITY;
-  if (earnerFilingEpoch >= earnerDeathEpoch) {
-    if (earnerDeathEpoch < earnerNraEpoch) {
-      base = earnerPiaCents;
+  if (deceasedFilingEpoch >= deceasedDeathEpoch) {
+    if (deceasedDeathEpoch < deceased.nraEpoch) {
+      base = deceased.piaCents;
     } else {
-      const effEpoch = Math.min(earnerDeathEpoch, earner70Epoch);
-      base = benefitDimesAtAge(
-        earnerPiaCents,
-        earnerNra,
-        earnerDelayedRetirementIncrease,
-        effEpoch - earnerSsaBirth
+      base = ownBenefitDimes(
+        deceased,
+        Math.min(deceasedDeathEpoch, deceased.age70Epoch)
       );
     }
   } else {
-    const eBenefit = benefitDimesAtAge(
-      earnerPiaCents,
-      earnerNra,
-      earnerDelayedRetirementIncrease,
-      earnerFilingEpoch - earnerSsaBirth
-    );
-    if (earnerFilingEpoch < earnerNraEpoch) {
-      base = earnerPiaCents;
-      limit = widowLimitDimes(earnerPiaCents, eBenefit);
+    const benefit = ownBenefitDimes(deceased, deceasedFilingEpoch);
+    if (deceasedFilingEpoch < deceased.nraEpoch) {
+      base = deceased.piaCents;
+      limit = widowLimitDimes(deceased.piaCents, benefit);
     } else {
-      base = eBenefit;
+      base = benefit;
     }
   }
 
-  const survAge = survStartEpoch - depSsaBirth;
+  const survAge = survStartEpoch - survivor.ssaBirth;
   let reduced = base;
-  if (survAge < depSurvNra) {
-    const reductionMonths = depSurvNra - 720;
+  if (survAge < survivor.survivorNra) {
+    const reductionMonths = survivor.survivorNra - 720;
     // A claim before 60 is reduced as though made at 60.
-    const monthsEarly = Math.min(reductionMonths, depSurvNra - survAge);
+    const monthsEarly = Math.min(
+      reductionMonths,
+      survivor.survivorNra - survAge
+    );
     reduced = reducedSurvivorDimes(base, monthsEarly, reductionMonths);
   }
   return floorToDollarCents(Math.min(reduced, limit));

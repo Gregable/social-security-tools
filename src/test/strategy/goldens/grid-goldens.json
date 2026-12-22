@@ -666,9 +666,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 821,
+      "filingAge0Months": 815,
       "filingAge1Months": 771,
-      "npvCents": 34036927.210133806
+      "npvCents": 33914283.44613747
     }
   },
   {
@@ -762,9 +762,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 818,
-      "filingAge1Months": 840,
-      "npvCents": 109989933.07496947
+      "filingAge0Months": 840,
+      "filingAge1Months": 772,
+      "npvCents": 110454578.88138273
     }
   },
   {
@@ -1146,9 +1146,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 819,
-      "filingAge1Months": 789,
-      "npvCents": 87597668.4196961
+      "filingAge0Months": 748,
+      "filingAge1Months": 836,
+      "npvCents": 88256174.68248573
     }
   },
   {
@@ -1338,9 +1338,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 793,
-      "filingAge1Months": 785,
-      "npvCents": 37067178.57141707
+      "filingAge0Months": 822,
+      "filingAge1Months": 748,
+      "npvCents": 37570330.12203096
     }
   },
   {
@@ -1411,8 +1411,8 @@
     },
     "output": {
       "filingAge0Months": 805,
-      "filingAge1Months": 818,
-      "npvCents": 85535104.06985453
+      "filingAge1Months": 812,
+      "npvCents": 85486016.94156499
     }
   },
   {
@@ -1532,7 +1532,7 @@
     "output": {
       "filingAge0Months": 745,
       "filingAge1Months": 745,
-      "npvCents": 33069814.17229461
+      "npvCents": 33926268.190757185
     }
   },
   {
@@ -1892,7 +1892,7 @@
     "output": {
       "filingAge0Months": 831,
       "filingAge1Months": 830,
-      "npvCents": 87753341.59992468
+      "npvCents": 87723933.96107687
     }
   },
   {
@@ -2036,7 +2036,7 @@
     "output": {
       "filingAge0Months": 828,
       "filingAge1Months": 806,
-      "npvCents": 53383565.64096417
+      "npvCents": 53273005.1436283
     }
   },
   {
@@ -2059,8 +2059,8 @@
     },
     "output": {
       "filingAge0Months": 840,
-      "filingAge1Months": 809,
-      "npvCents": 160184924.88435394
+      "filingAge1Months": 804,
+      "npvCents": 160180368.76982492
     }
   },
   {
@@ -2107,8 +2107,8 @@
     },
     "output": {
       "filingAge0Months": 745,
-      "filingAge1Months": 748,
-      "npvCents": 29898378.55315549
+      "filingAge1Months": 745,
+      "npvCents": 33106049.150752664
     }
   },
   {
@@ -2204,7 +2204,7 @@
     "output": {
       "filingAge0Months": 746,
       "filingAge1Months": 745,
-      "npvCents": 61306111.67863937
+      "npvCents": 61717894.33687763
     }
   },
   {
@@ -2347,8 +2347,8 @@
     },
     "output": {
       "filingAge0Months": 823,
-      "filingAge1Months": 811,
-      "npvCents": 28560637.07469078
+      "filingAge1Months": 807,
+      "npvCents": 28489683.89738253
     }
   },
   {
@@ -2514,9 +2514,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 840,
-      "filingAge1Months": 818,
-      "npvCents": 28389000
+      "filingAge0Months": 765,
+      "filingAge1Months": 834,
+      "npvCents": 29529300
     }
   },
   {
@@ -2827,8 +2827,8 @@
     },
     "output": {
       "filingAge0Months": 759,
-      "filingAge1Months": 811,
-      "npvCents": 52534860.165224135
+      "filingAge1Months": 805,
+      "npvCents": 52413788.261075415
     }
   },
   {
@@ -3068,7 +3068,7 @@
     "output": {
       "filingAge0Months": 810,
       "filingAge1Months": 762,
-      "npvCents": 26270732.664204974
+      "npvCents": 26973507.354591526
     }
   },
   {
@@ -3090,9 +3090,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 806,
+      "filingAge0Months": 804,
       "filingAge1Months": 840,
-      "npvCents": 130857200
+      "npvCents": 130799000
     }
   },
   {
@@ -3355,8 +3355,8 @@
     },
     "output": {
       "filingAge0Months": 769,
-      "filingAge1Months": 808,
-      "npvCents": 14895861.175809823
+      "filingAge1Months": 803,
+      "npvCents": 14885511.630271098
     }
   },
   {
@@ -3594,9 +3594,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 831,
+      "filingAge0Months": 825,
       "filingAge1Months": 764,
-      "npvCents": 54654297.85172169
+      "npvCents": 54562323.66482639
     }
   },
   {
@@ -4172,7 +4172,7 @@
     "output": {
       "filingAge0Months": 745,
       "filingAge1Months": 797,
-      "npvCents": 40361992.086666755
+      "npvCents": 41468120.45458475
     }
   },
   {
@@ -4410,9 +4410,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 807,
+      "filingAge0Months": 802,
       "filingAge1Months": 818,
-      "npvCents": 46984858.75457944
+      "npvCents": 46743386.00833914
     }
   },
   {
@@ -4508,7 +4508,7 @@
     "output": {
       "filingAge0Months": 745,
       "filingAge1Months": 745,
-      "npvCents": 39590731.99966715
+      "npvCents": 41457520.280927666
     }
   },
   {
@@ -4554,9 +4554,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 815,
-      "filingAge1Months": 815,
-      "npvCents": 94792204.03957908
+      "filingAge0Months": 828,
+      "filingAge1Months": 807,
+      "npvCents": 94243932.87583607
     }
   },
   {
@@ -4723,8 +4723,8 @@
     },
     "output": {
       "filingAge0Months": 840,
-      "filingAge1Months": 806,
-      "npvCents": 84647956.70747027
+      "filingAge1Months": 804,
+      "npvCents": 84639575.9478833
     }
   },
   {
@@ -4748,7 +4748,7 @@
     "output": {
       "filingAge0Months": 768,
       "filingAge1Months": 745,
-      "npvCents": 6470735.2713822685
+      "npvCents": 6538989.364639253
     }
   },
   {
@@ -5275,8 +5275,8 @@
     },
     "output": {
       "filingAge0Months": 818,
-      "filingAge1Months": 822,
-      "npvCents": 46736713.21658925
+      "filingAge1Months": 818,
+      "npvCents": 46705682.41066899
     }
   },
   {
@@ -5346,9 +5346,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 811,
+      "filingAge0Months": 805,
       "filingAge1Months": 824,
-      "npvCents": 61578300
+      "npvCents": 61431300
     }
   },
   {
@@ -5396,7 +5396,7 @@
     "output": {
       "filingAge0Months": 753,
       "filingAge1Months": 758,
-      "npvCents": 7920319.535593907
+      "npvCents": 8210782.973899931
     }
   },
   {
@@ -5684,7 +5684,7 @@
     "output": {
       "filingAge0Months": 793,
       "filingAge1Months": 827,
-      "npvCents": 29542290.657780815
+      "npvCents": 33422757.285722293
     }
   },
   {
@@ -6162,9 +6162,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 830,
-      "filingAge1Months": 823,
-      "npvCents": 132881917.15485415
+      "filingAge0Months": 839,
+      "filingAge1Months": 790,
+      "npvCents": 136400598.94550365
     }
   },
   {
@@ -6450,9 +6450,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 804,
+      "filingAge0Months": 802,
       "filingAge1Months": 823,
-      "npvCents": 17757685.03491848
+      "npvCents": 17705755.44713341
     }
   },
   {
@@ -7315,8 +7315,8 @@
     },
     "output": {
       "filingAge0Months": 811,
-      "filingAge1Months": 816,
-      "npvCents": 55532022.46216353
+      "filingAge1Months": 810,
+      "npvCents": 55391197.718706466
     }
   },
   {
@@ -7362,9 +7362,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 806,
+      "filingAge0Months": 804,
       "filingAge1Months": 790,
-      "npvCents": 73620680.14306732
+      "npvCents": 73616784.09072094
     }
   },
   {
@@ -7434,9 +7434,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 809,
-      "filingAge1Months": 829,
-      "npvCents": 53324518.76851228
+      "filingAge0Months": 816,
+      "filingAge1Months": 828,
+      "npvCents": 53131193.9010705
     }
   },
   {
@@ -7986,9 +7986,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 801,
+      "filingAge0Months": 810,
       "filingAge1Months": 746,
-      "npvCents": 65356696.59724601
+      "npvCents": 66993913.14197016
     }
   },
   {
@@ -8131,8 +8131,8 @@
     },
     "output": {
       "filingAge0Months": 745,
-      "filingAge1Months": 747,
-      "npvCents": 70129659.83939001
+      "filingAge1Months": 745,
+      "npvCents": 70906505.87017533
     }
   },
   {
@@ -8154,9 +8154,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 822,
+      "filingAge0Months": 816,
       "filingAge1Months": 787,
-      "npvCents": 26301300
+      "npvCents": 26295300
     }
   },
   {
@@ -8922,9 +8922,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 835,
-      "filingAge1Months": 835,
-      "npvCents": 178427774.26774684
+      "filingAge0Months": 827,
+      "filingAge1Months": 840,
+      "npvCents": 178189047.63299796
     }
   },
   {
@@ -9138,9 +9138,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 817,
-      "filingAge1Months": 760,
-      "npvCents": 82971247.98702776
+      "filingAge0Months": 745,
+      "filingAge1Months": 829,
+      "npvCents": 83761929.58497456
     }
   },
   {
@@ -9380,7 +9380,7 @@
     "output": {
       "filingAge0Months": 763,
       "filingAge1Months": 746,
-      "npvCents": 39237891.806804985
+      "npvCents": 39658326.044844806
     }
   },
   {
@@ -9906,9 +9906,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 840,
-      "filingAge1Months": 821,
-      "npvCents": 34480991.20493738
+      "filingAge0Months": 786,
+      "filingAge1Months": 840,
+      "npvCents": 34801793.44166148
     }
   },
   {
@@ -10100,7 +10100,7 @@
     "output": {
       "filingAge0Months": 745,
       "filingAge1Months": 745,
-      "npvCents": 30430106.517589856
+      "npvCents": 32606362.712463308
     }
   },
   {
@@ -10506,9 +10506,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 824,
+      "filingAge0Months": 818,
       "filingAge1Months": 767,
-      "npvCents": 53643217.43931128
+      "npvCents": 53497328.86160116
     }
   },
   {
@@ -10699,8 +10699,8 @@
     },
     "output": {
       "filingAge0Months": 745,
-      "filingAge1Months": 791,
-      "npvCents": 17158604.335833926
+      "filingAge1Months": 745,
+      "npvCents": 17969505.366070457
     }
   },
   {
@@ -10794,9 +10794,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 840,
-      "filingAge1Months": 787,
-      "npvCents": 21482517.86774305
+      "filingAge0Months": 762,
+      "filingAge1Months": 840,
+      "npvCents": 21816337.503478415
     }
   },
   {
@@ -10818,9 +10818,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 749,
-      "filingAge1Months": 788,
-      "npvCents": 38664406.23587574
+      "filingAge0Months": 745,
+      "filingAge1Months": 821,
+      "npvCents": 40991863.466146864
     }
   },
   {
@@ -10842,9 +10842,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 819,
+      "filingAge0Months": 815,
       "filingAge1Months": 796,
-      "npvCents": 78503523.4182301
+      "npvCents": 78406776.68681934
     }
   },
   {
@@ -11010,9 +11010,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 819,
-      "filingAge1Months": 834,
-      "npvCents": 57609200
+      "filingAge0Months": 840,
+      "filingAge1Months": 777,
+      "npvCents": 58891200
     }
   },
   {
@@ -11610,9 +11610,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 817,
+      "filingAge0Months": 811,
       "filingAge1Months": 826,
-      "npvCents": 32136693.65343465
+      "npvCents": 32114769.13195539
     }
   },
   {
@@ -11874,9 +11874,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 809,
+      "filingAge0Months": 804,
       "filingAge1Months": 789,
-      "npvCents": 48782080.41382398
+      "npvCents": 48726716.42535251
     }
   },
   {
@@ -12595,8 +12595,8 @@
     },
     "output": {
       "filingAge0Months": 816,
-      "filingAge1Months": 809,
-      "npvCents": 97526093.28971933
+      "filingAge1Months": 803,
+      "npvCents": 97490091.40329105
     }
   },
   {
@@ -12690,9 +12690,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 829,
-      "filingAge1Months": 814,
-      "npvCents": 38794826.540429056
+      "filingAge0Months": 831,
+      "filingAge1Months": 804,
+      "npvCents": 38736034.59668886
     }
   },
   {
@@ -12787,8 +12787,8 @@
     },
     "output": {
       "filingAge0Months": 775,
-      "filingAge1Months": 806,
-      "npvCents": 34397435.59348269
+      "filingAge1Months": 802,
+      "npvCents": 34270988.40038232
     }
   },
   {
@@ -12811,8 +12811,8 @@
     },
     "output": {
       "filingAge0Months": 789,
-      "filingAge1Months": 803,
-      "npvCents": 17710435.107731096
+      "filingAge1Months": 802,
+      "npvCents": 17698358.2310609
     }
   },
   {
@@ -13050,9 +13050,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 806,
+      "filingAge0Months": 804,
       "filingAge1Months": 840,
-      "npvCents": 45933702.77222242
+      "npvCents": 45926780.13017773
     }
   },
   {
@@ -13267,8 +13267,8 @@
     },
     "output": {
       "filingAge0Months": 799,
-      "filingAge1Months": 824,
-      "npvCents": 40267929.65338634
+      "filingAge1Months": 818,
+      "npvCents": 40256020.685989834
     }
   },
   {
@@ -13818,9 +13818,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 840,
-      "filingAge1Months": 808,
-      "npvCents": 129172733.46454075
+      "filingAge0Months": 764,
+      "filingAge1Months": 840,
+      "npvCents": 134872157.8286987
     }
   },
   {
@@ -13963,8 +13963,8 @@
     },
     "output": {
       "filingAge0Months": 823,
-      "filingAge1Months": 813,
-      "npvCents": 14882364.53339495
+      "filingAge1Months": 809,
+      "npvCents": 14877862.741885282
     }
   },
   {
@@ -14730,9 +14730,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 805,
+      "filingAge0Months": 802,
       "filingAge1Months": 788,
-      "npvCents": 56240925.314093545
+      "npvCents": 56076320.541374736
     }
   },
   {
@@ -15594,9 +15594,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 834,
-      "filingAge1Months": 810,
-      "npvCents": 66598600
+      "filingAge0Months": 830,
+      "filingAge1Months": 804,
+      "npvCents": 66551400
     }
   },
   {
@@ -15620,7 +15620,7 @@
     "output": {
       "filingAge0Months": 745,
       "filingAge1Months": 745,
-      "npvCents": 53318221.942999825
+      "npvCents": 53339119.8250227
     }
   },
   {
@@ -15978,9 +15978,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 809,
+      "filingAge0Months": 804,
       "filingAge1Months": 758,
-      "npvCents": 23141349.03368034
+      "npvCents": 23115050.59126308
     }
   },
   {
@@ -16004,7 +16004,7 @@
     "output": {
       "filingAge0Months": 818,
       "filingAge1Months": 831,
-      "npvCents": 50846111.08746339
+      "npvCents": 50831912.14972475
     }
   },
   {
@@ -16122,9 +16122,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 794,
-      "filingAge1Months": 824,
-      "npvCents": 67242935.11234748
+      "filingAge0Months": 827,
+      "filingAge1Months": 767,
+      "npvCents": 71131609.64665443
     }
   },
   {
@@ -16290,9 +16290,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 823,
-      "filingAge1Months": 827,
-      "npvCents": 55334545.913422346
+      "filingAge0Months": 840,
+      "filingAge1Months": 815,
+      "npvCents": 55349077.42596246
     }
   },
   {
@@ -16386,9 +16386,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 811,
+      "filingAge0Months": 808,
       "filingAge1Months": 794,
-      "npvCents": 66786042.9076384
+      "npvCents": 66628930.292753085
     }
   },
   {
@@ -16507,8 +16507,8 @@
     },
     "output": {
       "filingAge0Months": 830,
-      "filingAge1Months": 803,
-      "npvCents": 26615445.115239702
+      "filingAge1Months": 802,
+      "npvCents": 26607991.14271224
     }
   },
   {
@@ -17420,7 +17420,7 @@
     "output": {
       "filingAge0Months": 799,
       "filingAge1Months": 761,
-      "npvCents": 50834401.594439834
+      "npvCents": 55433638.71578306
     }
   },
   {
@@ -17634,9 +17634,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 782,
-      "filingAge1Months": 806,
-      "npvCents": 46771308.845568985
+      "filingAge0Months": 780,
+      "filingAge1Months": 804,
+      "npvCents": 46759649.727451615
     }
   },
   {
@@ -17706,9 +17706,9 @@
       "swapOrder": false
     },
     "output": {
-      "filingAge0Months": 762,
+      "filingAge0Months": 782,
       "filingAge1Months": 810,
-      "npvCents": 26664128.440071
+      "npvCents": 26566763.87153822
     }
   },
   {
@@ -17922,9 +17922,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 828,
+      "filingAge0Months": 823,
       "filingAge1Months": 793,
-      "npvCents": 29767555.74142464
+      "npvCents": 29694669.566247467
     }
   },
   {
@@ -18044,7 +18044,7 @@
     "output": {
       "filingAge0Months": 769,
       "filingAge1Months": 745,
-      "npvCents": 13379217.607791739
+      "npvCents": 13600448.37966762
     }
   },
   {
@@ -18380,7 +18380,7 @@
     "output": {
       "filingAge0Months": 818,
       "filingAge1Months": 757,
-      "npvCents": 30638830.752150923
+      "npvCents": 31524010.38616758
     }
   },
   {
@@ -19026,9 +19026,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 773,
-      "filingAge1Months": 822,
-      "npvCents": 14414415.490495017
+      "filingAge0Months": 828,
+      "filingAge1Months": 745,
+      "npvCents": 14555956.706541898
     }
   },
   {
@@ -19171,8 +19171,8 @@
     },
     "output": {
       "filingAge0Months": 766,
-      "filingAge1Months": 746,
-      "npvCents": 42116958.87104844
+      "filingAge1Months": 745,
+      "npvCents": 43037050.27380022
     }
   },
   {
@@ -19724,7 +19724,7 @@
     "output": {
       "filingAge0Months": 768,
       "filingAge1Months": 812,
-      "npvCents": 30626642.7369103
+      "npvCents": 31259588.340981726
     }
   },
   {
@@ -20538,9 +20538,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 807,
+      "filingAge0Months": 804,
       "filingAge1Months": 750,
-      "npvCents": 20691980.068229504
+      "npvCents": 20663907.38604089
     }
   },
   {
@@ -20730,9 +20730,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 745,
-      "filingAge1Months": 820,
-      "npvCents": 62056265.24234958
+      "filingAge0Months": 840,
+      "filingAge1Months": 745,
+      "npvCents": 63227491.24674978
     }
   },
   {
@@ -20803,8 +20803,8 @@
     },
     "output": {
       "filingAge0Months": 796,
-      "filingAge1Months": 815,
-      "npvCents": 17800771.08148294
+      "filingAge1Months": 809,
+      "npvCents": 17758371.97416546
     }
   },
   {
@@ -20972,7 +20972,7 @@
     "output": {
       "filingAge0Months": 745,
       "filingAge1Months": 745,
-      "npvCents": 34555529.59542668
+      "npvCents": 34955524.684190355
     }
   },
   {
@@ -22268,7 +22268,7 @@
     "output": {
       "filingAge0Months": 795,
       "filingAge1Months": 783,
-      "npvCents": 36350027.140109465
+      "npvCents": 36865210.67659496
     }
   },
   {
@@ -22602,9 +22602,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 791,
-      "filingAge1Months": 840,
-      "npvCents": 43481285.692461565
+      "filingAge0Months": 840,
+      "filingAge1Months": 745,
+      "npvCents": 47375539.44509844
     }
   },
   {
@@ -22700,7 +22700,7 @@
     "output": {
       "filingAge0Months": 828,
       "filingAge1Months": 767,
-      "npvCents": 59577252.741475105
+      "npvCents": 66478432.96569779
     }
   },
   {
@@ -23324,7 +23324,7 @@
     "output": {
       "filingAge0Months": 806,
       "filingAge1Months": 815,
-      "npvCents": 20179741.296035122
+      "npvCents": 20123952.990287203
     }
   },
   {
@@ -23922,9 +23922,9 @@
       "swapOrder": true
     },
     "output": {
-      "filingAge0Months": 813,
+      "filingAge0Months": 807,
       "filingAge1Months": 779,
-      "npvCents": 32776281.012963384
+      "npvCents": 32679951.93206527
     }
   },
   {
