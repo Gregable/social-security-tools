@@ -1,7 +1,6 @@
 <script lang="ts">
-import { benefitOnDate } from '#lib/benefit-calculator.ts';
 import { CURRENT_YEAR } from '#lib/constants.ts';
-import { recipientFilingDate } from '#lib/context.ts';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import { Money } from '#lib/money.ts';
 import type { MonthDate } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
@@ -21,6 +20,12 @@ let includeSpousalBenefit = false;
 // Context for determining higher/lower earners and their filing dates
 $: context = new IntegrationContext($recipient, spouse ? $spouse : null);
 
+$: hasSpousalBenefit =
+  context.getLowerEarnerSpousalBenefit(
+    $recipientFilingDate,
+    $spouseFilingDate
+  ) !== null;
+
 // Calculated values from SpousalBenefitToggle (annual benefits in today's dollars)
 // These are bound from the toggle component when spouse is present
 let recipientBenefitCalculationDate: MonthDate;
@@ -30,20 +35,17 @@ let spouseAnnualBenefit: Money;
 
 // For single-person case, calculate values directly
 $: if (spouse === null) {
-  const recipientValue = $recipient;
   recipientBenefitCalculationDate = $recipientFilingDate!;
-  recipientAnnualBenefit = benefitOnDate(
-      recipientValue,
-      recipientBenefitCalculationDate,
-      recipientBenefitCalculationDate
-    )
+  recipientAnnualBenefit = context
+    .getHigherEarnerPersonalBenefit($recipientFilingDate)
     .times(12);
 }
 
 // Format annual benefit for Linopt (with inflation adjustment, in thousands)
 function formatForLinopt(
   annualBenefit: Money,
-  calculationDate: MonthDate
+  calculationDate: MonthDate,
+  inflationRate: number
 ): string {
   let dollars = annualBenefit.roundToDollar().value();
 
@@ -55,15 +57,25 @@ function formatForLinopt(
   return (dollars / 1000).toFixed(3);
 }
 
-// Reactive formatted values (recalculate when inflation rate or benefits change)
+// Reactive formatted values. The inflation rate is passed in, though the
+// function could read it itself: Svelte reruns a statement only for the
+// variables named in it.
 $: recipientYearlySS =
   recipientAnnualBenefit && recipientBenefitCalculationDate
-    ? formatForLinopt(recipientAnnualBenefit, recipientBenefitCalculationDate)
+    ? formatForLinopt(
+        recipientAnnualBenefit,
+        recipientBenefitCalculationDate,
+        inflationRate
+      )
     : '0.000';
 
 $: spouseYearlySS =
   spouse !== null && spouseAnnualBenefit && spouseBenefitCalculationDate
-    ? formatForLinopt(spouseAnnualBenefit, spouseBenefitCalculationDate)
+    ? formatForLinopt(
+        spouseAnnualBenefit,
+        spouseBenefitCalculationDate,
+        inflationRate
+      )
     : '0.000';
 </script>
 
@@ -219,10 +231,10 @@ $: spouseYearlySS =
           The benefit amounts include early filing reductions or delayed
           retirement credits based on your selected filing
           {spouse ? 'dates' : 'date'}.
-          {#if spouse && includeSpousalBenefit}
+          {#if includeSpousalBenefit && hasSpousalBenefit}
             The lower earner's amount includes both personal and spousal
             benefits.
-          {:else if spouse}
+          {:else if spouse && !includeSpousalBenefit}
             Spousal benefits are not included unless you select the "Combined
             Personal + Spousal Benefit" option above.
           {/if}

@@ -97,7 +97,7 @@ export const GUIDE_DATES = {
     published: '2026-12-21',
     updated: '2026-12-21',
   },
-  'url-parameters': { published: '2025-10-07', updated: '2026-10-03' },
+  'url-parameters': { published: '2025-10-07', updated: '2026-12-22' },
   wep: { published: '2026-01-16', updated: '2026-11-18' },
   'will-social-security-run-out': {
     published: '2023-08-11',

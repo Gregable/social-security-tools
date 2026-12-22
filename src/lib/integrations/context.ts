@@ -111,8 +111,11 @@ function migrateRefQueryParam(): IntegrationConfig | null {
   // history.replaceState can throw SecurityError in sandboxed iframes or
   // some restricted contexts. The integration is still resolved in-memory,
   // so swallow the failure rather than aborting initialization.
+  //
+  // Keep the entry's state: SvelteKit records its position in the history
+  // there, and without it, Back changes the URL but not the page.
   try {
-    window.history.replaceState(null, '', newUrl);
+    window.history.replaceState(window.history.state, '', newUrl);
   } catch (e) {
     console.warn('Failed to rewrite URL during ?ref= migration', e);
   }
