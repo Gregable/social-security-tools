@@ -51,12 +51,16 @@ describe('default future earnings', () => {
     cleanup = null;
   });
 
-  function report(records: EarningRecord[]): {
+  interface Report {
     recipient: Recipient;
     totalYears: number;
-  } {
+    /** What the first slider shows, the number of future years. */
+    futureYears: string | null | undefined;
+  }
+
+  function report(records: EarningRecord[], birthYear = BIRTH_YEAR): Report {
     const recipient = new Recipient();
-    recipient.birthdate = Birthdate.FromYMD(BIRTH_YEAR, 5, 15);
+    recipient.birthdate = Birthdate.FromYMD(birthYear, 5, 15);
     recipient.earningsRecords = records;
     const target = document.createElement('div');
     document.body.appendChild(target);
@@ -67,7 +71,12 @@ describe('default future earnings', () => {
     };
     flushSync();
     const banner = target.querySelector('.earnings-banner b');
-    return { recipient, totalYears: Number(banner?.textContent) };
+    const slider = target.querySelector('[role=slider]');
+    return {
+      recipient,
+      totalYears: Number(banner?.textContent),
+      futureYears: slider?.getAttribute('aria-valuenow'),
+    };
   }
 
   it.each([
@@ -125,6 +134,33 @@ describe('default future earnings', () => {
     const text = (target.textContent ?? '').replace(/\s+/g, ' ');
     expect(text).toContain('8 total years of lifetime');
     expect(text).toContain('worked for 5 years, earning 20 credits so far');
+  });
+
+  it.each([
+    [
+      'reached full retirement age in the unrecorded year',
+      CURRENT_YEAR - 68,
+      [CURRENT_YEAR - 1],
+    ],
+    ['is long past full retirement age', CURRENT_YEAR - 70, []],
+  ])('for someone who %s', (_name, birthYear, years) => {
+    const { recipient, futureYears } = report(
+      [...earnings(CURRENT_YEAR - 2), notYetRecorded(CURRENT_YEAR - 1)],
+      birthYear
+    );
+    expect(recipient.futureEarningsRecords.map((r) => r.year)).toEqual(years);
+    expect(futureYears).toBe(String(years.length));
+  });
+
+  it.each([
+    ['only the first is listed', [CURRENT_YEAR - 2]],
+    ['both are listed', [CURRENT_YEAR - 2, CURRENT_YEAR - 1]],
+  ])('when two years are not yet recorded and %s', (_name, unrecorded) => {
+    const { recipient } = report([
+      ...earnings(CURRENT_YEAR - 3),
+      ...unrecorded.map(notYetRecorded),
+    ]);
+    expect(recipient.futureEarningsRecords[0].taxedEarnings.value()).toBe(WAGE);
   });
 
   it('assumes little when the last earnings are from years ago', () => {

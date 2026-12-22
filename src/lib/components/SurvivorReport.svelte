@@ -43,7 +43,7 @@ let fileVsDeath: string = 'fileBeforeDeath';
 
 // The slider values, in months of age. beforeDeathSliderMonths_ always shows
 // the higher earner's filing date, which other charts can also move. The other
-// two are the user's own choices, and stay as they are when anything changes.
+// two belong to this section alone.
 let beforeDeathSliderMonths_: number = 67 * 12;
 let afterDeathSliderMonths_: number = 68 * 12;
 let survivorSliderMonths_: number = 60 * 12;
@@ -118,9 +118,8 @@ $: if (mounted_ && higherEarnerFilingDate !== null) {
     .asMonths();
 }
 
-// Store the higher earner's filing date when the slider moves. This names only
-// the slider value, so that it does not run when the higher earner changes:
-// that would give one person the filing age of the other.
+// Store the higher earner's filing date when the slider moves. A change of
+// higher earner is not a move, so this names only the slider value.
 $: if (mounted_) setHigherEarnerFilingAge(beforeDeathSliderMonths_);
 
 function setHigherEarnerFilingAge(ageMonths: number): void {

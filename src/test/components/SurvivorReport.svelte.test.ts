@@ -139,9 +139,11 @@ describe('SurvivorReport', () => {
     expect(filingDates()).toEqual(['Jun 2044', 'Jul 2037']);
   });
 
-  it('keeps both filing dates when the higher earner changes', () => {
+  it('keeps both filing dates when the higher earner changes', async () => {
     spouseFilingDate.set(month(2033, 12));
     flushSync();
+    // Nothing may be left over from mounting that writes a date later on.
+    await new Promise((resolve) => setTimeout(resolve, 0));
 
     raiseAlex();
     expect(filingDates()).toEqual(['Jun 2044', 'Dec 2033']);

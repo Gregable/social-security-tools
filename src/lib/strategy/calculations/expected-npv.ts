@@ -453,9 +453,9 @@ export function expectedNPVCoupleOptimized(
   // in O(1) using pre-computed suffix sums.
   //
   // Derivation: for each dep death i in the range, the spousal period ends
-  // at ddE[i] and has length n_i = ddE[i] + 2 - (curEpoch + kSp). Using the
+  // at end[i] and has length n_i = end[i] + 2 - (curEpoch + kSp). Using the
   // identity pvF[n] * dkF[k] = (dkF[k] - dkF[k+n]) / r, the NPV per death
-  // becomes amt * (dkF[kSp] - dkF[ddE[i] + 2 - curEpoch]) / r, and the
+  // becomes amt * (dkF[kSp] - dkF[end[i] + 2 - curEpoch]) / r, and the
   // probability-weighted sum reduces to a subtraction of suffix-sum slices.
   function spousalSum(
     amt: number,
@@ -470,8 +470,8 @@ export function expectedNPVCoupleOptimized(
       return (amt / mRate) * (dkF[kSp] * pSlice - pdkSlice);
     }
     // mRate === 0 degenerate case: pvF[n] = n, dkF = 1, so each NPV is
-    // amt * n_i = amt * (ddE[i] + 2 - curEpoch - kSp). Sum distributes
-    // into Σ P * ddE and Σ P, both available as suffix sums.
+    // amt * n_i = amt * (end[i] + 2 - curEpoch - kSp). Sum distributes
+    // into Σ P * end and Σ P, both available as suffix sums.
     const pddSlice = cumPdd[jLo] - cumPdd[jHi];
     return amt * (pddSlice + (2 - curEpoch - kSp) * pSlice);
   }

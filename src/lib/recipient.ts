@@ -215,7 +215,7 @@ export class Recipient implements PiaInput {
   /**
    * The number of years ssa.gov has recorded. A year that is not yet recorded
    * is in earningsRecords but not counted here, as it has no earnings of its
-   * own: the first of the future earnings years stands in for it.
+   * own: the first of the future earnings years, if any, stands in for it.
    */
   recordedEarningsYears(): number {
     return this.earningsRecords.filter((record) => !record.incomplete).length;

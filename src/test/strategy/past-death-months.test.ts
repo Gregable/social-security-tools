@@ -63,6 +63,11 @@ const COUPLES: Couple[] = [
     [month(2025, 4), null],
   ],
   [
+    'both can backdate',
+    [person(2400, 1957, 6), person(800, 1957, 2)],
+    [null, null],
+  ],
+  [
     'both have filed and the lower earner has no benefit of their own',
     [person(2400, 1957, 2), person(0, 1957, 1)],
     [month(2024, 4), month(2024, 4)],

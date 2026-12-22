@@ -53,11 +53,16 @@ function remainingEarningYears(recipient: Recipient): number {
   return Math.min(35, Math.max(0, years));
 }
 // The last wage ssa.gov has recorded, if it is recent. A year that is not yet
-// recorded is in the list with earnings of $0, which says nothing about them.
+// recorded is in the list with earnings of $0, which says nothing about them,
+// so it does not make the wage before it any less recent.
 function mostRecentEarningWage(recipient: Recipient): Money {
-  const lastRecorded = recipient.earningsRecords.findLast((r) => !r.incomplete);
-  if (lastRecorded && lastRecorded.year >= constants.CURRENT_YEAR - 2) {
-    return lastRecorded.taxedEarnings;
+  const records = recipient.earningsRecords;
+  const lastIndex = records.findLastIndex((r) => !r.incomplete);
+  if (lastIndex >= 0) {
+    const { year, taxedEarnings } = records[lastIndex];
+    const isNextUnrecorded = records[lastIndex + 1]?.year === year + 1;
+    const recentThrough = isNextUnrecorded ? year + 1 : year;
+    if (recentThrough >= constants.CURRENT_YEAR - 2) return taxedEarnings;
   }
   return Money.from(1000);
 }
