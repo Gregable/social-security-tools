@@ -17,6 +17,8 @@
 
 <script lang="ts">
 import { Birthdate } from '#lib/birthday.ts';
+import { CURRENT_YEAR } from '#lib/constants.ts';
+import { EarningRecord } from '#lib/earning-record.ts';
 import demoPaste from '#lib/pastes/averagepaste.txt?raw';
 import demoSpousePaste from '#lib/pastes/averagepaste-spouse.txt?raw';
 import { Recipient } from '#lib/recipient.ts';
@@ -26,13 +28,29 @@ export let ondemo:
   | ((detail: { recipient: Recipient; spouse: Recipient | null; demoType?: string }) => void)
   | undefined = undefined;
 
+/**
+ * Repeats the last year's earnings through last year, so that a sample record
+ * reads as someone still working however old the sample is.
+ */
+function throughLastYear(records: EarningRecord[]): EarningRecord[] {
+  const last = records[records.length - 1];
+  const missingYears = Math.max(0, CURRENT_YEAR - 1 - last.year);
+  return [
+    ...records,
+    ...Array.from(
+      { length: missingYears },
+      (_, i) => new EarningRecord({ ...last, year: last.year + 1 + i })
+    ),
+  ];
+}
+
 function loadDemoData() {
   // All of the demo birthdays are on the 2nd of the month. This is to
   // make their filing date math as simple as possible. If you are born on
   // the 2nd, then you attain an age on the 1st and are that age through
   // the entire same month that you are born.
   const recipient = new Recipient();
-  recipient.earningsRecords = parsePaste(demoPaste);
+  recipient.earningsRecords = throughLastYear(parsePaste(demoPaste));
   recipient.birthdate = Birthdate.FromYMD(1965, 6, 2);
   recipient.name = 'Alex';
 

@@ -11,7 +11,7 @@ import {
   eligibleForSpousalBenefit,
 } from '#lib/benefit-calculator.ts';
 import { Birthdate } from '#lib/birthday.ts';
-import { MAX_COLA_YEAR } from '#lib/constants.ts';
+import { CURRENT_YEAR, MAX_COLA_YEAR } from '#lib/constants.ts';
 import { EarningRecord } from '#lib/earning-record.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDuration } from '#lib/month-time.ts';
@@ -114,6 +114,9 @@ function nearEqualEarner(name: string): Recipient {
 
 const ageOf = (years: number) =>
   MonthDuration.initFromYearsMonths({ years, months: 0 });
+
+/** The text with its line wrapping undone, for finding whole sentences. */
+const unwrap = (md: string) => md.replace(/\s+/g, ' ');
 
 /** Returns the consecutive `| ... |` table lines that begin at `headerStart`. */
 function tableLines(md: string, headerStart: string): string[] {
@@ -239,6 +242,19 @@ describe('buildCalculatorAiExport (single, earnings-based)', () => {
     expect(md).toMatch(/\$0 until 40 credits/);
   });
 
+  it('does not show the PIA formula to a not-yet-eligible earner', () => {
+    // The formula would give a PIA above $0 for these earnings, so the $0
+    // comes from the missing credits and not from the formula.
+    const md = unwrap(buildCalculatorAiExport(ineligibleRecipient()));
+    expect(md).toContain(
+      'The PIA is $0. The PIA formula applies to the AIME only for someone with 40 credits.'
+    );
+    expect(md).not.toContain('of AIME');
+    expect(md).toContain(
+      'every number — eligibility, the AIME, and the early/delayed-filing adjustments — under'
+    );
+  });
+
   it('notes projected eligibility with future earnings', () => {
     const r = projectedEligibleRecipient();
     // Self-verify the fixture sits in the middle branch.
@@ -314,6 +330,34 @@ describe('buildCalculatorAiExport (single, earnings-based)', () => {
     // The chart-embed earnings1= param must carry the same combined series,
     // or the linked interactive chart would show a different AIME.
     expect(md).toContain(`${futureYears[0]}:70000`);
+  });
+
+  it('lists a year that is not yet recorded once, with its projected amount', () => {
+    const r = eligibleRecipient(); // 1990-2024
+    const unrecorded = earningsRecord(CURRENT_YEAR - 1, 0);
+    unrecorded.incomplete = true;
+    r.earningsRecords = [
+      ...r.earningsRecords.filter((rec) => rec.year < CURRENT_YEAR - 1),
+      unrecorded,
+    ];
+
+    // Without a projection there is only the unrecorded year itself.
+    const year = String(CURRENT_YEAR - 1);
+    const rowsFor = (md: string) =>
+      tableLines(md, '| Year | Taxed earnings | Index factor').filter(
+        (row) => row.split('|')[1].trim() === year
+      );
+    expect(rowsFor(buildCalculatorAiExport(r))).toHaveLength(1);
+
+    r.simulateFutureEarningsYears(3, Money.from(70000));
+    expect(String(r.futureEarningsRecords[0].year)).toBe(year); // self-check
+    const md = buildCalculatorAiExport(r);
+    const rows = rowsFor(md);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toContain('$70,000');
+    // The embedded charts are given the same years.
+    expect(md).toContain(`${year}:70000`);
+    expect(md).not.toContain(`${year}:0`);
   });
 
   it('includes the worked PIA bend-point formula', () => {
@@ -460,6 +504,14 @@ describe('buildCalculatorAiExport (single, earnings-based)', () => {
 });
 
 describe('buildCalculatorAiExport (PIA-only)', () => {
+  it('does not claim an earnings record or the math derived from one', () => {
+    const md = unwrap(buildCalculatorAiExport(piaOnlyRecipient()));
+    expect(md).toContain('from their entered PIA and date of birth.');
+    expect(md).toContain(
+      'every number — the early/delayed-filing adjustments — under'
+    );
+  });
+
   it('states the PIA was entered directly and skips earnings sections', () => {
     const md = buildCalculatorAiExport(piaOnlyRecipient());
     expect(md).toContain('$2,000'); // ground-truth anchor (input, not computed)
@@ -593,6 +645,25 @@ describe('buildCoupleCalculatorAiExport', () => {
     expect(md).toContain('## Spousal benefits');
     expect(md).toMatch(/Neither partner qualifies/i);
     expect(md).not.toContain('| Lower earner files at |');
+  });
+
+  it('describes only the math that at least one partner has', () => {
+    const intro = (a: Recipient, b: Recipient) =>
+      unwrap(buildCoupleCalculatorAiExport(a, b));
+
+    const both = intro(eligibleRecipient(), piaOnlyRecipient());
+    expect(both).toContain(
+      'from their real earnings record, entered PIA, and date of birth.'
+    );
+    expect(both).toContain(
+      'every number — eligibility, the AIME, the PIA bend-point formula, the early/delayed-filing adjustments, and spousal and survivor benefits — under'
+    );
+
+    const neither = intro(piaOnlyRecipient(), piaOnlyRecipient());
+    expect(neither).toContain('from their entered PIA and date of birth.');
+    expect(neither).toContain(
+      'every number — the early/delayed-filing adjustments and spousal and survivor benefits — under'
+    );
   });
 
   it('handles a couple with a PIA-only partner without throwing', () => {

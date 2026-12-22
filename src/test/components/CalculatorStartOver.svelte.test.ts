@@ -2,6 +2,7 @@ import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { START_OVER_EVENT } from '#lib/analytics/start-over.ts';
+import { CURRENT_YEAR } from '#lib/constants.ts';
 import { isDemo, recipient, spouse } from '#lib/context.ts';
 import { clearIntegration } from '#lib/integrations/context.ts';
 import { UrlParams } from '#lib/url-params.ts';
@@ -252,6 +253,89 @@ describe('/calculator start over', () => {
     expect(showsReport(page)).toBe(true);
   }
 
+  // Where the demo report's first sliders are among all of its sliders.
+  const ALEX_YEARS = 0;
+  const ALEX_WAGE = 1;
+  const ALEX_FILING_AGE = 2;
+  const CHRIS_YEARS = 3;
+  const CHRIS_FILING_AGE = 5;
+
+  function sliders(page: HTMLElement): HTMLElement[] {
+    return [...page.querySelectorAll<HTMLElement>('[role=slider]')];
+  }
+
+  async function pressKeys(
+    page: HTMLElement,
+    slider: number,
+    ...keys: string[]
+  ): Promise<void> {
+    const handle = sliders(page)[slider];
+    handle.focus();
+    for (const key of keys) {
+      handle.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true })
+      );
+      flushSync();
+    }
+    await settle();
+  }
+
+  /** The boxes for editing each future year's earnings, if Edit is on. */
+  function editBoxes(page: HTMLElement): HTMLInputElement[] {
+    return [...page.querySelectorAll<HTMLInputElement>('.earnings-input')];
+  }
+
+  /**
+   * Turns on Edit for each person's future earnings. Edit is offered only to
+   * someone with years left to work, which the couple will one day not have.
+   */
+  async function turnOnEdit(page: HTMLElement): Promise<void> {
+    await pressKeys(page, ALEX_YEARS, 'End');
+    await pressKeys(page, CHRIS_YEARS, 'End');
+    for (const toggle of page.querySelectorAll<HTMLElement>('.toggle-input')) {
+      toggle.click();
+    }
+    await settle();
+  }
+
+  /** Everything the user can set on a report, and the PIAs that follow. */
+  interface ReportSettings {
+    sliders: (string | null)[];
+    editedWages: string[];
+    pias: string[];
+  }
+
+  function reportSettings(page: HTMLElement): ReportSettings {
+    return {
+      sliders: sliders(page).map((s) => s.getAttribute('aria-valuetext')),
+      editedWages: editBoxes(page).map((box) => box.value),
+      pias: [...page.querySelectorAll('.pia-banner b')].map(
+        (pia) => pia.textContent ?? ''
+      ),
+    };
+  }
+
+  /** Moves the sliders of both people in the demo away from the defaults. */
+  async function changeDemoSliders(page: HTMLElement): Promise<void> {
+    const before = reportSettings(page);
+    await pressKeys(page, ALEX_WAGE, 'PageUp', 'PageUp');
+    await pressKeys(page, ALEX_YEARS, 'End');
+    await pressKeys(page, ALEX_FILING_AGE, 'End');
+    await pressKeys(page, CHRIS_YEARS, 'End', 'ArrowLeft');
+    await pressKeys(page, CHRIS_FILING_AGE, 'Home');
+    const after = reportSettings(page);
+    for (const moved of [
+      ALEX_YEARS,
+      ALEX_WAGE,
+      ALEX_FILING_AGE,
+      CHRIS_YEARS,
+      CHRIS_FILING_AGE,
+    ]) {
+      expect(after.sliders[moved]).not.toBe(before.sliders[moved]);
+    }
+    expect(after.pias).not.toEqual(before.pias);
+  }
+
   describe('from a demo report', () => {
     it('shows the demo bar', async () => {
       const page = await mountPage();
@@ -459,6 +543,62 @@ describe('/calculator start over', () => {
       expect(reportedPia(page)).toBe(before);
     });
 
+    it('keeps the future earnings and filing ages the user set', async () => {
+      const page = await mountPage();
+      await loadDemo(page);
+      await changeDemoSliders(page);
+      const reportState = history.state;
+      const settings = reportSettings(page);
+      await moveTo(ENTRY_SCREEN);
+      await moveTo(reportState);
+      expect(reportSettings(page)).toEqual(settings);
+    });
+
+    it('keeps the wage of someone who plans no more years of work', async () => {
+      const lastYear = CURRENT_YEAR - 1;
+      const page = await mountPage(
+        `#earnings1=${lastYear}:50000&dob1=${CURRENT_YEAR - 40}-06-02`
+      );
+      await pressKeys(page, 1, 'PageUp');
+      await pressKeys(page, 0, 'Home');
+      const reportState = history.state;
+      const settings = reportSettings(page);
+      expect(settings.sliders.slice(0, 2)).toEqual(['0', '$55,000']);
+      await moveTo(ENTRY_SCREEN);
+      await moveTo(reportState);
+      expect(reportSettings(page)).toEqual(settings);
+    });
+
+    it('keeps the filing age of someone who entered only a PIA', async () => {
+      const page = await mountPage(REAL_DATA_HASH);
+      await pressKeys(page, 0, 'End');
+      const reportState = history.state;
+      const settings = reportSettings(page);
+      expect(settings.sliders).toEqual(['70']);
+      await moveTo(ENTRY_SCREEN);
+      await moveTo(reportState);
+      expect(reportSettings(page)).toEqual(settings);
+    });
+
+    it('keeps future earnings that were edited year by year', async () => {
+      const page = await mountPage();
+      await loadDemo(page);
+      await turnOnEdit(page);
+      await pressKeys(page, ALEX_YEARS, 'Home', 'ArrowRight', 'ArrowRight');
+      const box = editBoxes(page)[0];
+      box.value = '30000';
+      box.dispatchEvent(new Event('change', { bubbles: true }));
+      await settle();
+      const reportState = history.state;
+      const settings = reportSettings(page);
+      expect(settings.editedWages[0]).toBe('30,000');
+      // Alex's two years and Chris's 35.
+      expect(settings.editedWages).toHaveLength(37);
+      await moveTo(ENTRY_SCREEN);
+      await moveTo(reportState);
+      expect(reportSettings(page)).toEqual(settings);
+    });
+
     it('lands on a sidebar section entry of the report it left', async () => {
       const page = await mountPage();
       await loadDemo(page);
@@ -540,6 +680,18 @@ describe('/calculator start over', () => {
       expect(showsEntryScreen(page)).toBe(true);
     });
 
+    it('keeps what the user set', async () => {
+      const first = await mountPage();
+      await loadDemo(first);
+      await changeDemoSliders(first);
+      const reportState = history.state;
+      const settings = reportSettings(first);
+      unmountPage();
+      const page = await mountPage();
+      await moveTo(reportState);
+      expect(reportSettings(page)).toEqual(settings);
+    });
+
     it('shows data entry on an entry that is not the report', async () => {
       const first = await mountPage();
       await loadDemo(first);
@@ -548,6 +700,30 @@ describe('/calculator start over', () => {
       await moveTo(ENTRY_SCREEN);
       expect(showsEntryScreen(page)).toBe(true);
       expect(showsReport(page)).toBe(false);
+    });
+  });
+
+  describe('a new report after starting over', () => {
+    it('does not start with Edit on for either person', async () => {
+      const page = await mountPage();
+      await loadDemo(page);
+      await turnOnEdit(page);
+      expect(editBoxes(page)).toHaveLength(70);
+      await clickButton(page, 'Enter your own data');
+      await loadDemo(page);
+      await pressKeys(page, ALEX_YEARS, 'End');
+      await pressKeys(page, CHRIS_YEARS, 'End');
+      expect(editBoxes(page)).toHaveLength(0);
+    });
+
+    it('starts with the default future earnings and filing ages', async () => {
+      const page = await mountPage();
+      await loadDemo(page);
+      const defaults = reportSettings(page);
+      await changeDemoSliders(page);
+      await clickButton(page, 'Enter your own data');
+      await loadDemo(page);
+      expect(reportSettings(page)).toEqual(defaults);
     });
   });
 

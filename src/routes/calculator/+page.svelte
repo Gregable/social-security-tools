@@ -1,4 +1,5 @@
 <script module lang="ts">
+import type { MonthDate } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
 
 /**
@@ -10,6 +11,8 @@ interface LeftReport {
   token: string;
   recipient: Recipient;
   spouse: Recipient | null;
+  recipientFilingDate: MonthDate | null;
+  spouseFilingDate: MonthDate | null;
   isDemo: boolean;
 }
 
@@ -22,7 +25,7 @@ let leftReport: LeftReport | null = null;
 <script lang="ts">
 import posthog from 'posthog-js';
 import type { ComponentType, SvelteComponent } from 'svelte';
-import { onDestroy, onMount } from 'svelte';
+import { onDestroy, onMount, tick } from 'svelte';
 import { toStore } from 'svelte/store';
 import { browser } from '$app/env';
 import { afterNavigate, goto } from '$app/navigation';
@@ -54,7 +57,13 @@ import SpousalReport from '#lib/components/SpousalReport.svelte';
 import StartOverConfirm from '#lib/components/StartOverConfirm.svelte';
 import StrategyPromo from '#lib/components/StrategyPromo.svelte';
 import SurvivorReport from '#lib/components/SurvivorReport.svelte';
-import { isDemo, recipient, spouse } from '#lib/context.ts';
+import {
+  isDemo,
+  recipient,
+  recipientFilingDate,
+  spouse,
+  spouseFilingDate,
+} from '#lib/context.ts';
 import {
   loadIntroBanner,
   loadReportEnd,
@@ -290,7 +299,14 @@ async function startOver(trigger: StartOverTrigger) {
 function reportOnScreen(): LeftReport | null {
   const token = currentReportToken();
   if (isPasteFlow || token === null || !$recipient) return null;
-  return { token, recipient: $recipient, spouse: $spouse, isDemo: $isDemo };
+  return {
+    token,
+    recipient: $recipient,
+    spouse: $spouse,
+    recipientFilingDate: $recipientFilingDate,
+    spouseFilingDate: $spouseFilingDate,
+    isDemo: $isDemo,
+  };
 }
 
 // Following a link from the report to another page of the site leaves the
@@ -303,7 +319,7 @@ onDestroy(() => {
 });
 
 /** Shows again a report the user had moved away from. */
-function restoreReport(report: LeftReport) {
+async function restoreReport(report: LeftReport) {
   leftReport = null;
   recipient.set(report.recipient);
   spouse.set(report.spouse);
@@ -312,6 +328,11 @@ function restoreReport(report: LeftReport) {
   showIntroBanner = true;
   isPasteFlow = false;
   window.scrollTo(0, 0);
+  // The report's charts set the filing dates to full retirement age as they
+  // mount, so the ones the user chose go back afterwards.
+  await tick();
+  recipientFilingDate.set(report.recipientFilingDate);
+  spouseFilingDate.set(report.spouseFilingDate);
 }
 
 /**

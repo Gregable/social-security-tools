@@ -90,7 +90,7 @@ function oneSignificantDigit(n: number) {
                   </td>
                   <td>
                     <b
-                      >{recipient
+                      >{$recipient
                         .pia()
                         .primaryInsuranceAmountByBracket(0)
                         .string()}</b
