@@ -86,13 +86,17 @@ export const GUIDE_DATES = {
     published: '2023-09-06',
     updated: '2026-09-17',
   },
-  'spousal-benefits': { published: '2026-09-09', updated: '2026-11-18' },
+  'spousal-benefits': { published: '2026-09-09', updated: '2026-12-21' },
   'state-taxes': { published: '2026-02-15', updated: '2026-09-17' },
   'strategy-vs-opensocialsecurity': {
     published: '2026-04-27',
     updated: '2026-04-27',
   },
   'survivor-benefits': { published: '2026-01-19', updated: '2026-11-18' },
+  'switch-to-spousal-benefits': {
+    published: '2026-12-21',
+    updated: '2026-12-21',
+  },
   'url-parameters': { published: '2025-10-07', updated: '2026-10-03' },
   wep: { published: '2026-01-16', updated: '2026-11-18' },
   'will-social-security-run-out': {

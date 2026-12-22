@@ -265,6 +265,14 @@ const faqs = [
     waiting period passes, you can file independently.
   </p>
 
+  <p>
+    If you claim your own retirement benefit while you meet these conditions,
+    you are treated as applying for both benefits. See our guide to
+    <a href="/guides/switch-to-spousal-benefits"
+      >claiming your own benefit first and spousal benefits later</a
+    >.
+  </p>
+
   <h2>What If My Ex-Spouse Remarried?</h2>
 
   <p>

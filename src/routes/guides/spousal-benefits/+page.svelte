@@ -275,7 +275,16 @@ const faqs: FAQItem[] = [
     <a href="/guides/spousal-benefit-filing-date">Spousal Benefits and Filing Dates</a>.
   </p>
 
-  <h2>Deemed Filing: No Switching Later</h2>
+  <h2>Deemed Filing: When You Can and Cannot Switch</h2>
+
+  <p>
+    If your spouse has not filed yet, you can claim your own benefit now, and
+    the spousal top-up is added when they file. Your own benefit stays
+    reduced if you claimed it early. Our guide to
+    <a href="/guides/switch-to-spousal-benefits"
+      >claiming your own benefit first and spousal benefits later</a
+    > works through the amounts.
+  </p>
 
   <p>
     You cannot claim a spousal benefit now and switch to your own larger

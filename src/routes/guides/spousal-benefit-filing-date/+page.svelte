@@ -360,6 +360,10 @@ import GuideByline from "../GuideByline.svelte";
       the 50% rule, deemed filing, and how to apply
     </li>
     <li>
+      <a href="/guides/switch-to-spousal-benefits">Claiming Your Own Benefit First</a> —
+      What you are paid when your spouse files later
+    </li>
+    <li>
       <a href="/guides/pia">Primary Insurance Amount (PIA)</a> — The foundation
       for all spousal benefit calculations
     </li>
