@@ -123,6 +123,48 @@ describe('EarningsTestCalculator', () => {
     }
   );
 
+  it('names one month when a single check is held back', () => {
+    const target = render({
+      year: 2027,
+      period: 'fraYear',
+      earnings: 73000,
+      monthlyBenefit: 2000,
+    });
+    const results = target.querySelector('.widget-results')?.textContent ?? '';
+    expect(results).toContain('1 check held back, for January, worth');
+    expect(results).toContain('resume in February');
+    expect(results).not.toContain('through');
+  });
+
+  it('says so when the checks before full retirement age cover too little', () => {
+    const limited = 'limited to the checks before March';
+    const amounts = { year: 2027, monthlyBenefit: 1500 };
+    const capped = render({
+      ...amounts,
+      period: 'fraYear',
+      fraMonthIndex: 2,
+      earnings: 200000,
+    });
+    expect(capped.textContent).toContain(limited);
+
+    // $4,080 over the limit is $1,360, which two checks do cover.
+    const covered = render({
+      ...amounts,
+      period: 'fraYear',
+      fraMonthIndex: 2,
+      earnings: 72000,
+    });
+    expect(covered.textContent).not.toContain('limited to');
+
+    // All year under full retirement age: the limit is the year's benefits.
+    const wholeYear = render({
+      ...amounts,
+      period: 'underFra',
+      earnings: 200000,
+    });
+    expect(wholeYear.textContent).toContain("limited to the year's benefits");
+  });
+
   it('asks for the month only in the year of full retirement age', () => {
     const under = render({ year: 2027, period: 'underFra' });
     expect(under.querySelector('select[name="fraMonth"]')).toBeNull();

@@ -1,6 +1,6 @@
 import { mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GUIDE_DATES, type GuideSlug } from '#lib/guide-dates.ts';
+import { GUIDE_DATES, GUIDE_SLUGS, type GuideSlug } from '#lib/guide-dates.ts';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 
@@ -21,8 +21,7 @@ describe('guides index', () => {
   let cleanup = () => {};
   afterEach(() => cleanup());
 
-  /** Each dated entry, by the first guide it links to. */
-  function entries(): Entry[] {
+  function render(): HTMLElement {
     const target = document.createElement('div');
     document.body.appendChild(target);
     const component = mount(GuidesIndex, { target });
@@ -30,7 +29,12 @@ describe('guides index', () => {
       unmount(component);
       target.remove();
     };
-    return [...target.querySelectorAll('ul.guides > li')].map((item) => ({
+    return target;
+  }
+
+  /** Each dated entry, by the first guide it links to. */
+  function entries(): Entry[] {
+    return [...render().querySelectorAll('ul.guides > li')].map((item) => ({
       slug: item
         .querySelector('a')
         ?.getAttribute('href')
@@ -39,9 +43,19 @@ describe('guides index', () => {
     }));
   }
 
+  it('links to every guide', () => {
+    const links = render().querySelectorAll('a[href^="/guides/"]');
+    const linked = new Set(
+      [...links].map((link) =>
+        link.getAttribute('href')?.slice('/guides/'.length)
+      )
+    );
+    expect([...linked].sort()).toEqual([...GUIDE_SLUGS].sort());
+  });
+
   it('shows the publish date from the registry on every entry', () => {
     const all = entries();
-    expect(all.length).toBeGreaterThan(40);
+    expect(all.length).toBeGreaterThan(0);
     for (const { slug, shownDate } of all) {
       expect(isoDay(shownDate), slug).toBe(GUIDE_DATES[slug].published);
     }

@@ -496,11 +496,10 @@ function postDate(slug: GuideSlug): string {
           >
         </h3>
         <p class="description">
-          If you've tried to access Social Security services recently, you may
-          have encountered longer wait times, website outages, or difficulty
-          reaching representatives. These challenges are not coincidental but
-          stem from significant administrative changes implemented by the Trump
-          administration in 2025.
+          In 2025, administrative changes made by the Trump administration
+          were followed by long wait times and website outages at Social
+          Security. This guide covers what changed, what has improved since,
+          and how to get help.
         </p>
       </li>
 

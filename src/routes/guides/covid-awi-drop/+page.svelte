@@ -24,7 +24,7 @@ const sponsorCopy: SponsorCopy = {
 
 const title = 'Effect of Covid-19 on Social Security Benefits';
 const description =
-  'Will a weak economy in 2020 result in a benefits decrease for those born in 1960?';
+  'In 2020, a drop in the Average Wage Index was expected to cut the benefits of people born in 1960. The index rose instead. What a drop would have done.';
 const { publishDate, updateDate } = guideDates('covid-awi-drop');
 
 let schema: GuidesSchema = new GuidesSchema();

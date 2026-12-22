@@ -135,7 +135,9 @@ schema.tags = ['Government Shutdown', 'Social Security', 'Federal Benefits'];
       href="https://history.house.gov/Institution/Shutdown/Government-Shutdowns/"
       >the longest shutdown to affect Social Security, 43 days from October 1 to
       November 12, 2025</a
-    >.
+    >. It does not cover a shutdown that starts later in the fiscal year, such
+    as in March. If you receive SSI and one is approaching, check
+    <a href="https://www.ssa.gov/">SSA's website</a> for its plans.
   </p>
 
   <h2>What Services Stop During Shutdowns</h2>
@@ -146,7 +148,7 @@ schema.tags = ['Government Shutdown', 'Social Security', 'Federal Benefits'];
       >SSA typically furloughs about <strong>12% of its workforce</strong> while
       retaining 88% as "excepted" employees</a
     > who work without immediate pay. However, this understates the service impact
-    because retained employees focus exclusively on payment-critical activities.
+    because retained employees focus mainly on payments and new claims.
   </p>
 
   <h3>Services That Completely Stop</h3>

@@ -93,9 +93,21 @@ const input: EarningsTestInput = $derived.by(() => {
 
 const result = $derived(earningsTest(input));
 
-const checksText = $derived(
-  result.checksWithheld === 1 ? '1 check' : `${result.checksWithheld} checks`
+const checksHeldText = $derived(
+  result.checksWithheld === 1
+    ? '1 check held back, for January'
+    : `${result.checksWithheld} checks held back, January through ${MONTHS[result.checksWithheld - 1]}`
 );
+
+// What limits the amount withheld when the checks that can be held back do
+// not cover all of it, or null when they do.
+const limitedTo = $derived.by((): string | null => {
+  const owed = result.excess.div(result.dollarsPerDollar);
+  if (result.withheld.equals(owed)) return null;
+  return periodChoice === 'fraYear'
+    ? `the checks before ${MONTHS[fraMonthChoice]}`
+    : "the year's benefits";
+});
 
 const checksHeld = $derived(dollars(benefitValue).times(result.checksWithheld));
 
@@ -201,7 +213,9 @@ const firstPaidMonth = $derived(
       <dt>Over the limit by</dt>
       <dd>{result.excess.wholeDollars()}</dd>
       <dt>Withheld ($1 of every ${result.dollarsPerDollar})</dt>
-      <dd class="widget-headline">{result.withheld.wholeDollars()}</dd>
+      <dd class="widget-headline">
+        {result.withheld.wholeDollars()}{#if limitedTo}, limited to {limitedTo}{/if}
+      </dd>
       <dt>How it is collected</dt>
       <dd>
         {#if result.checksWithheld === 0}
@@ -209,9 +223,8 @@ const firstPaidMonth = $derived(
         {:else if firstPaidMonth === null}
           Every check for the year is held back
         {:else}
-          {checksText} held back, January through
-          {MONTHS[result.checksWithheld - 1]}, worth
-          {checksHeld.wholeDollars()}; full checks resume in {firstPaidMonth}
+          {checksHeldText}, worth {checksHeld.wholeDollars()}; full checks
+          resume in {firstPaidMonth}
         {/if}
       </dd>
       {#if result.overWithheld.greaterThan(Money.zero())}

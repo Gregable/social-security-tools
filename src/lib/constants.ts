@@ -209,7 +209,7 @@ export const MAX_MAXIMUM_EARNINGS_YEAR: number = Math.max(
  * the exempt amount has part of the year's benefits withheld. `underFra`
  * applies to years entirely before the year of full retirement age, with $1
  * withheld per $2 over. `fraYear` applies to the months of the year of full
- * retirement age before the birthday month, with $1 withheld per $3 over.
+ * retirement age before the month they reach it, with $1 withheld per $3 over.
  * The monthly test amounts SSA publishes are these figures divided by 12.
  *
  * Values from https://www.ssa.gov/oact/cola/rtea.html

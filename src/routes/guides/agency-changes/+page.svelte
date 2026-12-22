@@ -19,7 +19,7 @@ const sponsorCopy: SponsorCopy = {
 
 const title = 'Navigating Social Security During Administrative Changes';
 const description =
-  "If you've tried to access Social Security services recently, you may have encountered longer wait times, website outages, or difficulty reaching representatives.";
+  'How staff cuts and policy changes since 2025 affect Social Security phone lines, the website, field offices and identity checks, and how to get help.';
 const { publishDate, updateDate } = guideDates('agency-changes');
 
 let schema: GuidesSchema = new GuidesSchema();
@@ -61,12 +61,11 @@ schema.tags = [
   </figure>
 
   <p>
-    If you've tried to access Social Security services recently, you may have
-    encountered longer wait times, website outages, or difficulty reaching
-    representatives. These challenges are not coincidental but stem from
-    significant administrative changes implemented by the Trump administration
-    in 2025, particularly through the Department of Government Efficiency (DOGE),
-    then led by Elon Musk.
+    If you tried to reach Social Security in 2025, you may have met long wait
+    times, website outages, or difficulty reaching representatives. These
+    problems followed administrative changes made by the Trump administration
+    that year, particularly through the Department of Government Efficiency
+    (DOGE), then led by Elon Musk.
   </p>
 
   <p>
@@ -92,7 +91,8 @@ schema.tags = [
   </p>
   <ul>
     <li>
-      <b>Phone Services:</b> In March 2025, average wait times rose to
+      <b>Phone Services:</b> In March 2025, average wait times were reported
+      at
       <a
         href="https://www.washingtonpost.com/politics/2025/03/25/social-security-phones-doge-cuts/"
         >80-120 minutes</a
