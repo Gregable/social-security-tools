@@ -159,7 +159,7 @@
         </p>
       {:else if copyError}
         <label class="share-fallback">
-          <span class="share-error">
+          <span class="share-error" role="alert">
             Could not copy the link. You can copy it from here instead. It
             contains your birthdate and PIA, so only share it with people you
             trust.

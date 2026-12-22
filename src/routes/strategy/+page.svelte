@@ -258,8 +258,10 @@
   // it to follow the Treasury rate. Kept here because the rate's input is
   // unmounted, and forgets it, whenever the results stage is left.
   let discountRateIsUserSet = false;
-  // The rate the current results were computed with.
+  // The rate the current results were computed with, and whether the user had
+  // set it.
   let resultsDiscountRatePercent: number = DEFAULT_DISCOUNT_RATE_PERCENT;
+  let resultsDiscountRateIsUserSet = false;
 
   let recipientInputsValid = false;
   let discountRateValid = true;
@@ -268,9 +270,10 @@
   // banner is not mounted there, so the results stage needs its own.
   let recomputeErrorMessage: string | null = null;
 
-  let rerunPending = false;
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
-  let isRunning = false;
+  // Counts the runs started and abandoned. A run whose number is no longer
+  // the latest one is out of date.
+  let latestRun = 0;
 
   let tunableSentinelEl: HTMLDivElement | null = null;
   let widgetEndSentinelEl: HTMLDivElement | null = null;
@@ -452,8 +455,8 @@
     widgetEndObserver?.disconnect();
     tunableResizeObserver?.disconnect();
     tunableMobileMq?.removeEventListener("change", handleTunableMqChange);
-    if (debounceTimer !== null) clearTimeout(debounceTimer);
-    if (backToMatrixTimer !== null) clearTimeout(backToMatrixTimer);
+    abandonRuns();
+    cancelBackToMatrix();
   });
 
   $: formIsValid = recipientInputsValid && discountRateValid;
@@ -510,13 +513,24 @@
     scheduleRecompute();
   }
 
-  function scheduleRecompute(): void {
+  function cancelRecompute(): void {
     if (debounceTimer !== null) clearTimeout(debounceTimer);
+    debounceTimer = null;
+  }
+
+  /** Makes any run that is scheduled or still loading come to nothing. */
+  function abandonRuns(): void {
+    cancelRecompute();
+    latestRun++;
+  }
+
+  function scheduleRecompute(): void {
+    cancelRecompute();
     debounceTimer = setTimeout(() => {
       debounceTimer = null;
       calculateStrategyMatrix()
-        .then(() => {
-          recomputeErrorMessage = null;
+        .then((finished) => {
+          if (finished) recomputeErrorMessage = null;
         })
         .catch((err) => {
           console.error("Reactive recompute failed:", err);
@@ -558,6 +572,22 @@
   }
 
   /**
+   * The answer to the newest request. Responses can arrive in any order, so if
+   * a newer request was made while one was out, its answer is out of date, and
+   * so is its failure.
+   */
+  async function newestDistributions(): Promise<DeathDistributions> {
+    const request = latestDistributions;
+    try {
+      const distributions = await request;
+      if (request === latestDistributions) return distributions;
+    } catch (error) {
+      if (request === latestDistributions) throw error;
+    }
+    return newestDistributions();
+  }
+
+  /**
    * Loads mortality data and rebuilds the death-age buckets.
    *
    * Throws rather than swallowing. Returning quietly on failure leaves the
@@ -566,15 +596,8 @@
    */
   async function updateDeathProbabilityDistributions() {
     latestDistributions = fetchDeathProbabilityDistributions();
-    // Responses can arrive in any order. If a newer request was made while
-    // this one was out, use that one's answer: this one's is out of date.
-    let request: typeof latestDistributions;
-    let distributions: DeathDistributions;
-    do {
-      request = latestDistributions;
-      distributions = await request;
-    } while (request !== latestDistributions);
-    [deathProbDistribution1, deathProbDistribution2] = distributions;
+    [deathProbDistribution1, deathProbDistribution2] =
+      await newestDistributions();
 
     // Widowed mode's death-age buckets come from calculateStrategyMatrix,
     // which knows when the survivor's benefits can start.
@@ -682,18 +705,11 @@
       mode: "widowed",
       source: "single-form",
     });
+    abandonRuns();
     mode = "widowed";
     formErrorMessage = null;
     // A scenario left open under the single results is not one of these.
     calculationResults.clearSelectedCell();
-  }
-
-  /**
-   * Whether Start over has replaced the people on the form since `person`
-   * was the first of them, so what was requested for them no longer matters.
-   */
-  function hasStartedOverSince(person: Recipient): boolean {
-    return recipients[0] !== person;
   }
 
   async function handleContinue() {
@@ -720,16 +736,12 @@
         return;
       }
     }
-    const person = recipients[0];
     try {
-      await calculateStrategyMatrix();
-      if (hasStartedOverSince(person)) return;
-      if (calculationResults.status() === CalculationStatus.Complete) {
-        posthog.capture("Strategy: Results Computed", { mode });
-        stage = "results";
-      }
+      const finished = await calculateStrategyMatrix();
+      if (!finished) return;
+      posthog.capture("Strategy: Results Computed", { mode });
+      stage = "results";
     } catch (error) {
-      if (hasStartedOverSince(person)) return;
       console.error("Continue failed:", error);
       // Every input the form accepts should produce a result, so reaching
       // here means a bug on our side rather than bad data. Say so: telling
@@ -742,16 +754,19 @@
   }
 
   function handleEdit() {
+    abandonRuns();
     // The rate's input is about to go away, and its message with it. Drop a
     // rate it rejected, or the form could not continue and would not say why.
     if (!discountRateValid) {
       discountRatePercent = resultsDiscountRatePercent;
+      discountRateIsUserSet = resultsDiscountRateIsUserSet;
       discountRateValid = true;
     }
     stage = "form";
   }
 
   function handleStartOver() {
+    abandonRuns();
     formErrorMessage = null;
     recomputeErrorMessage = null;
     // Preserve health tunings across Start over — they're exploration state,
@@ -773,165 +788,154 @@
     stage = "mode";
   }
 
-  async function calculateStrategyMatrix() {
-    if (isRunning) {
-      rerunPending = true;
-      return;
-    }
-    isRunning = true;
-
-    const person = recipients[0];
-
+  /**
+   * Works out the results for the current inputs and shows them. Returns
+   * whether it did. It does not if, while the life tables loaded, a newer run
+   * started, this one was abandoned, or an input became invalid.
+   */
+  async function calculateStrategyMatrix(): Promise<boolean> {
+    const run = ++latestRun;
+    // Loading the tables is the only wait, so nothing can change after it.
     try {
       await updateDeathProbabilityDistributions();
-      if (hasStartedOverSince(person)) return;
-      // Read after the wait, during which another scenario can be opened.
-      const prevSelected = calculationResults.getSelectedLabels();
-      const currentDate = currentMonthDate();
-      if (mode === "widowed") {
-        calculateWidowed(currentDate, prevSelected);
-        return;
-      }
-      const single = mode === "single";
-
-      const next = new CalculationResults(
-        deathAgeBuckets1.length,
-        single ? 1 : deathAgeBuckets2.length
-      );
-      next.beginRun();
-
-      // Snapshot: single mode never has a filed spouse, and the results must
-      // describe one set of inputs even if the form changes mid-run.
-      const filedSnapshot: AlreadyFiled = single
-        ? NOT_FILED
-        : [alreadyFiled[0], alreadyFiled[1]];
-      // Computed here but assigned only once the run has fully succeeded,
-      // together with the results it describes. If a loop below throws, the
-      // store keeps the previous results, and this flag must keep describing
-      // those — not the inputs that just failed.
-      const nextNoChoice = noChoiceReasons(
-        recipients[0],
-        single ? null : recipients[1],
-        currentDate,
-        filedSnapshot
-      );
-
-      if (single) {
-        for (let i = 0; i < deathAgeBuckets1.length; i++) {
-          const bucket1 = deathAgeBuckets1[i];
-          const deathAge1 = bucket1.expectedAge;
-          const finalDate = recipients[0].birthdate.dateAtLayAge(deathAge1);
-
-          const [optimalFilingAge, netPresentValue] = optimalStrategySingle(
-            recipients[0],
-            finalDate,
-            currentDate,
-            discountRate
-          );
-
-          next.set(i, 0, {
-            deathAge1: bucket1.label,
-            bucket1,
-            filingAge1: optimalFilingAge,
-            totalBenefit: Money.fromCents(netPresentValue),
-            filingAge1Years: optimalFilingAge.years(),
-            filingAge1Months: optimalFilingAge.modMonths(),
-          });
-        }
-      } else {
-        for (let i = 0; i < deathAgeBuckets1.length; i++) {
-          for (let j = 0; j < deathAgeBuckets2.length; j++) {
-            const bucket1 = deathAgeBuckets1[i];
-            const bucket2 = deathAgeBuckets2[j];
-            const deathAge1 = bucket1.expectedAge;
-            const deathAge2 = bucket2.expectedAge;
-
-            const finalDates: [MonthDate, MonthDate] = [
-              recipients[0].birthdate.dateAtLayAge(deathAge1),
-              recipients[1].birthdate.dateAtLayAge(deathAge2),
-            ];
-
-            const [optimalFilingAge1, optimalFilingAge2, netPresentValue] =
-              optimalStrategyCoupleFast(
-                recipients,
-                finalDates,
-                currentDate,
-                discountRate,
-                filedSnapshot
-              );
-
-            next.set(i, j, {
-              deathAge1: bucket1.label,
-              deathAge2: bucket2.label,
-              bucket1,
-              bucket2,
-              filingAge1: optimalFilingAge1,
-              filingAge2: optimalFilingAge2,
-              totalBenefit: Money.fromCents(netPresentValue),
-              filingAge1Years: optimalFilingAge1.years(),
-              filingAge1Months: optimalFilingAge1.modMonths(),
-              filingAge2Years: optimalFilingAge2.years(),
-              filingAge2Months: optimalFilingAge2.modMonths(),
-            });
-          }
-        }
-      }
-      next.completeRun();
-
-      let nextSingleResult: FilingAgeResult | undefined;
-      let nextCoupleResult: CoupleFilingAgeResult | undefined;
-      if (single) {
-        const singleResults = expectedNPVSingle(
-          recipients[0],
-          currentDate,
-          discountRate,
-          deathProbDistribution1
-        );
-        nextSingleResult =
-          singleResults.length > 0 ? singleResults[0] : undefined;
-      } else {
-        const coupleResults = expectedNPVCoupleOptimized(
-          recipients,
-          currentDate,
-          discountRate,
-          [deathProbDistribution1, deathProbDistribution2],
-          filedSnapshot
-        );
-        nextCoupleResult =
-          coupleResults.length > 0 ? coupleResults[0] : undefined;
-      }
-
-      if (prevSelected) {
-        next.setSelectedByLabels(prevSelected.rowLabel, prevSelected.colLabel);
-      }
-
-      // Everything the results stage renders changes in one step, so the
-      // headline, the grids and the flag that re-skins them always describe
-      // the same run.
-      resultsNoChoice = nextNoChoice;
-      resultsMonth = currentDate;
-      resultsAlreadyFiled = filedSnapshot;
-      resultsDiscountRatePercent = discountRatePercent;
-      optimalSingleResult = nextSingleResult;
-      optimalCoupleResult = nextCoupleResult;
-      calculationResultsStore.set(next);
     } catch (error) {
-      console.error("Calculation error:", error);
+      if (run !== latestRun) return false;
       throw error;
-    } finally {
-      isRunning = false;
-      if (rerunPending) {
-        rerunPending = false;
-        calculateStrategyMatrix()
-          .then(() => {
-            recomputeErrorMessage = null;
-          })
-          .catch((err) => {
-            console.error("Queued reactive rerun failed:", err);
-            recomputeErrorMessage = STALE_RESULTS_MESSAGE;
+    }
+    if (run !== latestRun || !formIsValid) return false;
+
+    // Read after the wait, during which another scenario can be opened.
+    const prevSelected = calculationResults.getSelectedLabels();
+    const currentDate = currentMonthDate();
+    if (mode === "widowed") {
+      calculateWidowed(currentDate, prevSelected);
+      return true;
+    }
+    const single = mode === "single";
+
+    const next = new CalculationResults(
+      deathAgeBuckets1.length,
+      single ? 1 : deathAgeBuckets2.length
+    );
+    next.beginRun();
+
+    // Single mode never has a filed spouse. A copy, so the results keep
+    // describing these inputs when the form changes.
+    const filedSnapshot: AlreadyFiled = single
+      ? NOT_FILED
+      : [alreadyFiled[0], alreadyFiled[1]];
+    // Computed here but assigned only once the run has fully succeeded,
+    // together with the results it describes. If a loop below throws, the
+    // store keeps the previous results, and this flag must keep describing
+    // those — not the inputs that just failed.
+    const nextNoChoice = noChoiceReasons(
+      recipients[0],
+      single ? null : recipients[1],
+      currentDate,
+      filedSnapshot
+    );
+
+    if (single) {
+      for (let i = 0; i < deathAgeBuckets1.length; i++) {
+        const bucket1 = deathAgeBuckets1[i];
+        const deathAge1 = bucket1.expectedAge;
+        const finalDate = recipients[0].birthdate.dateAtLayAge(deathAge1);
+
+        const [optimalFilingAge, netPresentValue] = optimalStrategySingle(
+          recipients[0],
+          finalDate,
+          currentDate,
+          discountRate
+        );
+
+        next.set(i, 0, {
+          deathAge1: bucket1.label,
+          bucket1,
+          filingAge1: optimalFilingAge,
+          totalBenefit: Money.fromCents(netPresentValue),
+          filingAge1Years: optimalFilingAge.years(),
+          filingAge1Months: optimalFilingAge.modMonths(),
+        });
+      }
+    } else {
+      for (let i = 0; i < deathAgeBuckets1.length; i++) {
+        for (let j = 0; j < deathAgeBuckets2.length; j++) {
+          const bucket1 = deathAgeBuckets1[i];
+          const bucket2 = deathAgeBuckets2[j];
+          const deathAge1 = bucket1.expectedAge;
+          const deathAge2 = bucket2.expectedAge;
+
+          const finalDates: [MonthDate, MonthDate] = [
+            recipients[0].birthdate.dateAtLayAge(deathAge1),
+            recipients[1].birthdate.dateAtLayAge(deathAge2),
+          ];
+
+          const [optimalFilingAge1, optimalFilingAge2, netPresentValue] =
+            optimalStrategyCoupleFast(
+              recipients,
+              finalDates,
+              currentDate,
+              discountRate,
+              filedSnapshot
+            );
+
+          next.set(i, j, {
+            deathAge1: bucket1.label,
+            deathAge2: bucket2.label,
+            bucket1,
+            bucket2,
+            filingAge1: optimalFilingAge1,
+            filingAge2: optimalFilingAge2,
+            totalBenefit: Money.fromCents(netPresentValue),
+            filingAge1Years: optimalFilingAge1.years(),
+            filingAge1Months: optimalFilingAge1.modMonths(),
+            filingAge2Years: optimalFilingAge2.years(),
+            filingAge2Months: optimalFilingAge2.modMonths(),
           });
+        }
       }
     }
+    next.completeRun();
+
+    let nextSingleResult: FilingAgeResult | undefined;
+    let nextCoupleResult: CoupleFilingAgeResult | undefined;
+    if (single) {
+      const singleResults = expectedNPVSingle(
+        recipients[0],
+        currentDate,
+        discountRate,
+        deathProbDistribution1
+      );
+      nextSingleResult =
+        singleResults.length > 0 ? singleResults[0] : undefined;
+    } else {
+      const coupleResults = expectedNPVCoupleOptimized(
+        recipients,
+        currentDate,
+        discountRate,
+        [deathProbDistribution1, deathProbDistribution2],
+        filedSnapshot
+      );
+      nextCoupleResult =
+        coupleResults.length > 0 ? coupleResults[0] : undefined;
+    }
+
+    if (prevSelected) {
+      next.setSelectedByLabels(prevSelected.rowLabel, prevSelected.colLabel);
+    }
+
+    // Everything the results stage renders changes in one step, so the
+    // headline, the grids and the flag that re-skins them always describe
+    // the same run.
+    resultsNoChoice = nextNoChoice;
+    resultsMonth = currentDate;
+    resultsAlreadyFiled = filedSnapshot;
+    resultsDiscountRatePercent = discountRatePercent;
+    resultsDiscountRateIsUserSet = discountRateIsUserSet;
+    optimalSingleResult = nextSingleResult;
+    optimalCoupleResult = nextCoupleResult;
+    calculationResultsStore.set(next);
+    return true;
   }
 
   /**
@@ -981,6 +985,7 @@
     deathAgeBuckets2 = [];
     resultsWidowedContext = context;
     resultsDiscountRatePercent = discountRatePercent;
+    resultsDiscountRateIsUserSet = discountRateIsUserSet;
     optimalWidowedResult = recommendation;
     calculationResultsStore.set(next);
   }

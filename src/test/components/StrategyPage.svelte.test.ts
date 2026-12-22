@@ -95,6 +95,8 @@ describe('/strategy', () => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+    // Back to the real life tables: restoreAllMocks leaves a vi.fn alone.
+    vi.mocked(getDeathProbabilityDistribution).mockReset();
   });
 
   /** Opens the page on the form a link fills in. */
@@ -174,6 +176,58 @@ describe('/strategy', () => {
     await eventually(() => expect(has('.locked')).toBe(true));
   }
 
+  /** Fills in the form for one person from the start of the page. */
+  function fillInSingleForm(): void {
+    click('Just me');
+    type('#birthdate0-month', '06');
+    type('#birthdate0-day', '15');
+    type('#birthdate0-year', '1964');
+    type('#pia0', '2000');
+  }
+
+  /** The expected lifetime benefit in the headline. */
+  function expectedBenefit(): string {
+    const amount = text('.calculation-section').match(/\$[\d,]+/)?.[0];
+    if (!amount) throw new Error('the headline has no amount');
+    return amount;
+  }
+
+  /** Clicks a cell of the couple mode's grid, counted from the top left. */
+  function clickCell(index: number): void {
+    const cell = page.querySelectorAll<HTMLElement>(
+      '.strategy-grid .strategy-cell'
+    )[index];
+    if (!cell) throw new Error(`the grid has no cell ${index}`);
+    cell.click();
+    flushSync();
+  }
+
+  /**
+   * Holds back the life tables asked for by anyone whose health multiplier
+   * matches, until the returned function lets them through, or fails them if
+   * it is given an error.
+   */
+  async function holdTables(
+    matches: (healthMultiplier: number) => boolean
+  ): Promise<(error?: Error) => void> {
+    const real = await vi.importActual<typeof import('#lib/life-tables.ts')>(
+      '#lib/life-tables.ts'
+    );
+    const { promise: released, resolve: release } = deferred<
+      Error | undefined
+    >();
+    vi.mocked(getDeathProbabilityDistribution).mockImplementation(
+      async (person, year) => {
+        const held = matches(person.healthMultiplier);
+        const table = await real.getDeathProbabilityDistribution(person, year);
+        const error = held ? await released : undefined;
+        if (error) throw error;
+        return table;
+      }
+    );
+    return (error) => release(error);
+  }
+
   /** Clicks the single and widowed modes' chart, `x` of 800 across. */
   function clickChart(x: number): void {
     element('canvas').dispatchEvent(
@@ -250,11 +304,7 @@ describe('/strategy', () => {
       click('Edit recipient info');
       click('Start over');
 
-      click('Just me');
-      type('#birthdate0-month', '06');
-      type('#birthdate0-day', '15');
-      type('#birthdate0-year', '1964');
-      type('#pia0', '2000');
+      fillInSingleForm();
       await continueToResults();
       await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
     });
@@ -276,6 +326,54 @@ describe('/strategy', () => {
       expect(page.textContent).not.toContain('Discount rate cannot exceed 50%');
     });
 
+    it('ignores a rate over 50 typed digit by digit', async () => {
+      openForm(SINGLE);
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+      await wait(500);
+      const before = expectedBenefit();
+
+      type('#discountRate', '7');
+      type('#discountRate', '75');
+      await wait(500);
+      expect(expectedBenefit()).toBe(before);
+
+      click('Edit recipient info');
+      await continueToResults();
+      await wait(50);
+      expect(rate()).toBe(TREASURY_PERCENT);
+    });
+
+    it('ignores a rate over 50 typed while a run loads', async () => {
+      openForm(SINGLE);
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+      await wait(500);
+      const before = expectedBenefit();
+
+      const release = await holdTables(() => true);
+      type('#discountRate', '4');
+      await wait(300);
+      type('#discountRate', '60');
+      release();
+      await wait(300);
+      expect(expectedBenefit()).toBe(before);
+    });
+
+    it('follows the Treasury rate after Edit drops a rate over 50', async () => {
+      const { promise, resolve: land } = deferred<number>();
+      vi.mocked(getRecommendedDiscountRate).mockReturnValueOnce(promise);
+      openForm(SINGLE);
+      await continueToResults();
+      type('#discountRate', '60');
+      land(TREASURY_RATE);
+      await wait(50);
+
+      click('Edit recipient info');
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+    });
+
     it('does not block a new start after a rate over 50', async () => {
       openForm(SINGLE);
       await continueToResults();
@@ -283,11 +381,7 @@ describe('/strategy', () => {
       click('Edit recipient info');
       click('Start over');
 
-      click('Just me');
-      type('#birthdate0-month', '06');
-      type('#birthdate0-day', '15');
-      type('#birthdate0-year', '1964');
-      type('#pia0', '2000');
+      fillInSingleForm();
       expect(button('Continue').disabled).toBe(false);
     });
   });
@@ -363,6 +457,40 @@ describe('/strategy', () => {
       await wait(600);
       expect(has('.scenario-card')).toBe(true);
     });
+
+    it('stays open when picked soon after going back to the grid', async () => {
+      openForm(COUPLE);
+      await continueToResults();
+      await wait(500);
+      clickCell(10);
+      click('Back to matrix');
+      clickCell(20);
+      expect(has('.scenario-card')).toBe(true);
+
+      await wait(600);
+      expect(has('.scenario-card')).toBe(true);
+    });
+
+    it('has the same figures when opened with an unusable rate', async () => {
+      // At 69 there are few filing ages left, so the comparison grid is small.
+      openForm({ ...COUPLE, dob1: '1957-06-15', dob2: '1957-09-15' });
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+      await wait(500);
+      // It works out its figures, shown as colors, each time one is opened.
+      const open = async (index: number): Promise<string> => {
+        clickCell(index);
+        await eventually(() =>
+          expect(text('.scenario-card')).toContain('NPV vs optimal')
+        );
+        return element('.scenario-card').innerHTML;
+      };
+      const before = await open(10);
+
+      type('#discountRate', '60');
+      await open(20);
+      expect(await open(10)).toBe(before);
+    });
   });
 
   describe('the "nothing to plan" message', () => {
@@ -397,31 +525,6 @@ describe('/strategy', () => {
   });
 
   describe('slow life tables', () => {
-    /**
-     * Holds back the life tables asked for by anyone whose health multiplier
-     * matches, until the returned function lets them through.
-     */
-    async function holdTables(
-      matches: (healthMultiplier: number) => boolean
-    ): Promise<() => void> {
-      const real = await vi.importActual<typeof import('#lib/life-tables.ts')>(
-        '#lib/life-tables.ts'
-      );
-      const { promise: released, resolve: release } = deferred<void>();
-      vi.mocked(getDeathProbabilityDistribution).mockImplementation(
-        async (person, year) => {
-          const held = matches(person.healthMultiplier);
-          const table = await real.getDeathProbabilityDistribution(
-            person,
-            year
-          );
-          if (held) await released;
-          return table;
-        }
-      );
-      return release;
-    }
-
     it('do not replace newer ones', async () => {
       openForm(COUPLE);
       await continueToResults();
@@ -490,6 +593,124 @@ describe('/strategy', () => {
       click('Just me');
       expect(has('.error-banner')).toBe(false);
     });
+
+    it.each([
+      ['load', undefined],
+      ['fail', new Error('network')],
+    ])(
+      'do not swallow Continue on a new form when the old ones %s',
+      async (_, outcome) => {
+        const releaseOld = await holdTables(() => true);
+        openForm(SINGLE);
+        click('Continue');
+        const releaseNew = await holdTables(() => true);
+        click('Start over');
+        fillInSingleForm();
+        click('Continue');
+
+        releaseOld(outcome);
+        await wait(100);
+        expect(has('.locked')).toBe(false);
+        expect(has('.error-banner')).toBe(false);
+
+        releaseNew();
+        await eventually(() => expect(has('.locked')).toBe(true));
+      }
+    );
+
+    it('do not show the old results under edited details', async () => {
+      openForm(COUPLE);
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+      await wait(500);
+      const before = expectedBenefit();
+
+      const release = await holdTables(() => true);
+      type('#discountRate', '1');
+      await wait(300);
+      click('Edit recipient info');
+      type('#pia0', '3900');
+      click('Continue');
+      await wait(100);
+      expect(has('.locked')).toBe(false);
+
+      release();
+      await eventually(() => expect(has('.locked')).toBe(true));
+      expect(expectedBenefit()).not.toBe(before);
+    });
+
+    it('do not lose Continue to a rate typed just before Edit', async () => {
+      openForm(SINGLE);
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+      await wait(500);
+
+      const release = await holdTables(() => true);
+      type('#discountRate', '1');
+      click('Edit recipient info');
+      click('Continue');
+      await wait(300);
+      release();
+      await eventually(() => expect(has('.locked')).toBe(true));
+      expect(rate()).toBe('1');
+    });
+
+    it('do not report a failure that newer ones made up for', async () => {
+      const failOld = await holdTables(() => true);
+      openForm(SINGLE);
+      click('Continue');
+      const releaseNew = await holdTables(() => true);
+      type('#pia0', '2100');
+      failOld(new Error('network'));
+      await wait(100);
+      expect(has('.error-banner')).toBe(false);
+
+      releaseNew();
+      await eventually(() => expect(has('.locked')).toBe(true));
+    });
+
+    it('report a failure of the newest ones', async () => {
+      const release = await holdTables(() => true);
+      openForm(SINGLE);
+      click('Continue');
+      release(new Error('network'));
+      await eventually(() =>
+        expect(text('.error-banner')).toContain('Something went wrong')
+      );
+      expect(has('.locked')).toBe(false);
+    });
+
+    it('label the results as out of date when a new run fails', async () => {
+      openForm(SINGLE);
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+      await wait(500);
+
+      const release = await holdTables(() => true);
+      type('#discountRate', '1');
+      await wait(300);
+      release(new Error('network'));
+      await eventually(() =>
+        expect(text('.stale-banner')).toContain('out of date')
+      );
+    });
+
+    it.each([
+      ['load', undefined],
+      ['fail', new Error('network')],
+    ])(
+      'do not affect the widowed form when they %s after switching to it',
+      async (_, outcome) => {
+        const release = await holdTables(() => true);
+        openForm(SINGLE);
+        click('Continue');
+        click('Plan as a surviving spouse');
+        release(outcome);
+        await wait(100);
+        expect(text('h2')).toContain('your late spouse');
+        expect(has('.error-banner')).toBe(false);
+      }
+    );
   });
 
   it('names nobody when a link has an unusable second birthdate', () => {
