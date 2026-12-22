@@ -3,7 +3,10 @@
   import { slide } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
   import Header from "#lib/components/Header.svelte";
-  import { getDeathProbabilityDistribution } from "#lib/life-tables.ts";
+  import {
+    type DeathProbability,
+    getDeathProbabilityDistribution,
+  } from "#lib/life-tables.ts";
   import { Birthdate } from "#lib/birthday.ts";
   import { Money } from "#lib/money.ts";
   import { MonthDate } from "#lib/month-time.ts";
@@ -57,6 +60,7 @@
     generateMonthlyBuckets,
     generateThreeYearBuckets,
     isWidowedResult,
+    type SelectedLabels,
   } from "#lib/strategy/ui/index.ts";
   import { writable } from "svelte/store";
   import posthog from "posthog-js";
@@ -248,7 +252,14 @@
   // PIA) and which of the survivor's benefits have already started.
   let widowedInput: WidowedInput = emptyWidowedInput();
 
-  let discountRatePercent: number = 2.5;
+  const DEFAULT_DISCOUNT_RATE_PERCENT = 2.5;
+  let discountRatePercent: number = DEFAULT_DISCOUNT_RATE_PERCENT;
+  // Whether the user typed the rate or picked a preset, rather than leaving
+  // it to follow the Treasury rate. Kept here because the rate's input is
+  // unmounted, and forgets it, whenever the results stage is left.
+  let discountRateIsUserSet = false;
+  // The rate the current results were computed with.
+  let resultsDiscountRatePercent: number = DEFAULT_DISCOUNT_RATE_PERCENT;
 
   let recipientInputsValid = false;
   let discountRateValid = true;
@@ -368,9 +379,12 @@
       const bd1 = parseBirthdate(dob1);
       if (!bd1) return;
 
-      const hasSpouse =
-        params.getSpousePia() !== null && params.getSpouseDob() !== null;
-      mode = !hasSpouse
+      const dob2 = params.getSpouseDob();
+      const bd2 =
+        params.getSpousePia() !== null && dob2 !== null
+          ? parseBirthdate(dob2)
+          : null;
+      mode = bd2 === null
         ? "single"
         : params.hasSpouseDeathMonth()
           ? "widowed"
@@ -391,38 +405,32 @@
       if (params.getRecipientName()) recipients[0].name = params.getRecipientName()!;
       recipients[0].gender = params.getRecipientGender();
 
-      if (mode !== "single") {
-        const dob2 = params.getSpouseDob()!;
-        const bd2 = parseBirthdate(dob2);
-        if (!bd2) {
-          mode = "single";
+      if (bd2 !== null) {
+        const pia2 = params.getSpousePia()!;
+        birthdateInputs[1] = dob2!;
+        piaValues[1] = pia2;
+        recipients[1].setPia(Money.from(pia2));
+        recipients[1].birthdate = bd2;
+        // The form re-validates a restored month only for someone old
+        // enough to show the control. A hand-edited link can mark an
+        // under-62 person as filed; drop that here so it never reaches the
+        // optimizer, which refuses it. Restore always lands on the form
+        // stage, where the month inputs re-validate on mount, and widowed
+        // mode checks its whole snapshot again on Continue.
+        const restoredNow = currentMonthDate();
+        if (mode === "widowed") {
+          widowedInput = widowedInputFromParams(params, bd1, restoredNow);
         } else {
-          const pia2 = params.getSpousePia()!;
-          birthdateInputs[1] = dob2;
-          piaValues[1] = pia2;
-          recipients[1].setPia(Money.from(pia2));
-          recipients[1].birthdate = bd2;
-          // The form re-validates a restored month only for someone old
-          // enough to show the control. A hand-edited link can mark an
-          // under-62 person as filed; drop that here so it never reaches the
-          // optimizer, which refuses it. Restore always lands on the form
-          // stage, where the month inputs re-validate on mount, and widowed
-          // mode checks its whole snapshot again on Continue.
-          const restoredNow = currentMonthDate();
-          if (mode === "widowed") {
-            widowedInput = widowedInputFromParams(params, bd1, restoredNow);
-          } else {
-            if (params.getSpouseName()) recipients[1].name = params.getSpouseName()!;
-            recipients[1].gender = params.getSpouseGender();
-            const restored = [
-              params.getRecipientFiledMonth(),
-              params.getSpouseFiledMonth(),
-            ];
-            alreadyFiled = [
-              isEligibleToHaveFiled(bd1, restoredNow) ? restored[0] : null,
-              isEligibleToHaveFiled(bd2, restoredNow) ? restored[1] : null,
-            ];
-          }
+          if (params.getSpouseName()) recipients[1].name = params.getSpouseName()!;
+          recipients[1].gender = params.getSpouseGender();
+          const restored = [
+            params.getRecipientFiledMonth(),
+            params.getSpouseFiledMonth(),
+          ];
+          alreadyFiled = [
+            isEligibleToHaveFiled(bd1, restoredNow) ? restored[0] : null,
+            isEligibleToHaveFiled(bd2, restoredNow) ? restored[1] : null,
+          ];
         }
       }
 
@@ -524,12 +532,29 @@
 
   function handleRecipientUpdate() {
     recipients = [...recipients];
+    // It described the answers as they were on Continue.
+    formErrorMessage = null;
     // A speculative refresh while the user is still typing. Failures here are
     // not worth interrupting them for: calculateStrategyMatrix awaits the
     // same function on Continue, and surfaces the error then.
     updateDeathProbabilityDistributions().catch((error) => {
       console.warn("Error updating death probability distributions:", error);
     });
+  }
+
+  type DeathDistributions = [DeathProbability[], DeathProbability[]];
+  let latestDistributions: Promise<DeathDistributions>;
+
+  function fetchDeathProbabilityDistributions(): Promise<DeathDistributions> {
+    const currentYear = new Date().getFullYear();
+    return Promise.all([
+      getDeathProbabilityDistribution(recipients[0], currentYear),
+      // Widowed mode has one living person. A late spouse's life table means
+      // nothing, and for an old enough birth year it does not exist.
+      mode === "widowed"
+        ? []
+        : getDeathProbabilityDistribution(recipients[1], currentYear),
+    ]);
   }
 
   /**
@@ -540,16 +565,20 @@
    * nothing in it — which is exactly how the over-70 bug stayed invisible.
    */
   async function updateDeathProbabilityDistributions() {
-    const currentYear = new Date().getFullYear();
-    // Widowed mode has one living person. A late spouse's life table means
-    // nothing, and for an old enough birth year it does not exist. Its
-    // death-age buckets come from calculateStrategyMatrix, which knows when
-    // the survivor's benefits can start.
+    latestDistributions = fetchDeathProbabilityDistributions();
+    // Responses can arrive in any order. If a newer request was made while
+    // this one was out, use that one's answer: this one's is out of date.
+    let request: typeof latestDistributions;
+    let distributions: DeathDistributions;
+    do {
+      request = latestDistributions;
+      distributions = await request;
+    } while (request !== latestDistributions);
+    [deathProbDistribution1, deathProbDistribution2] = distributions;
+
+    // Widowed mode's death-age buckets come from calculateStrategyMatrix,
+    // which knows when the survivor's benefits can start.
     if (mode === "widowed") {
-      deathProbDistribution1 = [
-        ...(await getDeathProbabilityDistribution(recipients[0], currentYear)),
-      ];
-      deathProbDistribution2 = [];
       if (deathProbDistribution1.length === 0) {
         throw new Error(
           "empty mortality distribution; life-table data is missing or unusable"
@@ -557,12 +586,6 @@
       }
       return;
     }
-    [deathProbDistribution1, deathProbDistribution2] = await Promise.all([
-      getDeathProbabilityDistribution(recipients[0], currentYear),
-      getDeathProbabilityDistribution(recipients[1], currentYear),
-    ]);
-    deathProbDistribution1 = [...deathProbDistribution1];
-    deathProbDistribution2 = [...deathProbDistribution2];
 
     // Monthly buckets start at the first death age that admits any filing at
     // all: the later of "now" and the earliest month the recipient could file.
@@ -660,6 +683,17 @@
       source: "single-form",
     });
     mode = "widowed";
+    formErrorMessage = null;
+    // A scenario left open under the single results is not one of these.
+    calculationResults.clearSelectedCell();
+  }
+
+  /**
+   * Whether Start over has replaced the people on the form since `person`
+   * was the first of them, so what was requested for them no longer matters.
+   */
+  function hasStartedOverSince(person: Recipient): boolean {
+    return recipients[0] !== person;
   }
 
   async function handleContinue() {
@@ -686,13 +720,16 @@
         return;
       }
     }
+    const person = recipients[0];
     try {
       await calculateStrategyMatrix();
+      if (hasStartedOverSince(person)) return;
       if (calculationResults.status() === CalculationStatus.Complete) {
         posthog.capture("Strategy: Results Computed", { mode });
         stage = "results";
       }
     } catch (error) {
+      if (hasStartedOverSince(person)) return;
       console.error("Continue failed:", error);
       // Every input the form accepts should produce a result, so reaching
       // here means a bug on our side rather than bad data. Say so: telling
@@ -705,6 +742,12 @@
   }
 
   function handleEdit() {
+    // The rate's input is about to go away, and its message with it. Drop a
+    // rate it rejected, or the form could not continue and would not say why.
+    if (!discountRateValid) {
+      discountRatePercent = resultsDiscountRatePercent;
+      discountRateValid = true;
+    }
     stage = "form";
   }
 
@@ -720,6 +763,9 @@
     widowedInput = emptyWidowedInput();
     resultsWidowedContext = null;
     optimalWidowedResult = undefined;
+    discountRatePercent = DEFAULT_DISCOUNT_RATE_PERCENT;
+    discountRateIsUserSet = false;
+    discountRateValid = true;
     recipients = initializeRecipients();
     recipients[0].healthMultiplier = prevHealth[0];
     recipients[1].healthMultiplier = prevHealth[1];
@@ -734,10 +780,13 @@
     }
     isRunning = true;
 
-    const prevSelected = calculationResults.getSelectedLabels();
+    const person = recipients[0];
 
     try {
       await updateDeathProbabilityDistributions();
+      if (hasStartedOverSince(person)) return;
+      // Read after the wait, during which another scenario can be opened.
+      const prevSelected = calculationResults.getSelectedLabels();
       const currentDate = currentMonthDate();
       if (mode === "widowed") {
         calculateWidowed(currentDate, prevSelected);
@@ -862,6 +911,7 @@
       resultsNoChoice = nextNoChoice;
       resultsMonth = currentDate;
       resultsAlreadyFiled = filedSnapshot;
+      resultsDiscountRatePercent = discountRatePercent;
       optimalSingleResult = nextSingleResult;
       optimalCoupleResult = nextCoupleResult;
       calculationResultsStore.set(next);
@@ -891,7 +941,7 @@
    */
   function calculateWidowed(
     currentDate: MonthDate,
-    prevSelected: { rowLabel: string; colLabel: string } | null
+    prevSelected: SelectedLabels | null
   ) {
     const result = widowedSnapshot(
       recipients[0],
@@ -930,11 +980,18 @@
     deathAgeBuckets1 = buckets;
     deathAgeBuckets2 = [];
     resultsWidowedContext = context;
+    resultsDiscountRatePercent = discountRatePercent;
     optimalWidowedResult = recommendation;
     calculationResultsStore.set(next);
   }
 
+  function cancelBackToMatrix() {
+    if (backToMatrixTimer !== null) clearTimeout(backToMatrixTimer);
+    backToMatrixTimer = null;
+  }
+
   async function handleCellSelect(detail: CellSelectionDetail) {
+    cancelBackToMatrix();
     calculationResults.setSelectedByLabels(detail.deathAge1, detail.deathAge2);
     calculationResultsStore.set(calculationResults);
     await tick();
@@ -944,6 +1001,7 @@
   async function handleSinglePointSelect(
     detail: { rowIndex: number } | null
   ) {
+    cancelBackToMatrix();
     if (detail === null) {
       calculationResults.clearSelectedCell();
       calculationResultsStore.set(calculationResults);
@@ -959,8 +1017,9 @@
     widgetAnchorEl?.scrollIntoView({ behavior: "smooth", block: "start" });
     // Clear the selection after the smooth scroll has had time to start, so
     // the scenario card stays visible during the scroll-out and only unmounts
-    // once the user has reached the matrix.
-    if (backToMatrixTimer !== null) clearTimeout(backToMatrixTimer);
+    // once the user has reached the matrix. Picking another scenario first
+    // cancels this.
+    cancelBackToMatrix();
     backToMatrixTimer = setTimeout(() => {
       backToMatrixTimer = null;
       calculationResults.clearSelectedCell();
@@ -1103,6 +1162,7 @@
           isSingle={mode !== "couple"}
           isStuck={tunableIsStuck}
           bind:discountRatePercent
+          bind:discountRateIsUserSet
           onRecipientUpdate={handleRecipientUpdate}
           onDiscountRateValidityChange={(isValid) =>
             (discountRateValid = isValid)}
@@ -1199,7 +1259,7 @@
           <ScenarioDetail
             {recipients}
             result={calculationResults.getSelectedCellData()}
-            {discountRate}
+            discountRate={resultsDiscountRatePercent / 100}
             alreadyFiled={resultsAlreadyFiled}
             noChoiceReasons={resultsNoChoice}
             bind:displayAsAges
@@ -1212,7 +1272,7 @@
           <ScenarioDetailSingle
             recipient={recipients[0]}
             result={calculationResults.getSelectedCellData()}
-            {discountRate}
+            discountRate={resultsDiscountRatePercent / 100}
             bind:displayAsAges
             onBack={handleBackToMatrix}
           />

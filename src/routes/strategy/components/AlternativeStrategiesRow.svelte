@@ -156,14 +156,21 @@
     gap: 1rem;
   }
 
+  /* Twelve months do not fit on a narrow screen: scroll them here rather
+     than let them widen the page. The padding leaves room for a hovered box
+     to grow without being cut off. */
   .strategies-container {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.4rem;
+    margin: -0.4rem;
   }
 
   .year-row {
     display: flex;
+    width: max-content;
     align-items: center;
     gap: 0.5rem;
   }
