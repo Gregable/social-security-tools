@@ -1,4 +1,3 @@
-import * as constants from './constants';
 import { EarningRecord } from './earning-record';
 import { Money } from './money';
 
@@ -21,116 +20,155 @@ export function dollarStringToMoney(dollarString: string): Money {
   return Money.from(value);
 }
 
+type StatementToken =
+  | { kind: 'newline' | 'dollarSign' | 'notYetRecorded' | 'word' }
+  | { kind: 'yearRange'; firstYear: number; lastYear: number }
+  | { kind: 'number'; text: string };
+
 /**
- * Identifies the table format used in PDF Social Security statements.
- * See: https://github.com/Gregable/social-security-tools/issues/214
+ * Splits a paste into the tokens that readStatementRow() works on. Anything
+ * that starts like an amount is a number, readable or not, so that its row is
+ * kept and shows as $0, as in the other formats.
  */
-function isPdfPaste(lines: string[]): boolean {
-  const lineMatch = /[12][0-9]{3}-[12][0-9]{3}/;
-  for (let i = 0; i < lines.length; ++i) {
-    const line: string = lines[i];
-    const columns: Array<string> = line.split(' ');
-    // Looking for a line like "1991 - 2000":
-    if (columns.length === 3 && lineMatch.test(columns[0])) {
-      const years: Array<string> = columns[0].split('-');
-      const startYear = parseInt(years[0], 10);
-      const endYear = parseInt(years[1], 10);
-      if (
-        !Number.isNaN(startYear) &&
-        !Number.isNaN(endYear) &&
-        startYear >= 1966 &&
-        endYear >= 1966 &&
-        startYear <= constants.CURRENT_YEAR &&
-        endYear <= constants.CURRENT_YEAR
-      ) {
-        return true;
+function tokenizeStatement(text: string): StatementToken[] {
+  const token =
+    /(?<newline>\n)|(?<firstYear>\d{4}) ?\p{Pd} ?(?<lastYear>\d{4})(?!\S)|(?<number>\$?\d\S*)|(?<word>\S+)/gu;
+  return Array.from(text.matchAll(token), ({ groups }): StatementToken => {
+    if (groups.newline) return { kind: 'newline' };
+    if (groups.number) return { kind: 'number', text: groups.number };
+    if (groups.word === '$') return { kind: 'dollarSign' };
+    if (groups.word === 'NotYetRecorded') return { kind: 'notYetRecorded' };
+    if (isYearString(groups.firstYear) && isYearString(groups.lastYear)) {
+      const firstYear = parseInt(groups.firstYear, 10);
+      const lastYear = parseInt(groups.lastYear, 10);
+      if (firstYear <= lastYear) {
+        return { kind: 'yearRange', firstYear, lastYear };
       }
     }
-  }
-  return false;
+    return { kind: 'word' };
+  });
+}
+
+interface StatementRow {
+  firstYear: number;
+  lastYear: number;
+  /** Total over all of the row's years, as is the Medicare amount. */
+  taxedEarnings: Money;
+  taxedMedicareEarnings: Money;
+  incomplete: boolean;
+  /** Index of the first token after the row. */
+  end: number;
 }
 
 /**
- * Parses the table format used in PDF Social Security statements.
+ * Returns the index of a row's next cell. Some PDF viewers copy one cell per
+ * line, and may leave the dollar sign on a line of its own. A bare year on a
+ * later line is not a cell but the start of the next row: SSA would write that
+ * amount with a comma. There is then no next cell, and `start` is returned.
+ */
+function nextStatementCell(tokens: StatementToken[], start: number): number {
+  let i = start;
+  while (tokens[i]?.kind === 'newline' || tokens[i]?.kind === 'dollarSign') i++;
+  const token = tokens[i];
+  const isNextRow =
+    i > start && token?.kind === 'number' && isYearString(token.text);
+  return isNextRow ? start : i;
+}
+
+/**
+ * Reads the statement row starting at a token, or returns null if there is
+ * none:
+ *
+ *   row   = years cells
+ *   years = "1971-1980" | "2001"
+ *   cells = "Not yet recorded" | amount [amount]
+ *
+ * SSA prints "Not yet recorded" once for both columns. The second amount is
+ * missing if the user's selection stopped before it.
+ */
+function readStatementRow(
+  tokens: StatementToken[],
+  start: number
+): StatementRow | null {
+  const years = tokens[start];
+  let firstYear: number;
+  let lastYear: number;
+  if (years.kind === 'yearRange') {
+    ({ firstYear, lastYear } = years);
+  } else if (years.kind === 'number' && isYearString(years.text)) {
+    firstYear = lastYear = parseInt(years.text, 10);
+  } else {
+    return null;
+  }
+
+  const taxedIndex = nextStatementCell(tokens, start + 1);
+  const taxed = tokens[taxedIndex];
+  if (taxed?.kind === 'notYetRecorded') {
+    return {
+      firstYear,
+      lastYear,
+      taxedEarnings: Money.zero(),
+      taxedMedicareEarnings: Money.zero(),
+      incomplete: true,
+      end: taxedIndex + 1,
+    };
+  }
+  if (taxed?.kind !== 'number') return null;
+
+  const medicareIndex = nextStatementCell(tokens, taxedIndex + 1);
+  const medicare = tokens[medicareIndex];
+  const hasMedicare = medicare?.kind === 'number';
+  return {
+    firstYear,
+    lastYear,
+    taxedEarnings: dollarStringToMoney(taxed.text),
+    taxedMedicareEarnings: hasMedicare
+      ? dollarStringToMoney(medicare.text)
+      : Money.zero(),
+    incomplete: false,
+    end: hasMedicare ? medicareIndex + 1 : taxedIndex + 1,
+  };
+}
+
+/**
+ * Returns one record per year of a statement row. A multi-year row only gives
+ * totals, so they are spread evenly over its years.
+ */
+function statementRowToRecords(row: StatementRow): EarningRecord[] {
+  const numYears = row.lastYear - row.firstYear + 1;
+  return Array.from({ length: numYears }, (_, i) => {
+    const record = new EarningRecord({
+      year: row.firstYear + i,
+      taxedEarnings: row.taxedEarnings.div(numYears),
+      taxedMedicareEarnings: row.taxedMedicareEarnings.div(numYears),
+    });
+    record.incomplete = row.incomplete;
+    return record;
+  });
+}
+
+/**
+ * Parses the table format used in PDF Social Security statements, recognized
+ * by its multi-year rows. Returns no records for any other format.
  * See: https://github.com/Gregable/social-security-tools/issues/214
  */
-function parseSsaPdfTable(lines: string[]): Array<EarningRecord> {
-  const lineMatch = /[12][0-9]{3}-[12][0-9]{3}/;
-  const earningsRecords: Array<EarningRecord> = [];
+function parseSsaPdfTable(text: string): Array<EarningRecord> {
+  const tokens = tokenizeStatement(text);
+  const rows: StatementRow[] = [];
   let i = 0;
-  for (; i < lines.length; ++i) {
-    const line: string = lines[i];
-    const columns: Array<string> = line.split(' ');
-
-    if (columns.length === 3 && lineMatch.test(columns[0])) {
-      break;
+  while (i < tokens.length) {
+    const row = readStatementRow(tokens, i);
+    if (row !== null) {
+      rows.push(row);
+      i = row.end;
+    } else {
+      // Not a row, so skip to the next line.
+      while (i < tokens.length && tokens[i].kind !== 'newline') i++;
+      i++;
     }
   }
-
-  for (; i < lines.length; ++i) {
-    const line: string = lines[i];
-    const columns: Array<string> = line.split(' ');
-    if (columns.length !== 3 || !lineMatch.test(columns[0])) break;
-
-    // Col 1: '1991-2000'
-    // Note: years[1] is guaranteed to exist because lineMatch regex requires
-    // the YYYY-YYYY format. The regex test on line 71 ensures columns[0]
-    // contains a dash with valid years on both sides before we reach here.
-    const years: Array<string> = columns[0].split('-');
-    const startYear = parseInt(years[0], 10);
-    const endYear = parseInt(years[1], 10);
-    if (
-      Number.isNaN(startYear) ||
-      Number.isNaN(endYear) ||
-      startYear < 1966 ||
-      endYear < 1966 ||
-      startYear > constants.CURRENT_YEAR ||
-      endYear > constants.CURRENT_YEAR
-    )
-      return earningsRecords;
-    const numYears = endYear - startYear + 1;
-
-    // Col 2: $5,000
-    const taxedEarnings = dollarStringToMoney(columns[1]).div(numYears);
-
-    // Line 3: $5,000
-    const taxedMedicareEarnings = dollarStringToMoney(columns[2]).div(numYears);
-
-    for (let j = startYear; j <= endYear; ++j) {
-      const record = new EarningRecord({
-        year: j,
-        taxedEarnings,
-        taxedMedicareEarnings,
-      });
-      earningsRecords.push(record);
-    }
-  }
-
-  for (; i < lines.length; ++i) {
-    const line: string = lines[i];
-    const columns: Array<string> = line.split(' ');
-    if (columns.length !== 3) break;
-
-    // Col 1: "2006"
-    const year = parseInt(columns[0], 10);
-    if (Number.isNaN(year) || year < 1966 || year > constants.CURRENT_YEAR)
-      break;
-
-    // Co. 2: $5,000
-    const taxedEarnings = dollarStringToMoney(columns[1]);
-
-    // Col 3: $5,000
-    const taxedMedicareEarnings = dollarStringToMoney(columns[2]);
-
-    const record = new EarningRecord({
-      year: year,
-      taxedEarnings: taxedEarnings,
-      taxedMedicareEarnings: taxedMedicareEarnings,
-    });
-    earningsRecords.push(record);
-  }
-
-  return earningsRecords;
+  if (!rows.some((row) => row.lastYear > row.firstYear)) return [];
+  return rows.flatMap(statementRowToRecords);
 }
 
 /**
@@ -244,19 +282,59 @@ function isYearString(maybeYearStr: string): boolean {
 }
 
 /**
+ * Splits a line made up only of rows of `width` tokens for consecutive years,
+ * after any header words. Returns no rows for any other line.
+ */
+function splitConsecutiveYears(tokens: string[], width: number): string[][] {
+  const start = tokens.findIndex(isYearString);
+  if (start === -1) return [];
+  const table = tokens.slice(start);
+  const rows: string[][] = [];
+  for (let i = 0; i < table.length; i += width) {
+    rows.push(table.slice(i, i + width));
+  }
+  const years = rows.map((row) => Number(row[0]));
+  const step = years[1] - years[0];
+  const isTable =
+    table.length % width === 0 &&
+    Math.abs(step) === 1 &&
+    years.every((year, i) => year === years[0] + i * step);
+  return isTable ? rows : [];
+}
+
+/**
+ * Splits a line at every year that is followed by something other than a
+ * year. Tokens before the first such year are dropped.
+ */
+function splitAtYears(tokens: string[]): string[][] {
+  const starts = tokens.flatMap((token, i) => {
+    const next = tokens[i + 1];
+    const startsRow =
+      isYearString(token) && next !== undefined && !isYearString(next);
+    return startsRow ? [i] : [];
+  });
+  return starts.map((start, i) => tokens.slice(start, starts[i + 1]));
+}
+
+/**
  * Some browsers (notably Firefox) copy the SSA earnings table without row
  * breaks, producing a single long line like:
  *   "Work YearTaxed ... Earnings2025 $176,100 $200,259 2024 $125,370 ..."
- * If the input line contains three or more year tokens, split it into one
- * line per year. Tokens before the first year are dropped (header garbage).
- * Lines that don't match this pattern are returned unchanged.
+ * If the input line holds three or more rows, split it into one line per year.
+ * Tokens before the first year are dropped (header garbage). Lines that don't
+ * match this pattern are returned unchanged.
+ *
+ * In plain numbers an amount can look like a year ("1985 2000 2000"). SSA lists
+ * every year, so a line that reads as equal rows for consecutive years is taken
+ * that way first; three rows cannot fit both widths. Failing that, a year only
+ * starts a row if the next token is not a year too.
  */
 function splitRunOnYearLine(line: string): string[] {
   // Unglue a header word from a year, e.g. "Earnings2025" -> ["Earnings",
   // "2025"]. The anchored shape keeps this from firing on normal tokens.
   const gluedYear = /^([A-Za-z]+)(\d{4})$/;
   const tokens: string[] = [];
-  for (const raw of line.split(' ')) {
+  for (const raw of line.trim().split(' ')) {
     const match = gluedYear.exec(raw);
     if (match && isYearString(match[2])) {
       tokens.push(match[1], match[2]);
@@ -265,24 +343,12 @@ function splitRunOnYearLine(line: string): string[] {
     }
   }
 
-  let yearCount = 0;
-  for (const t of tokens) {
-    if (isYearString(t)) yearCount++;
-  }
-  if (yearCount < 3) return [line];
-
-  const rows: string[] = [];
-  let current: string[] = [];
-  for (const t of tokens) {
-    if (isYearString(t)) {
-      if (current.length > 0) rows.push(current.join(' '));
-      current = [t];
-    } else if (current.length > 0) {
-      current.push(t);
-    }
-  }
-  if (current.length > 0) rows.push(current.join(' '));
-  return rows;
+  const rows = [
+    splitConsecutiveYears(tokens, 3),
+    splitConsecutiveYears(tokens, 2),
+    splitAtYears(tokens),
+  ].find((candidate) => candidate.length >= 3);
+  return rows ? rows.map((row) => row.join(' ')) : [line];
 }
 
 export function parsePaste(paste: string): Array<EarningRecord> {
@@ -304,6 +370,13 @@ export function parsePaste(paste: string): Array<EarningRecord> {
     /medicare began in 1966+/gi,
     'MedicareBeganIn1966'
   );
+  // The first row of an SSA PDF statement has a space after its dollar signs.
+  replacedStr = replacedStr.replace(/\$ (?=\d)/g, '$');
+
+  const statementRecords = parseSsaPdfTable(replacedStr);
+  if (statementRecords.length > 0) {
+    return statementRecords.sort((a, b) => a.year - b.year);
+  }
 
   // Split based on newlines. Firefox sometimes copies the entire SSA earnings
   // table onto a single line; splitRunOnYearLine() detects this and expands
@@ -311,12 +384,6 @@ export function parsePaste(paste: string): Array<EarningRecord> {
   const lines: string[] = replacedStr
     .split('\n')
     .flatMap((line) => splitRunOnYearLine(line));
-
-  if (isPdfPaste(lines)) {
-    const out = parseSsaPdfTable(lines);
-    out.sort((a, b) => a.year - b.year);
-    return out;
-  }
 
   // All valid lines will start with a year indicator.
   const earningsLines: string[] = [];
