@@ -1,14 +1,11 @@
 <script lang="ts">
-import { onMount, tick } from 'svelte';
+import { onMount } from 'svelte';
 import {
   higherEarningsThan,
   survivorBenefit,
   widowLimitFloor,
 } from '#lib/benefit-calculator.ts';
-import {
-  higherEarnerFilingDate,
-  setHigherEarnerFilingDate,
-} from '#lib/context.ts';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import { MonthDate, MonthDuration } from '#lib/month-time.ts';
 import { Recipient } from '#lib/recipient.ts';
 import Expando from './Expando.svelte';
@@ -18,10 +15,14 @@ import Slider from './Slider.svelte';
 export let recipient: Recipient = new Recipient();
 export let spouse: Recipient = new Recipient();
 
+// Who earns more can change while this is on screen, as future earnings are
+// adjusted.
+let recipientEarnsMore: boolean;
 let higherEarner: Recipient;
 let lowerEarner: Recipient;
-$: higherEarner = higherEarningsThan($recipient, $spouse) ? $recipient : $spouse;
-$: lowerEarner = higherEarningsThan($recipient, $spouse) ? $spouse : $recipient;
+$: recipientEarnsMore = higherEarningsThan($recipient, $spouse);
+$: higherEarner = recipientEarnsMore ? $recipient : $spouse;
+$: lowerEarner = recipientEarnsMore ? $spouse : $recipient;
 
 // If the deceased higher earner filed before this age, the survivor benefit
 // would become the larger 82.5% of the higher earner's PIA. After this age,
@@ -40,22 +41,13 @@ $: adjustedNormalRetirementAge =
 
 let fileVsDeath: string = 'fileBeforeDeath';
 
-// sliderMonths_ is bound to the value of the slider, in months.
-// This is set once in onMount to the user's NRA, typically 67 * 12.
-// It is not set again, even if the users's birthday / NRA changes so that
-// we don't override the user's selection should they have changed it
-// manually.
+// The slider values, in months of age. beforeDeathSliderMonths_ always shows
+// the higher earner's filing date, which other charts can also move. The other
+// two belong to this section alone.
 let beforeDeathSliderMonths_: number = 67 * 12;
 let afterDeathSliderMonths_: number = 68 * 12;
 let survivorSliderMonths_: number = 60 * 12;
 let survivorActualFilingDate: MonthDate = new MonthDate(3000 * 12);
-
-// Component sync state machine:
-// - 'initializing': During mount, before bidirectional sync is enabled
-// - 'syncing': Temporarily set while updating slider from store (prevents circular updates)
-// - 'ready': Normal operation, bidirectional sync enabled
-type SyncState = 'initializing' | 'syncing' | 'ready';
-let syncState_: SyncState = 'initializing';
 
 /**
  * Gets the death age in months based on the current filing scenario.
@@ -111,43 +103,28 @@ $: {
   survivorUserFloor_ = calculateSurvivorFloor();
 }
 
-// Update store when beforeDeath slider changes
-// Only sync after initialization and when not already syncing from store
-$: {
-  if (
-    beforeDeathSliderMonths_ &&
-    higherEarner &&
-    syncState_ === 'ready'
-  ) {
-    setHigherEarnerFilingDate(
-      higherEarner.birthdate.dateAtSsaAge(
-        new MonthDuration(beforeDeathSliderMonths_)
-      )
-    );
-  }
+// Whether onMount has set a filing date. Until then, the stores can still hold
+// the date of someone entered earlier.
+let mounted_: boolean = false;
+
+// Show the higher earner's filing date on the slider.
+let higherEarnerFilingDate: MonthDate | null;
+$: higherEarnerFilingDate = recipientEarnsMore
+  ? $recipientFilingDate
+  : $spouseFilingDate;
+$: if (mounted_ && higherEarnerFilingDate !== null) {
+  beforeDeathSliderMonths_ = higherEarner.birthdate
+    .ageAtSsaDate(higherEarnerFilingDate)
+    .asMonths();
 }
 
-// Sync slider position when store changes (e.g., from individual or combined charts)
-$: {
-  if ($higherEarnerFilingDate && higherEarner && syncState_ === 'ready') {
-    const ageAtFiling = higherEarner.birthdate.ageAtSsaDate(
-      $higherEarnerFilingDate
-    );
-    const newSliderMonths = ageAtFiling.asMonths();
-    // Only update if significantly different to avoid infinite loops
-    if (Math.abs(newSliderMonths - beforeDeathSliderMonths_) > 0.5) {
-      syncSliderFromStore(newSliderMonths);
-    }
-  }
-}
+// Store the higher earner's filing date when the slider moves. A change of
+// higher earner is not a move, so this names only the slider value.
+$: if (mounted_) setHigherEarnerFilingAge(beforeDeathSliderMonths_);
 
-function syncSliderFromStore(newSliderMonths: number) {
-  syncState_ = 'syncing'; // Prevent circular updates
-  beforeDeathSliderMonths_ = newSliderMonths;
-  // Return to ready state after Svelte's microtask queue processes reactive updates
-  setTimeout(() => {
-    syncState_ = 'ready';
-  }, 0);
+function setHigherEarnerFilingAge(ageMonths: number): void {
+  const store = recipientEarnsMore ? recipientFilingDate : spouseFilingDate;
+  store.set(higherEarner.birthdate.dateAtSsaAge(new MonthDuration(ageMonths)));
 }
 
 /**
@@ -333,7 +310,7 @@ function generateTicks(
   return ticks;
 }
 
-onMount(async () => {
+onMount(() => {
   beforeDeathTicks_ = generateTicks(
     MonthDuration.initFromYearsMonths({
       years: 62,
@@ -360,22 +337,9 @@ onMount(async () => {
   );
   // survivorTicks_ is now reactive (see reactive statement above)
 
-  // Initialize slider to higher earner's NRA
-  // syncState_ is 'initializing' by default, preventing reactive sync during setup
-  beforeDeathSliderMonths_ = higherEarner.normalRetirementAge().asMonths();
-
-  // Set store to match initialized slider position
-  setHigherEarnerFilingDate(
-    higherEarner.birthdate.dateAtSsaAge(
-      new MonthDuration(beforeDeathSliderMonths_)
-    )
-  );
-
-  // Wait for one tick to ensure store updates propagate
-  await tick();
-
-  // Enable bidirectional sync
-  syncState_ = 'ready';
+  // Start at the higher earner's NRA.
+  setHigherEarnerFilingAge(higherEarner.normalRetirementAge().asMonths());
+  mounted_ = true;
 });
 
 function minCapSlider() {

@@ -7,7 +7,6 @@
 
 import { derived, get, writable } from 'svelte/store';
 import { browser } from '$app/env';
-import { higherEarningsThan } from './benefit-calculator';
 import { MonthDate } from './month-time';
 import { Recipient, type SerializedRecipient } from './recipient';
 
@@ -197,31 +196,3 @@ function monthDateStore() {
 
 export const recipientFilingDate = monthDateStore();
 export const spouseFilingDate = monthDateStore();
-
-// Derived store for higher earner's filing date.
-// Depends on recipient/spouse stores so it re-evaluates when they change.
-export const higherEarnerFilingDate = derived(
-  [recipient, spouse, recipientFilingDate, spouseFilingDate],
-  ([$recipient, $spouse, $recipientDate, $spouseDate]) => {
-    if (!$recipient || !$spouse) return null;
-
-    if (higherEarningsThan($recipient, $spouse)) {
-      return $recipientDate;
-    } else {
-      return $spouseDate;
-    }
-  }
-);
-
-// Helper function to set higher earner filing date
-export function setHigherEarnerFilingDate(date: MonthDate | null) {
-  const r = get(recipient);
-  const s = get(spouse);
-  if (!r || !s) return;
-
-  if (higherEarningsThan(r, s)) {
-    recipientFilingDate.set(date);
-  } else {
-    spouseFilingDate.set(date);
-  }
-}

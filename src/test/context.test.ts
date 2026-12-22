@@ -39,13 +39,11 @@ vi.stubGlobal('sessionStorage', sessionStorageMock);
 import {
   clearSession,
   hasSession,
-  higherEarnerFilingDate,
   isDemo,
   recipient,
   recipientFilingDate,
   restoreSession,
   saveSession,
-  setHigherEarnerFilingDate,
   spouse,
   spouseFilingDate,
 } from '#lib/context.ts';
@@ -385,158 +383,6 @@ describe('Context session management', () => {
 
     it('returns false when no session exists', () => {
       expect(hasSession()).toBe(false);
-    });
-  });
-
-  describe('higherEarnerFilingDate', () => {
-    it('returns null when no spouse', () => {
-      const r = new Recipient();
-      r.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      r.setPia(Money.from(2000));
-      recipient.set(r);
-
-      recipientFilingDate.set(
-        MonthDate.initFromYearsMonths({ years: 2032, months: 0 })
-      );
-
-      expect(get(higherEarnerFilingDate)).toBeNull();
-    });
-
-    it('returns recipient filing date when recipient earns more', () => {
-      const r = new Recipient();
-      r.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      r.setPia(Money.from(3000));
-      r.markFirst();
-
-      const s = new Recipient();
-      s.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      s.setPia(Money.from(1000));
-      s.markSecond();
-
-      recipient.set(r);
-      spouse.set(s);
-
-      const rDate = MonthDate.initFromYearsMonths({ years: 2032, months: 0 });
-      const sDate = MonthDate.initFromYearsMonths({ years: 2033, months: 6 });
-      recipientFilingDate.set(rDate);
-      spouseFilingDate.set(sDate);
-
-      expect(get(higherEarnerFilingDate)?.monthsSinceEpoch()).toBe(
-        rDate.monthsSinceEpoch()
-      );
-    });
-
-    it('returns spouse filing date when spouse earns more', () => {
-      const r = new Recipient();
-      r.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      r.setPia(Money.from(1000));
-      r.markFirst();
-
-      const s = new Recipient();
-      s.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      s.setPia(Money.from(3000));
-      s.markSecond();
-
-      recipient.set(r);
-      spouse.set(s);
-
-      const rDate = MonthDate.initFromYearsMonths({ years: 2032, months: 0 });
-      const sDate = MonthDate.initFromYearsMonths({ years: 2033, months: 6 });
-      recipientFilingDate.set(rDate);
-      spouseFilingDate.set(sDate);
-
-      expect(get(higherEarnerFilingDate)?.monthsSinceEpoch()).toBe(
-        sDate.monthsSinceEpoch()
-      );
-    });
-
-    it('re-evaluates when recipient store changes', () => {
-      // Start with no recipients
-      expect(get(higherEarnerFilingDate)).toBeNull();
-
-      // Add recipients
-      const r = new Recipient();
-      r.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      r.setPia(Money.from(3000));
-      r.markFirst();
-
-      const s = new Recipient();
-      s.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      s.setPia(Money.from(1000));
-      s.markSecond();
-
-      const rDate = MonthDate.initFromYearsMonths({ years: 2032, months: 0 });
-      recipientFilingDate.set(rDate);
-      spouseFilingDate.set(
-        MonthDate.initFromYearsMonths({ years: 2033, months: 6 })
-      );
-
-      recipient.set(r);
-      spouse.set(s);
-
-      // Should now return a value
-      expect(get(higherEarnerFilingDate)).not.toBeNull();
-
-      // Clear recipient - should go back to null
-      recipient.set(null);
-      expect(get(higherEarnerFilingDate)).toBeNull();
-    });
-  });
-
-  describe('setHigherEarnerFilingDate', () => {
-    it('sets recipient filing date when recipient earns more', () => {
-      const r = new Recipient();
-      r.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      r.setPia(Money.from(3000));
-      r.markFirst();
-
-      const s = new Recipient();
-      s.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      s.setPia(Money.from(1000));
-      s.markSecond();
-
-      recipient.set(r);
-      spouse.set(s);
-
-      const date = MonthDate.initFromYearsMonths({ years: 2032, months: 0 });
-      setHigherEarnerFilingDate(date);
-
-      expect(get(recipientFilingDate)?.monthsSinceEpoch()).toBe(
-        date.monthsSinceEpoch()
-      );
-      expect(get(spouseFilingDate)).toBeNull();
-    });
-
-    it('sets spouse filing date when spouse earns more', () => {
-      const r = new Recipient();
-      r.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      r.setPia(Money.from(1000));
-      r.markFirst();
-
-      const s = new Recipient();
-      s.birthdate = Birthdate.FromYMD(1965, 0, 1);
-      s.setPia(Money.from(3000));
-      s.markSecond();
-
-      recipient.set(r);
-      spouse.set(s);
-
-      const date = MonthDate.initFromYearsMonths({ years: 2033, months: 6 });
-      setHigherEarnerFilingDate(date);
-
-      expect(get(spouseFilingDate)?.monthsSinceEpoch()).toBe(
-        date.monthsSinceEpoch()
-      );
-      expect(get(recipientFilingDate)).toBeNull();
-    });
-
-    it('is a no-op when recipient or spouse is null', () => {
-      const date = MonthDate.initFromYearsMonths({ years: 2032, months: 0 });
-
-      setHigherEarnerFilingDate(date);
-
-      expect(get(recipientFilingDate)).toBeNull();
-      expect(get(spouseFilingDate)).toBeNull();
     });
   });
 

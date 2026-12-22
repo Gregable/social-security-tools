@@ -8,7 +8,7 @@ export let recipient: Recipient = new Recipient();
 
 function records(recipient: Recipient): number {
   return (
-    recipient.earningsRecords.length + recipient.futureEarningsRecords.length
+    recipient.recordedEarningsYears() + recipient.futureEarningsRecords.length
   );
 }
 let totalRecords: number = 0;
