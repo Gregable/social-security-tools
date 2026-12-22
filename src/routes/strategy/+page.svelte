@@ -206,6 +206,9 @@
   const STALE_RESULTS_MESSAGE =
     "These figures are out of date — we could not recompute them for your " +
     "latest changes.";
+  const REJECTED_RATE_MESSAGE =
+    "These figures do not include your latest changes. They will update once " +
+    "the discount rate is from 0% to 50%.";
 
   type Stage = "mode" | "form" | "results";
   let stage: Stage = "mode";
@@ -269,11 +272,19 @@
   // Set when a recompute triggered from the results stage fails. The form's
   // banner is not mounted there, so the results stage needs its own.
   let recomputeErrorMessage: string | null = null;
+  // Why the results on screen are not for the inputs on screen, if so.
+  $: staleMessage = discountRateValid
+    ? recomputeErrorMessage
+    : REJECTED_RATE_MESSAGE;
 
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   // Counts the runs started and abandoned. A run whose number is no longer
   // the latest one is out of date.
   let latestRun = 0;
+  // Counts the uses of Start over, to give each new start a new form. The old
+  // one is still sliding away when the next mode is picked quickly, and would
+  // come back with what was typed into it.
+  let startOvers = 0;
 
   let tunableSentinelEl: HTMLDivElement | null = null;
   let widgetEndSentinelEl: HTMLDivElement | null = null;
@@ -546,7 +557,9 @@
 
   function handleRecipientUpdate() {
     recipients = [...recipients];
-    // It described the answers as they were on Continue.
+    // Continue, and what it had to say, were about the answers as they were.
+    // On the results stage the change itself schedules a new run.
+    abandonRuns();
     formErrorMessage = null;
     // A speculative refresh while the user is still typing. Failures here are
     // not worth interrupting them for: calculateStrategyMatrix awaits the
@@ -785,6 +798,7 @@
     recipients[0].healthMultiplier = prevHealth[0];
     recipients[1].healthMultiplier = prevHealth[1];
     calculationResultsStore.set(new CalculationResults());
+    startOvers++;
     stage = "mode";
   }
 
@@ -1087,35 +1101,37 @@
         class="stage-section"
         transition:slide={{ duration: 320, easing: cubicOut }}
       >
-        {#if isWidowed}
-          <WidowedInputs
-            {recipients}
-            bind:piaValues
-            bind:birthdateInputs
-            bind:widowedInput
-            continueDisabled={!formIsValid}
-            errorMessage={formErrorMessage}
-            onUpdate={handleRecipientUpdate}
-            onValidityChange={(isValid) => (recipientInputsValid = isValid)}
-            oncontinue={handleContinue}
-            onstartover={handleStartOver}
-          />
-        {:else}
-          <RecipientInputs
-            {recipients}
-            {isSingle}
-            bind:piaValues
-            bind:birthdateInputs
-            bind:alreadyFiled
-            continueDisabled={!formIsValid}
-            errorMessage={formErrorMessage}
-            onUpdate={handleRecipientUpdate}
-            onValidityChange={(isValid) => (recipientInputsValid = isValid)}
-            oncontinue={handleContinue}
-            onstartover={handleStartOver}
-            onswitchtowidowed={isSingle ? handleSwitchToWidowed : undefined}
-          />
-        {/if}
+        {#key startOvers}
+          {#if isWidowed}
+            <WidowedInputs
+              {recipients}
+              bind:piaValues
+              bind:birthdateInputs
+              bind:widowedInput
+              continueDisabled={!formIsValid}
+              errorMessage={formErrorMessage}
+              onUpdate={handleRecipientUpdate}
+              onValidityChange={(isValid) => (recipientInputsValid = isValid)}
+              oncontinue={handleContinue}
+              onstartover={handleStartOver}
+            />
+          {:else}
+            <RecipientInputs
+              {recipients}
+              {isSingle}
+              bind:piaValues
+              bind:birthdateInputs
+              bind:alreadyFiled
+              continueDisabled={!formIsValid}
+              errorMessage={formErrorMessage}
+              onUpdate={handleRecipientUpdate}
+              onValidityChange={(isValid) => (recipientInputsValid = isValid)}
+              oncontinue={handleContinue}
+              onstartover={handleStartOver}
+              onswitchtowidowed={isSingle ? handleSwitchToWidowed : undefined}
+            />
+          {/if}
+        {/key}
       </section>
     {/if}
 
@@ -1177,13 +1193,13 @@
     {/if}
 
     <section class="calculation-section">
-      {#if recomputeErrorMessage}
+      {#if staleMessage}
         <div class="limited-width">
-          <p class="stale-banner" role="alert">{recomputeErrorMessage}</p>
+          <p class="stale-banner" role="alert">{staleMessage}</p>
         </div>
       {/if}
       {#if calculationResults.status() === CalculationStatus.Complete}
-        <div class="limited-width" class:is-stale={recomputeErrorMessage}>
+        <div class="limited-width" class:is-stale={staleMessage}>
           {#if isWidowed}
             {#if optimalWidowedResult}
               <WidowedHeadline recommendation={optimalWidowedResult} />

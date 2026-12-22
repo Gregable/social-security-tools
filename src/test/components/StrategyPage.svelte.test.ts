@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import posthog from 'posthog-js';
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDeathProbabilityDistribution } from '#lib/life-tables.ts';
@@ -49,6 +50,12 @@ const COUPLE = {
   pia2: 900,
   dob2: '1964-09-15',
   name2: 'Chris',
+} as const;
+/** At 69 there are few filing ages left, so the comparison grid is small. */
+const OLDER_COUPLE = {
+  ...COUPLE,
+  dob1: '1957-06-15',
+  dob2: '1957-09-15',
 } as const;
 const WIDOWED = {
   isSingle: false,
@@ -309,22 +316,30 @@ describe('/strategy', () => {
       await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
     });
 
-    it('does not block Continue after a rate over 50', async () => {
-      openForm(SINGLE);
-      await continueToResults();
-      type('#discountRate', '4');
-      await wait(300);
-      type('#discountRate', '60');
-      expect(page.textContent).toContain('Discount rate cannot exceed 50%');
+    it.each([
+      ['single', SINGLE],
+      ['widowed', WIDOWED],
+    ])(
+      'does not block Continue after a rate over 50 in %s mode',
+      async (_, params) => {
+        openForm(params);
+        await continueToResults();
+        type('#discountRate', '4');
+        await wait(300);
+        type('#discountRate', '60');
+        expect(page.textContent).toContain('Discount rate cannot exceed 50%');
 
-      click('Edit recipient info');
-      expect(button('Continue').disabled).toBe(false);
-      await continueToResults();
-      await wait(50);
-      // Back to the rate the figures were last worked out with.
-      expect(rate()).toBe('4');
-      expect(page.textContent).not.toContain('Discount rate cannot exceed 50%');
-    });
+        click('Edit recipient info');
+        expect(button('Continue').disabled).toBe(false);
+        await continueToResults();
+        await wait(50);
+        // Back to the rate the figures were last worked out with.
+        expect(rate()).toBe('4');
+        expect(page.textContent).not.toContain(
+          'Discount rate cannot exceed 50%'
+        );
+      }
+    );
 
     it('ignores a rate over 50 typed digit by digit', async () => {
       openForm(SINGLE);
@@ -372,6 +387,18 @@ describe('/strategy', () => {
       click('Edit recipient info');
       await continueToResults();
       await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+    });
+
+    it('labels the figures while the rate typed is over 50', async () => {
+      openForm(SINGLE);
+      await continueToResults();
+      expect(has('.stale-banner')).toBe(false);
+      type('#discountRate', '60');
+      expect(text('.stale-banner')).toContain(
+        'do not include your latest changes'
+      );
+      type('#discountRate', '4');
+      expect(has('.stale-banner')).toBe(false);
     });
 
     it('does not block a new start after a rate over 50', async () => {
@@ -459,7 +486,7 @@ describe('/strategy', () => {
     });
 
     it('stays open when picked soon after going back to the grid', async () => {
-      openForm(COUPLE);
+      openForm(OLDER_COUPLE);
       await continueToResults();
       await wait(500);
       clickCell(10);
@@ -472,8 +499,7 @@ describe('/strategy', () => {
     });
 
     it('has the same figures when opened with an unusable rate', async () => {
-      // At 69 there are few filing ages left, so the comparison grid is small.
-      openForm({ ...COUPLE, dob1: '1957-06-15', dob2: '1957-09-15' });
+      openForm(OLDER_COUPLE);
       await continueToResults();
       await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
       await wait(500);
@@ -548,20 +574,33 @@ describe('/strategy', () => {
       expect(rowHeights()).toBe(newest);
     });
 
-    it('make a run wait for tables asked for after its own', async () => {
-      let release = await holdTables(() => true);
+    it.each([
+      ['changed', ['2100']],
+      ['cleared and typed again', ['', '2100']],
+    ])('do not open results for a PIA %s since Continue', async (_, typed) => {
+      const release = await holdTables(() => true);
       openForm(SINGLE);
       click('Continue');
-      const releaseFirst = release;
-      release = await holdTables(() => true);
-      type('#pia0', '2100');
-      releaseFirst();
+      for (const pia of typed) type('#pia0', pia);
+      release();
       await wait(100);
       expect(has('.locked')).toBe(false);
+      expect(has('.error-banner')).toBe(false);
 
+      await continueToResults();
+      expect(text('.locked .rows')).toContain('PIA $2,100');
+    });
+
+    it('do not open results over the "nothing to plan" message', async () => {
+      const release = await holdTables(() => true);
+      openForm(SINGLE);
+      click('Continue');
+      type('#pia0', '0');
+      click('Continue');
       release();
-      await eventually(() => expect(has('.locked')).toBe(true));
-      expect(page.textContent).not.toContain('Something went wrong');
+      await wait(100);
+      expect(text('.error-banner')).toContain('nothing to plan');
+      expect(has('.locked')).toBe(false);
     });
 
     it('do not bring back a scenario left while they loaded', async () => {
@@ -656,17 +695,24 @@ describe('/strategy', () => {
     });
 
     it('do not report a failure that newer ones made up for', async () => {
-      const failOld = await holdTables(() => true);
       openForm(SINGLE);
-      click('Continue');
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+      await wait(500);
+      const before = expectedBenefit();
+
+      const failOld = await holdTables(() => true);
+      type('#discountRate', '1');
+      await wait(300);
       const releaseNew = await holdTables(() => true);
-      type('#pia0', '2100');
+      type('#health0', '1.5');
       failOld(new Error('network'));
-      await wait(100);
-      expect(has('.error-banner')).toBe(false);
+      await wait(50);
+      expect(has('.stale-banner')).toBe(false);
 
       releaseNew();
-      await eventually(() => expect(has('.locked')).toBe(true));
+      await eventually(() => expect(expectedBenefit()).not.toBe(before));
+      expect(has('.stale-banner')).toBe(false);
     });
 
     it('report a failure of the newest ones', async () => {
@@ -693,6 +739,31 @@ describe('/strategy', () => {
       await eventually(() =>
         expect(text('.stale-banner')).toContain('out of date')
       );
+
+      // Only a run that finishes takes the label away.
+      const releaseDropped = await holdTables(() => true);
+      type('#discountRate', '7');
+      await wait(300);
+      type('#discountRate', '75');
+      releaseDropped();
+      await wait(100);
+      const releaseNext = await holdTables(() => true);
+      type('#discountRate', '4');
+      expect(text('.stale-banner')).toContain('out of date');
+      releaseNext();
+      await eventually(() => expect(has('.stale-banner')).toBe(false));
+    });
+
+    it('do not count results for someone who has left the page', async () => {
+      const release = await holdTables(() => true);
+      openForm(SINGLE);
+      click('Continue');
+      cleanup?.();
+      cleanup = null;
+      vi.mocked(posthog.capture).mockClear();
+      release();
+      await wait(100);
+      expect(posthog.capture).not.toHaveBeenCalled();
     });
 
     it.each([
