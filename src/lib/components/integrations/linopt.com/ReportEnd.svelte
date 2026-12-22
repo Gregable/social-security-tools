@@ -1,6 +1,6 @@
 <script lang="ts">
 import { CURRENT_YEAR } from '#lib/constants.ts';
-import { recipientFilingDate } from '#lib/context.ts';
+import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import { Money } from '#lib/money.ts';
 import type { MonthDate } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
@@ -19,6 +19,12 @@ let includeSpousalBenefit = false;
 
 // Context for determining higher/lower earners and their filing dates
 $: context = new IntegrationContext($recipient, spouse ? $spouse : null);
+
+$: hasSpousalBenefit =
+  context.getLowerEarnerSpousalBenefit(
+    $recipientFilingDate,
+    $spouseFilingDate
+  ) !== null;
 
 // Calculated values from SpousalBenefitToggle (annual benefits in today's dollars)
 // These are bound from the toggle component when spouse is present
@@ -225,10 +231,10 @@ $: spouseYearlySS =
           The benefit amounts include early filing reductions or delayed
           retirement credits based on your selected filing
           {spouse ? 'dates' : 'date'}.
-          {#if spouse && includeSpousalBenefit}
+          {#if includeSpousalBenefit && hasSpousalBenefit}
             The lower earner's amount includes both personal and spousal
             benefits.
-          {:else if spouse}
+          {:else if spouse && !includeSpousalBenefit}
             Spousal benefits are not included unless you select the "Combined
             Personal + Spousal Benefit" option above.
           {/if}

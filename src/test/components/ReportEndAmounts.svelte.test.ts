@@ -379,11 +379,28 @@ describe('report section figures', () => {
     );
   });
 
+  it('Linopt mentions a spousal benefit only when there is one', () => {
+    file(month(2031, 6), month(2031, 7));
+    const included = "The lower earner's amount includes both";
+
+    const withBenefit = render(Linopt, chrisBorn(1964));
+    chooseCombined(withBenefit);
+    expect(text(withBenefit.querySelector('.caveats'))).toContain(included);
+
+    // $1,500 is more than half of $2,500, so nothing is paid as a spouse.
+    const chris = person('Chris', 1500, Birthdate.FromYMD(1964, 6, 10));
+    chris.markSecond();
+    const without = render(Linopt, chris);
+    chooseCombined(without);
+    expect(text(without.querySelector('.caveats'))).not.toContain(included);
+  });
+
   it('Linopt inflates to the start year at the rate entered', () => {
     file(month(2031, 6), null); // Alex at 67, for $2,500 a month
     const target = render(Linopt, null);
     const yearly = (): string => text(target.querySelector('.readonly-field'));
-    const years = 2031 - CURRENT_YEAR;
+    // CURRENT_YEAR is the real one, and nothing is inflated from the past.
+    const years = Math.max(0, 2031 - CURRENT_YEAR);
     expect(yearly()).toBe((30 * 1.025 ** years).toFixed(3));
 
     setLinoptInflation(target, 4);
