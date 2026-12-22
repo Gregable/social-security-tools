@@ -176,6 +176,36 @@ describe('user data in the page URL stays out of PostHog', () => {
     expect(storedData()).not.toMatch(USER_DATA);
   });
 
+  it('stores no part of a referrer after the "#"', async () => {
+    // Browsers should leave that part out of the referrer. Not all of them do.
+    const referrer = vi
+      .spyOn(document, 'referrer', 'get')
+      .mockReturnValue(`https://ssa.tools/calculator${HASH}`);
+    const posthog = await openPage('https://ssa.tools/strategy');
+    posthog.capture('Test Event');
+    const sent = await leavePage();
+    referrer.mockRestore();
+
+    const event = sent.find(({ body }) => body.includes('Test Event'));
+    expect(event?.body).toContain('"$referrer":"https://ssa.tools/calculator"');
+    expect(sent.filter(({ body }) => USER_DATA.test(body))).toEqual([]);
+    expect(storedData()).not.toMatch(USER_DATA);
+  });
+
+  it('keeps the stored address short enough for a cookie', async () => {
+    const posthog = await openPage(
+      `https://ssa.tools/strategy?note=${'x'.repeat(5000)}`
+    );
+    posthog.capture('Test Event');
+    await leavePage();
+
+    // Browsers reject a cookie over 4096 bytes.
+    expect(decodeURIComponent(document.cookie)).toContain(
+      '$initial_person_info'
+    );
+    expect(document.cookie.length).toBeLessThan(4096);
+  });
+
   it('cleans what an earlier version of the site stored', async () => {
     happyDom.setURL('https://ssa.tools/');
     const { POSTHOG_KEY } = await import('#lib/analytics/posthog-config.ts');

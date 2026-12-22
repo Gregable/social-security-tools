@@ -22,23 +22,31 @@ function cutAtHash(value: unknown): unknown {
   );
 }
 
+/** PostHog's own limit for an address it stores, to keep its cookie small. */
+const MAX_ADDRESS_LENGTH = 1000;
+
 /**
- * Cleans the two page addresses PostHog stores in the browser: the first page
- * this visitor ever opened and the first page of the current session. PostHog
- * sends the first one with its feature flag request, which before_send never
- * sees. PostHog leaves an existing first page alone, so storing a clean one
- * here also stops it from storing the full address later.
+ * Cleans the page addresses PostHog stores in the browser: the first page this
+ * visitor ever opened, the first page of the current session, and the page
+ * that led to this one. PostHog sends the first of these with its feature flag
+ * request, which before_send never sees. It leaves existing values alone, so
+ * storing clean ones here also stops it from storing the full address later.
  */
 function cleanStoredAddresses(posthog: PostHog): void {
+  const referrer = document.referrer || '$direct';
   const firstPage = posthog.get_property('$initial_person_info') ?? {
-    r: document.referrer || '$direct',
-    u: window.location.href,
+    r: referrer.slice(0, MAX_ADDRESS_LENGTH),
+    u: window.location.href.slice(0, MAX_ADDRESS_LENGTH),
   };
   const session = posthog.get_property('$client_session_props');
   posthog.register({
     $initial_person_info: cutAtHash(firstPage),
     ...(session && { $client_session_props: cutAtHash(session) }),
   });
+
+  const sessionReferrer =
+    posthog.sessionPersistence?.get_property('$referrer') ?? referrer;
+  posthog.register_for_session({ $referrer: cutAtHash(sessionReferrer) });
 }
 
 /** Settings shared by the site and the pages embedded in other sites. */
