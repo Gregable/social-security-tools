@@ -271,6 +271,8 @@ function filingRulesSection(recipient: Recipient): string {
   const fra = recipient.normalRetirementAge();
   const fraDate = recipient.normalRetirementDate();
   const dri = recipient.delayedRetirementIncrease();
+  const monthlyDri =
+    dri === 0.08 ? '2/3 of 1%' : `about ${asPercent(dri / 12)}`;
 
   return [
     '## Filing age adjustments',
@@ -282,7 +284,7 @@ function filingRulesSection(recipient: Recipient): string {
     '  0.556%/mo, 6.67%/yr) for the first 36 months early, then 5/12 of 1% per',
     '  month (about 0.417%/mo, 5%/yr) for each earlier month beyond 36.',
     `- Filing after FRA adds delayed retirement credits of ${asPercent(dri)} per year`,
-    '  (2/3 of 1% per month), up to age 70.',
+    `  (${monthlyDri} per month), up to age 70.`,
     '- Delayed retirement credits do not take effect until January of the',
     '  following year — except at age 70, which receives them immediately. So',
     '  someone who files mid-year may see their benefit step up the next January.',
