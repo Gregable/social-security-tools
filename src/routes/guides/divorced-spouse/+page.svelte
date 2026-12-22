@@ -224,8 +224,8 @@ const faqs = [
     $2,400 per month, so Alex's divorced spouse benefit at NRA would be half of
     that, or $1,200. Alex's own PIA based on their work history is $900. Since
     the divorced spouse benefit is higher, Alex receives $1,200. If Alex claims
-    at 62 instead, the divorced spouse benefit drops to roughly $840 per month
-    (about a 30% reduction for early claiming).
+    at 62 instead, with a full retirement age of 67, the total drops to $825
+    per month: $630 from their own record and $195 as a divorced spouse.
   </p>
 
   <InlineCTA type="sponsor" {sponsorCopy} />
@@ -266,8 +266,9 @@ const faqs = [
   </p>
 
   <p>
-    If you claim your own retirement benefit while you meet these conditions,
-    you are treated as applying for both benefits. See our guide to
+    If you already qualify on your ex-spouse's record when you claim your own
+    retirement benefit, whether or not they have filed, you are treated as
+    applying for both benefits. See our guide to
     <a href="/guides/switch-to-spousal-benefits"
       >claiming your own benefit first and spousal benefits later</a
     >.

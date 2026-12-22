@@ -279,7 +279,7 @@ const faqs: FAQItem[] = [
 
   <p>
     If your spouse has not filed yet, you can claim your own benefit now, and
-    the spousal top-up is added when they file. Your own benefit stays
+    any spousal top-up is added when they file. Your own benefit stays
     reduced if you claimed it early. Our guide to
     <a href="/guides/switch-to-spousal-benefits"
       >claiming your own benefit first and spousal benefits later</a
@@ -288,8 +288,8 @@ const faqs: FAQItem[] = [
 
   <p>
     You cannot claim a spousal benefit now and switch to your own larger
-    benefit later. When you file for either benefit, Social Security treats
-    you as filing for both. This rule, called
+    benefit later. When you are eligible for both, filing for either one
+    counts as filing for both. This rule, called
     <a href="https://www.ssa.gov/benefits/retirement/planner/claiming.html">deemed filing</a>, applies to
     everyone born on or after January 2, 1954. Earlier birth years could file
     a restricted application for spousal benefits only, but everyone in that

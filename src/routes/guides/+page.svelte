@@ -36,7 +36,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
         </h3>
         <p class="description">
           If your spouse has not filed yet, you can claim your own benefit
-          first and have a spousal benefit added when they do. Which changes
+          first, and a spousal benefit can be added when they do. Which changes
           are allowed, what the total comes to, and what to do when your
           spouse files.
         </p>

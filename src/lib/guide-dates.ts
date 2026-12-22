@@ -48,7 +48,7 @@ export const GUIDE_DATES = {
     published: '2026-02-18',
     updated: '2026-11-27',
   },
-  'divorced-spouse': { published: '2026-01-18', updated: '2026-11-18' },
+  'divorced-spouse': { published: '2026-01-18', updated: '2026-12-21' },
   'earnings-cap': { published: '2020-11-28', updated: '2026-09-17' },
   'earnings-record-paste': { published: '2023-09-12', updated: '2023-09-12' },
   'earnings-test': { published: '2026-01-26', updated: '2026-10-31' },
@@ -92,7 +92,7 @@ export const GUIDE_DATES = {
     published: '2026-04-27',
     updated: '2026-04-27',
   },
-  'survivor-benefits': { published: '2026-01-19', updated: '2026-11-18' },
+  'survivor-benefits': { published: '2026-01-19', updated: '2026-12-21' },
   'switch-to-spousal-benefits': {
     published: '2026-12-21',
     updated: '2026-12-21',

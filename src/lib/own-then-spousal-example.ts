@@ -11,8 +11,9 @@
  * Both Primary Insurance Amounts are set directly, and a set PIA never has
  * cost-of-living adjustments applied, so the figures are in today's
  * dollars. The benefit amounts come from the same calculator the rest of
- * the site uses; the PIAs and the ages in the guide's prose are
- * hand-written and need a read each year.
+ * the site uses. The guide types its claiming ages by hand, and also the
+ * $1,300 PIA and $910 benefit under "When nothing is added", which the
+ * golden test pins.
  *
  * The result records are plain readonly interfaces produced only by the
  * functions beside them; they are not meant to be constructed by hand.
@@ -38,7 +39,11 @@ const years = (n: number): MonthDuration =>
 
 const EARLIEST_CLAIM_AGE = years(EARLIEST_CLAIM_AGE_YEARS);
 
-/** Someone who turns 62 in the latest year the constants cover. */
+/**
+ * Someone who turns 62 in the latest year the constants cover. Born on the
+ * 2nd because only then can benefits start at exactly 62 (see
+ * Birthdate.earliestFilingMonth).
+ */
 function personTurning62(pia: Money): Recipient {
   const r = new Recipient();
   r.birthdate = Birthdate.FromYMD(
@@ -122,7 +127,7 @@ export function ownThenSpousal(
   };
 }
 
-/** The ages at which the spouse files that the guide tabulates. */
+/** The claimant's ages, when the spouse files, that the guide tabulates. */
 const SPOUSAL_START_ROW_AGES: readonly number[] = [62, 63, 64, 65, 66, 67, 70];
 
 /** An own claim at 62, by the claimant's age when the spouse files. */
@@ -140,7 +145,7 @@ export interface ClaimingEarlyCost {
   readonly early: OwnThenSpousal;
   /** Claiming the own benefit at full retirement age instead. */
   readonly waiting: OwnThenSpousal;
-  /** How much less a month the early claim pays from then on. */
+  /** How much less a month the early claim pays from full retirement age. */
   readonly monthlyCost: Money;
   /** Everything the early claim is paid before full retirement age. */
   readonly receivedBeforeFra: Money;
@@ -150,12 +155,12 @@ export interface ClaimingEarlyCost {
 
 /**
  * An own claim at 62 against one at full retirement age, for a spouse who
- * files when the claimant is `spouseFilesAtAge`. Nominal, and ignores
- * mortality, like the break-even guide.
+ * files when the claimant is `spouseFilesAtAge`. In today's dollars, with no
+ * discounting and no allowance for mortality.
  *
- * @throws Error unless the spouse files when the claimant is 62 or at full
- *   retirement age. In between, the early claim's payments change partway,
- *   which this does not add up.
+ * @throws Error unless the spouse files when the claimant is 62 (standing for
+ *   "has already filed") or at full retirement age. At any other age the
+ *   early claim's payments change partway, which this does not add up.
  */
 export function claimingEarlyCost(
   claimant: Recipient,
