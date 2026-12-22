@@ -67,6 +67,15 @@ schema.tags = ['COVID-19', 'Social Security', 'Wage Index', 'Pandemic Impact'];
     to understand this better.
   </p>
   <br style:clear="both" />
+  <p>
+    <b>Update, December 2026:</b> The drop never happened. This guide was
+    written in December 2020, before the 2020 wage index was known. When it was
+    published in 2021, the index
+    <a href="https://www.ssa.gov/oact/cola/AWI.html">rose 2.8%</a> from 2019,
+    from $54,099.99 to $55,628.60, so people born in 1960 did not lose benefits
+    this way. The rest of this page explains what would have happened if the
+    index had fallen.
+  </p>
   <p>We want to simulate a earner who:</p>
   <ul>
     <li>Has 35 years of average earnings records.</li>
@@ -236,8 +245,8 @@ schema.tags = ['COVID-19', 'Social Security', 'Wage Index', 'Pandemic Impact'];
     <a href="https://www.ssa.gov/oact/cola/AWI.html"
       >history of the Social Security program</a
     >, there has
-    not been such a dramatic drop in AWI from one year to the next like Covid appears
-    to have produced, so this has never been much of an issue until now.
+    never been such a large drop in AWI from one year to the next, and Covid did
+    not cause one either.
   </p>
 
   <h2>Additional Resources</h2>

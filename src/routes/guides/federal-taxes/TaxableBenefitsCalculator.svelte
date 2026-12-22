@@ -174,7 +174,8 @@ const untaxed = $derived(dollars(benefitsValue).sub(result.taxable));
   <p class="widget-note">
     Taxable benefits are added to your other income and taxed at your
     ordinary rates. Married filing separately while living with your spouse
-    has thresholds of $0, so 85% is taxable.
+    has thresholds of $0, so the taxable amount is 85% of your provisional
+    income, up to 85% of your benefits.
   </p>
 </div>
 

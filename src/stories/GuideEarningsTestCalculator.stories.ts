@@ -29,6 +29,7 @@ export const YearOfFullRetirementAge: Story = {
   args: {
     year: 2027,
     period: 'fraYear',
+    fraMonthIndex: 7,
     earnings: 73000,
     monthlyBenefit: 2000,
   },

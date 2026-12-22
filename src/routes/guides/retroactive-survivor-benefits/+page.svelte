@@ -333,7 +333,7 @@ const faqs: FAQItem[] = [
   <p>
     Dana's wife died in February before claiming her own benefit. Dana
     applies in August. At 64, she is 36 months short of survivor full
-    retirement age, so her benefit is reduced by about 12.2% to $2,107. None
+    retirement age, so her benefit is reduced by about 12.2% to $2,106. None
     of the six months before August can be paid, because paying them would
     mean an even larger reduction. Her benefit starts in August. If she had
     called in March, the month after the death, she could have started in
@@ -347,7 +347,7 @@ const faqs: FAQItem[] = [
     Same facts, except Dana's wife had claimed her own benefit at 62 and was
     receiving 70% of her $2,400 primary insurance amount, or $1,680. Now the
     cap applies: Dana's survivor benefit cannot exceed the larger of $1,680
-    and 82.5% of $2,400, which is $1,980. Her age-64 benefit of $2,107 is
+    and 82.5% of $2,400, which is $1,980. Her age-64 benefit of $2,106 is
     above the cap, and so is the amount for six months earlier, so she gets
     $1,980 either way. Because starting earlier costs her nothing, Social
     Security pays six months of back pay, February through July, for

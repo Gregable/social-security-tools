@@ -11,7 +11,7 @@ import StatementImage from './statement.png';
 
 const title = 'Possible causes of Parsing Errors';
 const description =
-  "SSA.tools accepts a copy and pasted earnings record from the Social Security Administration's website. This guide explains If your earnings record is not being parsed correctly, this guide may help you understand why and how to fix it.";
+  "SSA.tools accepts a copy and pasted earnings record from the Social Security Administration's website. If your earnings record is not being parsed correctly, this guide may help you understand why and how to fix it.";
 const { publishDate, updateDate } = guideDates('earnings-record-paste');
 
 let schema: GuidesSchema = new GuidesSchema();
@@ -42,7 +42,7 @@ schema.tags = ['Earnings Record', 'Social Security', 'SSA.gov', 'Import Data'];
       src={HeroImage}
       width="500"
       height="455"
-      alt="A laptop displaying ERROR on the screen."
+      alt="A woman looking confused with a tangle of pipes and a robot above her head"
     />
   </figure>
 

@@ -288,7 +288,7 @@ const applySponsorCopy: SponsorCopy = {
       <tr><td>62</td><td>79.6%</td></tr>
       <tr><td>63</td><td>83.7%</td></tr>
       <tr><td>64</td><td>87.8%</td></tr>
-      <tr><td>65</td><td>91.8%</td></tr>
+      <tr><td>65</td><td>91.9%</td></tr>
       <tr><td>66</td><td>95.9%</td></tr>
       <tr><td>67 (Survivor NRA for 1962+)</td><td>100%</td></tr>
     </tbody>

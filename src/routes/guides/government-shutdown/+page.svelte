@@ -68,35 +68,27 @@ schema.tags = ['Government Shutdown', 'Social Security', 'Federal Benefits'];
     shutdown periods.
   </p>
 
-  <h2>Current Shutdown Threat and Context</h2>
+  <h2>Where Funding Stands</h2>
 
   <p>
-    As the federal fiscal year ends at midnight tonight (September 30, 2025),
-    the GOP-led Congress has failed to reach agreement on funding legislation,
-    making a government shutdown imminent. Both Republican and Democratic
-    funding bills failed to reach the required 60 votes in the Senate, and the
-    shutdown will proceed at midnight Eastern Time. This would be the first
-    federal shutdown in six years, despite the Republican Party controlling the
-    presidency, House, and Senate. This highlights the deep disagreements within
-    the GOP that have prevented passage of either a full-year budget or a
-    continuing resolution.
+    As of December 2026, the government is open. A <a
+      href="https://www.azfamily.com/2026/12/12/trump-signs-bill-that-keeps-government-open-averts-shutdown/"
+      >law signed on December 12, 2026</a
+    > funds most agencies, including the Social Security Administration (SSA),
+    through March 19, 2027. If Congress does not pass another funding law by
+    then, a shutdown would begin the next day.
   </p>
 
   <p>
-    This situation occurs amid ongoing challenges at the Social Security
-    Administration. Earlier in 2025, the agency underwent <a
+    SSA has fewer employees than it did before the <a
       href="/guides/agency-changes"
     >
-      significant administrative changes</a
-    > that reduced staffing by approximately 7,000 employees (12% of the workforce).
-    These existing capacity constraints mean a shutdown would compound already-strained
-    services.
-  </p>
-
-  <p>
-    The combination of reduced baseline staffing from the 2025 administrative
-    changes and potential shutdown furloughs could create unprecedented service
-    disruptions, even though benefit payments would continue uninterrupted.
+      administrative changes of 2025</a
+    >. At the end of September 2026 it had <a
+      href="https://www.ssa.gov/agency/assets/materials/fy-2026-year-in-review.pdf"
+      >48,530 full-time permanent employees</a
+    >, down from 56,645 two years earlier. A shutdown would add to delays at an
+    agency with less staff, even though benefit payments would continue.
   </p>
 
   <h2>Why Social Security Payments Always Continue</h2>
@@ -134,12 +126,15 @@ schema.tags = ['Government Shutdown', 'Social Security', 'Federal Benefits'];
   <p>
     Supplemental Security Income (SSI) presents a technical difference: it's
     funded from general Treasury revenues rather than payroll taxes. However,
-    <a href="https://www.ssa.gov/budget/">SSA's budget documents</a>
-    indicate SSI can continue for up to three months during shutdowns using previously
-    appropriated funds, providing adequate protection since
     <a
-      href="https://en.wikipedia.org/wiki/Government_shutdowns_in_the_United_States#December_2018%E2%80%93January_2019"
-      >the longest shutdown in history was 35 days in 2018-2019</a
+      href="https://web.archive.org/web/20251020103818/https://www.ssa.gov/sites/g/files/npxnvu131/files/2025-09/FINAL%20SSA%20Lapse%20Plan%20September%202025.pdf"
+      >SSA's 2025 shutdown plan</a
+    > says SSI payments are funded in advance through the first quarter of the
+    next fiscal year, October through December. That covered
+    <a
+      href="https://history.house.gov/Institution/Shutdown/Government-Shutdowns/"
+      >the longest shutdown to affect Social Security, 43 days from October 1 to
+      November 12, 2025</a
     >.
   </p>
 
@@ -157,12 +152,10 @@ schema.tags = ['Government Shutdown', 'Social Security', 'Federal Benefits'];
   <h3>Services That Completely Stop</h3>
   <ul>
     <li>
-      <strong>Social Security Card Issuance:</strong> New and replacement Social
-      Security cards become unavailable
-    </li>
-    <li>
-      <strong>Benefit Verifications:</strong> Official proof of benefits needed for
-      housing, loans, and other applications
+      <strong>Benefit Verifications:</strong> Help from SSA staff with official
+      proof of benefits needed for housing, loans, and other applications. Letters
+      remain available through a
+      <a href="https://www.ssa.gov/myaccount/">my Social Security account</a>
     </li>
     <li>
       <strong>Earnings Record Corrections:</strong> Updates to your work history
@@ -185,6 +178,12 @@ schema.tags = ['Government Shutdown', 'Social Security', 'Federal Benefits'];
     <li>
       <strong>New Benefit Applications:</strong> Initial retirement and disability
       claims continue being accepted but with dramatically reduced processing capacity
+    </li>
+    <li>
+      <strong>Social Security Cards:</strong> Local offices
+      <a href="https://web.archive.org/web/20251022102341/https://www.ssa.gov/agency/shutdown/"
+        >kept issuing new and replacement cards</a
+      > during the 2025 shutdown
     </li>
     <li>
       <strong>Phone Service:</strong> The
@@ -228,15 +227,45 @@ schema.tags = ['Government Shutdown', 'Social Security', 'Federal Benefits'];
   </p>
 
   <p>
-    Administrative Law Judge hearings continue with limited support. While
-    hearings proceed, <strong>decisions aren't written during shutdowns</strong
-    >, meaning even successful claimants face additional delays in receiving
-    benefits.
+    Administrative Law Judge hearings continue with limited support.
+    <a
+      href="https://web.archive.org/web/20251020103818/https://www.ssa.gov/sites/g/files/npxnvu131/files/2025-09/FINAL%20SSA%20Lapse%20Plan%20September%202025.pdf"
+      >SSA's 2025 plan</a
+    > kept judges, decision writers, and the staff needed to hold hearings at
+    work.
   </p>
 
   <h2>Historical Impact: Learning from Past Shutdowns</h2>
 
   <p>Past shutdowns provide concrete data on Social Security impacts:</p>
+
+  <h3>2025 Shutdown (43 days)</h3>
+  <ul>
+    <li>
+      <a
+        href="https://web.archive.org/web/20251020103818/https://www.ssa.gov/sites/g/files/npxnvu131/files/2025-09/FINAL%20SSA%20Lapse%20Plan%20September%202025.pdf"
+        >SSA planned to furlough <strong>6,197 of its 51,825 employees</strong></a
+      >, about 12%
+    </li>
+    <li>
+      <a href="https://web.archive.org/web/20251022102341/https://www.ssa.gov/agency/shutdown/"
+        >Local offices stayed open with reduced services</a
+      >
+    </li>
+    <li>
+      <a
+        href="https://www.opb.org/article/2025/10/10/shutdown-limits-social-security-benefit-verification-letters"
+        >Staff could not help with benefit verification letters</a
+      >, though they were still available online and through the automated phone
+      system
+    </li>
+    <li>
+      Another lapse, from January 31 to February 3, 2026,
+      <a href="https://www.ssa.gov/news/en/advocates/2026-02-02.html"
+        >reduced services in the same way</a
+      >
+    </li>
+  </ul>
 
   <h3>2013 Shutdown (16 days)</h3>
   <ul>
@@ -429,12 +458,9 @@ schema.tags = ['Government Shutdown', 'Social Security', 'Federal Benefits'];
   </p>
 
   <p>
-    The current political context (one party controlling all branches of
-    government yet unable to fund operations), combined with the SSA's
-    already-reduced workforce from 2025's administrative changes, threatens
-    unprecedented service disruptions. While the fundamental promise of Social
-    Security remains secure, the systems supporting beneficiaries face serious
-    challenges.
+    SSA has fewer employees than it did before 2025, so a future shutdown could
+    mean longer delays than earlier ones did. The benefits themselves would still
+    be paid.
   </p>
 
   <p>

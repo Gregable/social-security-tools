@@ -49,6 +49,7 @@ schema.tags = [
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={schema.url} />
   {@html schema.render()}
   {@html schema.renderSocialMeta()}
 </svelte:head>
@@ -309,9 +310,12 @@ schema.tags = [
   </p>
 
   <p>
-    One tax note: if you received a retroactive lump-sum payment in 2025, that
-    payment is taxable income for 2025 and will be reflected on your 1099 form
-    issued in January 2026.
+    One tax note: if you received a retroactive lump-sum payment in 2025, it
+    counts as 2025 benefits when you work out how much of your Social Security
+    is taxable. It was included on the Form SSA-1099 issued in January 2026. The
+    part that was owed for 2024 can be
+    <a href="https://www.irs.gov/taxtopics/tc423">figured using your 2024 income</a>
+    if that lowers the tax.
   </p>
 
   <h2>Why Critics Called WEP Unfair</h2>

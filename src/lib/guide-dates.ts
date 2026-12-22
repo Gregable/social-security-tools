@@ -2,13 +2,12 @@
  * Publish and last-update dates for every guide, keyed by the guide's slug
  * (its directory under src/routes/guides).
  *
- * Every guide's byline and schema.org markup read these through
- * guideDates(), and sitemap.xml sends `updated` to search engines as
- * <lastmod>. (The guides index page still types its own display dates;
- * keep them in step by hand.) Bump `updated` when a guide's
- * content changes in a way a reader would notice (new figures, new sections,
- * corrected advice), not for styling or sponsor-card tweaks: Google only
- * trusts lastmod from sites whose dates track real content changes.
+ * Every guide's byline and schema.org markup, and the guides index page, read
+ * these through guideDates(), and sitemap.xml sends `updated` to search
+ * engines as <lastmod>. Bump `updated` when a guide's content changes in a way
+ * a reader would notice (new figures, new sections, corrected advice), not for
+ * styling or sponsor-card tweaks: Google only trusts lastmod from sites whose
+ * dates track real content changes.
  *
  * A guide that has never been revised keeps `updated` equal to `published`;
  * the byline hides an "Updated" date that repeats the publish date.
@@ -23,13 +22,13 @@ interface GuideDateEntry {
 }
 
 export const GUIDE_DATES = {
-  '1st-and-2nd-of-month': { published: '2022-06-05', updated: '2026-09-17' },
+  '1st-and-2nd-of-month': { published: '2022-06-05', updated: '2026-12-22' },
   '25k-income': { published: '2025-06-15', updated: '2026-12-06' },
   '40k-income': { published: '2025-06-15', updated: '2026-12-06' },
   '60k-income': { published: '2025-06-15', updated: '2026-12-06' },
   '80k-income': { published: '2025-06-15', updated: '2026-12-06' },
   '100k-income': { published: '2025-06-15', updated: '2026-12-06' },
-  'agency-changes': { published: '2025-04-30', updated: '2025-04-30' },
+  'agency-changes': { published: '2025-04-30', updated: '2026-12-22' },
   aime: { published: '2025-09-19', updated: '2026-10-14' },
   'benefit-estimate-differences': {
     published: '2026-10-16',
@@ -41,35 +40,35 @@ export const GUIDE_DATES = {
     published: '2026-11-27',
     updated: '2026-11-27',
   },
-  cola: { published: '2026-09-10', updated: '2026-12-20' },
-  'covid-awi-drop': { published: '2020-12-01', updated: '2020-12-01' },
-  'delayed-january-bump': { published: '2023-12-29', updated: '2026-09-17' },
+  cola: { published: '2026-09-10', updated: '2026-12-22' },
+  'covid-awi-drop': { published: '2020-12-01', updated: '2026-12-22' },
+  'delayed-january-bump': { published: '2023-12-29', updated: '2026-12-22' },
   'delayed-retirement-credits': {
     published: '2026-02-18',
-    updated: '2026-11-27',
+    updated: '2026-12-22',
   },
-  'divorced-spouse': { published: '2026-01-18', updated: '2026-12-21' },
+  'divorced-spouse': { published: '2026-01-18', updated: '2026-12-22' },
   'earnings-cap': { published: '2020-11-28', updated: '2026-09-17' },
   'earnings-record-paste': { published: '2023-09-12', updated: '2023-09-12' },
-  'earnings-test': { published: '2026-01-26', updated: '2026-10-31' },
-  'federal-taxes': { published: '2022-12-04', updated: '2026-10-31' },
+  'earnings-test': { published: '2026-01-26', updated: '2026-12-22' },
+  'federal-taxes': { published: '2022-12-04', updated: '2026-12-22' },
   'filing-date-chart': { published: '2023-08-15', updated: '2023-08-15' },
   'government-pension-offset': {
     published: '2026-11-18',
     updated: '2026-11-18',
   },
-  'government-shutdown': { published: '2025-09-30', updated: '2025-09-30' },
+  'government-shutdown': { published: '2025-09-30', updated: '2026-12-22' },
   'indexing-factors': { published: '2020-12-28', updated: '2026-09-17' },
-  inflation: { published: '2018-11-23', updated: '2026-09-17' },
+  inflation: { published: '2018-11-23', updated: '2026-12-22' },
   integrations: { published: '2025-12-20', updated: '2026-11-30' },
   'international-agreements': {
     published: '2022-06-26',
     updated: '2022-06-26',
   },
-  maximum: { published: '2019-08-03', updated: '2026-10-14' },
+  maximum: { published: '2019-08-03', updated: '2026-12-22' },
   mortality: { published: '2025-08-08', updated: '2026-09-17' },
-  nra: { published: '2026-01-17', updated: '2026-11-27' },
-  pia: { published: '2025-09-19', updated: '2026-10-14' },
+  nra: { published: '2026-01-17', updated: '2026-12-22' },
+  pia: { published: '2025-09-19', updated: '2026-12-22' },
   privacy: { published: '2025-01-14', updated: '2025-01-14' },
   'projectionlab-review': { published: '2026-02-15', updated: '2026-02-15' },
   remarriage: { published: '2026-11-11', updated: '2026-11-11' },
@@ -79,29 +78,29 @@ export const GUIDE_DATES = {
   },
   'retroactive-survivor-benefits': {
     published: '2026-09-17',
-    updated: '2026-11-18',
+    updated: '2026-12-22',
   },
   'senior-tax-deduction': { published: '2026-02-02', updated: '2026-09-17' },
   'spousal-benefit-filing-date': {
     published: '2023-09-06',
     updated: '2026-09-17',
   },
-  'spousal-benefits': { published: '2026-09-09', updated: '2026-12-21' },
-  'state-taxes': { published: '2026-02-15', updated: '2026-09-17' },
+  'spousal-benefits': { published: '2026-09-09', updated: '2026-12-22' },
+  'state-taxes': { published: '2026-02-15', updated: '2026-12-22' },
   'strategy-vs-opensocialsecurity': {
     published: '2026-04-27',
     updated: '2026-04-27',
   },
-  'survivor-benefits': { published: '2026-01-19', updated: '2026-12-21' },
+  'survivor-benefits': { published: '2026-01-19', updated: '2026-12-22' },
   'switch-to-spousal-benefits': {
     published: '2026-12-21',
     updated: '2026-12-21',
   },
   'url-parameters': { published: '2025-10-07', updated: '2026-10-03' },
-  wep: { published: '2026-01-16', updated: '2026-11-18' },
+  wep: { published: '2026-01-16', updated: '2026-12-22' },
   'will-social-security-run-out': {
     published: '2023-08-11',
-    updated: '2026-09-17',
+    updated: '2026-12-22',
   },
   'withdraw-or-suspend-benefits': {
     published: '2026-12-10',

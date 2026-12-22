@@ -173,10 +173,10 @@ schema.tags = [
   </p>
   <a href="https://www.ssa.gov/pubs/calendar.htm">
     <img
-      src="/PaymentSchedule2024.png"
-      alt="Social Security Payment Schedule 2024"
-      width="781"
-      height="1023"
+      src="/PaymentSchedule2027.png"
+      alt="Social Security payment schedule for 2027"
+      width="850"
+      height="1100"
       loading="lazy"
     />
   </a>
