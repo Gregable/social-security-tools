@@ -133,7 +133,7 @@ describe('the higher earner as the survivor', () => {
     expect(value2).toBeCloseTo(value, 0);
   });
 
-  it('pays each month what widowed mode would pay', () => {
+  it('pays what widowed mode would pay', () => {
     const rng = mulberry32(2026);
     const int = (lo: number, hi: number) =>
       lo + Math.floor(rng() * (hi - lo + 1));
@@ -279,6 +279,30 @@ describe('the fast optimizers, when the higher earner can be the survivor', () =
       ]);
       expect(fastValue).toBeCloseTo(value, 0);
     });
+  });
+
+  it('compare the survivor benefit with all of the delayed credits', () => {
+    // Alex is paid $2,253 in the year they file, and $2,293 from the January
+    // after. The survivor benefit, $2,269, is more than the first but less
+    // than the second, so Alex keeps their own.
+    const alex = person(2000, 1962, 6);
+    const chris = person(1830, 1962, 10);
+    const args = [
+      [alex, chris] as [Recipient, Recipient],
+      [month(2050, 1), month(2040, 3)] as [MonthDate, MonthDate],
+      month(2035, 1),
+      0,
+      [month(2031, 4), month(2032, 10)] as AlreadyFiled,
+    ] as const;
+    const periods = strategySumPeriodsCouple(args[0], args[1], [
+      age(68, 10),
+      age(70),
+    ]);
+    expect(paidIn(periods, 0, month(2031, 4)).string()).toBe('$2,253.00');
+    expect(paidIn(periods, 0, month(2045, 1)).string()).toBe('$2,293.00');
+
+    const [, , value] = optimalStrategyCouple(...args);
+    expect(optimalStrategyCoupleFast(...args)[2]).toBeCloseTo(value, 0);
   });
 
   it('advise the lower earner to wait when that protects the survivor', () => {

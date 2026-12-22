@@ -112,7 +112,7 @@ describe('the spousal benefit of someone who files past full retirement age', ()
   });
 
   it('is left out once delayed credits exceed it', () => {
-    // Chris at 70 with $1,150 gets more than half of $2,400 alone.
+    // Chris at 69 and a half with $1,150 gets more than half of $2,400 alone.
     const high = person(1150, 1959, 8);
     const periods = strategySumPeriodsCouple(
       [alex, high],

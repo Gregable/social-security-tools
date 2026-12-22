@@ -35,7 +35,7 @@ export const GUIDE_DATES = {
     published: '2026-10-16',
     updated: '2026-12-20',
   },
-  'break-even-age': { published: '2026-10-11', updated: '2026-10-11' },
+  'break-even-age': { published: '2026-10-11', updated: '2026-12-22' },
   'child-benefits': { published: '2026-10-10', updated: '2026-10-14' },
   'claiming-age-clarity-act': {
     published: '2026-11-27',
@@ -43,7 +43,7 @@ export const GUIDE_DATES = {
   },
   cola: { published: '2026-09-10', updated: '2026-12-20' },
   'covid-awi-drop': { published: '2020-12-01', updated: '2020-12-01' },
-  'delayed-january-bump': { published: '2023-12-29', updated: '2026-09-17' },
+  'delayed-january-bump': { published: '2023-12-29', updated: '2026-12-22' },
   'delayed-retirement-credits': {
     published: '2026-02-18',
     updated: '2026-11-27',
@@ -86,7 +86,7 @@ export const GUIDE_DATES = {
     published: '2023-09-06',
     updated: '2026-09-17',
   },
-  'spousal-benefits': { published: '2026-09-09', updated: '2026-12-21' },
+  'spousal-benefits': { published: '2026-09-09', updated: '2026-12-22' },
   'state-taxes': { published: '2026-02-15', updated: '2026-09-17' },
   'strategy-vs-opensocialsecurity': {
     published: '2026-04-27',

@@ -58,7 +58,8 @@ function coupleFilingDates(
   const dependentFilingDate = roles.dependent.birthdate.dateAtSsaAge(
     strats[roles.dependentIndex]
   );
-  // A dependent with a $0 PIA has nothing to file for before the earner does.
+  // A dependent with a $0 PIA has no benefit of their own, so while the earner
+  // lives they have nothing to file for before the earner does.
   if (
     roles.dependentHasZeroPia &&
     dependentFilingDate.lessThan(earnerFilingDate)
