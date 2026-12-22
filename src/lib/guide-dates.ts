@@ -70,7 +70,7 @@ export const GUIDE_DATES = {
   mortality: { published: '2025-08-08', updated: '2026-09-17' },
   nra: { published: '2026-01-17', updated: '2026-11-27' },
   pia: { published: '2025-09-19', updated: '2026-10-14' },
-  privacy: { published: '2025-01-14', updated: '2025-01-14' },
+  privacy: { published: '2025-01-14', updated: '2026-12-22' },
   'projectionlab-review': { published: '2026-02-15', updated: '2026-02-15' },
   remarriage: { published: '2026-11-11', updated: '2026-11-11' },
   'retroactive-retirement-benefits': {
