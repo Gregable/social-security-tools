@@ -133,11 +133,13 @@ schema.tags = ['Privacy', 'Security', 'Data Protection', 'Social Security'];
     </li>
     <li>
       <a
-        href="https://github.com/Gregable/social-security-tools/blob/main/src/routes/%2Blayout.ts"
+        href="https://github.com/Gregable/social-security-tools/blob/main/src/lib/analytics/posthog-config.ts"
         target="_blank"
-        rel="noopener">+layout.ts</a
+        rel="noopener">posthog-config.ts</a
       >: Analytics configuration showing privacy settings: <code>autocapture: false</code>,
-      <code>disable_session_recording: true</code>, and <code>mask_all_text: true</code>
+      <code>disable_session_recording: true</code>, and <code>mask_all_text: true</code>.
+      It also removes everything after the <code>#</code> in page addresses, which is
+      where a link to a report holds its birthdates and benefit amounts
     </li>
     <li>
       <a
