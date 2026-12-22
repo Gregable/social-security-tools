@@ -56,6 +56,8 @@ interface StatementRow {
   taxedEarnings: Money;
   taxedMedicareEarnings: Money;
   incomplete: boolean;
+  /** Whether its amount has a dollar sign or thousands separators. */
+  hasMoneyFormat: boolean;
   /** Index of the first token after the row. */
   end: number;
 }
@@ -110,6 +112,7 @@ function readStatementRow(
       taxedEarnings: Money.zero(),
       taxedMedicareEarnings: Money.zero(),
       incomplete: true,
+      hasMoneyFormat: false,
       end: taxedIndex + 1,
     };
   }
@@ -126,6 +129,7 @@ function readStatementRow(
       ? dollarStringToMoney(medicare.text)
       : Money.zero(),
     incomplete: false,
+    hasMoneyFormat: /^\$|^\d{1,3}(,\d{3})+(\.\d+)?$/.test(taxed.text),
     end: hasMedicare ? medicareIndex + 1 : taxedIndex + 1,
   };
 }
@@ -149,7 +153,9 @@ function statementRowToRecords(row: StatementRow): EarningRecord[] {
 
 /**
  * Parses the table format used in PDF Social Security statements, recognized
- * by its multi-year rows. Returns no records for any other format.
+ * by its multi-year rows. Returns no records if there is no such row. A year
+ * range followed by a plain number does not count as one, because other text
+ * has those too: a phone number, a street address.
  * See: https://github.com/Gregable/social-security-tools/issues/214
  */
 function parseSsaPdfTable(text: string): Array<EarningRecord> {
@@ -162,13 +168,20 @@ function parseSsaPdfTable(text: string): Array<EarningRecord> {
       rows.push(row);
       i = row.end;
     } else {
-      // Not a row, so skip to the next line.
-      while (i < tokens.length && tokens[i].kind !== 'newline') i++;
-      i++;
+      // Not a row, so skip to the next line, or to a multi-year row that has
+      // other text before it on this line.
+      do i++;
+      while (
+        i < tokens.length &&
+        tokens[i - 1].kind !== 'newline' &&
+        tokens[i].kind !== 'yearRange'
+      );
     }
   }
-  if (!rows.some((row) => row.lastYear > row.firstYear)) return [];
-  return rows.flatMap(statementRowToRecords);
+  const isStatement = rows.some(
+    (row) => row.lastYear > row.firstYear && row.hasMoneyFormat
+  );
+  return isStatement ? rows.flatMap(statementRowToRecords) : [];
 }
 
 /**
@@ -320,14 +333,14 @@ function splitAtYears(tokens: string[]): string[][] {
  * Some browsers (notably Firefox) copy the SSA earnings table without row
  * breaks, producing a single long line like:
  *   "Work YearTaxed ... Earnings2025 $176,100 $200,259 2024 $125,370 ..."
- * If the input line holds three or more rows, split it into one line per year.
- * Tokens before the first year are dropped (header garbage). Lines that don't
- * match this pattern are returned unchanged.
+ * If the input line holds three or more years, in two or more rows, split it
+ * into one line per row. Tokens before the first row are dropped (header
+ * garbage). Lines that don't match this pattern are returned unchanged.
  *
  * In plain numbers an amount can look like a year ("1985 2000 2000"). SSA lists
  * every year, so a line that reads as equal rows for consecutive years is taken
- * that way first; three rows cannot fit both widths. Failing that, a year only
- * starts a row if the next token is not a year too.
+ * that way first. Failing that, a year only starts a row if the next token is
+ * not a year too.
  */
 function splitRunOnYearLine(line: string): string[] {
   // Unglue a header word from a year, e.g. "Earnings2025" -> ["Earnings",
@@ -343,12 +356,36 @@ function splitRunOnYearLine(line: string): string[] {
     }
   }
 
+  if (tokens.filter(isYearString).length < 3) return [line];
   const rows = [
     splitConsecutiveYears(tokens, 3),
     splitConsecutiveYears(tokens, 2),
     splitAtYears(tokens),
-  ].find((candidate) => candidate.length >= 3);
+  ].find((candidate) => candidate.length >= 2);
   return rows ? rows.map((row) => row.join(' ')) : [line];
+}
+
+/**
+ * Sorts records by year, and drops exact repeats, which mean that the paste
+ * held the same table twice.
+ *
+ * SSA's tables display years in reverse chronological order which makes
+ * sense for display, but is not what code usually expects. Sorting also lets
+ * us handle errors in user formatted years or whatnot.
+ */
+function sortAndDropRepeats(records: EarningRecord[]): EarningRecord[] {
+  const byContent = new Map(
+    records.map((record) => [
+      [
+        record.year,
+        record.taxedEarnings.cents(),
+        record.taxedMedicareEarnings.cents(),
+        record.incomplete,
+      ].join(),
+      record,
+    ])
+  );
+  return [...byContent.values()].sort((a, b) => a.year - b.year);
 }
 
 export function parsePaste(paste: string): Array<EarningRecord> {
@@ -356,8 +393,8 @@ export function parsePaste(paste: string): Array<EarningRecord> {
   // different browsers insert different whitespace for column
   // separation.
 
-  // Normalize and collapse whitespace.
-  let replacedStr: string = paste.replace(/[ \t]+/g, ' ');
+  // Normalize and collapse whitespace, non-breaking spaces included.
+  let replacedStr: string = paste.replace(/[^\S\r\n]+/g, ' ');
   // Normalize and collapse newlines.
   replacedStr = replacedStr.replace(/[\r\n]+/g, '\n');
   // Some columns will include the string "Not yet recorded" which breaks
@@ -374,9 +411,7 @@ export function parsePaste(paste: string): Array<EarningRecord> {
   replacedStr = replacedStr.replace(/\$ (?=\d)/g, '$');
 
   const statementRecords = parseSsaPdfTable(replacedStr);
-  if (statementRecords.length > 0) {
-    return statementRecords.sort((a, b) => a.year - b.year);
-  }
+  if (statementRecords.length > 0) return sortAndDropRepeats(statementRecords);
 
   // Split based on newlines. Firefox sometimes copies the entire SSA earnings
   // table onto a single line; splitRunOnYearLine() detects this and expands
@@ -458,11 +493,5 @@ export function parsePaste(paste: string): Array<EarningRecord> {
     out = parseFormattedTable(earningsLines);
   }
 
-  // SSA's tables display years in reverse chronological order which makes
-  // sense for display, but is not what code usually expects, so we sort
-  // output so that it's in chronological order. This also lets us handle
-  // errors in user formatted years or whatnot.
-  if (out.length > 1) out.sort((a, b) => a.year - b.year);
-
-  return out;
+  return sortAndDropRepeats(out);
 }

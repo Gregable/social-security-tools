@@ -360,7 +360,7 @@ describe('parsePaste', () => {
   });
 
   it('Leaves a 2-year run-on line below the split threshold', () => {
-    // Boundary test: splitRunOnYearLine only activates at 3+ year tokens.
+    // Boundary test: splitRunOnYearLine leaves lines under 3 years alone.
     // A two-year line must pass through unchanged. Here the data is on
     // separate lines (the normal case); the extra "2015 $70,000" tail on
     // line one would be ignored as trailing garbage if not split.
@@ -636,6 +636,64 @@ describe('parsePaste, SSA PDF statement', () => {
       [1982, 6000, 6000, false],
     ]);
   });
+
+  it('counts each year once when the table is there twice', () => {
+    const once = statement(SAMPLE_ROWS);
+    expect(summary(parsePaste(`${once}\n${once}`))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('reads a row with header text before it', () => {
+    const [firstRow, ...rest] = SAMPLE_ROWS;
+    const paste = [`(began 1966) ${firstRow}`, ...rest].join('\n');
+    expect(summary(parsePaste(paste))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('reads a header and table that are all on one line', () => {
+    expect(
+      summary(parsePaste([...BEFORE_TABLE, ...SAMPLE_ROWS].join(' ')))
+    ).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('reads non-breaking spaces', () => {
+    const paste = statement(SAMPLE_ROWS).replaceAll(' ', '\u00a0');
+    expect(summary(parsePaste(paste))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('returns the years in order', () => {
+    const paste = statement([...SAMPLE_ROWS].reverse());
+    expect(summary(parsePaste(paste))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it.each([
+    ['a phone number', '2020-2025\n1-800-772-1213'],
+    ['a street address', 'Acme Corp\n2010-2015\n123 Main St'],
+    ['a count', '1991-2025\n35 years of earnings'],
+    ['years in the wrong order', '1980-1971 $ 2,142 $ 2,142'],
+    ['numbers that are not years', '1000-1010 $ 2,142 $ 2,142'],
+  ])('does not take a range before %s for a row', (_, text) => {
+    expect(parsePaste(text)).toEqual([]);
+
+    const webTable = '2025\t$5,000\t$5,000\n2024\t$4,000\t$4,000';
+    expect(summary(parsePaste(`${text}\n${webTable}`))).toEqual([
+      [2024, 4000, 4000, false],
+      [2025, 5000, 5000, false],
+    ]);
+  });
+});
+
+describe('parsePaste, the same table twice', () => {
+  it('counts each year of an ssa.gov table once', () => {
+    const table = '2018\t$100,000\t$100,000\n2017\t$90,000\t$90,000\n';
+    const parsed = parsePaste(table + table);
+    expect(parsed.map((r) => r.year)).toEqual([2017, 2018]);
+  });
+
+  it('keeps two different amounts for one year', () => {
+    const parsed = parsePaste('2017 $90,000\n2017 $5,000\n2018 $1,000');
+    expect(parsed.map((r) => r.taxedEarnings.value())).toEqual([
+      90000, 5000, 1000,
+    ]);
+  });
 });
 
 describe('parsePaste, amounts that look like years', () => {
@@ -688,6 +746,16 @@ describe('parsePaste, amounts that look like years', () => {
       [1984, 1500, 1500],
       [1986, 1600, 1600],
       [1990, 2500, 2500],
+    ]);
+  });
+
+  it.each([
+    ['before', 'As of 2026 2018 $1,000 $1,000 2017 $900 $900'],
+    ['after', '2018 $1,000 $1,000 2017 $900 $900 2016'],
+  ])('splits a run-on line of two rows with a stray year %s', (_, paste) => {
+    expect(amounts(paste)).toEqual([
+      [2017, 900, 900],
+      [2018, 1000, 1000],
     ]);
   });
 
