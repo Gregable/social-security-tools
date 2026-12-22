@@ -10,13 +10,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * library would hide exactly those copies.
  */
 
+// The amounts have cents so that they cannot turn up by chance in a random id
+// or a timestamp, both of which PostHog sends.
 const HASH =
-  '#pia1=2417&dob1=1953-03-15&name1=Zelda&pia2=1811&dob2=1961-07-22&died2=2025-06';
-const USER_DATA = /pia1|dob1|2417|1953-03-15|Zelda|1811|1961-07-22|2025-06/;
+  '#pia1=2417.19&dob1=1953-03-15&name1=Zelda&pia2=1811.73&dob2=1961-07-22&died2=2025-06';
+const USER_DATA =
+  /(pia|dob|name|died)[12](=|%3D)|2417\.19|1811\.73|1953-03-15|1961-07-22|Zelda/;
 
 interface SentRequest {
   path: string;
-  body: string;
+  /** The whole address and the body, as readable text. */
+  content: string;
 }
 
 // posthog-js keeps the fetch it finds when it is imported, so this has to be
@@ -31,6 +35,8 @@ const network = vi.hoisted(() => {
     calls.push({ url: String(url), body });
     return true;
   };
+  // Its fallback when there is no fetch.
+  Object.assign(globalThis, { XMLHttpRequest: undefined });
   return { calls };
 });
 
@@ -59,9 +65,18 @@ function sentRequests(): Promise<SentRequest[]> {
   return Promise.all(
     network.calls.map(async ({ url, body }) => ({
       path: new URL(url).pathname,
-      body: await decodeBody(body),
+      content: `${decodeURIComponent(url)}\n${await decodeBody(body)}`,
     }))
   );
+}
+
+/** The requests that carry any of the report's data. */
+function leaksIn(sent: SentRequest[]): SentRequest[] {
+  return sent.filter(({ content }) => USER_DATA.test(content));
+}
+
+function findTestEvent(sent: SentRequest[]): string | undefined {
+  return sent.find(({ content }) => content.includes('Test Event'))?.content;
 }
 
 /** Everything posthog-js has stored in this browser, as readable text. */
@@ -118,8 +133,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  // It would otherwise keep listening for the next test's pagehide.
-  openPosthog?.opt_out_capturing();
+  // It would otherwise keep listening, and send on the next test's pagehide.
+  // opt_out_capturing() would not last: clearBrowserData() erases that choice.
+  openPosthog?.set_config({ opt_out_capturing_by_default: true });
   happyDom.setURL('https://ssa.tools/');
   clearBrowserData();
   vi.useRealTimers();
@@ -134,9 +150,23 @@ describe('user data in the page URL stays out of PostHog', () => {
     posthog.capture('Test Event');
     const sent = await leavePage();
 
-    expect(sent.map((request) => request.path)).toContain('/api/v1/flags/');
-    expect(sent.some(({ body }) => body.includes('Test Event'))).toBe(true);
-    expect(sent.filter(({ body }) => USER_DATA.test(body))).toEqual([]);
+    // The flags request skips before_send, so check that it was readable.
+    const flags = sent.find(({ path }) => path === '/api/v1/flags/');
+    expect(flags?.content).toContain(
+      `"$initial_current_url":"${url.split('#')[0]}"`
+    );
+    expect(findTestEvent(sent)).toBeDefined();
+    expect(leaksIn(sent)).toEqual([]);
+  });
+
+  it('stores nothing at all from an embedded widget', async () => {
+    const posthog = await openPage(
+      `https://ssa.tools/embed/filing-age-couple${HASH}`
+    );
+    posthog.capture('Test Event');
+    await leavePage();
+
+    expect(storedData().trim()).toBe('');
   });
 
   it('keeps the page address without the part after the "#"', async () => {
@@ -144,11 +174,9 @@ describe('user data in the page URL stays out of PostHog', () => {
     posthog.capture('Test Event');
     const sent = await leavePage();
 
-    const event = sent.find(({ body }) => body.includes('Test Event'));
-    expect(event?.body).toContain(
-      '"$current_url":"https://ssa.tools/strategy"'
-    );
-    expect(event?.body).toContain(
+    const event = findTestEvent(sent);
+    expect(event).toContain('"$current_url":"https://ssa.tools/strategy"');
+    expect(event).toContain(
       '"$session_entry_url":"https://ssa.tools/strategy"'
     );
   });
@@ -161,10 +189,10 @@ describe('user data in the page URL stays out of PostHog', () => {
     });
     const sent = await leavePage();
 
-    const event = sent.find(({ body }) => body.includes('Test Event'));
-    expect(event?.body).toContain('"https://ssa.tools/strategy":[{"x":1}]');
-    expect(event?.body).toMatch(/"timestamp":"\d{4}-/);
-    expect(sent.filter(({ body }) => USER_DATA.test(body))).toEqual([]);
+    const event = findTestEvent(sent);
+    expect(event).toContain('"https://ssa.tools/strategy":[{"x":1}]');
+    expect(event).toMatch(/"timestamp":"\d{4}-/);
+    expect(leaksIn(sent)).toEqual([]);
   });
 
   it('stores none of it in the browser', async () => {
@@ -186,9 +214,9 @@ describe('user data in the page URL stays out of PostHog', () => {
     const sent = await leavePage();
     referrer.mockRestore();
 
-    const event = sent.find(({ body }) => body.includes('Test Event'));
-    expect(event?.body).toContain('"$referrer":"https://ssa.tools/calculator"');
-    expect(sent.filter(({ body }) => USER_DATA.test(body))).toEqual([]);
+    const event = findTestEvent(sent);
+    expect(event).toContain('"$referrer":"https://ssa.tools/calculator"');
+    expect(leaksIn(sent)).toEqual([]);
     expect(storedData()).not.toMatch(USER_DATA);
   });
 
@@ -227,7 +255,7 @@ describe('user data in the page URL stays out of PostHog', () => {
     const sent = await leavePage();
 
     expect(posthog.get_distinct_id()).toBe('visitor');
-    expect(sent.filter(({ body }) => USER_DATA.test(body))).toEqual([]);
+    expect(leaksIn(sent)).toEqual([]);
     expect(storedData()).not.toMatch(USER_DATA);
   });
 
@@ -239,8 +267,8 @@ describe('user data in the page URL stays out of PostHog', () => {
     posthog.capture('Test Event');
     const sent = await leavePage();
 
-    expect(sent.some(({ body }) => body.includes('Test Event'))).toBe(true);
-    expect(sent.filter(({ body }) => USER_DATA.test(body))).toEqual([]);
+    expect(findTestEvent(sent)).toBeDefined();
+    expect(leaksIn(sent)).toEqual([]);
     expect(storedData()).not.toMatch(USER_DATA);
   });
 });

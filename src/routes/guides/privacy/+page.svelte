@@ -138,8 +138,9 @@ schema.tags = ['Privacy', 'Security', 'Data Protection', 'Social Security'];
         rel="noopener">posthog-config.ts</a
       >: Analytics configuration showing privacy settings: <code>autocapture: false</code>,
       <code>disable_session_recording: true</code>, and <code>mask_all_text: true</code>.
-      It also removes everything after the <code>#</code> in page addresses, which is
-      where a link to a report holds its birthdates and benefit amounts
+      It also removes everything after the <code>#</code> in page addresses. In a
+      link to a report, the names, birthdates, earnings and benefit amounts come
+      after the <code>#</code>
     </li>
     <li>
       <a
