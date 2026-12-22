@@ -57,6 +57,7 @@ export const GUIDE_CTA_TYPES: Record<string, GuideCTAType> = {
   'spousal-benefits': 'sponsor',
   'state-taxes': 'sponsor',
   'survivor-benefits': 'sponsor',
+  'switch-to-spousal-benefits': 'sponsor',
   wep: 'sponsor',
   'will-social-security-run-out': 'sponsor',
   'withdraw-or-suspend-benefits': 'sponsor',

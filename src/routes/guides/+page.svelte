@@ -27,6 +27,22 @@ const pageImageAlt = 'Social Security guides and educational resources';
     <h1>Social Security Guides</h1>
     <ul class="guides">
       <li>
+        <span class="postdate">Dec 21, 2026</span>
+        <h3 class="posttitle">
+          <a href="/guides/switch-to-spousal-benefits">
+            Can You Claim Your Own Social Security at 62 and Switch to
+            Spousal Benefits Later?
+          </a>
+        </h3>
+        <p class="description">
+          If your spouse has not filed yet, you can claim your own benefit
+          first, and a spousal benefit can be added when they do. Which changes
+          are allowed, what the total comes to, and what to do when your
+          spouse files.
+        </p>
+      </li>
+
+      <li>
         <span class="postdate">Dec 10, 2026</span>
         <h3 class="posttitle">
           <a href="/guides/withdraw-or-suspend-benefits">

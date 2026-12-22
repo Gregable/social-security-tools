@@ -312,8 +312,9 @@ const applySponsorCopy: SponsorCopy = {
 
   <p>
     Here's the part most people miss: you can claim one benefit first and
-    <a href="https://www.ssa.gov/benefits/retirement/planner/claiming.html">switch to the other later</a>. That's not allowed with spousal benefits, but
-    it is with survivor benefits.
+    <a href="https://www.ssa.gov/benefits/retirement/planner/claiming.html">switch to the other later</a>. With spousal benefits that is
+    <a href="/guides/switch-to-spousal-benefits">possible only in limited cases</a>, but with
+    survivor benefits either order is allowed.
   </p>
 
   <p>
