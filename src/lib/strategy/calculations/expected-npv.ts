@@ -44,7 +44,6 @@ import {
   benefitCentsAtAge,
   benefitDimesAtAge,
   floorToDollarCents,
-  MAX_BENEFIT_AGE_MONTHS,
 } from '#lib/benefit-rounding.ts';
 import type { DeathProbability } from '#lib/life-tables.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
@@ -53,6 +52,7 @@ import { type AlreadyFiled, NOT_FILED } from './already-filed';
 import {
   filingYearCents,
   filingYearDimes,
+  recipientFacts,
   spousalCentsForPair,
   survivorCentsCalc,
 } from './couple-fast-primitives';
@@ -149,6 +149,53 @@ export interface CoupleFilingAgeResult {
 // per-benefit helpers it shares with optimal-strategy-fast.ts live in
 // couple-fast-primitives.ts.
 
+/** One spouse's modelled deaths, with sums that cover any range of them. */
+interface DeathSums {
+  /** cumP[j] = Σ_{i>=j} P(i), the chance of death i or a later one. */
+  readonly cumP: Float64Array;
+  /** cumPdkF2[j] = Σ_{i>=j} P(i) * dkF[end[i] + 2 - curEpoch] */
+  readonly cumPdkF2: Float64Array;
+  /** cumPEnd[j] = Σ_{i>=j} P(i) * end[i], for a discount rate of 0. */
+  readonly cumPEnd: Float64Array;
+}
+
+/**
+ * end[i] is epochs[i], but never before last month. The first modelled death
+ * is six months into the age reached this calendar year, which late in the
+ * year can be months ago. Nothing is payable from now on in that case, just as
+ * for a death last month, whose period here has a length of zero.
+ */
+function deathSums(
+  epochs: Int32Array,
+  probabilities: Float64Array,
+  dkF: Float64Array,
+  curEpoch: number
+): DeathSums {
+  const count = epochs.length;
+  const cumP = new Float64Array(count + 1);
+  const cumPdkF2 = new Float64Array(count + 1);
+  const cumPEnd = new Float64Array(count + 1);
+  for (let i = count - 1; i >= 0; i--) {
+    const end = Math.max(epochs[i], curEpoch - 1);
+    cumP[i] = cumP[i + 1] + probabilities[i];
+    cumPdkF2[i] = cumPdkF2[i + 1] + probabilities[i] * dkF[end + 2 - curEpoch];
+    cumPEnd[i] = cumPEnd[i + 1] + probabilities[i] * end;
+  }
+  return { cumP, cumPdkF2, cumPEnd };
+}
+
+/** The first index with a death in `epoch` or later, by binary search. */
+function firstDeathFrom(epochs: Int32Array, epoch: number): number {
+  let lo = 0;
+  let hi = epochs.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (epochs[mid] < epoch) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
 /**
  * Optimized expectedNPVCouple — produces identical results to the exact
  * version but in ~1/8 the time for typical UI inputs.
@@ -176,7 +223,9 @@ export interface CoupleFilingAgeResult {
  *
  * 4. Earner personal NPV factored out. Since it depends only on the earner's
  *    death (not the dep's), it moves outside the conceptual inner sum
- *    (using the fact that Σ P(d_d) = 1).
+ *    (using the fact that Σ P(d_d) = 1). What the earner gains by moving to
+ *    a survivor benefit when the dep dies first is added separately, with
+ *    the same suffix sums over the earner's deaths.
  *
  * ## Result layout
  *
@@ -205,31 +254,22 @@ export function expectedNPVCoupleOptimized(
     classifyEarnerDependent(recipients);
 
   // ── Recipient constants ──
-  const ePiaCents = earner.pia().primaryInsuranceAmount().cents();
-  const eNra = earner.normalRetirementAge().asMonths();
-  const eDri = earner.delayedRetirementIncrease();
-  const eSsaBirth = earner.birthdate
-    .dateAtSsaAge(new MonthDuration(0))
-    .monthsSinceEpoch();
-  const eNraEpoch = eSsaBirth + eNra;
-  const e70Epoch = eSsaBirth + MAX_BENEFIT_AGE_MONTHS;
-
-  const dPiaCents = dependent.pia().primaryInsuranceAmount().cents();
-  const dNra = dependent.normalRetirementAge().asMonths();
-  const dDri = dependent.delayedRetirementIncrease();
-  const dSsaBirth = dependent.birthdate
-    .dateAtSsaAge(new MonthDuration(0))
-    .monthsSinceEpoch();
-  const dNraEpoch = dSsaBirth + dNra;
-  const dSurvNra = dependent.survivorNormalRetirementAge().asMonths();
-
-  // survivorCentsCalc divides by (dSurvNra - 720). SSA survivor NRA is
-  // 780-804 months for all valid cohorts; guard in case of future data bugs.
-  if (dSurvNra <= 720) {
-    throw new Error(
-      `survivorNormalRetirementAge must exceed 720 months; got ${dSurvNra}`
-    );
-  }
+  const earnerFacts = recipientFacts(earner);
+  const {
+    piaCents: ePiaCents,
+    nra: eNra,
+    delayedRetirementIncrease: eDri,
+    ssaBirth: eSsaBirth,
+    nraEpoch: eNraEpoch,
+  } = earnerFacts;
+  const dependentFacts = recipientFacts(dependent);
+  const {
+    piaCents: dPiaCents,
+    nra: dNra,
+    delayedRetirementIncrease: dDri,
+    ssaBirth: dSsaBirth,
+    nraEpoch: dNraEpoch,
+  } = dependentFacts;
 
   const depZeroPia = dPiaCents === 0;
   const spEligible = eligibleForSpousalBenefit(dependent, earner);
@@ -370,24 +410,10 @@ export function expectedNPVCoupleOptimized(
     }
   }
 
-  // ── Suffix sums over dep death distribution (enables O(1) inner loop) ──
-  // cumP[j]     = Σ_{i>=j} P(i)                              (tail probability)
-  // cumPdkF2[j] = Σ_{i>=j} P(i) * dkF[end[i]+2-curEpoch]    (for NPV decomposition)
-  // cumPdd[j]   = Σ_{i>=j} P(i) * end[i]                     (for mRate=0 case)
-  //
-  // end[i] is ddE[i], but never before last month. The first modelled death
-  // is six months into the age reached this calendar year, which late in the
-  // year can be months ago. Nothing is payable from now on in that case, just
-  // as for a death last month, whose period here has a length of zero.
-  const cumP = new Float64Array(nDD + 1);
-  const cumPdkF2 = new Float64Array(nDD + 1);
-  const cumPdd = new Float64Array(nDD + 1);
-  for (let i = nDD - 1; i >= 0; i--) {
-    const end = ddE[i] < curEpoch - 1 ? curEpoch - 1 : ddE[i];
-    cumP[i] = cumP[i + 1] + ddP[i];
-    cumPdkF2[i] = cumPdkF2[i + 1] + ddP[i] * dkF[end + 2 - curEpoch];
-    cumPdd[i] = cumPdd[i + 1] + ddP[i] * end;
-  }
+  // ── Suffix sums over each death distribution (enables O(1) inner loop) ──
+  const eDeaths = deathSums(edE, edP, dkF, curEpoch);
+  const dDeaths = deathSums(ddE, ddP, dkF, curEpoch);
+  const cumP = dDeaths.cumP;
 
   // ── Pre-compute dep personal NPV table + probability-weighted suffix sums ──
   const depNPVTable = depZeroPia ? null : new Float64Array(nDF * nDD);
@@ -433,47 +459,102 @@ export function expectedNPVCoupleOptimized(
     }
   }
 
-  // Binary search over ddE: first index where ddE[i] >= target.
-  // Specialized to ddE (the only array we ever search) so that hi=nDD is
-  // always the correct bound; don't add an arr parameter without also
-  // deriving hi from it.
-  function lowerBound(target: number): number {
-    let lo = 0;
-    let hi = nDD;
-    while (lo < hi) {
-      const mid = (lo + hi) >> 1;
-      if (ddE[mid] < target) lo = mid + 1;
-      else hi = mid;
-    }
-    return lo;
-  }
-
-  // Compute Σ_{jLo <= i < jHi} P(i) * amt * pvF[n_i] * dkF[kSp]
-  // — the probability-weighted spousal NPV over a range of dep deaths —
-  // in O(1) using pre-computed suffix sums.
+  // Compute Σ_{jLo <= i < jHi} P(i) * (NPV of `amt` a month from `start` until
+  // death i) in O(1) using pre-computed suffix sums. Every death in the range
+  // must be in `start` or later.
   //
-  // Derivation: for each dep death i in the range, the spousal period ends
-  // at end[i] and has length n_i = end[i] + 2 - (curEpoch + kSp). Using the
-  // identity pvF[n] * dkF[k] = (dkF[k] - dkF[k+n]) / r, the NPV per death
-  // becomes amt * (dkF[kSp] - dkF[end[i] + 2 - curEpoch]) / r, and the
+  // Derivation: k is the number of months to the first payment, and the
+  // period has length n_i = end[i] + 2 - (curEpoch + k). Using the identity
+  // pvF[n] * dkF[k] = (dkF[k] - dkF[k+n]) / r, the NPV per death becomes
+  // amt * (dkF[k] - dkF[end[i] + 2 - curEpoch]) / r, and the
   // probability-weighted sum reduces to a subtraction of suffix-sum slices.
-  function spousalSum(
+  function sumUntilDeath(
+    deaths: DeathSums,
     amt: number,
-    kSp: number,
+    start: number,
     jLo: number,
     jHi: number
   ): number {
     if (amt === 0 || jLo >= jHi) return 0;
-    const pSlice = cumP[jLo] - cumP[jHi];
+    const k = (curP1 > start + 1 ? curP1 : start + 1) - curEpoch;
+    const pSlice = deaths.cumP[jLo] - deaths.cumP[jHi];
     if (mRate > 0) {
-      const pdkSlice = cumPdkF2[jLo] - cumPdkF2[jHi];
-      return (amt / mRate) * (dkF[kSp] * pSlice - pdkSlice);
+      const pdkSlice = deaths.cumPdkF2[jLo] - deaths.cumPdkF2[jHi];
+      return (amt / mRate) * (dkF[k] * pSlice - pdkSlice);
     }
     // mRate === 0 degenerate case: pvF[n] = n, dkF = 1, so each NPV is
-    // amt * n_i = amt * (end[i] + 2 - curEpoch - kSp). Sum distributes
+    // amt * n_i = amt * (end[i] + 2 - curEpoch - k). Sum distributes
     // into Σ P * end and Σ P, both available as suffix sums.
-    const pddSlice = cumPdd[jLo] - cumPdd[jHi];
-    return amt * (pddSlice + (2 - curEpoch - kSp) * pSlice);
+    const pddSlice = deaths.cumPEnd[jLo] - deaths.cumPEnd[jHi];
+    return amt * (pddSlice + (2 - curEpoch - k) * pSlice);
+  }
+
+  // Spousal NPV of `amt` a month from `start` until either death, for one
+  // earner death and weighted over the dep's. `jStart` is the first dep death
+  // in `start` or later. `svStart` and `jEq` are as in the main loop: deaths
+  // before jEq end the benefit themselves, and for the rest it ends the month
+  // before svStart.
+  function spousalNPV(
+    amt: number,
+    start: number,
+    jStart: number,
+    svStart: number,
+    jEq: number
+  ): number {
+    if (amt === 0 || svStart <= start) return 0;
+    const es = curP1 > start + 1 ? curP1 : start + 1;
+    const untilEarnerDeath =
+      es <= svStart ? amt * pvF[svStart - es + 1] * dkF[es - curEpoch] : 0;
+    return (
+      sumUntilDeath(dDeaths, amt, start, jStart, jEq) +
+      untilEarnerDeath * cumP[jEq]
+    );
+  }
+
+  // What the earner gains from the survivor benefit, over their own, when the
+  // dep dies first: weighted over both distributions, for one filing pair.
+  function earnerSurvivorGain(
+    eFile: number,
+    ownFilingYear: number,
+    ownFinal: number,
+    dFile: number,
+    dPostJanDimes: number
+  ): number {
+    // No survivor benefit is larger than this, whenever the dep dies.
+    const most = floorToDollarCents(Math.max(dPiaCents, dPostJanDimes));
+    if (most <= ownFinal) return 0;
+
+    const eJan = eFile + (12 - (eFile % 12));
+    const jJan = firstDeathFrom(edE, eJan);
+    let gain = 0;
+    for (let di = 0; di < nDD; di++) {
+      if (ddP[di] === 0) continue;
+      const start = ddE[di] + 1 > eFile ? ddE[di] + 1 : eFile;
+      const j = firstDeathFrom(edE, start + 1);
+      if (j === nED) break;
+      const amount = survivorCentsCalc(
+        dependentFacts,
+        dFile,
+        ddE[di],
+        earnerFacts,
+        start
+      );
+      if (amount <= ownFinal) continue;
+      // Their own benefit would have risen in January, if they filed this
+      // late in the year with delayed credits.
+      const ownAtStart = start < eJan ? ownFilingYear : ownFinal;
+      gain +=
+        ddP[di] *
+        (sumUntilDeath(eDeaths, amount - ownAtStart, start, j, nED) -
+          sumUntilDeath(
+            eDeaths,
+            ownFinal - ownAtStart,
+            eJan,
+            j > jJan ? j : jJan,
+            nED
+          ));
+    }
+    return gain;
   }
 
   // ═══════════════════════════════════════════════════════════════════════
@@ -487,16 +568,17 @@ export function expectedNPVCoupleOptimized(
   //
   //   Group      Condition                             Components
   //   ───────────────────────────────────────────────────────────────────
-  //   ABOVE      dd > svStart AND survivor applies     fixedDep + fixedSp + survivor
+  //   ABOVE      dd > svStart AND survivor applies     fixedDep + survivor
   //              (dep outlives earner, takes survivor   benefit)
-  //   ABOVE'     dd >= svStart AND survivor not apply  depTable + fixedSp
+  //   ABOVE'     dd > svStart AND survivor not apply   depTable
   //              (dep outlives but personal > survivor)
-  //   BELOW      dd <  svStart                         depTable + spByDeath
-  //              (dep dies first; spousal ends at d_d)
+  //   BELOW      dd <= svStart                         depTable
+  //              (dep dies first)
   //
-  // fixedDep, fixedSp are constant for a given (filing pair, earner death).
-  // depTable is pre-computed; spByDeath is computed via suffix-sum trick.
-  // Survivor NPV sum uses the dkF decomposition to fold the d_d loop into O(1).
+  // fixedDep is constant for a given (filing pair, earner death) and depTable
+  // is pre-computed. The survivor NPV folds the d_d loop into O(1) with the
+  // suffix sums, and so does the spousal NPV, which is the same in every group
+  // (see spousalNPV).
   //
   // We iterate f0/f1 (not fe/fd) so the push order matches the exact
   // reference — this gives identical tie-breaking under stable sort when
@@ -526,28 +608,36 @@ export function expectedNPVCoupleOptimized(
       const dpj = depZeroPia ? 0 : dPJ[fdI];
       const dJan = dFile + (12 - (dFile % 12));
 
+      // The spousal amount, and how much it falls in January, when delayed
+      // credits raise the dep's own benefit. Paying `spAmt` throughout and
+      // `spFall` less from January on leaves two sums of the same kind.
       let spAmt = 0;
+      let spFall = 0;
       const spStart = eFile > dFile ? eFile : dFile;
+      const spLater = spStart > dJan ? spStart : dJan;
       if (spEligible) {
-        spAmt = spousalCentsForPair(
-          dPiaCents,
-          ePiaCents,
-          dFile,
-          dNraEpoch,
-          spStart,
-          depZeroPia ? 0 : dFYDimes[fdI],
-          depZeroPia ? 0 : dPJDimes[fdI]
-        );
+        const spousalCents = (ownDimes: number): number =>
+          spousalCentsForPair(
+            dPiaCents,
+            ePiaCents,
+            dFile,
+            dNraEpoch,
+            spStart,
+            ownDimes
+          );
+        spAmt = spousalCents(dFYDimes[fdI]);
+        spFall = spAmt - spousalCents(dPJDimes[fdI]);
       }
+
+      const jSp = firstDeathFrom(ddE, spStart);
+      const jSpLater = firstDeathFrom(ddE, spLater);
 
       const depFinalPersonal = dpj;
       const depNPVSuffixBase = fdI * (nDD + 1);
       const totalDepNPV = depNPVSuffixSum
         ? depNPVSuffixSum[depNPVSuffixBase]
         : 0;
-      const kSp = (curP1 > spStart + 1 ? curP1 : spStart + 1) - curEpoch;
-      const jSp = lowerBound(spStart); // first dep death >= spStart
-      let expNPV = 0;
+      let expNPV = earnerSurvivorGain(eFile, efy, epj, dFile, dPJDimes[fdI]);
 
       for (let ei = 0; ei < nED; ei++) {
         const pe = edP[ei];
@@ -576,24 +666,23 @@ export function expectedNPVCoupleOptimized(
         // Survivor pre-computation (per earner death)
         const svStart = eDeath + 1 > dFile ? eDeath + 1 : dFile;
         const svAmt = survivorCentsCalc(
-          ePiaCents,
-          eNra,
-          eDri,
-          eSsaBirth,
-          eNraEpoch,
+          earnerFacts,
           eFile,
           eDeath,
-          e70Epoch,
-          dSurvNra,
-          svStart,
-          dSsaBirth
+          dependentFacts,
+          svStart
         );
         const svExceeds = depFinalPersonal < svAmt;
 
         // j0: first dep death index > svStart (survivor eligible)
         // jEq: first dep death index >= svStart (spousal bounded by earner death)
-        const j0 = lowerBound(svStart + 1);
-        const jEq = lowerBound(svStart);
+        const j0 = firstDeathFrom(ddE, svStart + 1);
+        const jEq = firstDeathFrom(ddE, svStart);
+
+        expNPV +=
+          pe *
+          (spousalNPV(spAmt, spStart, jSp, svStart, jEq) -
+            spousalNPV(spFall, spLater, jSpLater, svStart, jEq));
 
         if (svExceeds) {
           // Fixed dep personal NPV (ends at svStart-1)
@@ -617,67 +706,21 @@ export function expectedNPVCoupleOptimized(
             }
           }
 
-          // Fixed spousal NPV (ends at svStart-1)
-          let fixedSpNPV = 0;
-          if (spAmt > 0 && fixedEnd >= spStart) {
-            const fp = spStart + 1;
-            const lp = fixedEnd + 1;
-            const es = curP1 > fp ? curP1 : fp;
-            if (es <= lp)
-              fixedSpNPV = spAmt * pvF[lp - es + 1] * dkF[es - curEpoch];
-          }
-
           // Above group (dd > svStart): survivor active
-          const aboveP = cumP[j0];
-          const aboveFixed = (fixedDepNPV + fixedSpNPV) * aboveP;
-
-          // Survivor NPV sum via decomposition:
-          // Σ P * svAmt * pvF[n] * dkF[k] = (svAmt/r) * (dkF[k]*ΣP - ΣP*dkF[dd+2-cur])
-          const svK = (curP1 > svStart + 1 ? curP1 : svStart + 1) - curEpoch;
-          let aboveSurv = 0;
-          if (svAmt > 0 && aboveP > 0) {
-            if (mRate > 0) {
-              aboveSurv = (svAmt / mRate) * (dkF[svK] * aboveP - cumPdkF2[j0]);
-            } else {
-              aboveSurv = svAmt * (cumPdd[j0] + (2 - curEpoch - svK) * aboveP);
-            }
-          }
+          const aboveFixed = fixedDepNPV * cumP[j0];
+          const aboveSurv = sumUntilDeath(dDeaths, svAmt, svStart, j0, nDD);
 
           // Below group (dd <= svStart): no survivor
-          // Split at jEq: ddE < svStart uses spousal end=dDeath,
-          // ddE = svStart uses spousal end=svStart-1 (= fixedSpNPV)
           const belowDep = depNPVSuffixSum
             ? depNPVSuffixSum[depNPVSuffixBase] -
               depNPVSuffixSum[depNPVSuffixBase + j0]
             : 0;
-          const belowSp_under = spousalSum(
-            spAmt,
-            kSp,
-            jSp < jEq ? jSp : jEq,
-            jEq
-          );
-          const belowSp_at = fixedSpNPV * (cumP[jEq] - cumP[j0]);
-          const belowSp = belowSp_under + belowSp_at;
 
-          expNPV += pe * (aboveFixed + aboveSurv + belowDep + belowSp);
+          expNPV += pe * (aboveFixed + aboveSurv + belowDep);
         } else {
-          // No survivor switch for any dep death
-          // Dep personal: sum over ALL dep deaths (depEnd = dDeath always)
-          // Spousal: below jEq uses end=dDeath, at/above jEq uses end=svStart-1
-
-          let fixedSpNPV = 0;
-          if (spAmt > 0 && svStart - 1 >= spStart) {
-            const fp = spStart + 1;
-            const lp = svStart;
-            const es = curP1 > fp ? curP1 : fp;
-            if (es <= lp)
-              fixedSpNPV = spAmt * pvF[lp - es + 1] * dkF[es - curEpoch];
-          }
-
-          const belowSp = spousalSum(spAmt, kSp, jSp < jEq ? jSp : jEq, jEq);
-          const aboveSp = fixedSpNPV * cumP[jEq];
-
-          expNPV += pe * (totalDepNPV + belowSp + aboveSp);
+          // No survivor switch for any dep death, so the dep's own benefit
+          // always lasts until their death.
+          expNPV += pe * totalDepNPV;
         }
       }
 

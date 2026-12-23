@@ -3,6 +3,7 @@ import { Birthdate } from '#lib/birthday.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDate, MonthDuration } from '#lib/month-time.ts';
 import { Recipient } from '#lib/recipient.ts';
+import { BenefitType } from '#lib/strategy/calculations/benefit-period.ts';
 import {
   optimalStrategySingle,
   strategySumCentsCouple,
@@ -11,6 +12,7 @@ import {
 import {
   optimalStrategyCouple,
   optimalStrategyCoupleOptimized,
+  strategySumPeriodsCouple,
 } from '#lib/strategy/calculations/strategy-calc.ts';
 
 /**
@@ -560,7 +562,7 @@ describe('Equal PIA couple', () => {
     expect(coupleNpv).toBe(singleNpv0 + singleNpv1);
   });
 
-  it('same PIA, different birth dates, same death age -- couple equals singles sum', () => {
+  it('same PIA, different birth dates, same death age -- the survivor steps up to the larger benefit', () => {
     const r0 = makeRecipient(2000, 1960, 0, 15);
     const r1 = makeRecipient(2000, 1963, 6, 20);
     const recipients: [Recipient, Recipient] = [r0, r1];
@@ -591,7 +593,20 @@ describe('Equal PIA couple', () => {
       age1
     );
 
-    expect(coupleNpv).toBe(singleNpv0 + singleNpv1);
+    // The older of the two files later and dies first. The other then gets
+    // that larger benefit in place of their own until they die too.
+    const [ownPeriod, survivorPeriod] = strategySumPeriodsCouple(
+      recipients,
+      finalDates,
+      [age0, age1]
+    ).filter((p) => p.recipientIndex === 1);
+    expect(survivorPeriod.benefitType).toBe(BenefitType.Survivor);
+    const stepUp = survivorPeriod.amount.sub(ownPeriod.amount).cents();
+    const months =
+      survivorPeriod.endDate.subtractDate(survivorPeriod.startDate).asMonths() +
+      1;
+    expect(stepUp).toBeGreaterThan(0);
+    expect(coupleNpv).toBe(singleNpv0 + singleNpv1 + stepUp * months);
   });
 
   it('same PIA, 5% discount -- couple equals singles sum', () => {

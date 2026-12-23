@@ -24,14 +24,12 @@
  *    `Math.pow` calls with O(1) array lookups.
  * 3. Per-filing-age benefit amounts (filing-year and post-January) are
  *    pre-tabulated per recipient (nEF + nDF values).
- * 4. Earner personal NPV is independent of dep filing; precomputed once per
- *    earner filing age.
- * 5. Dep personal NPV (full and truncated-at-earnerDeath) is independent of
- *    earner filing age in the common `!depZeroPia` case; precomputed once
- *    per dep filing age.
+ * 4. Each spouse's personal NPV, both in full and cut short where a survivor
+ *    benefit takes over, is independent of the other's filing age;
+ *    precomputed once per filing age.
  *
- * The inner (fe, fd) loop does O(1) arithmetic + two small helper calls
- * (spousal/survivor amount) + a constant-amount NPV via discount-factor
+ * The inner (fe, fd) loop does O(1) arithmetic + a few small helper calls
+ * (spousal/survivor amounts) + constant-amount NPVs via discount-factor
  * differences.
  *
  * ## Correctness
@@ -54,6 +52,8 @@ import { type AlreadyFiled, NOT_FILED } from './already-filed';
 import {
   filingYearCents,
   filingYearDimes,
+  type RecipientFacts,
+  recipientFacts,
   spousalCentsForPair,
   survivorCentsCalc,
 } from './couple-fast-primitives';
@@ -91,29 +91,22 @@ export function optimalStrategyCoupleFast(
     classifyEarnerDependent(recipients);
 
   // ── Recipient constants ──
-  const ePiaCents = earner.pia().primaryInsuranceAmount().cents();
-  const eNra = earner.normalRetirementAge().asMonths();
-  const eDri = earner.delayedRetirementIncrease();
-  const eSsaBirth = earner.birthdate
-    .dateAtSsaAge(new MonthDuration(0))
-    .monthsSinceEpoch();
-  const eNraEpoch = eSsaBirth + eNra;
-  const e70Epoch = eSsaBirth + MAX_BENEFIT_AGE_MONTHS;
-
-  const dPiaCents = dependent.pia().primaryInsuranceAmount().cents();
-  const dNra = dependent.normalRetirementAge().asMonths();
-  const dDri = dependent.delayedRetirementIncrease();
-  const dSsaBirth = dependent.birthdate
-    .dateAtSsaAge(new MonthDuration(0))
-    .monthsSinceEpoch();
-  const dNraEpoch = dSsaBirth + dNra;
-  const dSurvNra = dependent.survivorNormalRetirementAge().asMonths();
-
-  if (dSurvNra <= 720) {
-    throw new Error(
-      `survivorNormalRetirementAge must exceed 720 months; got ${dSurvNra}`
-    );
-  }
+  const earnerFacts = recipientFacts(earner);
+  const {
+    piaCents: ePiaCents,
+    nra: eNra,
+    delayedRetirementIncrease: eDri,
+    ssaBirth: eSsaBirth,
+    nraEpoch: eNraEpoch,
+  } = earnerFacts;
+  const dependentFacts = recipientFacts(dependent);
+  const {
+    piaCents: dPiaCents,
+    nra: dNra,
+    delayedRetirementIncrease: dDri,
+    ssaBirth: dSsaBirth,
+    nraEpoch: dNraEpoch,
+  } = dependentFacts;
 
   const depZeroPia = dPiaCents === 0;
   const spEligible = eligibleForSpousalBenefit(dependent, earner);
@@ -234,34 +227,63 @@ export function optimalStrategyCoupleFast(
     return npv;
   };
 
+  // NPV of the survivor benefit that replaces the survivor's own benefit from
+  // the later of the month after the death and their own filing, or 0 if they
+  // die first or their own benefit is no smaller. `ownCents` is their own
+  // benefit once all delayed credits have arrived, as in survivorSwitch
+  // (strategy-calc.ts).
+  const survivorNPV = (
+    deceased: RecipientFacts,
+    deceasedFile: number,
+    deceasedDeath: number,
+    survivor: RecipientFacts,
+    survivorFile: number,
+    survivorDeath: number,
+    ownCents: number
+  ): number => {
+    const start = Math.max(deceasedDeath + 1, survivorFile);
+    if (survivorDeath <= start) return 0;
+    const amount = survivorCentsCalc(
+      deceased,
+      deceasedFile,
+      deceasedDeath,
+      survivor,
+      start
+    );
+    return amount > ownCents
+      ? npvConstant(amount, start + 1, survivorDeath + 1)
+      : 0;
+  };
+
   // ── Pre-compute benefit amounts per filing age ──
+  // `ePersFullNPV[i]` = personal NPV from filing to death. `ePersTruncNPV[i]`
+  // stops at the first death of the two instead, for when a survivor benefit
+  // takes over. If they file only after that death, the truncated period is
+  // empty.
+  const firstDeath = Math.min(eDeath, dDeath);
   const eFY = new Float64Array(nEF);
   const ePJ = new Float64Array(nEF);
-  const ePersNPV = new Float64Array(nEF);
+  const ePersFullNPV = new Float64Array(nEF);
+  const ePersTruncNPV = new Float64Array(nEF);
   for (let i = 0; i < nEF; i++) {
     const age = eStart + i;
+    const eFile = eSsaBirth + age;
     ePJ[i] = benefitCentsAtAge(ePiaCents, eNra, eDri, age);
     eFY[i] = filingYearCents(ePiaCents, eNra, eDri, age, eSsaBirth, eNraEpoch);
-    ePersNPV[i] = personalNPV(eSsaBirth + age, eDeath, eFY[i], ePJ[i]);
+    ePersFullNPV[i] = personalNPV(eFile, eDeath, eFY[i], ePJ[i]);
+    ePersTruncNPV[i] = personalNPV(eFile, firstDeath, eFY[i], ePJ[i]);
   }
 
   // The dependent's own benefit at the dime (dFYDimes, dPJDimes), which the
   // spousal amount is computed from, and as paid, truncated to the dollar
-  // (dFY, dPJ).
+  // (dFY, dPJ). All of it stays 0 for a dependent with no benefit of their
+  // own, whatever month they file in.
   const dFYDimes = new Float64Array(nDF);
   const dPJDimes = new Float64Array(nDF);
   const dFY = new Float64Array(nDF);
   const dPJ = new Float64Array(nDF);
-  // `dPersFullNPV[i]` = dep personal NPV with no survivor truncation
-  // (dFile .. dDeath). Used whenever the dep personal period is not cut
-  // short by the survivor benefit kicking in.
   const dPersFullNPV = new Float64Array(nDF);
-  // `dPersTruncNPV[i]` = dep personal NPV truncated at earner-death
-  // (dFile .. min(dDeath, eDeath)). Used when survivor is active and the
-  // dep outlives the earner.
   const dPersTruncNPV = new Float64Array(nDF);
-  // For !depZeroPia these tables are independent of the earner's filing age
-  // and can be precomputed per cell. (For depZeroPia we recompute inline.)
   if (!depZeroPia) {
     for (let i = 0; i < nDF; i++) {
       const age = dStart + i;
@@ -278,10 +300,7 @@ export function optimalStrategyCoupleFast(
       dFY[i] = floorToDollarCents(dFYDimes[i]);
       const dFile = dSsaBirth + age;
       dPersFullNPV[i] = personalNPV(dFile, dDeath, dFY[i], dPJ[i]);
-      // Truncated endpoint is min(dDeath, eDeath). If dFile > that endpoint
-      // the truncated period is empty.
-      const truncEnd = dDeath < eDeath ? dDeath : eDeath;
-      dPersTruncNPV[i] = personalNPV(dFile, truncEnd, dFY[i], dPJ[i]);
+      dPersTruncNPV[i] = personalNPV(dFile, firstDeath, dFY[i], dPJ[i]);
     }
   }
 
@@ -311,75 +330,58 @@ export function optimalStrategyCoupleFast(
       // Zero-PIA dep can't file before earner (they'd get $0 until spousal).
       if (depZeroPia && dFile < eFile) dFile = eFile;
 
-      // Dep personal benefit amounts for this fd, at the dime, for the
-      // spousal amount. For depZeroPia both are 0 (dep has no personal
-      // benefit of their own).
-      const dfyDimes = depZeroPia ? 0 : dFYDimes[fdI];
-      const dpjDimes = depZeroPia ? 0 : dPJDimes[fdI];
-
-      // Survivor start = max(earnerDeath+1, depFiling).
-      const svStart = eDeath + 1 > dFile ? eDeath + 1 : dFile;
-
-      // Survivor amount, if dep actually outlives the survivor-start date.
-      // Reference (strategySumPeriodsCouple) compares survivor vs dep's
-      // post-January personal benefit (benefitOnDate at filingDate+1y,
-      // which equals benefitCentsAtAge). That value is already tabulated
-      // as dPJ[fdI]; for zero-PIA dep it's 0.
-      let survAmt = 0;
-      let isSurvivorActive = false;
-      if (dDeath > svStart) {
-        survAmt = survivorCentsCalc(
-          ePiaCents,
-          eNra,
-          eDri,
-          eSsaBirth,
-          eNraEpoch,
-          eFile,
-          eDeath,
-          e70Epoch,
-          dSurvNra,
-          svStart,
-          dSsaBirth
-        );
-        const depFinalPers = depZeroPia ? 0 : dPJ[fdI];
-        if (depFinalPers < survAmt) isSurvivorActive = true;
-      }
+      // At most one of these is not 0, as only one of the two can outlive the
+      // other.
+      const eSurvivorNPV = survivorNPV(
+        dependentFacts,
+        dFile,
+        dDeath,
+        earnerFacts,
+        eFile,
+        eDeath,
+        ePJ[feI]
+      );
+      const dSurvivorNPV = survivorNPV(
+        earnerFacts,
+        eFile,
+        eDeath,
+        dependentFacts,
+        dFile,
+        dDeath,
+        dPJ[fdI]
+      );
 
       // ── NPV sum for this filing pair ──
-      let total = ePersNPV[feI];
+      let total =
+        (eSurvivorNPV > 0 ? ePersTruncNPV[feI] : ePersFullNPV[feI]) +
+        eSurvivorNPV +
+        (dSurvivorNPV > 0 ? dPersTruncNPV[fdI] : dPersFullNPV[fdI]) +
+        dSurvivorNPV;
 
-      if (depZeroPia) {
-        // Dep has no personal benefit; nothing to add.
-      } else if (isSurvivorActive) {
-        // isSurvivorActive implies dDeath > svStart (set at line above),
-        // so dPersTruncNPV is the right choice here.
-        total += dPersTruncNPV[fdI];
-      } else {
-        total += dPersFullNPV[fdI];
-      }
-
-      if (isSurvivorActive) {
-        // Survivor period: svStart .. dDeath. Payment at end of month:
-        // first payment at svStart+1, last at dDeath+1.
-        total += npvConstant(survAmt, svStart + 1, dDeath + 1);
-      }
-
-      if (spEligible) {
-        // Spousal period: max(eFile, dFile) .. min(svStart-1, dDeath).
-        const spStart = eFile > dFile ? eFile : dFile;
-        const spEnd = svStart - 1 < dDeath ? svStart - 1 : dDeath;
-        if (spEnd >= spStart) {
-          const spAmt = spousalCentsForPair(
+      // Spousal period: from when both have filed until either dies. Delayed
+      // credits that arrive the January after the dependent files change it.
+      const spStart = eFile > dFile ? eFile : dFile;
+      if (spEligible && firstDeath >= spStart) {
+        const dJan = dFile + (12 - (dFile % 12));
+        const spousalCents = (ownDimes: number): number =>
+          spousalCentsForPair(
             dPiaCents,
             ePiaCents,
             dFile,
             dNraEpoch,
             spStart,
-            dfyDimes,
-            dpjDimes
+            ownDimes
           );
-          total += npvConstant(spAmt, spStart + 1, spEnd + 1);
-        }
+        total += npvConstant(
+          spousalCents(dFYDimes[fdI]),
+          spStart + 1,
+          Math.min(dJan - 1, firstDeath) + 1
+        );
+        total += npvConstant(
+          spousalCents(dPJDimes[fdI]),
+          Math.max(spStart, dJan) + 1,
+          firstDeath + 1
+        );
       }
 
       if (total > bestNPV) {

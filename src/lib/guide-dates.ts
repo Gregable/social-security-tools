@@ -34,7 +34,7 @@ export const GUIDE_DATES = {
     published: '2026-10-16',
     updated: '2026-12-20',
   },
-  'break-even-age': { published: '2026-10-11', updated: '2026-10-11' },
+  'break-even-age': { published: '2026-10-11', updated: '2026-12-22' },
   'child-benefits': { published: '2026-10-10', updated: '2026-10-14' },
   'claiming-age-clarity-act': {
     published: '2026-11-27',

@@ -17,6 +17,58 @@ import { BenefitPeriod, BenefitType } from './benefit-period.js';
 import { classifyEarnerDependent } from './earner-dependent.js';
 import { PersonalBenefitPeriods } from './recipient-personal-benefits.js';
 
+/** A couple by role: the higher earner, and the other as their dependent. */
+interface CoupleRoles {
+  readonly earner: Recipient;
+  readonly dependent: Recipient;
+  readonly earnerIndex: number;
+  readonly dependentIndex: number;
+  readonly earnerFinalDate: MonthDate;
+  readonly dependentFinalDate: MonthDate;
+  readonly dependentHasZeroPia: boolean;
+  readonly isSpousalBenefitEligible: boolean;
+}
+
+function coupleRoles(
+  recipients: [Recipient, Recipient],
+  finalDates: [MonthDate, MonthDate]
+): CoupleRoles {
+  const { earner, dependent, earnerIndex, dependentIndex } =
+    classifyEarnerDependent(recipients);
+  return {
+    earner,
+    dependent,
+    earnerIndex,
+    dependentIndex,
+    earnerFinalDate: finalDates[earnerIndex],
+    dependentFinalDate: finalDates[dependentIndex],
+    dependentHasZeroPia: dependent.pia().primaryInsuranceAmount().cents() === 0,
+    isSpousalBenefitEligible: eligibleForSpousalBenefit(dependent, earner),
+  };
+}
+
+/** The months the couple's benefits start, for the ages they file at. */
+function coupleFilingDates(
+  roles: CoupleRoles,
+  strats: [MonthDuration, MonthDuration]
+): { earnerFilingDate: MonthDate; dependentFilingDate: MonthDate } {
+  const earnerFilingDate = roles.earner.birthdate.dateAtSsaAge(
+    strats[roles.earnerIndex]
+  );
+  const dependentFilingDate = roles.dependent.birthdate.dateAtSsaAge(
+    strats[roles.dependentIndex]
+  );
+  // A dependent with a $0 PIA has no benefit of their own, so while the earner
+  // lives they have nothing to file for before the earner does.
+  if (
+    roles.dependentHasZeroPia &&
+    dependentFilingDate.lessThan(earnerFilingDate)
+  ) {
+    return { earnerFilingDate, dependentFilingDate: earnerFilingDate };
+  }
+  return { earnerFilingDate, dependentFilingDate };
+}
+
 /**
  * Computes the benefit periods (personal, spousal, and survivor) for a
  * couple's Social Security filing strategy.
@@ -31,150 +83,12 @@ export function strategySumPeriodsCouple(
   finalDates: [MonthDate, MonthDate],
   strats: [MonthDuration, MonthDuration]
 ): BenefitPeriod[] {
-  const periods: BenefitPeriod[] = [];
-
-  // Declare variables to hold recipient information, final dates, filing
-  // strategies (ages), and calculated filing dates.
-  let earner: Recipient;
-  let dependent: Recipient;
-  let earnerFinalDate: MonthDate;
-  let dependentFinalDate: MonthDate;
-  let earnerStrat: MonthDuration;
-  let dependentStrat: MonthDuration;
-  let earnerStratDate: MonthDate;
-  let dependentStratDate: MonthDate;
-
-  // Calculate the MonthDate version of the filing strategy ages by offsetting
-  // the strategy ages from each recipient's birthdate.
-  const stratDates: [MonthDate, MonthDate] = [null, null];
-  for (let i = 0; i < 2; i++) {
-    stratDates[i] = recipients[i].birthdate.dateAtSsaAge(strats[i]);
-  }
-
-  // Determine the higher and lower earner based on their Primary Insurance
-  // Amount (PIA).
-  const { earnerIndex, dependentIndex } = classifyEarnerDependent(recipients);
-  earner = recipients[earnerIndex];
-  dependent = recipients[dependentIndex];
-  earnerFinalDate = finalDates[earnerIndex];
-  dependentFinalDate = finalDates[dependentIndex];
-  earnerStrat = strats[earnerIndex];
-  dependentStrat = strats[dependentIndex];
-  earnerStratDate = stratDates[earnerIndex];
-  dependentStratDate = stratDates[dependentIndex];
-
-  // If the dependent has 0 PIA, then they can't file earlier than the earner.
-  // Move the dependent's filing date up to the earner's:
-  if (
-    dependent.pia().primaryInsuranceAmount().cents() === 0 &&
-    dependentStratDate.lessThan(earnerStratDate)
-  ) {
-    dependentStrat = earnerStrat;
-    dependentStratDate = earnerStratDate;
-  }
-
-  // Determine the start date for survivor benefits. This is the later of:
-  // 1. The month after the earner's death date.
-  // 2. The dependent's filing date.
-  const survivorStartDate = MonthDate.max(
-    earnerFinalDate.addDuration(new MonthDuration(1)),
-    dependentStratDate
+  const roles = coupleRoles(recipients, finalDates);
+  const { earnerFilingDate, dependentFilingDate } = coupleFilingDates(
+    roles,
+    strats
   );
-
-  // Determine the dependent's survivor benefit amount:
-  let isSurvivorBenefitApplicable = false;
-  let survivorBenefitAmount: Money = Money.zero();
-  if (dependentFinalDate.greaterThan(survivorStartDate)) {
-    survivorBenefitAmount = survivorBenefit(
-      /*survivor*/ dependent,
-      /*deceased*/ earner,
-      /*deceasedFilingDate*/ earnerStratDate,
-      /*deceasedDeathDate*/ earnerFinalDate,
-      /*survivorFilingDate*/ survivorStartDate
-    );
-    // Note that if the survivor's personal benefit is greater than their
-    // survivor benefit, they will not switch to a survivor benefit.
-    const dependentFinalPersonalBenefit = benefitOnDate(
-      dependent,
-      /*filingDate*/ dependentStratDate,
-      // Add a year to include all late filing credits.
-      /*atDate*/ dependentStratDate.addDuration(MonthDuration.OneYear())
-    );
-    if (dependentFinalPersonalBenefit.cents() < survivorBenefitAmount.cents()) {
-      isSurvivorBenefitApplicable = true;
-    }
-  }
-
-  // Earner's Personal Benefit:
-  // Earner is simple as they will never have spousal or survivor benefits:
-  PersonalBenefitPeriods(
-    earner,
-    earner.birthdate.dateAtSsaAge(earnerStrat),
-    earnerFinalDate,
-    periods,
-    earnerIndex
-  );
-  // The latest that the dependent will be collecting a personal benefit is the
-  // month before starting a survivor benefit.
-  let dependentFinalPersonalDate = dependentFinalDate;
-  if (
-    isSurvivorBenefitApplicable &&
-    dependentFinalDate.greaterThanOrEqual(survivorStartDate)
-  ) {
-    dependentFinalPersonalDate = survivorStartDate.subtractDuration(
-      new MonthDuration(1)
-    );
-  }
-  // Dependent's Personal Benefit:
-  PersonalBenefitPeriods(
-    dependent,
-    dependent.birthdate.dateAtSsaAge(dependentStrat),
-    dependentFinalPersonalDate,
-    periods,
-    dependentIndex
-  );
-
-  // Dependent's Survivor Benefit:
-  if (isSurvivorBenefitApplicable) {
-    const survivorPeriod = new BenefitPeriod();
-    survivorPeriod.amount = survivorBenefitAmount;
-    survivorPeriod.startDate = survivorStartDate;
-    survivorPeriod.endDate = dependentFinalDate;
-    survivorPeriod.recipientIndex = dependentIndex;
-    survivorPeriod.benefitType = BenefitType.Survivor;
-    periods.push(survivorPeriod);
-  }
-
-  // Dependent's Spousal Benefit:
-  if (eligibleForSpousalBenefit(dependent, earner)) {
-    const spousalPeriod = new BenefitPeriod();
-    // The start date for spousal benefits is the later of the two filing dates.
-    spousalPeriod.startDate = MonthDate.max(
-      earnerStratDate,
-      dependentStratDate
-    );
-    // The end date for spousal benefits is the earlier of when the dependent
-    // starts receiving survivor benefits or their own death date.
-    spousalPeriod.endDate = MonthDate.min(
-      survivorStartDate.subtractDuration(new MonthDuration(1)),
-      dependentFinalDate
-    );
-
-    if (spousalPeriod.endDate.greaterThanOrEqual(spousalPeriod.startDate)) {
-      spousalPeriod.amount = spousalBenefitOnDate(
-        dependent,
-        /*spouse=*/ earner,
-        /*spouseFilingDate=*/ earnerStratDate,
-        /*filingDate=*/ dependentStratDate,
-        /*atDate=*/ spousalPeriod.startDate
-      );
-      spousalPeriod.recipientIndex = dependentIndex;
-      spousalPeriod.benefitType = BenefitType.Spousal;
-      periods.push(spousalPeriod);
-    }
-  }
-
-  return periods;
+  return couplePeriods(roles, earnerFilingDate, dependentFilingDate);
 }
 
 /**
@@ -588,15 +502,7 @@ function getMemoizedDiscountFactor(
 /**
  * Optimized context for strategy calculations that extracts invariant computations.
  */
-export interface OptimizationContext {
-  earner: Recipient;
-  dependent: Recipient;
-  earnerFinalDate: MonthDate;
-  dependentFinalDate: MonthDate;
-  earnerIndex: number;
-  dependentIndex: number;
-  dependentHasZeroPia: boolean;
-  isSpousalBenefitEligible: boolean;
+export interface OptimizationContext extends CoupleRoles {
   monthlyDiscountRate: number;
   currentDatePlusOne: MonthDate;
   npvCache: NPVCache;
@@ -611,28 +517,8 @@ export function createOptimizationContext(
   currentDate: MonthDate,
   monthlyDiscountRate: number
 ): OptimizationContext {
-  // Determine the higher and lower earner based on their Primary Insurance Amount (PIA).
-  const classified = classifyEarnerDependent(recipients);
-  const earner = classified.earner;
-  const dependent = classified.dependent;
-  const earnerIndex = classified.earnerIndex;
-  const dependentIndex = classified.dependentIndex;
-  const earnerFinalDate = finalDates[earnerIndex];
-  const dependentFinalDate = finalDates[dependentIndex];
-
-  const dependentHasZeroPia =
-    dependent.pia().primaryInsuranceAmount().cents() === 0;
-  const isSpousalBenefitEligible = eligibleForSpousalBenefit(dependent, earner);
-
   return {
-    earner,
-    dependent,
-    earnerFinalDate,
-    dependentFinalDate,
-    earnerIndex,
-    dependentIndex,
-    dependentHasZeroPia,
-    isSpousalBenefitEligible,
+    ...coupleRoles(recipients, finalDates),
     monthlyDiscountRate,
     currentDatePlusOne: currentDate.addDuration(new MonthDuration(1)),
     npvCache: {
@@ -650,29 +536,11 @@ function strategySumCentsOptimized(
   context: OptimizationContext,
   strats: [MonthDuration, MonthDuration]
 ): number {
-  // Extract strategy values based on earner/dependent roles
-  const earnerStrat = strats[context.earnerIndex];
-  const dependentStrat = strats[context.dependentIndex];
-
-  // Calculate filing dates
-  const earnerStratDate = context.earner.birthdate.dateAtSsaAge(earnerStrat);
-  let dependentStratDate =
-    context.dependent.birthdate.dateAtSsaAge(dependentStrat);
-
-  // If the dependent has 0 PIA, then they can't file earlier than the earner.
-  // Move the dependent's filing date up to the earner's:
-  if (
-    context.dependentHasZeroPia &&
-    dependentStratDate.lessThan(earnerStratDate)
-  ) {
-    dependentStratDate = earnerStratDate;
-  }
-
-  const periods = strategySumPeriodsOptimized(
+  const { earnerFilingDate, dependentFilingDate } = coupleFilingDates(
     context,
-    earnerStratDate,
-    dependentStratDate
+    strats
   );
+  const periods = couplePeriods(context, earnerFilingDate, dependentFilingDate);
 
   let totalNPVCents = 0;
 
@@ -718,120 +586,200 @@ function strategySumCentsOptimized(
   return totalNPVCents;
 }
 
+/** A survivor benefit that takes the place of the survivor's own benefit. */
+interface SurvivorSwitch {
+  readonly startDate: MonthDate;
+  readonly amount: Money;
+}
+
 /**
- * Optimized version of strategySumPeriods using pre-computed context.
+ * The survivor benefit `survivor` moves to when `deceased` dies first, or null
+ * if they die first or keep their own benefit because it is no smaller.
+ *
+ * Either spouse can be the survivor, including the one with the higher PIA:
+ * claiming early can leave their own benefit below the other's record. What
+ * counts is the benefit they receive, not their PIA (42 U.S.C. 402(e)(1)(D);
+ * 20 CFR 404.335(d)).
  */
-export function strategySumPeriodsOptimized(
-  context: OptimizationContext,
-  earnerStratDate: MonthDate,
-  dependentStratDate: MonthDate
+function survivorSwitch(
+  survivor: Recipient,
+  survivorFilingDate: MonthDate,
+  survivorFinalDate: MonthDate,
+  deceased: Recipient,
+  deceasedFilingDate: MonthDate,
+  deceasedFinalDate: MonthDate
+): SurvivorSwitch | null {
+  const startDate = MonthDate.max(
+    deceasedFinalDate.addDuration(new MonthDuration(1)),
+    survivorFilingDate
+  );
+  if (!survivorFinalDate.greaterThan(startDate)) return null;
+  const amount = survivorBenefit(
+    survivor,
+    deceased,
+    deceasedFilingDate,
+    deceasedFinalDate,
+    startDate
+  );
+  const ownBenefit = benefitOnDate(
+    survivor,
+    survivorFilingDate,
+    // Add a year to include all late filing credits.
+    survivorFilingDate.addDuration(MonthDuration.OneYear())
+  );
+  return ownBenefit.lessThan(amount) ? { startDate, amount } : null;
+}
+
+function benefitPeriod(
+  benefitType: BenefitType,
+  recipientIndex: number,
+  amount: Money,
+  startDate: MonthDate,
+  endDate: MonthDate
+): BenefitPeriod {
+  const period = new BenefitPeriod();
+  period.benefitType = benefitType;
+  period.recipientIndex = recipientIndex;
+  period.amount = amount;
+  period.startDate = startDate;
+  period.endDate = endDate;
+  return period;
+}
+
+/** The own benefit from filing on, then the survivor benefit if there is one. */
+function ownAndSurvivorPeriods(
+  recipient: Recipient,
+  recipientIndex: number,
+  filingDate: MonthDate,
+  finalDate: MonthDate,
+  survivor: SurvivorSwitch | null
 ): BenefitPeriod[] {
   const periods: BenefitPeriod[] = [];
-
-  // Determine the start date for survivor benefits. This is the later of:
-  // 1. The month after the earner's death date.
-  // 2. The dependent's filing date.
-  const survivorStartDate = MonthDate.max(
-    context.earnerFinalDate.addDuration(new MonthDuration(1)),
-    dependentStratDate
-  );
-
-  // Determine the dependent's survivor benefit amount:
-  let isSurvivorBenefitApplicable = false;
-  let survivorBenefitAmount: Money = Money.zero();
-  if (context.dependentFinalDate.greaterThan(survivorStartDate)) {
-    survivorBenefitAmount = survivorBenefit(
-      /*survivor*/ context.dependent,
-      /*deceased*/ context.earner,
-      /*deceasedFilingDate*/ earnerStratDate,
-      /*deceasedDeathDate*/ context.earnerFinalDate,
-      /*survivorFilingDate*/ survivorStartDate
-    );
-    // Note that if the survivor's personal benefit is greater than their
-    // survivor benefit, they will not switch to a survivor benefit.
-    const dependentFinalPersonalBenefit = benefitOnDate(
-      context.dependent,
-      /*filingDate*/ dependentStratDate,
-      // Add a year to include all late filing credits.
-      /*atDate*/ dependentStratDate.addDuration(MonthDuration.OneYear())
-    );
-    if (dependentFinalPersonalBenefit.cents() < survivorBenefitAmount.cents()) {
-      isSurvivorBenefitApplicable = true;
-    }
-  }
-
-  // Earner's Personal Benefit:
-  // Earner is simple as they will never have spousal or survivor benefits:
+  const lastOwnDate =
+    survivor === null
+      ? finalDate
+      : survivor.startDate.subtractDuration(new MonthDuration(1));
   PersonalBenefitPeriods(
-    context.earner,
-    earnerStratDate,
-    context.earnerFinalDate,
+    recipient,
+    filingDate,
+    lastOwnDate,
     periods,
-    context.earnerIndex
+    recipientIndex
   );
-
-  // The latest that the dependent will be collecting a personal benefit is the
-  // month before starting a survivor benefit.
-  let dependentFinalPersonalDate = context.dependentFinalDate;
-  if (
-    isSurvivorBenefitApplicable &&
-    context.dependentFinalDate.greaterThanOrEqual(survivorStartDate)
-  ) {
-    dependentFinalPersonalDate = survivorStartDate.subtractDuration(
-      new MonthDuration(1)
+  if (survivor !== null) {
+    periods.push(
+      benefitPeriod(
+        BenefitType.Survivor,
+        recipientIndex,
+        survivor.amount,
+        survivor.startDate,
+        finalDate
+      )
     );
   }
-
-  // Dependent's Personal Benefit:
-  PersonalBenefitPeriods(
-    context.dependent,
-    dependentStratDate,
-    dependentFinalPersonalDate,
-    periods,
-    context.dependentIndex
-  );
-
-  // Dependent's Survivor Benefit:
-  if (isSurvivorBenefitApplicable) {
-    const survivorPeriod = new BenefitPeriod();
-    survivorPeriod.amount = survivorBenefitAmount;
-    survivorPeriod.startDate = survivorStartDate;
-    survivorPeriod.endDate = context.dependentFinalDate;
-    survivorPeriod.recipientIndex = context.dependentIndex;
-    survivorPeriod.benefitType = BenefitType.Survivor;
-    periods.push(survivorPeriod);
-  }
-
-  // Dependent's Spousal Benefit:
-  if (context.isSpousalBenefitEligible) {
-    const spousalPeriod = new BenefitPeriod();
-    // The start date for spousal benefits is the later of the two filing dates.
-    spousalPeriod.startDate = MonthDate.max(
-      earnerStratDate,
-      dependentStratDate
-    );
-    // The end date for spousal benefits is the earlier of when the dependent
-    // starts receiving survivor benefits or their own death date.
-    spousalPeriod.endDate = MonthDate.min(
-      survivorStartDate.subtractDuration(new MonthDuration(1)),
-      context.dependentFinalDate
-    );
-
-    if (spousalPeriod.endDate.greaterThanOrEqual(spousalPeriod.startDate)) {
-      spousalPeriod.amount = spousalBenefitOnDate(
-        context.dependent,
-        /*spouse=*/ context.earner,
-        /*spouseFilingDate=*/ earnerStratDate,
-        /*filingDate=*/ dependentStratDate,
-        /*atDate=*/ spousalPeriod.startDate
-      );
-      spousalPeriod.recipientIndex = context.dependentIndex;
-      spousalPeriod.benefitType = BenefitType.Spousal;
-      periods.push(spousalPeriod);
-    }
-  }
-
   return periods;
+}
+
+/**
+ * The dependent's spousal benefit, from when both have filed until either
+ * dies. It can fall once, in the January after the dependent files: delayed
+ * credits that arrive then raise their own benefit and lower this one.
+ */
+function spousalPeriods(
+  roles: CoupleRoles,
+  earnerFilingDate: MonthDate,
+  dependentFilingDate: MonthDate
+): BenefitPeriod[] {
+  if (!roles.isSpousalBenefitEligible) return [];
+  const startDate = MonthDate.max(earnerFilingDate, dependentFilingDate);
+  const endDate = MonthDate.min(
+    roles.earnerFinalDate,
+    roles.dependentFinalDate
+  );
+  if (endDate.lessThan(startDate)) return [];
+
+  const amountFrom = (date: MonthDate): Money =>
+    spousalBenefitOnDate(
+      roles.dependent,
+      roles.earner,
+      earnerFilingDate,
+      dependentFilingDate,
+      date
+    );
+  const spousalPeriod = (amount: Money, from: MonthDate, to: MonthDate) =>
+    benefitPeriod(BenefitType.Spousal, roles.dependentIndex, amount, from, to);
+
+  const firstAmount = amountFrom(startDate);
+  const january = MonthDate.initFromYearsMonths({
+    years: dependentFilingDate.year() + 1,
+    months: 0,
+  });
+  const periods: BenefitPeriod[] = [];
+  if (january.greaterThan(startDate) && !january.greaterThan(endDate)) {
+    const laterAmount = amountFrom(january);
+    if (!laterAmount.equals(firstAmount)) {
+      periods.push(
+        spousalPeriod(
+          firstAmount,
+          startDate,
+          january.subtractDuration(new MonthDuration(1))
+        ),
+        spousalPeriod(laterAmount, january, endDate)
+      );
+    }
+  }
+  if (periods.length === 0) {
+    periods.push(spousalPeriod(firstAmount, startDate, endDate));
+  }
+  return periods.filter((period) => period.amount.cents() > 0);
+}
+
+/**
+ * The benefit periods for a couple whose benefits start in the given months.
+ *
+ * @param earnerFilingDate - The month the higher earner's benefits start.
+ * @param dependentFilingDate - The month the other's start; for a $0 PIA, no
+ *                              earlier than the earner's.
+ */
+export function couplePeriods(
+  roles: CoupleRoles,
+  earnerFilingDate: MonthDate,
+  dependentFilingDate: MonthDate
+): BenefitPeriod[] {
+  const { earner, dependent, earnerFinalDate, dependentFinalDate } = roles;
+  const earnerSurvivor = survivorSwitch(
+    earner,
+    earnerFilingDate,
+    earnerFinalDate,
+    dependent,
+    dependentFilingDate,
+    dependentFinalDate
+  );
+  const dependentSurvivor = survivorSwitch(
+    dependent,
+    dependentFilingDate,
+    dependentFinalDate,
+    earner,
+    earnerFilingDate,
+    earnerFinalDate
+  );
+  return [
+    ...ownAndSurvivorPeriods(
+      earner,
+      roles.earnerIndex,
+      earnerFilingDate,
+      earnerFinalDate,
+      earnerSurvivor
+    ),
+    ...ownAndSurvivorPeriods(
+      dependent,
+      roles.dependentIndex,
+      dependentFilingDate,
+      dependentFinalDate,
+      dependentSurvivor
+    ),
+    ...spousalPeriods(roles, earnerFilingDate, dependentFilingDate),
+  ];
 }
 
 /**

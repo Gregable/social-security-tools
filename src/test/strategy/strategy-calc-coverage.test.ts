@@ -13,10 +13,10 @@ import {
   strategySumPeriodsSingle,
 } from '#lib/strategy/calculations/index.ts';
 import {
+  couplePeriods,
   createOptimizationContext,
   earliestFiling,
   optimalStrategyCoupleOptimized,
-  strategySumPeriodsOptimized,
 } from '#lib/strategy/calculations/strategy-calc.ts';
 
 /** Creates a Recipient with PIA only (no earnings records). */
@@ -364,7 +364,7 @@ describe('optimized vs non-optimized couple strategy', () => {
     const dependentStratDate = context.dependent.birthdate.dateAtSsaAge(
       strategies[context.dependentIndex]
     );
-    const optPeriods = strategySumPeriodsOptimized(
+    const optPeriods = couplePeriods(
       context,
       earnerStratDate,
       dependentStratDate
