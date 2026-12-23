@@ -13,7 +13,12 @@ import {
   spousalBenefitOnDate,
 } from '#lib/benefit-calculator.ts';
 import { Birthdate } from '#lib/birthday.ts';
-import { MAX_WAGE_INDEX_YEAR, MAX_YEAR, WAGE_INDICES } from '#lib/constants.ts';
+import {
+  FULL_RETIREMENT_AGE,
+  MAX_WAGE_INDEX_YEAR,
+  MAX_YEAR,
+  WAGE_INDICES,
+} from '#lib/constants.ts';
 import { maximumBenefitAtFraInYear } from '#lib/max-earner.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDate, MonthDuration } from '#lib/month-time.ts';
@@ -193,6 +198,19 @@ describe('nra', () => {
     const guide = text(await renderGuide('nra'));
     expect(guide).toContain('up to 4 months earlier');
     expect(guide).toContain('born in 1962 or later');
+  });
+
+  it('gives the delayed credits of people born before 1938', async () => {
+    const rate = (birthYear: number) =>
+      person(birthYear, 6, 1000).delayedRetirementIncrease() * 100;
+    const rows = tableRows(await renderGuide('nra'));
+    expect(FULL_RETIREMENT_AGE[0].maxYear).toBeLessThan(1936);
+    expect(rows).toContainEqual([
+      '1936 or earlier',
+      '65',
+      `${rate(FULL_RETIREMENT_AGE[0].maxYear)}% to ${rate(1936)}%`,
+    ]);
+    expect(rows).toContainEqual(['1937', '65', `${rate(1937)}%`]);
   });
 
   it('has a canonical link', async () => {
