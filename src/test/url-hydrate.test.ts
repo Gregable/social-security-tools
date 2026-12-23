@@ -68,6 +68,11 @@ describe('parseRecipient (PIA-based)', () => {
     const r = parseRecipient(3000, '1965-09-21', null);
     expect(r!.name).toBe('Self');
   });
+
+  it('uses the given default name when the name is omitted', () => {
+    const r = parseRecipient(3000, '1965-09-21', null, 'Spouse');
+    expect(r!.name).toBe('Spouse');
+  });
 });
 
 describe('parseRecipientFromEarnings', () => {
@@ -80,6 +85,16 @@ describe('parseRecipientFromEarnings', () => {
     expect(r).not.toBeNull();
     expect(r!.name).toBe('Alex');
     expect(r!.earningsRecords.length).toBe(1);
+  });
+
+  it('defaults name to "Self", or to the given default', () => {
+    const earnings = [{ year: 2020, amount: 50000 }];
+    expect(parseRecipientFromEarnings(earnings, '1965-09-21', '')!.name).toBe(
+      'Self'
+    );
+    expect(
+      parseRecipientFromEarnings(earnings, '1965-09-21', null, 'Spouse')!.name
+    ).toBe('Spouse');
   });
 
   it('returns null when earnings is empty', () => {

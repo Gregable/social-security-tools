@@ -118,7 +118,10 @@ schema.tags = [
     <li>
       <code>dob2</code> - Spouse's date of birth in YYYY-MM-DD format
     </li>
-    <li><code>name2</code> - Spouse's name for display (optional)</li>
+    <li>
+      <code>name2</code> - Spouse's name for display (optional, defaults to
+      "Spouse")
+    </li>
   </ul>
 
   <h3>Option 2: Earnings History Parameters (Advanced)</h3>
@@ -159,7 +162,10 @@ schema.tags = [
     <li>
       <code>dob2</code> - Spouse's date of birth in YYYY-MM-DD format
     </li>
-    <li><code>name2</code> - Spouse's name for display (optional)</li>
+    <li>
+      <code>name2</code> - Spouse's name for display (optional, defaults to
+      "Spouse")
+    </li>
   </ul>
 
   <h4>Earnings Format Rules</h4>

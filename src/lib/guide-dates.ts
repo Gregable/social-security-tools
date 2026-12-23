@@ -69,7 +69,7 @@ export const GUIDE_DATES = {
   mortality: { published: '2025-08-08', updated: '2026-09-17' },
   nra: { published: '2026-01-17', updated: '2026-12-22' },
   pia: { published: '2025-09-19', updated: '2026-12-22' },
-  privacy: { published: '2025-01-14', updated: '2025-01-14' },
+  privacy: { published: '2025-01-14', updated: '2026-12-22' },
   'projectionlab-review': { published: '2026-02-15', updated: '2026-02-15' },
   remarriage: { published: '2026-11-11', updated: '2026-11-11' },
   'retroactive-retirement-benefits': {
@@ -96,7 +96,7 @@ export const GUIDE_DATES = {
     published: '2026-12-21',
     updated: '2026-12-21',
   },
-  'url-parameters': { published: '2025-10-07', updated: '2026-10-03' },
+  'url-parameters': { published: '2025-10-07', updated: '2026-12-22' },
   wep: { published: '2026-01-16', updated: '2026-12-22' },
   'will-social-security-run-out': {
     published: '2023-08-11',
