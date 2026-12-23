@@ -1,5 +1,5 @@
 import { flushSync, mount, unmount } from 'svelte';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { NoChoiceReasons } from '#lib/components/recommended-filing-card.ts';
 import StrategyMatrixDisplay from '../../routes/strategy/components/StrategyMatrixDisplay.svelte';
 import {
@@ -7,6 +7,12 @@ import {
   createDeathProbDistribution,
   createRecipientPair,
 } from '../helpers/strategy-mocks';
+
+// The help under the caption slides open. With no duration it does so at once.
+vi.mock('svelte/transition', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('svelte/transition')>()),
+  slide: () => ({ duration: 0 }),
+}));
 
 /** Couple results with the run complete, as the page shows them. */
 function completeResults() {
@@ -46,6 +52,37 @@ describe('StrategyMatrixDisplay', () => {
     flushSync();
     return (target.textContent ?? '').replace(/\s+/g, ' ');
   }
+
+  /** Opens "How to read this chart" in what `render` last rendered. */
+  function openHowToRead(): string {
+    document.querySelector<HTMLButtonElement>('.how-to-read .toggle')?.click();
+    flushSync();
+    return (
+      document
+        .querySelector('.how-to-read')
+        ?.textContent?.replace(/\s+/g, ' ') ?? ''
+    );
+  }
+
+  describe('the captions', () => {
+    it('name both people', () => {
+      const text = `${render([null, null])} ${openHowToRead()}`;
+      expect(text).toContain('specific Alex/Jordan death-age pair');
+      expect(text).toContain("the left one shows Alex's optimal filing date");
+      expect(text).toContain("the right one shows Jordan's");
+      expect(text).toContain("Alex's death age is on the side");
+      expect(text).toContain("Jordan's is along the top");
+      expect(text).not.toMatch(/\bSelf\b|\bSpouse\b|your spouse/);
+    });
+
+    it('describe one grid when only one person has a choice', () => {
+      const text = `${render(['past-seventy', null])} ${openHowToRead()}`;
+      expect(text).not.toContain('Two matrices');
+      expect(text).toContain(
+        "One matrix: it shows Jordan's optimal filing date"
+      );
+    });
+  });
 
   describe('with nobody left to choose', () => {
     it('explains one past 70 beside one with no benefit of their own', () => {

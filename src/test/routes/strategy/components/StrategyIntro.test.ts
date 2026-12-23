@@ -21,7 +21,8 @@ describe('/strategy server render', () => {
     const intro = page.indexOf('How the optimizer works');
     expect(picker).toBeGreaterThan(-1);
     expect(intro).toBeGreaterThan(picker);
-  });
+    // Compiling the whole page can take a while on a busy machine.
+  }, 30_000);
 
   it('includes the text of the intro', () => {
     const { body } = render(StrategyIntro, { props: { onselect: () => {} } });

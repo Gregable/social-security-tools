@@ -9,7 +9,10 @@
     type AlreadyFiled,
     NOT_FILED,
   } from "#lib/strategy/calculations/already-filed.ts";
-  import { strategySumCentsCouple } from "#lib/strategy/calculations/strategy-calc.ts";
+  import {
+    earliestFiling,
+    strategySumCentsCouple,
+  } from "#lib/strategy/calculations/strategy-calc.ts";
   import { NEVER_FILES_LABEL } from "#lib/strategy/ui/index.ts";
 
   export let recipients: [Recipient, Recipient];
@@ -40,12 +43,13 @@
   const currentDate: MonthDate = MonthDate.initFromNow();
 
   // One axis collapses to a single filing age when that recipient has already
-  // filed, or is past 70 or dies before 70 (see createFilingAgeRange); this
-  // keys on the range length, not on the reason for it. At the normal cell
-  // size a lone row or column is illegible, and the axis labels, which span
-  // the cell tracks, have nowhere to go. That case gets larger cells, drops
-  // the in-grid axis labels (their tracks go to zero), and says in a note
-  // above the grid which axis varies. The two-axis layout is untouched.
+  // filed, is too old to backdate to 70, or dies too early to file (see
+  // createFilingAgeRange); this keys on the range length, not on the reason
+  // for it. At the normal cell size a lone row or column is illegible, and the
+  // axis labels, which span the cell tracks, have nowhere to go. That case gets
+  // larger cells, drops the in-grid axis labels (their tracks go to zero), and
+  // says in a note above the grid which axis varies. The two-axis layout is
+  // untouched.
   const CELL_PX = 8;
   const COLLAPSED_CELL_PX = 16;
   const AXIS_LABEL_PX = 20;
@@ -84,11 +88,9 @@
       const filedAge = recipient.birthdate.ageAtSsaDate(filedAt);
       return new MonthDurationRange(filedAge, filedAge);
     }
-    const currentAge = recipient.birthdate.ageAtSsaDate(currentDate);
-    const earliestFiling = recipient.birthdate.earliestFilingMonth();
-    const startingAge = currentAge.greaterThan(earliestFiling)
-      ? currentAge
-      : earliestFiling;
+    // As in the optimizers, this includes the months a claim can still be
+    // backdated to, or their answer might not have a cell.
+    const startingAge = earliestFiling(recipient, currentDate);
     const maxAge70 = MonthDuration.initFromYearsMonths({
       years: 70,
       months: 0,
@@ -101,11 +103,11 @@
       recipient.birthdate.dateAtLayAge(deathAge)
     );
     const cap = maxAge70.lessThan(deathAgeSsa) ? maxAge70 : deathAgeSsa;
-    // A recipient already past 70 (or one who dies before reaching it) has a
-    // starting age beyond that cap. Collapse the range to that single
-    // remaining age rather than letting it invert: MonthDurationRange has no
-    // notion of an empty range, so end < start yields a negative getLength()
-    // and Array(negative) throws.
+    // A recipient too old to backdate to 70 (or one who dies before they
+    // could file) has a starting age beyond that cap. Collapse the range to
+    // that single remaining age rather than letting it invert:
+    // MonthDurationRange has no notion of an empty range, so end < start
+    // yields a negative getLength() and Array(negative) throws.
     const end = cap.lessThan(startingAge) ? startingAge : cap;
     return new MonthDurationRange(startingAge, end);
   }

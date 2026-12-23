@@ -125,7 +125,7 @@ const faqs: FAQItem[] = [
   {
     question: 'Is the break-even age the right way to decide when to claim?',
     answer:
-      'It is a starting point, not an answer. It ignores how likely you are to live past it, what a surviving spouse would inherit, taxes, and what the early checks could earn if invested. For a married couple the higher earner’s claiming age sets the survivor benefit for whichever spouse lives longer, which usually matters more than either spouse’s own break-even.',
+      'It is a starting point, not an answer. It ignores how likely you are to live past it, what a surviving spouse would inherit, taxes, and what the early checks could earn if invested. For a married couple the higher earner’s claiming age usually sets the survivor benefit for whichever spouse lives longer, and that often matters more than either spouse’s own break-even.',
   },
   {
     question: 'Is there a break-even age after 70?',

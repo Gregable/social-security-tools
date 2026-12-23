@@ -7,6 +7,7 @@
   export let recipients: [Recipient, Recipient];
   export let isSingle: boolean;
   export let discountRatePercent: number;
+  export let discountRateIsUserSet: boolean;
   export let onRecipientUpdate: () => void;
   export let onDiscountRateValidityChange: (valid: boolean) => void;
   /** Parent signals when the sticky wrapper has pinned to the viewport. */
@@ -100,6 +101,7 @@
 <div class="discount-row">
     <DiscountRateInput
       bind:discountRatePercent
+      bind:isUserSet={discountRateIsUserSet}
       {isStuck}
       onValidityChange={onDiscountRateValidityChange}
     />

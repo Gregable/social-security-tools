@@ -1,7 +1,7 @@
 import { Money } from '#lib/money.ts';
 import { MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
-import { strategySumCentsSingle } from './strategy-calc';
+import { earliestFiling, strategySumCentsSingle } from './strategy-calc';
 
 export interface AlternativeResult {
   filingAge: MonthDuration;
@@ -82,8 +82,9 @@ export function calculateAlternativeStrategies(
   const finalDate = recipient.birthdate.dateAtLayAge(deathAge);
   const results: AlternativeResult[] = [];
 
-  // Calculate the recipient's current age in months
-  const currentAgeMonths = recipient.birthdate.ageAtSsaDate(now).asMonths();
+  // The first age the optimizer considers. Someone past full retirement age
+  // can backdate a claim, so this can be before their current age.
+  const earliestAvailable = earliestFiling(recipient, now);
 
   // Generate all monthly filing ages from earliest eligible to 70
   const earliestFilingMonths = recipient.birthdate
@@ -101,8 +102,8 @@ export function calculateAlternativeStrategies(
     // Skip if filing age is after death
     if (filingAge.greaterThan(deathAge)) continue;
 
-    // Check if this filing age is in the past
-    if (filingAge.asMonths() < currentAgeMonths) {
+    // Check if it is too late for this filing age
+    if (filingAge.lessThan(earliestAvailable)) {
       results.push({
         filingAge,
         npv: Money.fromCents(0),

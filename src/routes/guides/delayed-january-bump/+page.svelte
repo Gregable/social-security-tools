@@ -98,8 +98,11 @@ schema.tags = [
     </li>
     <li>
       <u>Spousal Benefits</u>:
-      <a href="https://secure.ssa.gov/poms.nsf/lnx/0300202001">Spousal benefits are not affected by delayed credits</a>
-      and so are unaffected by this rule.
+      <a href="https://secure.ssa.gov/poms.nsf/lnx/0300202001">Spousal benefits do not grow with the worker's delayed credits</a>,
+      so the worker's January increase does not change them. Your own delayed
+      credits do count: when they raise your own benefit in January,
+      <a href="https://secure.ssa.gov/poms.nsf/lnx/0300615694">your spousal benefit goes down by the same amount</a>,
+      to no less than $0.
     </li>
   </ol>
 

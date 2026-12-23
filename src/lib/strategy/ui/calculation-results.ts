@@ -46,6 +46,13 @@ export type WidowedStrategyResult = StrategyResult & {
   readonly widowed: WidowedPlan;
 };
 
+/** A selected cell, by the labels of its death-age buckets. */
+export interface SelectedLabels {
+  readonly rowLabel: string;
+  /** Null in results for one person, which have no second death age. */
+  readonly colLabel: string | null;
+}
+
 export function isWidowedResult(
   result: StrategyResult
 ): result is WidowedStrategyResult {
@@ -230,14 +237,18 @@ export class CalculationResults {
     return labels.indexOf(label);
   }
 
-  /** Find column index by its bucket label. Returns -1 if not found. */
-  findColIndexByLabel(label: string): number {
+  /**
+   * Find column index by its bucket label. Returns -1 if not found. A null
+   * label finds the only column of results for one person.
+   */
+  findColIndexByLabel(label: string | null): number {
     const labels = this.colLabels();
+    if (label === null) return labels.length === 0 ? 0 : -1;
     return labels.indexOf(label);
   }
 
   /** Set selection by bucket labels. Returns true if selection succeeded. */
-  setSelectedByLabels(rowLabel: string, colLabel: string): boolean {
+  setSelectedByLabels(rowLabel: string, colLabel: string | null): boolean {
     const r = this.findRowIndexByLabel(rowLabel);
     const c = this.findColIndexByLabel(colLabel);
     if (r < 0 || c < 0) return false;
@@ -246,13 +257,13 @@ export class CalculationResults {
   }
 
   /** Get selected bucket labels, or null if no selection. */
-  getSelectedLabels(): { rowLabel: string; colLabel: string } | null {
-    const pos = this.getSelectedCell();
-    if (!pos) return null;
-    const rowLabel = this.rowLabels()[pos.row];
-    const colLabel = this.colLabels()[pos.col];
-    if (rowLabel === undefined || colLabel === undefined) return null;
-    return { rowLabel, colLabel };
+  getSelectedLabels(): SelectedLabels | null {
+    const selected = this.getSelectedCellData();
+    if (!selected) return null;
+    return {
+      rowLabel: selected.bucket1.label,
+      colLabel: selected.bucket2?.label ?? null,
+    };
   }
 
   /** Check selection by bucket labels. */

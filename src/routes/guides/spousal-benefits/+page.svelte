@@ -438,8 +438,8 @@ const faqs: FAQItem[] = [
     own benefit, the spousal top-up, and how the combined amount changes with
     every filing date. The
     <a href="/strategy">strategy optimizer</a> then finds the pair of filing
-    dates that maximizes your expected lifetime benefits, including the
-    survivor benefit that depends on the higher earner's choice.
+    dates that maximizes your expected lifetime benefits, including survivor
+    benefits.
   </p>
 
   <h2>Additional Resources</h2>

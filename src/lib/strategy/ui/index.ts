@@ -2,6 +2,7 @@
 
 export type {
   CellSelectionDetail,
+  SelectedLabels,
   StrategyResult,
   WidowedPlan,
   WidowedStrategyResult,
