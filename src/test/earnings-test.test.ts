@@ -32,6 +32,10 @@ describe('earningsTestLimit', () => {
   });
 });
 
+const JANUARY = 0;
+const AUGUST = 7;
+const DECEMBER = 11;
+
 /**
  * The earnings-test guide renders these figures and writes prose around
  * them (Sarah and Tom). When a constants update moves them, update this
@@ -59,6 +63,7 @@ describe('earningsTest', () => {
     const r = earningsTest({
       year: 2027,
       period: 'fraYear',
+      fraMonthIndex: AUGUST,
       earnings: Money.from(73000),
       monthlyBenefit: Money.from(2000),
     });
@@ -69,6 +74,65 @@ describe('earningsTest', () => {
     expect(r.checksWithheld).toBe(1);
     expect(r.overWithheld.string()).toBe('$306.67');
     expect(r.netBenefit.string()).toBe('$22,306.67');
+  });
+
+  // SSA's own example, "Reach full retirement age in August 2026":
+  // https://www.ssa.gov/benefits/retirement/planner/whileworking.html
+  it("matches SSA's example for the year of full retirement age", () => {
+    const r = earningsTest({
+      year: 2026,
+      period: 'fraYear',
+      fraMonthIndex: AUGUST,
+      earnings: Money.from(66000),
+      monthlyBenefit: Money.from(800),
+    });
+    expect(r.excess.string()).toBe('$840.00');
+    expect(r.withheld.string()).toBe('$280.00');
+    expect(r.checksWithheld).toBe(1);
+    expect(r.netBenefit.string()).toBe('$9,320.00');
+  });
+
+  it('never withholds a check from the month of full retirement age on', () => {
+    const highEarner = (fraMonthIndex: number) =>
+      earningsTest({
+        year: 2027,
+        period: 'fraYear',
+        fraMonthIndex,
+        earnings: Money.from(200000),
+        monthlyBenefit: Money.from(1500),
+      });
+
+    const august = highEarner(AUGUST);
+    expect(august.excess.string()).toBe('$132,080.00');
+    // A third of the excess is $44,026.67; only January through July, seven
+    // checks of $1,500, are there to withhold.
+    expect(august.withheld.string()).toBe('$10,500.00');
+    expect(august.checksWithheld).toBe(7);
+    expect(august.overWithheld.string()).toBe('$0.00');
+    expect(august.annualBenefit.string()).toBe('$18,000.00');
+    expect(august.netBenefit.string()).toBe('$7,500.00');
+
+    expect(highEarner(DECEMBER).checksWithheld).toBe(11);
+    expect(highEarner(DECEMBER).netBenefit.string()).toBe('$1,500.00');
+
+    const january = highEarner(JANUARY);
+    expect(january.withheld.string()).toBe('$0.00');
+    expect(january.checksWithheld).toBe(0);
+    expect(january.netBenefit.string()).toBe('$18,000.00');
+  });
+
+  it('rejects a month of full retirement age that is not a month', () => {
+    for (const fraMonthIndex of [-1, 12, 2.5, Number.NaN]) {
+      expect(() =>
+        earningsTest({
+          year: 2027,
+          period: 'fraYear',
+          fraMonthIndex,
+          earnings: Money.from(73000),
+          monthlyBenefit: Money.from(2000),
+        })
+      ).toThrow(/month/);
+    }
   });
 
   it('withholds nothing at or under the limit', () => {

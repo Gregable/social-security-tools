@@ -3,11 +3,12 @@
   @name EarningsTestCalculator
   @description
     Applies the retirement earnings test to a reader's own numbers: the year,
-    whether they reach full retirement age that year, expected earnings from
-    work, and their monthly benefit. Shows the limit that applies, how much
-    is withheld, how that plays out as whole checks, and the net for the
-    year. All arithmetic is in #lib/earnings-test.ts; the props only seed the
-    fields, so the prerendered page shows the guide's example.
+    whether they reach full retirement age that year and in which month,
+    expected earnings from work, and their monthly benefit. Shows the limit
+    that applies, how much is withheld, how that plays out as whole checks,
+    and the net for the year. All arithmetic is in #lib/earnings-test.ts; the
+    props only seed the fields, so the prerendered page shows the guide's
+    example.
 
     Reports "Guide Widget: Used" once, on the first change, with no values.
 
@@ -17,13 +18,19 @@
 
 <script lang="ts">
 import { EARNINGS_TEST_LIMITS, MAX_EARNINGS_TEST_YEAR } from '#lib/constants.ts';
-import { type EarningsTestPeriod, earningsTest } from '#lib/earnings-test.ts';
+import {
+  type EarningsTestInput,
+  type EarningsTestPeriod,
+  earningsTest,
+} from '#lib/earnings-test.ts';
 import { Money } from '#lib/money.ts';
 import { onceWidgetUsed } from '../widget-usage';
 
 interface Props {
   year?: number;
   period?: EarningsTestPeriod;
+  /** Month of full retirement age, 0 for January; used in `fraYear`. */
+  fraMonthIndex?: number;
   /** Expected earnings from work, in whole dollars. */
   earnings?: number;
   /** Monthly benefit, in whole dollars. */
@@ -33,6 +40,7 @@ interface Props {
 let {
   year = MAX_EARNINGS_TEST_YEAR,
   period = 'underFra',
+  fraMonthIndex = 7,
   earnings = 35560,
   monthlyBenefit = 1500,
 }: Props = $props();
@@ -41,6 +49,7 @@ let {
 // edits stick until a parent changes the prop, which the guides never do.
 let yearChoice = $derived(year);
 let periodChoice = $derived(period);
+let fraMonthChoice = $derived(fraMonthIndex);
 // Number inputs report null when emptied; treat that as zero.
 let earningsValue: number | null = $derived(earnings);
 let benefitValue: number | null = $derived(monthlyBenefit);
@@ -71,18 +80,34 @@ function dollars(value: number | null): Money {
   return Money.from(value);
 }
 
-const result = $derived(
-  earningsTest({
+const input: EarningsTestInput = $derived.by(() => {
+  const amounts = {
     year: yearChoice,
-    period: periodChoice,
     earnings: dollars(earningsValue),
     monthlyBenefit: dollars(benefitValue),
-  })
+  };
+  return periodChoice === 'fraYear'
+    ? { ...amounts, period: 'fraYear', fraMonthIndex: fraMonthChoice }
+    : { ...amounts, period: 'underFra' };
+});
+
+const result = $derived(earningsTest(input));
+
+const checksHeldText = $derived(
+  result.checksWithheld === 1
+    ? '1 check held back, for January'
+    : `${result.checksWithheld} checks held back, January through ${MONTHS[result.checksWithheld - 1]}`
 );
 
-const checksText = $derived(
-  result.checksWithheld === 1 ? '1 check' : `${result.checksWithheld} checks`
-);
+// What limits the amount withheld when the checks that can be held back do
+// not cover all of it, or null when they do.
+const limitedTo = $derived.by((): string | null => {
+  const owed = result.excess.div(result.dollarsPerDollar);
+  if (result.withheld.equals(owed)) return null;
+  return periodChoice === 'fraYear'
+    ? `the checks before ${MONTHS[fraMonthChoice]}`
+    : "the year's benefits";
+});
 
 const checksHeld = $derived(dollars(benefitValue).times(result.checksWithheld));
 
@@ -129,10 +154,20 @@ const firstPaidMonth = $derived(
         Reach full retirement age during the year
       </label>
     </div>
+    {#if periodChoice === 'fraYear'}
+      <label class="widget-field">
+        <span>Month you reach full retirement age</span>
+        <select name="fraMonth" bind:value={fraMonthChoice} onchange={used}>
+          {#each MONTHS as month, index}
+            <option value={index}>{month}</option>
+          {/each}
+        </select>
+      </label>
+    {/if}
     <label class="widget-field">
       <span>
         {periodChoice === 'fraYear'
-          ? 'Earnings before your birthday month'
+          ? 'Earnings before the month you reach full retirement age'
           : 'Expected earnings from work'}
       </span>
       <input
@@ -161,7 +196,15 @@ const firstPaidMonth = $derived(
   <dl class="widget-results" aria-live="polite">
     <dt>{yearChoice} limit</dt>
     <dd>{result.limit.wholeDollars()}</dd>
-    {#if result.excess.equals(Money.zero())}
+    {#if result.chargeableMonths === 0}
+      <dt>Withheld</dt>
+      <dd class="widget-headline">
+        $0, the earnings test does not apply from the month you reach full
+        retirement age
+      </dd>
+      <dt>Benefits for the year</dt>
+      <dd>{result.annualBenefit.wholeDollars()}</dd>
+    {:else if result.excess.equals(Money.zero())}
       <dt>Withheld</dt>
       <dd class="widget-headline">$0, you are under the limit</dd>
       <dt>Benefits for the year</dt>
@@ -170,7 +213,9 @@ const firstPaidMonth = $derived(
       <dt>Over the limit by</dt>
       <dd>{result.excess.wholeDollars()}</dd>
       <dt>Withheld ($1 of every ${result.dollarsPerDollar})</dt>
-      <dd class="widget-headline">{result.withheld.wholeDollars()}</dd>
+      <dd class="widget-headline">
+        {result.withheld.wholeDollars()}{#if limitedTo}, limited to {limitedTo}{/if}
+      </dd>
       <dt>How it is collected</dt>
       <dd>
         {#if result.checksWithheld === 0}
@@ -178,9 +223,8 @@ const firstPaidMonth = $derived(
         {:else if firstPaidMonth === null}
           Every check for the year is held back
         {:else}
-          {checksText} held back, January through
-          {MONTHS[result.checksWithheld - 1]}, worth
-          {checksHeld.wholeDollars()}; full checks resume in {firstPaidMonth}
+          {checksHeldText}, worth {checksHeld.wholeDollars()}; full checks
+          resume in {firstPaidMonth}
         {/if}
       </dd>
       {#if result.overWithheld.greaterThan(Money.zero())}

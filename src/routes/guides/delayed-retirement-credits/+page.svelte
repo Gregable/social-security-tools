@@ -43,7 +43,7 @@ import GuideByline from "../GuideByline.svelte";
     {
       question: "Do Delayed Retirement Credits apply to spousal benefits?",
       answer:
-        "No. If you claim a spousal benefit on your spouse's record, your benefit is based on your spouse's PIA and is not increased by your own DRCs. However, if your spouse delays claiming their own benefit, that delay does increase your spousal benefit because it's calculated from their higher benefit amount.",
+        "No. A spousal benefit is based on your spouse's PIA. Your own delayed credits do not increase it. Your spouse's credits do not increase it either: if your spouse waits past Full Retirement Age, their own benefit grows, but your spousal benefit stays the same. Delaying does raise the survivor benefit you would receive if your spouse dies first.",
     },
     {
       question: "Does my surviving spouse receive my Delayed Retirement Credits?",
@@ -110,14 +110,14 @@ import GuideByline from "../GuideByline.svelte";
   <p>
     The credit rate is 2/3 of 1% per month, which equals exactly 8% per year.
     This rate applies to <a href="https://www.ssa.gov/oact/ProgData/ar_drc.html">everyone born in 1943 or later</a>. People born before
-    1943 had lower credit rates of 3% to 7% per year, but that cohort is now
+    1943 had lower credit rates of 3% to 7.5% per year, but that cohort is now
     past age 82 and largely retired.
   </p>
 
   <p>
-    <a href="https://secure.ssa.gov/poms.nsf/lnx/0300615690">DRCs accumulate</a> from the month after your
-    FRA birthday month until the earlier of: the month you claim benefits, or
-    the month you turn 70.
+    <a href="https://secure.ssa.gov/poms.nsf/lnx/0300615690">DRCs accumulate</a> from the month you reach
+    FRA until the earlier of: the month you claim benefits, or the month you
+    turn 70.
     Claiming after 70 provides no additional increase.
   </p>
 
@@ -202,7 +202,15 @@ import GuideByline from "../GuideByline.svelte";
       <li>
         DRC rate: 30 × (2/3 of 1%) = 30 × 0.6667% = 20%
       </li>
-      <li>Benefit at claim: $2,000 × 1.20 = $2,400/month</li>
+      <li>
+        Benefit at claim: $2,000 × 1.16 = $2,320/month from July 2029, counting
+        the 24 months earned through December 2028
+      </li>
+      <li>
+        With all 30 months: $2,000 × 1.20 = $2,400/month from January 2030,
+        when the 6 months earned in 2029
+        <a href="/guides/delayed-january-bump">are added</a>
+      </li>
     </ul>
     <p>
       Had James waited 6 more months to age 70 (January 2030), he would earn

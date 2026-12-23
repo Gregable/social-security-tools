@@ -192,7 +192,7 @@ const faqs = [
     <thead>
       <tr>
         <th>Your Claiming Age</th>
-        <th>Percentage of Maximum</th>
+        <th>Percentage of Your Ex-Spouse's PIA</th>
       </tr>
     </thead>
     <tbody>
