@@ -1,8 +1,7 @@
 <script lang="ts">
-import { allBenefitsOnDate, benefitOnDate } from '#lib/benefit-calculator.ts';
 import RecipientName from '#lib/components/RecipientName.svelte';
 import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
-import { Money } from '#lib/money.ts';
+import type { Money } from '#lib/money.ts';
 import type { MonthDate } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
 import type { IntegrationContext } from './integration-context';
@@ -16,8 +15,8 @@ import type { IntegrationContext } from './integration-context';
  * which benefit calculation to use for the lower earner.
  *
  * This component calculates and exposes (via binding):
- * - recipientBenefitCalculationDate: The filing date to use for recipient benefits
- * - spouseBenefitCalculationDate: The filing date to use for spouse benefits
+ * - recipientBenefitCalculationDate: The month the recipient's benefit starts
+ * - spouseBenefitCalculationDate: The month the spouse's benefit starts
  * - recipientAnnualBenefit: The annual benefit amount for recipient (in today's dollars)
  * - spouseAnnualBenefit: The annual benefit amount for spouse (in today's dollars)
  */
@@ -32,76 +31,54 @@ export let spouseBenefitCalculationDate: MonthDate;
 export let recipientAnnualBenefit: Money;
 export let spouseAnnualBenefit: Money;
 
-$: recipient = context.recipient;
-$: spouse = context.spouse;
-$: higherEarner = context.higherEarner();
-$: higherEarnerFilingDate = context.higherEarnerFilingDate();
 $: lowerEarner = context.lowerEarner();
-$: lowerEarnerFilingDate = context.lowerEarnerFilingDate();
 
-// Calculate which filing date to use for each person
-$: recipientBenefitCalculationDate =
-  includeSpousalBenefit && context.isRecipientLowerEarner()
-    ? higherEarnerFilingDate!
-    : $recipientFilingDate!;
+// The lower earner's benefit under each option. The filing dates are passed
+// to every call, so that these follow the filing date sliders.
+$: lowerEarnerFilingDate = context.lowerEarnerFilingDate(
+  $recipientFilingDate,
+  $spouseFilingDate
+);
+$: personalOption = {
+  monthlyBenefit: context.getLowerEarnerPersonalBenefit(lowerEarnerFilingDate),
+  startDate: lowerEarnerFilingDate,
+};
+$: combinedOption =
+  context.getLowerEarnerCombinedBenefit(
+    $recipientFilingDate,
+    $spouseFilingDate
+  ) ?? personalOption;
+$: hasSpousalBenefit =
+  context.getLowerEarnerSpousalBenefit(
+    $recipientFilingDate,
+    $spouseFilingDate
+  ) !== null;
 
-$: spouseBenefitCalculationDate =
-  spouse !== null && includeSpousalBenefit && !context.isRecipientLowerEarner()
-    ? higherEarnerFilingDate!
-    : $spouseFilingDate!;
+$: lowerEarnerOption = includeSpousalBenefit ? combinedOption : personalOption;
+$: lowerEarnerAnnualBenefit = lowerEarnerOption.monthlyBenefit.times(12);
+$: higherEarnerFilingDate = context.higherEarnerFilingDate(
+  $recipientFilingDate,
+  $spouseFilingDate
+);
+$: higherEarnerAnnualBenefit = context
+  .getHigherEarnerPersonalBenefit(higherEarnerFilingDate)
+  .times(12);
 
-// Calculate annual benefits (in today's dollars, before any inflation adjustments)
-$: {
-  let monthlyBenefit;
-
-  if (context.isRecipientLowerEarner() && includeSpousalBenefit) {
-    // Lower earner with spousal benefit included
-    monthlyBenefit = allBenefitsOnDate(
-      recipient,
-      higherEarner,
-      higherEarnerFilingDate!,
-      recipientBenefitCalculationDate,
-      recipientBenefitCalculationDate
-    );
-  } else {
-    // Personal benefit only
-    monthlyBenefit = benefitOnDate(
-      recipient,
-      recipientBenefitCalculationDate,
-      recipientBenefitCalculationDate
-    );
-  }
-
-  recipientAnnualBenefit = monthlyBenefit.times(12);
-}
-
-$: {
-  if (spouse !== null) {
-    let monthlyBenefit;
-
-    if (!context.isRecipientLowerEarner() && includeSpousalBenefit) {
-      // Lower earner (spouse) with spousal benefit included
-      monthlyBenefit = allBenefitsOnDate(
-        spouse,
-        higherEarner,
-        higherEarnerFilingDate!,
-        spouseBenefitCalculationDate,
-        spouseBenefitCalculationDate
-      );
-    } else {
-      // Personal benefit only
-      monthlyBenefit = benefitOnDate(
-        spouse,
-        spouseBenefitCalculationDate,
-        spouseBenefitCalculationDate
-      );
-    }
-
-    spouseAnnualBenefit = monthlyBenefit.times(12);
-  } else {
-    spouseAnnualBenefit = Money.zero();
-  }
-}
+// The same values by person (in today's dollars, before any inflation
+// adjustments).
+$: recipientIsLowerEarner = context.isRecipientLowerEarner();
+$: recipientBenefitCalculationDate = recipientIsLowerEarner
+  ? lowerEarnerOption.startDate!
+  : higherEarnerFilingDate!;
+$: spouseBenefitCalculationDate = recipientIsLowerEarner
+  ? higherEarnerFilingDate!
+  : lowerEarnerOption.startDate!;
+$: recipientAnnualBenefit = recipientIsLowerEarner
+  ? lowerEarnerAnnualBenefit
+  : higherEarnerAnnualBenefit;
+$: spouseAnnualBenefit = recipientIsLowerEarner
+  ? higherEarnerAnnualBenefit
+  : lowerEarnerAnnualBenefit;
 
 // Helper function to get filing age for display in option preview
 function getFilingAgeForPreview(
@@ -140,9 +117,7 @@ function getFilingAgeForPreview(
           <p class="option-preview">
             <span class="preview-text">
               <strong
-                >{context
-                  .getLowerEarnerPersonalBenefit(lowerEarnerFilingDate)
-                  .wholeDollars()} / month</strong
+                >{personalOption.monthlyBenefit.wholeDollars()} / month</strong
               >
               at age
               <strong
@@ -166,25 +141,31 @@ function getFilingAgeForPreview(
       <div class="option-content">
         <strong>Combined Personal + Spousal Benefit</strong>
         <p class="option-description">
-          Use the <RecipientName r={higherEarner} apos /> filing date with
-          <RecipientName r={lowerEarner} apos /> combined benefit (personal + spousal).
+          {#if hasSpousalBenefit}
+            Use <RecipientName r={lowerEarner} apos /> combined benefit (personal
+            + spousal), starting at the later of the two filing dates, when both
+            are being paid.
+          {:else}
+            With these filing dates, <RecipientName r={lowerEarner} /> has no spousal
+            benefit, so this is the same as the personal benefit.
+          {/if}
         </p>
-        <p class="option-preview">
-          <span class="preview-text">
-            <strong
-              >{context
-                .getLowerEarnerCombinedBenefit(higherEarnerFilingDate!)
-                .wholeDollars()} / month</strong
-            >
-            at age
-            <strong
-              >{getFilingAgeForPreview(
-                lowerEarner,
-                higherEarnerFilingDate!
-              )}</strong
-            >
-          </span>
-        </p>
+        {#if combinedOption.startDate !== null}
+          <p class="option-preview">
+            <span class="preview-text">
+              <strong
+                >{combinedOption.monthlyBenefit.wholeDollars()} / month</strong
+              >
+              at age
+              <strong
+                >{getFilingAgeForPreview(
+                  lowerEarner,
+                  combinedOption.startDate
+                )}</strong
+              >
+            </span>
+          </p>
+        {/if}
       </div>
     </label>
   </div>

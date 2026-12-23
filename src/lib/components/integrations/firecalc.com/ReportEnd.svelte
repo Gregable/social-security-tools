@@ -1,5 +1,4 @@
 <script lang="ts">
-import { benefitOnDate } from '#lib/benefit-calculator.ts';
 import { CURRENT_YEAR } from '#lib/constants.ts';
 import { recipientFilingDate } from '#lib/context.ts';
 import { Money } from '#lib/money.ts';
@@ -26,13 +25,9 @@ let spouseAnnualBenefit: Money;
 
 // For single-person case, calculate values directly
 $: if (spouse === null) {
-  const recipientValue = $recipient;
   recipientBenefitCalculationDate = $recipientFilingDate!;
-  recipientAnnualBenefit = benefitOnDate(
-      recipientValue,
-      recipientBenefitCalculationDate,
-      recipientBenefitCalculationDate
-    )
+  recipientAnnualBenefit = context
+    .getHigherEarnerPersonalBenefit($recipientFilingDate)
     .times(12);
 }
 

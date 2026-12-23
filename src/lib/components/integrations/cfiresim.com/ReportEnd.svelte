@@ -35,20 +35,29 @@ let spousalAdjustment: AdjustmentEntry | null = null;
 
 $: context = new IntegrationContext($recipient, spouse ? $spouse : null);
 
+// `context` is passed in, though the functions could read it themselves:
+// Svelte reruns a statement only for the variables named in it, and `context`
+// is what changes when someone's earnings do.
 $: recipientEntry = buildPersonalEntry(
+  context,
   recipient,
   $recipientFilingDate,
   'primary'
 );
 $: spouseEntry = spouse
-  ? buildPersonalEntry(spouse, $spouseFilingDate, 'secondary')
+  ? buildPersonalEntry(context, spouse, $spouseFilingDate, 'secondary')
   : null;
-$: spousalAdjustment = buildSpousalAdjustment();
+$: spousalAdjustment = buildSpousalAdjustment(
+  context,
+  $recipientFilingDate,
+  $spouseFilingDate
+);
 
 $: hasAnyPersonal = Boolean(recipientEntry || spouseEntry);
 $: hasInstructions = hasAnyPersonal || Boolean(spousalAdjustment);
 
 function buildPersonalEntry(
+  context: IntegrationContext,
   person: Recipient,
   filingDate: MonthDate | null,
   column: ColumnId
@@ -70,8 +79,12 @@ function buildPersonalEntry(
   };
 }
 
-function buildSpousalAdjustment(): AdjustmentEntry | null {
-  const info = context.getLowerEarnerSpousalBenefit();
+function buildSpousalAdjustment(
+  context: IntegrationContext,
+  recipientDate: MonthDate | null,
+  spouseDate: MonthDate | null
+): AdjustmentEntry | null {
+  const info = context.getLowerEarnerSpousalBenefit(recipientDate, spouseDate);
   if (!info) return null;
   const lower = context.lowerEarner();
   if (!lower) return null;

@@ -146,11 +146,11 @@ warning.
 
 - **Intro Banner**: Informs users that they'll see their PIA information for use
   with Linopt
-- **Report End**: Displays the user's Primary Insurance Amount(s) and provides a
-  link to Linopt for retirement income optimization. Values are
-  inflation-adjusted to future dollars using Linopt's 2.5% annual inflation
-  rate. Displays filing ages rounded to nearest year, with yearly benefit
-  amounts in thousands.
+- **Report End**: Displays yearly Social Security benefits in thousands, with
+  starting ages rounded to the nearest year, and provides a link to Linopt for
+  retirement income optimization. Amounts are inflated to the year they start,
+  at a rate the user can change (Linopt's 2.5% by default). For couples,
+  includes the same personal or combined benefit toggle as FIRECalc.
 
 ### FIRECalc (firecalc.com)
 
@@ -159,8 +159,9 @@ warning.
 - **Report End**: Displays annual Social Security amounts in today's dollars
   with starting years (not ages). For couples, includes a toggle to choose
   between personal benefit only or combined personal + spousal benefit for the
-  lower earner. No inflation adjustment is applied since FIRECalc expects
-  amounts in today's dollars.
+  lower earner. The combined benefit starts at the later of the two filing
+  dates, when both are being paid. No inflation adjustment is applied since
+  FIRECalc expects amounts in today's dollars.
 
 ### FI Calc (ficalc.app)
 
@@ -189,9 +190,9 @@ warning.
 
 - **Intro Banner**: Informs users that they're using the calculator via Owl
   Retirement Planner
-- **Report End**: Displays the user's Primary Insurance Amount(s) as text values
-  and provides a link back to Owl Retirement Planner. Shows PIA for both
-  recipients in couple scenarios.
+- **Report End**: Displays the user's Primary Insurance Amount(s) as text
+  values, for both recipients in couple scenarios. It has no link back to Owl
+  Retirement Planner.
 
 ### FIREProof (fireproofme.com)
 

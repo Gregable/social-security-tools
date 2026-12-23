@@ -7,6 +7,8 @@
   } from "#lib/constants.ts";
   import {
     createMaxEarnerForBirthYear,
+    delayedCreditPercentAt70,
+    maximumBenefitAtFraInYear,
     maximumBenefitInYear,
   } from "#lib/max-earner.ts";
   import { Money } from "#lib/money.ts";
@@ -22,7 +24,7 @@ import GuideByline from "../GuideByline.svelte";
   // Earnings cap for current year
   const earningsCap = MAXIMUM_EARNINGS[currentYear];
 
-  // Create a maximum earner turning 70 in current year (for PIA and delayed credits)
+  // Create a maximum earner turning 70 in current year (for the PIA)
   const maxEarner = createMaxEarnerForBirthYear(currentYear - 70);
   // COLAs through last year: the PIA as it stands in January of currentYear.
   const maxPIA = maxEarner.pia().primaryInsuranceAmount(currentYear - 1);
@@ -94,9 +96,10 @@ import GuideByline from "../GuideByline.svelte";
     cap: MAXIMUM_EARNINGS[year],
   }));
 
-  // Delayed retirement increase percentage
-  const delayedIncreasePercent = Math.round(
-    maxEarner.delayedRetirementIncrease() * 100
+  // Delayed credits from full retirement age to 70 for someone turning 70 in
+  // the current year. Not a whole number for every birth year: 26.7 for 1958.
+  const delayedIncreasePercent = Number(
+    delayedCreditPercentAt70(currentYear - 70).toFixed(1)
   );
 
   // Function to compute maximum benefits for a given year
@@ -106,14 +109,9 @@ import GuideByline from "../GuideByline.svelte";
     at70: Money;
     atFRA: Money;
   } {
-    // Someone reaching FRA in this year (approximately born year - 67)
-    const atFRABirthYear = year - 67;
-    const recipientFRA =
-      createMaxEarnerForBirthYear(atFRABirthYear).normalRetirementAge();
-
     return {
       at70: maximumBenefitInYear(age70, year),
-      atFRA: maximumBenefitInYear(recipientFRA, year, atFRABirthYear),
+      atFRA: maximumBenefitAtFraInYear(year),
     };
   }
 
@@ -186,8 +184,8 @@ import GuideByline from "../GuideByline.svelte";
     <li>
       <strong>Wait until age 70 to claim benefits.</strong> Filing at 70
       maximizes your <a href="https://www.ssa.gov/benefits/retirement/planner/delayret.html">delayed retirement credits</a>,
-      increasing your benefit by {delayedIncreasePercent *
-        3}% compared to claiming at Full Retirement Age.
+      increasing your benefit by {delayedIncreasePercent}% compared to
+      claiming at Full Retirement Age for someone turning 70 in {currentYear}.
     </li>
     <li>
       <strong

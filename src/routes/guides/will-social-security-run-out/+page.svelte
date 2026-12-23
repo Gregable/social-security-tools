@@ -137,7 +137,7 @@ const faqs: FAQItem[] = [
     <li>
       Change the <a href="/guides/pia">bend points</a> or ratios for the PIA formula
     </li>
-    <li>Reduce the number of years from which benefits are calculated</li>
+    <li>Increase the number of years from which benefits are calculated</li>
     <li>Reduce the spousal benefit</li>
     <li>Invest a percentage of the fund in equities</li>
   </ul>

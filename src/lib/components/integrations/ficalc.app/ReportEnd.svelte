@@ -61,7 +61,10 @@ $: {
 
 $: {
   const lowerEarner = context.lowerEarner();
-  const spousalInfo = context.getLowerEarnerSpousalBenefit();
+  const spousalInfo = context.getLowerEarnerSpousalBenefit(
+    $recipientFilingDate,
+    $spouseFilingDate
+  );
   spousalEntry =
     lowerEarner && spousalInfo
       ? {

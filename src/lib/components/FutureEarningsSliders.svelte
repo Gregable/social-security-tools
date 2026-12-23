@@ -41,24 +41,28 @@ function translateFutureEarnings(value: number, label: string): string {
   return '';
 }
 
-// Computes the remaining years of earnings until the normal retirement age.
+// Computes the years of future earnings through the year of normal retirement
+// age. They start last year if ssa.gov has not recorded that year yet.
 function remainingEarningYears(recipient: Recipient): number {
   if (!recipient) return 0;
-  let years =
-    recipient.normalRetirementDate().year() - constants.CURRENT_YEAR + 1;
+  const years =
+    recipient.normalRetirementDate().year() -
+    recipient.futureEarningsStartYear() +
+    1;
   // The slider can go from 0 to 35 years.
   return Math.min(35, Math.max(0, years));
 }
+// The last wage ssa.gov has recorded, if it is recent. A year that is not yet
+// recorded is in the list with earnings of $0, which says nothing about them,
+// so it does not make the wage before it any less recent.
 function mostRecentEarningWage(recipient: Recipient): Money {
-  const numEarningsYears = recipient.earningsRecords.length;
-  if (numEarningsYears === 0) return Money.from(1000);
-  let earningRecord = recipient.earningsRecords[numEarningsYears - 1];
-  if (
-    earningRecord.year === constants.CURRENT_YEAR ||
-    earningRecord.year === constants.CURRENT_YEAR - 1 ||
-    earningRecord.year === constants.CURRENT_YEAR - 2
-  ) {
-    return earningRecord.taxedEarnings;
+  const records = recipient.earningsRecords;
+  const lastIndex = records.findLastIndex((r) => !r.incomplete);
+  if (lastIndex >= 0) {
+    const { year, taxedEarnings } = records[lastIndex];
+    const isNextUnrecorded = records[lastIndex + 1]?.year === year + 1;
+    const recentThrough = isNextUnrecorded ? year + 1 : year;
+    if (recentThrough >= constants.CURRENT_YEAR - 2) return taxedEarnings;
   }
   return Money.from(1000);
 }

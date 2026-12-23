@@ -94,7 +94,7 @@ let r = recipient;
         {#if $recipient.earnedCredits() < 40 && $recipient.futureEarningsRecords.length > 0}
           <p>
             <RName {r} suffix=" has">You have</RName>
-            worked for <b>{$recipient.earningsRecords.length}</b> years, earning
+            worked for <b>{$recipient.recordedEarningsYears()}</b> years, earning
             <b>{$recipient.earnedCredits()}</b> credits so far.
           </p>
           <p>

@@ -12,6 +12,9 @@ const meta: Meta<typeof SurvivorReportWrapper> = {
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
+    // The filing dates are shared by the whole page, so on the docs page each
+    // couple needs a frame of its own.
+    docs: { story: { inline: false, height: '900px' } },
   },
 };
 export default meta;
