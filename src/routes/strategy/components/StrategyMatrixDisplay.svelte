@@ -77,7 +77,9 @@ function handleHoverCell(detail: CellPosition | null) {
       </p>
       <p class="caption">
         Each cell shows the optimal filing {displayAsAges ? 'age' : 'date'} for a
-        specific Self/Spouse death-age pair. <em>Taller rows</em> and
+        specific <RecipientName r={recipients[0]} />/<RecipientName
+          r={recipients[1]}
+        /> death-age pair. <em>Taller rows</em> and
         <em>wider columns</em> mark more likely death ages.
         <strong class="hint">Click any cell</strong> to see the full filing
         breakdown for that scenario.
@@ -85,13 +87,28 @@ function handleHoverCell(detail: CellPosition | null) {
       <HowToReadChart>
         <ul>
           <li>
-            <strong>Two matrices:</strong> the left one shows Self's optimal
-            filing {displayAsAges ? 'age' : 'date'}; the right one shows Spouse's.
-            Both depend on <em>both</em> death ages because of survivor benefits.
+            {#if gridIndexes.length === 1}
+              <strong>One matrix:</strong> it shows <RecipientName
+                r={recipients[gridIndexes[0]]}
+                apos
+              /> optimal filing {displayAsAges ? 'age' : 'date'}. It depends on
+            {:else}
+              <strong>Two matrices:</strong> the left one shows <RecipientName
+                r={recipients[0]}
+                apos
+              /> optimal filing {displayAsAges ? 'age' : 'date'}; the right one
+              shows <RecipientName r={recipients[1]} apos />. Both depend on
+            {/if}
+            <em>both</em> death ages because of survivor benefits.
           </li>
           <li>
-            <strong>Row / column position:</strong> your death age on one axis,
-            your spouse's on the other. Each cell is one specific pair.
+            <strong>Row / column position:</strong> <RecipientName
+              r={recipients[0]}
+              apos
+            /> death age is on the side; <RecipientName
+              r={recipients[1]}
+              apos
+            /> is along the top. Each cell is one specific pair.
           </li>
           <li>
             <strong>Row height &amp; column width:</strong> probability of that

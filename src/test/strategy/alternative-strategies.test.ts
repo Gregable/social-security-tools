@@ -8,6 +8,7 @@ import {
   formatFilingAgeDisplay,
   getStrategyColor,
 } from '#lib/strategy/calculations/alternative-strategies.ts';
+import { optimalStrategySingle } from '#lib/strategy/calculations/strategy-calc.ts';
 
 describe('getStrategyColor', () => {
   it('returns dark green for optimal', () => {
@@ -323,5 +324,65 @@ describe('calculateAlternativeStrategies', () => {
         }
       }
     }
+  });
+
+  describe('for someone past full retirement age, who can backdate', () => {
+    const currentDate = MonthDate.initFromYearsMonths({
+      years: 2026,
+      months: 11,
+    });
+
+    /** The ages offered to someone dying at 85, and those marked optimal. */
+    function offered(recipient: Recipient, deathAge: MonthDuration) {
+      const [optimalAge, optimalCents] = optimalStrategySingle(
+        recipient,
+        recipient.birthdate.dateAtLayAge(deathAge),
+        currentDate,
+        0.025
+      );
+      const results = calculateAlternativeStrategies(
+        recipient,
+        deathAge,
+        0.025,
+        Money.fromCents(optimalCents),
+        optimalAge,
+        currentDate
+      )
+        .flatMap((group) => group.results)
+        .filter((result) => !result.isPlaceholder);
+      return {
+        ages: results.map((result) => result.filingAge.toAgeString()),
+        optimal: results
+          .filter((result) => result.isOptimal)
+          .map((result) => result.filingAge.toAgeString()),
+      };
+    }
+
+    it('offers the months before 70 to someone aged 70 and 3 months', () => {
+      const recipient = createRecipient(1956, 8, 15, 2000);
+      expect(offered(recipient, new MonthDuration(85 * 12))).toEqual({
+        ages: ['69y 9m', '69y 10m', '69y 11m', '70'],
+        optimal: ['70'],
+      });
+    });
+
+    it('marks an optimal month that has passed', () => {
+      // Aged 68 and 6 months and dying this month: only a claim backdated
+      // to before then pays anything.
+      const recipient = createRecipient(1958, 5, 15, 2000);
+      const { ages, optimal } = offered(
+        recipient,
+        new MonthDuration(68 * 12 + 6)
+      );
+      expect(ages[0]).toBe('68');
+      expect(optimal).toEqual(['68']);
+    });
+
+    it('does not offer months before full retirement age', () => {
+      // Aged 67 and 1 month: full retirement age was 66 and 10 months.
+      const recipient = createRecipient(1959, 10, 15, 2000);
+      const { ages } = offered(recipient, new MonthDuration(85 * 12));
+      expect(ages[0]).toBe('66y 10m');
+    });
   });
 });

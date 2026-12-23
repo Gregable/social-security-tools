@@ -142,6 +142,16 @@ export interface DeathAgeBucket {
 }
 
 /**
+ * The death age modeled for a final open-ended bucket: 102 and a half, or a
+ * year and a half after the bucket starts for someone already near or past
+ * that age. Less than a year could put the death in the past, because a
+ * start given in whole years can be 11 months behind the person's age.
+ */
+function openEndedDeathAge(startAgeMonths: number): MonthDuration {
+  return new MonthDuration(Math.max(102 * 12 + 6, startAgeMonths + 18));
+}
+
+/**
  * Generate three‑year buckets starting at startAge: [a, a+1, a+2] with label
  * `a+1`, then advance by 3. Continue while (midAge < 100). After that, create
  * a final open-ended bucket starting at the current start age with a "+" label
@@ -194,13 +204,7 @@ export function generateThreeYearBuckets(
   // Final open-ended bucket
   const plusLabel = `${currentStart}+`;
   const finalProb = sumProbabilityRange(currentStart, null);
-  // Simplified approach: for 101+ bucket, use 102.5 as modeled age
-  const expectedAgeFraction = 102.5;
-  const totalMonths = Math.round(expectedAgeFraction * 12);
-  const expectedAge = MonthDuration.initFromYearsMonths({
-    years: Math.floor(totalMonths / 12),
-    months: totalMonths % 12,
-  });
+  const expectedAge = openEndedDeathAge(currentStart * 12);
   buckets.push({
     label: plusLabel,
     midAge: currentStart, // representative age for optimization
@@ -261,13 +265,7 @@ export function generateOneYearBuckets(
   // Final open-ended bucket
   const plusLabel = `${currentStart}+`;
   const finalProb = sumProbabilityRange(currentStart, null);
-  // Use 102.5 as modeled age for consistency with 3-year buckets
-  const expectedAgeFraction = 102.5;
-  const totalMonths = Math.round(expectedAgeFraction * 12);
-  const expectedAge = MonthDuration.initFromYearsMonths({
-    years: Math.floor(totalMonths / 12),
-    months: totalMonths % 12,
-  });
+  const expectedAge = openEndedDeathAge(currentStart * 12);
   buckets.push({
     label: plusLabel,
     midAge: currentStart,
@@ -338,13 +336,7 @@ export function generateMonthlyBuckets(
   const finalStartAge = currentAgeMonths / 12;
   const plusLabel = `${Math.floor(finalStartAge)}+`;
   const finalProb = sumProbabilityRange(Math.floor(finalStartAge), null);
-
-  const expectedAgeFraction = 102.5;
-  const totalMonths = Math.round(expectedAgeFraction * 12);
-  const expectedAge = MonthDuration.initFromYearsMonths({
-    years: Math.floor(totalMonths / 12),
-    months: totalMonths % 12,
-  });
+  const expectedAge = openEndedDeathAge(currentAgeMonths);
 
   buckets.push({
     label: plusLabel,
