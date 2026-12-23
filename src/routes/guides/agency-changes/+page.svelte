@@ -19,7 +19,7 @@ const sponsorCopy: SponsorCopy = {
 
 const title = 'Navigating Social Security During Administrative Changes';
 const description =
-  "If you've tried to access Social Security services recently, you may have encountered longer wait times, website outages, or difficulty reaching representatives.";
+  'How staff cuts and policy changes since 2025 affect Social Security phone lines, the website, field offices and identity checks, and how to get help.';
 const { publishDate, updateDate } = guideDates('agency-changes');
 
 let schema: GuidesSchema = new GuidesSchema();
@@ -29,7 +29,8 @@ schema.image = HeroImage;
 schema.datePublished = publishDate.toISOString();
 schema.dateModified = updateDate.toISOString();
 schema.description = description; // Pass the description to the schema
-schema.imageAlt = 'A lighthouse with a small unmanned sailboat near shore';
+schema.imageAlt =
+  'A lighthouse on a rocky island with small empty boats on the water';
 schema.tags = [
   'SSA',
   'Social Security Administration',
@@ -55,25 +56,27 @@ schema.tags = [
       src={HeroImage}
       width="512"
       height="512"
-      alt="Birthday poster hung on a wall with cake and balloons"
+      alt="A lighthouse on a rocky island with small empty boats on the water"
     />
   </figure>
 
   <p>
-    If you've tried to access Social Security services recently, you may have
-    encountered longer wait times, website outages, or difficulty reaching
-    representatives. These challenges are not coincidental but stem from
-    significant administrative changes implemented by the Trump administration
-    in 2025, particularly through the Department of Government Efficiency (DOGE)
-    led by Elon Musk.
+    If you tried to reach Social Security in 2025, you may have met long wait
+    times, website outages, or difficulty reaching representatives. These
+    problems followed administrative changes made by the Trump administration
+    that year, particularly through the Department of Government Efficiency
+    (DOGE), then led by Elon Musk.
   </p>
 
   <p>
-    Since February 2025, the Social Security Administration (SSA) has undergone
+    In 2025, the Social Security Administration (SSA) underwent
     substantial restructuring, including <a
       href="https://www.washingtonpost.com/politics/2025/04/04/social-security-layoffs-trump-musk/"
       >staff reductions of approximately 7,000 employees</a
-    > (about 12% of its workforce), with more layoffs potentially on the horizon.
+    > (about 12% of its workforce). By the end of September 2026, SSA had <a
+      href="https://www.ssa.gov/agency/assets/materials/fy-2026-year-in-review.pdf"
+      >48,530 full-time permanent employees</a
+    >, down from 56,645 two years earlier.
     These changes have created challenges for the 73 million Americans who rely on
     Social Security benefits.
   </p>
@@ -82,82 +85,120 @@ schema.tags = [
 
   <h3>1. Longer Wait Times and Reduced Service Availability</h3>
   <p>
-    The SSA is experiencing severe service disruptions across multiple channels:
+    Service was severely disrupted in the spring of 2025. As of December 2026,
+    SSA reports shorter phone waits, but it still has fewer employees than
+    before:
   </p>
   <ul>
     <li>
-      <b>Phone Services:</b> Average wait times have increased to over
+      <b>Phone Services:</b> In March 2025, average wait times were reported
+      at
       <a
         href="https://www.washingtonpost.com/politics/2025/03/25/social-security-phones-doge-cuts/"
         >80-120 minutes</a
-      >, with some callers reporting being on hold for four to five hours.
+      >, with some callers reporting being on hold for four to five hours. SSA
+      reports an
+      <a
+        href="https://www.ssa.gov/agency/assets/materials/fy-2026-year-in-review.pdf"
+        >average of 5.6 minutes</a
+      > for the 12 months ending September 2026. That average
+      <a
+        href="https://www.ssa.gov/finance/2026/The%20Social%20Security%20Administration%E2%80%99s%20Major%20Management%20and%20Performance%20Challenges%20During%20Fiscal%20Year%202026.pdf"
+        >counts callers who accept the first offer of a callback as having no
+        wait</a
+      >. SSA's inspector general found that callers who stayed on hold
+      <a href="https://oig.ssa.gov/~assets/uploads/032517.pdf"
+        >waited about 100 minutes on average in January 2025 and 19 minutes in
+        September 2025</a
+      >.
     </li>
     <li>
-      <b>Website Access:</b> The SSA website has
+      <b>Website Access:</b> In March and April 2025, the SSA website
       <a
         href="https://www.washingtonpost.com/politics/2025/04/07/social-security-website-crashes-musk-trump/"
         >crashed repeatedly</a
-      >, with outages lasting from 20 minutes to nearly a day. Even when online,
-      many users report difficulty logging in or accessing their account
-      information.
+      >, with outages lasting from 20 minutes to nearly a day. Many users also
+      reported difficulty logging in or accessing their account information.
     </li>
     <li>
-      <b>Field Office Visits:</b> With the reduction of regional offices from 10
-      to 4 and
+      <b>Field Office Visits:</b> In 2025, SSA reduced its regional offices from
+      10 to 4 and made
       <a
         href="https://www.npr.org/2025/04/26/nx-s1-5368480/social-security-workforce-cuts"
         >staffing cuts at local offices</a
-      >, in-person services are becoming increasingly strained. Some offices
-      have lost
+      >. Some offices lost
       <a
         href="https://www.washingtonpost.com/politics/2025/04/04/social-security-layoffs-trump-musk/"
         >25-50% of their staff</a
-      >.
+      >. At the end of September 2026, field offices had
+      <a
+        href="https://www.ssa.gov/agency/assets/materials/fy-2026-year-in-review.pdf"
+        >12.6% fewer employees</a
+      > than two years earlier.
     </li>
   </ul>
 
-  <h3>2. New In-Person Requirements</h3>
+  <h3>2. Identity Checks</h3>
   <p>
     In March 2025, the SSA announced that <a
       href="https://apnews.com/article/social-security-fraud-waste-doge-elon-musk-212e3089951f731fd3f83443e104b315"
       >beginning March 31</a
-    >, people will no longer be able to verify their identity over the phone.
-    Those who cannot verify their identity through the online
-    <a href="https://www.ssa.gov/myaccount/">my Social Security portal</a> will need
-    to visit a field office in person. This change affects:
+    >, people would no longer be able to verify their identity over the phone. It
+    <a
+      href="https://www.kjzz.org/politics/2025-04-10/trump-administration-changes-course-on-in-person-requirements-for-social-security"
+      >dropped most of that plan</a
+    > in April 2025. As of December 2026,
+    <a href="https://www.ssa.gov/news/en/identity-proofing.html"
+      >SSA's rules</a
+    > are:
   </p>
   <ul>
-    <li>New applicants for Social Security benefits</li>
-    <li>Current recipients who need to update direct deposit information</li>
-    <li>Those needing to verify their identity for other reasons</li>
+    <li>
+      <b>Applying for retirement benefits:</b> You can apply online or by phone.
+      You only need to visit an office to prove your identity if SSA flags your
+      phone application as possible fraud.
+    </li>
+    <li>
+      <b>Changing direct deposit:</b> You can do this online with a
+      <a href="https://www.ssa.gov/myaccount/">my Social Security</a> account, or
+      by phone with a one-time code that you get from the account first.
+      <a href="https://www.ssa.gov/manage-benefits/update-direct-deposit"
+        >Some banks</a
+      > can also change it for you. If none of these work, you need to visit an
+      office.
+    </li>
   </ul>
 
   <p>
-    Additionally, the SSA has <a
+    In March 2025, the SSA also <a
       href="https://www.marketwatch.com/story/social-security-field-offices-are-about-to-be-flooded-thanks-to-one-new-change-happening-amid-workforce-cuts-0fde6d24"
       >paused the Enumeration Beyond Entry program</a
-    >, which automatically issued Social Security numbers and cards to certain
-    immigrants. This change is expected to result in 60,000-75,000 additional
-    people visiting field offices weekly.
+    > for people applying for work permits and citizenship. The program
+    automatically issues Social Security numbers and cards to certain
+    immigrants. At the time, the pause was expected to send 60,000-75,000
+    additional people to field offices each week. As of December 2026, the
+    <a href="https://www.uscis.gov/i-765">work permit form</a> no longer includes
+    a request for a card, so those applicants need to apply to SSA for one.
   </p>
 
   <InlineCTA type="sponsor" {sponsorCopy} />
 
   <h3>3. Communication Changes</h3>
   <p>
-    The SSA has <a
+    In April 2025, Wired reported that the SSA was <a
       href="https://www.wired.com/story/social-security-administration-regional-office-elon-musk-x/"
-      >shifted its public communications exclusively to Elon Musk's X</a
-    > (formerly Twitter), discontinuing traditional press releases and "dear colleague"
-    letters. This may make it more difficult for people, particularly seniors, to
-    stay informed about program changes and updates.
+      >moving its public communications exclusively to Elon Musk's X</a
+    > (formerly Twitter), in place of press releases and "dear colleague"
+    letters. As of December 2026, the SSA still posts
+    <a href="https://www.ssa.gov/news/en/press/releases/">press releases</a> on
+    its website.
   </p>
 
   <h2>Practical Steps to Protect Your Benefits</h2>
 
   <h3>1. Document Everything</h3>
   <p>
-    Given the current instability, it's crucial to maintain detailed records:
+    Keep detailed records of your dealings with SSA:
   </p>
   <ul>
     <li>
@@ -177,13 +218,8 @@ schema.tags = [
   <h3>2. Plan Ahead for Services</h3>
   <ul>
     <li>
-      <b>Check Benefit Deposit Dates:</b> Former SSA Commissioner Martin
-      O'Malley has warned that
-      <a
-        href="https://www.cnbc.com/2025/03/01/doge-actions-may-cause-social-security-benefit-interruption-ex-agency-head.html"
-        >benefit interruptions could occur</a
-      > within the next 30-90 days. Verify your payment dates and monitor your bank
-      account.
+      <b>Check Benefit Deposit Dates:</b> Verify your payment dates and monitor
+      your bank account.
     </li>
     <li>
       <b>Schedule Appointments Early:</b> If you need in-person services, try to
@@ -198,9 +234,10 @@ schema.tags = [
   <h3>3. Explore Alternative Verification Methods</h3>
   <ul>
     <li>
-      <b>Ensure Online Access Now:</b> If you haven't already set up your<a
+      <b>Ensure Online Access Now:</b> If you haven't already set up your <a
         href="https://www.ssa.gov/myaccount/">my Social Security</a
-      > account, do so immediately to avoid potential in-person requirements.
+      > account, do so before you need it. It lets you change your direct deposit
+      without visiting an office.
     </li>
     <li>
       <b>Prepare Identity Documents:</b> If you must visit an office, bring multiple
@@ -225,7 +262,7 @@ schema.tags = [
   <h3>2. Work With Advocates</h3>
   <ul>
     <li>
-      <b>AARP:</b> Has reported receiving
+      <b>AARP:</b> In March 2025, AARP reported receiving
       <a
         href="https://www.washingtonpost.com/politics/2025/03/25/social-security-phones-doge-cuts/"
         >double the usual number of calls</a
@@ -248,20 +285,34 @@ schema.tags = [
     <li>A certified financial planner with expertise in retirement benefits</li>
   </ul>
 
-  <h2>What to Watch For in the Coming Months</h2>
+  <h2>Leadership and Legal Challenges</h2>
 
-  <h3>Continued Administrative Changes</h3>
+  <h3>Leadership</h3>
   <p>
-    The SSA is awaiting Senate confirmation of Frank Bisignano, Trump's nominee
-    to permanently lead the agency. His leadership may bring further changes to
-    operations and services.
+    The Senate
+    <a
+      href="https://www.npr.org/2025/05/06/nx-s1-5357629/social-security-administration-frank-bisignano-confirmed"
+      >confirmed Frank Bisignano</a
+    > as commissioner in May 2025. Bisignano still leads the SSA
+    <a href="https://www.ssa.gov/agency/commissioner/">as of December 2026</a>.
   </p>
 
   <h3>Legal Challenges</h3>
   <p>
-    Several lawsuits have been filed regarding DOGE's access to sensitive Social
-    Security data and the rapid changes at the agency. These legal actions may
-    result in policy adjustments.
+    Lawsuits were filed in 2025 over DOGE's access to sensitive Social Security
+    data. In June 2025, the Supreme Court
+    <a
+      href="https://www.pbs.org/newshour/politics/supreme-court-allows-doge-team-to-access-social-security-systems"
+      >allowed the access</a
+    > while one of those cases continued. In April 2026, a federal appeals court
+    <a
+      href="https://news.bloomberglaw.com/safety/full-4th-circuit-vacates-block-on-doge-social-security-access"
+      >set aside the lower court order</a
+    > that had blocked it. The case continues: in June 2026, the lower court
+    <a
+      href="https://www2.mdd.uscourts.gov/Opinions/Opinions/25-596%20AFSCME%20v.%20SSA%20Motion%20to%20Rescind%20Opinion_Final.pdf"
+      >let the plaintiffs keep gathering evidence</a
+    >.
   </p>
 
   <h2>Staying Informed and Prepared</h2>

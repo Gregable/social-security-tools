@@ -146,7 +146,8 @@ const faqs: FAQItem[] = [
     {percentText(headline)} in {headline.paymentYear}. The increase, called a
     cost-of-living adjustment, was announced in October
     {headline.announcementYear} and
-    {isBeingPaid ? 'first appeared in' : 'takes effect with'} the payment for
+    {isBeingPaid ? 'first appeared in' : 'will first appear in'} the benefit
+    for December {headline.announcementYear}, paid in
     January {headline.paymentYear}.
   </p>
 

@@ -65,6 +65,7 @@ fraTable.push({
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="canonical" href={schema.url} />
   {@html schema.render()}
   {@html schema.renderSocialMeta()}
 </svelte:head>
@@ -123,7 +124,7 @@ fraTable.push({
         <tr>
           <td>1937 or earlier</td>
           <td>65</td>
-          <td>6.5%</td>
+          <td>6.5% or less</td>
         </tr>
         {#each fraTable as row}
           <tr>
@@ -262,8 +263,9 @@ fraTable.push({
   <h3>Survivor Benefits</h3>
   <p>
     <a href="/guides/survivor-benefits">Survivor benefits</a> have a different
-    NRA schedule (typically 2 years earlier than retirement NRA for the same
-    birth year). Survivor benefits can be filed
+    NRA schedule. It is up to 4 months earlier than retirement NRA for the same
+    birth year, and the same (67) for anyone born in 1962 or later. Survivor
+    benefits can be filed
     <a href="https://www.ssa.gov/benefits/survivors/survivorchartred.html">as early as age 60</a> (or 50 if
     disabled), with corresponding reductions. Unlike your own benefit, survivor
     benefits do not increase past survivor NRA.

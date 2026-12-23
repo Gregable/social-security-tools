@@ -171,9 +171,10 @@ const sponsorCopy: SponsorCopy = {
   <p>
     Minnesota offers a Social Security subtraction that phases out at higher
     incomes. The phase-out thresholds are adjusted annually for inflation; for
-    2025, they begin at approximately $84,490 for single filers
-    and $108,320 for joint filers (2026 amounts have not yet
-    been published). Below these thresholds, benefits can be fully or partially
+    2026, they begin at
+    <a href="https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf">$86,410 for single filers
+    and $110,780 for joint filers</a>. For 2027, they begin at
+    <a href="https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf">$89,210 and $114,370</a>. Below these thresholds, benefits can be fully or partially
     exempt. Minnesota's subtraction is tied to the federal taxable amount, so
     you only pay state tax on the portion already taxable federally.
   </p>

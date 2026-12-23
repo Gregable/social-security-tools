@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { EarningRecord } from '#lib/earning-record.ts';
 import { dollarStringToMoney, parsePaste } from '#lib/ssa-parse.ts';
 
 describe('dollarStringToMoney', () => {
@@ -359,7 +360,7 @@ describe('parsePaste', () => {
   });
 
   it('Leaves a 2-year run-on line below the split threshold', () => {
-    // Boundary test: splitRunOnYearLine only activates at 3+ year tokens.
+    // Boundary test: splitRunOnYearLine leaves lines under 3 years alone.
     // A two-year line must pass through unchanged. Here the data is on
     // separate lines (the normal case); the extra "2015 $70,000" tail on
     // line one would be ignored as trailing garbage if not split.
@@ -404,5 +405,367 @@ describe('parsePaste', () => {
     expect(parsed[2].taxedEarnings.value()).toBe(2965);
     expect(parsed[3].year).toBe(1966);
     expect(parsed[3].taxedEarnings.value()).toBe(2966);
+  });
+});
+
+describe('parsePaste, SSA PDF statement', () => {
+  // The table in SSA's sample statement, as Firefox copies it:
+  // https://www.ssa.gov/myaccount/assets/materials/statement-redesign-online.pdf
+  const SAMPLE_ROWS = [
+    '1971-1980 $ 2,142 $ 2,142',
+    '1981-1990 87,102 87,102',
+    '1991-2000 246,069 246,069',
+    '2001 34,147 34,147',
+    '2002 34,846 34,846',
+    '2003 36,021 36,021',
+    '2004 38,032 38,032',
+    '2005 39,711 39,711',
+    '2006 41,829 41,829',
+    '2007 43,971 43,971',
+    '2008 45,170 45,170',
+    '2009 44,603 44,603',
+    '2010 45,666 45,847',
+    '2011 47,093 47,093',
+    '2012 48,560 48,560',
+    '2013 49,095 49,095',
+    '2014 50,605 50,605',
+    '2015 51,996 51,996',
+    '2016 52,108 52,108',
+    '2017 53,251 53,251',
+    '2018 53,966 53,966',
+    '2019 54,559 54,559',
+    '2020 54,489 54,489',
+    '2021 Not yet recorded',
+  ];
+  const BEFORE_TABLE = [
+    'country. If you participate in a retirement plan or',
+    'did not pay Social Security tax, it could lower your',
+    'benefits. Learn more at ssa.gov/gpo-wep.',
+    'Work Year',
+    'Earnings',
+    'Taxed for',
+    'Social Security',
+    'Earnings Taxed',
+    'for Medicare',
+    '(began 1966)',
+  ];
+  const AFTER_TABLE = [
+    'Taxes Paid',
+    'Total estimated Social Security and Medicare taxes',
+    'paid over your working career based on',
+    'your Earnings Record:',
+    'Social Security taxes',
+    'You paid: $75,568',
+    'Employer(s): $77,498',
+  ];
+  const statement = (rows: string[], lineEnd = '\n') =>
+    [...BEFORE_TABLE, ...rows, ...AFTER_TABLE].join(lineEnd);
+
+  const summary = (records: EarningRecord[]) =>
+    records.map((r) => [
+      r.year,
+      r.taxedEarnings.value(),
+      r.taxedMedicareEarnings.value(),
+      r.incomplete,
+    ]);
+  const years = (first: number, last: number, amount: number) =>
+    Array.from({ length: last - first + 1 }, (_, i) => [
+      first + i,
+      amount,
+      amount,
+      false,
+    ]);
+
+  // Multi-year rows are spread evenly: $2,142 over ten years is $214.20 each.
+  const SAMPLE_RECORDS = [
+    ...years(1971, 1980, 214.2),
+    ...years(1981, 1990, 8710.2),
+    ...years(1991, 2000, 24606.9),
+    [2001, 34147, 34147, false],
+    [2002, 34846, 34846, false],
+    [2003, 36021, 36021, false],
+    [2004, 38032, 38032, false],
+    [2005, 39711, 39711, false],
+    [2006, 41829, 41829, false],
+    [2007, 43971, 43971, false],
+    [2008, 45170, 45170, false],
+    [2009, 44603, 44603, false],
+    [2010, 45666, 45847, false],
+    [2011, 47093, 47093, false],
+    [2012, 48560, 48560, false],
+    [2013, 49095, 49095, false],
+    [2014, 50605, 50605, false],
+    [2015, 51996, 51996, false],
+    [2016, 52108, 52108, false],
+    [2017, 53251, 53251, false],
+    [2018, 53966, 53966, false],
+    [2019, 54559, 54559, false],
+    [2020, 54489, 54489, false],
+    [2021, 0, 0, true],
+  ];
+
+  it('reads every row as Firefox copies it', () => {
+    expect(summary(parsePaste(statement(SAMPLE_ROWS)))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('reads every row as Chrome copies it, with trailing spaces', () => {
+    const rows = SAMPLE_ROWS.map((row) => `${row} `);
+    expect(summary(parsePaste(statement(rows, '\r\n')))).toEqual(
+      SAMPLE_RECORDS
+    );
+  });
+
+  it('reads one cell per line, with the dollar sign apart from the amount', () => {
+    // As MuPDF viewers such as SumatraPDF give it.
+    const [, ...rest] = SAMPLE_ROWS.slice(0, -1);
+    const rows = [
+      '1971-1980',
+      '$ ',
+      '2,142 $ ',
+      '2,142 ',
+      ...rest.flatMap((row) => row.split(' ')),
+      '2021',
+      'Not yet recorded',
+    ];
+    expect(summary(parsePaste(statement(rows)))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('reads one cell per line, with blank lines between cells', () => {
+    const rows = ['1971-1980', '$2,142', ' ', '$2,142', '', '1981', '5,000'];
+    expect(summary(parsePaste(statement(rows)))).toEqual([
+      ...years(1971, 1980, 214.2),
+      [1981, 5000, 0, false],
+    ]);
+  });
+
+  it('reads the table with the text beside it, as pdftotext -layout does', () => {
+    const paste = [
+      '              Earnings        Earnings Taxed      Your Social Security Benefits',
+      '  Work Year Social Security    (began 1966)         only source of retirement income.',
+      '  1971-1980 $          2,142 $          2,142       other savings, investments, or retirement',
+      '  1981-1990           87,102           87,102       accounts to make sure you have enough money',
+      '                                                    when you retire.',
+      '    1991             24,606            24,606       You need at least 10 years of work (40 credits) to',
+      '                                                    qualify for retirement benefits.',
+      '    1992            Not yet recorded                ex-spouse\u2019s record.',
+    ].join('\n');
+    expect(summary(parsePaste(paste))).toEqual([
+      ...years(1971, 1980, 214.2),
+      ...years(1981, 1990, 8710.2),
+      [1991, 24606, 24606, false],
+      [1992, 0, 0, true],
+    ]);
+  });
+
+  describe('older layout, with a dollar sign on every amount', () => {
+    // https://github.com/Gregable/social-security-tools/issues/214
+    const ROWS = [
+      '1966-1980 $15,000 $15,000',
+      '1981-1990 $100,000 $100,000',
+      '2006 $40,000 $40,000',
+      '2007 $2,007 $2,007',
+    ];
+    const RECORDS = [
+      ...years(1966, 1980, 1000),
+      ...years(1981, 1990, 10000),
+      [2006, 40000, 40000, false],
+      [2007, 2007, 2007, false],
+    ];
+
+    it.each([
+      ['one row per line', (row: string) => row],
+      ['trailing spaces', (row: string) => `${row} `],
+      ['indented', (row: string) => `  ${row}`],
+      ['an en dash', (row: string) => row.replace('-', '\u2013')],
+      ['a spaced dash', (row: string) => row.replace('-', ' - ')],
+      ['one cell per line', (row: string) => row.split(' ').join('\n')],
+    ])('reads %s', (_, change) => {
+      expect(summary(parsePaste(statement(ROWS.map(change))))).toEqual(RECORDS);
+    });
+  });
+
+  it('reads a statement with no multi-year rows', () => {
+    // Someone who started work after 2005. Only the first row has dollar signs.
+    const rows = [
+      '2019 $ 21,559 $ 21,559 ',
+      '2020 34,489 34,489',
+      '2021 Not yet recorded',
+    ];
+    expect(summary(parsePaste(statement(rows)))).toEqual([
+      [2019, 21559, 21559, false],
+      [2020, 34489, 34489, false],
+      [2021, 0, 0, true],
+    ]);
+  });
+
+  it('keeps a last row that was only partly selected', () => {
+    const rows = [
+      '1971-1980 $ 2,142 $ 2,142',
+      '1981 5,000 5,000',
+      '1982 6,000',
+    ];
+    expect(summary(parsePaste(rows.join('\n')))).toEqual([
+      ...years(1971, 1980, 214.2),
+      [1981, 5000, 5000, false],
+      [1982, 6000, 0, false],
+    ]);
+  });
+
+  it('does not take the year of the next row for a missing amount', () => {
+    const rows = [
+      '1971-1980 $ 2,142 $ 2,142',
+      '1981 5,000',
+      '1982 6,000 6,000',
+    ];
+    expect(summary(parsePaste(rows.join('\n')))).toEqual([
+      ...years(1971, 1980, 214.2),
+      [1981, 5000, 0, false],
+      [1982, 6000, 6000, false],
+    ]);
+  });
+
+  it('shows an amount it cannot read as $0 and keeps reading', () => {
+    const rows = [
+      '1971-1980 $ 2,142 $ 2,142',
+      '1981 5,O00 5,O00',
+      '1982 6,000 6,000',
+    ];
+    expect(summary(parsePaste(rows.join('\n')))).toEqual([
+      ...years(1971, 1980, 214.2),
+      [1981, 0, 0, false],
+      [1982, 6000, 6000, false],
+    ]);
+  });
+
+  it('counts each year once when the table is there twice', () => {
+    const once = statement(SAMPLE_ROWS);
+    expect(summary(parsePaste(`${once}\n${once}`))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('reads a row with header text before it', () => {
+    const [firstRow, ...rest] = SAMPLE_ROWS;
+    const paste = [`(began 1966) ${firstRow}`, ...rest].join('\n');
+    expect(summary(parsePaste(paste))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('reads a header and table that are all on one line', () => {
+    expect(
+      summary(parsePaste([...BEFORE_TABLE, ...SAMPLE_ROWS].join(' ')))
+    ).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('reads non-breaking spaces', () => {
+    const paste = statement(SAMPLE_ROWS).replaceAll(' ', '\u00a0');
+    expect(summary(parsePaste(paste))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it('returns the years in order', () => {
+    const paste = statement([...SAMPLE_ROWS].reverse());
+    expect(summary(parsePaste(paste))).toEqual(SAMPLE_RECORDS);
+  });
+
+  it.each([
+    ['a phone number', '2020-2025\n1-800-772-1213'],
+    ['a street address', 'Acme Corp\n2010-2015\n123 Main St'],
+    ['a count', '1991-2025\n35 years of earnings'],
+    ['years in the wrong order', '1980-1971 $ 2,142 $ 2,142'],
+    ['numbers that are not years', '1000-1010 $ 2,142 $ 2,142'],
+  ])('does not take a range before %s for a row', (_, text) => {
+    expect(parsePaste(text)).toEqual([]);
+
+    const webTable = '2025\t$5,000\t$5,000\n2024\t$4,000\t$4,000';
+    expect(summary(parsePaste(`${text}\n${webTable}`))).toEqual([
+      [2024, 4000, 4000, false],
+      [2025, 5000, 5000, false],
+    ]);
+  });
+});
+
+describe('parsePaste, the same table twice', () => {
+  it('counts each year of an ssa.gov table once', () => {
+    const table = '2018\t$100,000\t$100,000\n2017\t$90,000\t$90,000\n';
+    const parsed = parsePaste(table + table);
+    expect(parsed.map((r) => r.year)).toEqual([2017, 2018]);
+  });
+
+  it('keeps two different amounts for one year', () => {
+    const parsed = parsePaste('2017 $90,000\n2017 $5,000\n2018 $1,000');
+    expect(parsed.map((r) => r.taxedEarnings.value())).toEqual([
+      90000, 5000, 1000,
+    ]);
+  });
+});
+
+describe('parsePaste, amounts that look like years', () => {
+  const amounts = (paste: string) =>
+    parsePaste(paste).map((r) => [
+      r.year,
+      r.taxedEarnings.value(),
+      r.taxedMedicareEarnings.value(),
+    ]);
+
+  it('keeps a row whose amounts look like years', () => {
+    expect(
+      amounts('1984 1500 1500\n1985 2000 2000\n1986 2500 2500\n1987 1995 1995')
+    ).toEqual([
+      [1984, 1500, 1500],
+      [1985, 2000, 2000],
+      [1986, 2500, 2500],
+      [1987, 1995, 1995],
+    ]);
+  });
+
+  it('keeps such a row when it has more columns', () => {
+    expect(amounts('1984 1500 1500 9000\n1985 2000 2000 9000')).toEqual([
+      [1984, 1500, 0],
+      [1985, 2000, 0],
+    ]);
+  });
+
+  it('splits a run-on line of year, earnings and Medicare earnings', () => {
+    expect(
+      amounts('1987 1995 2100 1986 2500 2500 1985 2000 2000 1984 1500 1500')
+    ).toEqual([
+      [1984, 1500, 1500],
+      [1985, 2000, 2000],
+      [1986, 2500, 2500],
+      [1987, 1995, 2100],
+    ]);
+  });
+
+  it('splits a run-on line of year and earnings', () => {
+    expect(amounts('Year Earnings 1984 1500 1985 2000 1986 2500')).toEqual([
+      [1984, 1500, 0],
+      [1985, 2000, 0],
+      [1986, 2500, 0],
+    ]);
+  });
+
+  it('splits a run-on line with gaps between its years', () => {
+    expect(amounts('1984 1500 1500 1986 1600 1600 1990 2500 2500')).toEqual([
+      [1984, 1500, 1500],
+      [1986, 1600, 1600],
+      [1990, 2500, 2500],
+    ]);
+  });
+
+  it.each([
+    ['before', 'As of 2026 2018 $1,000 $1,000 2017 $900 $900'],
+    ['after', '2018 $1,000 $1,000 2017 $900 $900 2016'],
+  ])('splits a run-on line of two rows with a stray year %s', (_, paste) => {
+    expect(amounts(paste)).toEqual([
+      [2017, 900, 900],
+      [2018, 1000, 1000],
+    ]);
+  });
+
+  it('skips a stray year in the header of a run-on line', () => {
+    expect(
+      amounts('As of 2026 2018 $1,000 $1,000 2017 $900 $900 2016 $800 $800')
+    ).toEqual([
+      [2016, 800, 800],
+      [2017, 900, 900],
+      [2018, 1000, 1000],
+    ]);
   });
 });

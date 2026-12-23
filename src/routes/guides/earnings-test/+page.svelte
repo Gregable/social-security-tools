@@ -35,6 +35,7 @@ import GuideByline from "../GuideByline.svelte";
   const tom = earningsTest({
     year: latestYear,
     period: "fraYear",
+    fraMonthIndex: 7,
     earnings: tomEarnings,
     monthlyBenefit: tomBenefit,
   });
@@ -170,10 +171,10 @@ import GuideByline from "../GuideByline.svelte";
   <h3>Year You Reach Full Retirement Age</h3>
 
   <p>
-    In the year you turn FRA, the rules are more generous. Social Security
-    only counts earnings from months before your birthday month, and
+    In the year you reach FRA, the rules are more generous. Social Security
+    only counts earnings from the months before the month you reach it, and
     <a href="https://secure.ssa.gov/poms.nsf/lnx/0302501021">deducts just $1 for every $3</a> over a
-    higher limit.
+    higher limit. Only checks for those same months can be withheld.
   </p>
 
   <p>
@@ -392,8 +393,8 @@ import GuideByline from "../GuideByline.svelte";
   <p>
     Timing within the year matters too. Retiring early in the year means fewer
     months of earnings count against you, the monthly test can help in your
-    first year if you retire mid-year, and earnings after your FRA birthday
-    month don't count at all.
+    first year if you retire mid-year, and earnings from the month you reach
+    FRA on don't count at all.
   </p>
 
   <InlineCTA type="sponsor" {sponsorCopy} />
