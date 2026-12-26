@@ -330,8 +330,9 @@ const faqs: FAQItem[] = [
     full retirement age the back pay starts. The later you file, the larger
     the lump sum, but the longer it takes the bigger checks to overtake it.
     One rule, covered below, is left out of these figures: credits earned in
-    the year you file are not paid until the following January, which for a
-    mid-year filer can push the real payback up to a year later.
+    the year you file are not paid until the following January, or the month
+    you turn 70 if that is sooner. For a mid-year filer, that can push the
+    real payback up to a year later.
   </p>
 
   <h2>Payback Age by Filing Age</h2>
@@ -443,7 +444,7 @@ const faqs: FAQItem[] = [
     Credits for months you delayed in the year you file are
     <a href="https://secure.ssa.gov/poms.nsf/lnx/0300615690"
       >not added until the following January</a
-    >. Someone filing in {ageText(six.filingAge)} in the middle of a year
+    >, or the month you turn 70 if that is sooner. Someone filing in {ageText(six.filingAge)} in the middle of a year
     is paid at first on only the credits earned through the previous
     December, and the rest arrive as a raise in January. This makes the
     first few checks look closer to the back-pay figure than they really
@@ -453,7 +454,7 @@ const faqs: FAQItem[] = [
     the next January, so the real payback comes about six months after the
     age in the table. Our guide to the
     <a href="/guides/delayed-january-bump">January bump</a> explains the
-    quirk. It does not apply at 70, when all credits are paid at once.
+    quirk. Someone who files at 70 gets all of their credits at once.
   </p>
 
   <h3>Taxes on the lump sum</h3>

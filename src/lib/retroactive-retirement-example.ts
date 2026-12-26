@@ -12,9 +12,9 @@
  *
  * The comparison is nominal and ignores mortality, like the break-even
  * guide's. It also ignores the January crediting rule (credits earned in
- * the filing year are paid from the following January), which delays part
- * of the larger check for a few months but does not change which choice
- * pays more in the long run.
+ * the filing year are paid from the following January, or the month of
+ * reaching 70 if that is sooner), which delays part of the larger check for
+ * a few months but does not change which choice pays more in the long run.
  *
  * The result records are plain readonly interfaces produced only by the
  * functions beside them; they are not meant to be constructed by hand.

@@ -207,9 +207,7 @@ function creditedAgeOnDate(
   // If you are filing before normal retirement, no delayed credits apply.
   if (filingDate.lessThanOrEqual(normalRetirementDate)) return filingAge;
 
-  // 70 is an explicit exception because the SSA likes to make my life harder.
-  // Normally, you'd need to wait until the next year to get delayed credits,
-  // but not if you file at exactly 70.
+  // Someone who files at 70 or later has every credit from the start.
   if (filingAge.years() >= 70) return filingAge;
 
   // If you file in January, delayed credits are fully applied.

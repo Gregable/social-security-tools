@@ -168,7 +168,8 @@ describe('the own benefit of someone who files the year they turn 70', () => {
       }
     }
     // Every filing from February to the month before a birthday in March or
-    // later, plus the December filings for a birthday in January.
+    // later. For a birthday in January the two dates are the same, so the
+    // filings from February to December of the year before count as well.
     expect(splitAt70).toBe(55 + 11);
   });
 });
@@ -247,6 +248,24 @@ describe('the fast optimizers, for a filing the year someone turns 70', () => {
       [
         [70, 71, 80, 95],
         [74, 75, 80, 95],
+      ],
+    ],
+    [
+      'the higher earner, widowed between turning 70 and January',
+      [person(2400, 1956, 11), person(2390, 1952, 5)],
+      [null, month(2022, 5)],
+      [
+        [70, 71, 80, 95],
+        [74, 75, 80, 95],
+      ],
+    ],
+    [
+      'the lower earner, widowed after turning 70',
+      [person(2400, 1955, 2), person(1100, 1956, 5)],
+      [month(2023, 6), null],
+      [
+        [71, 72, 80, 95],
+        [69, 70, 80, 95],
       ],
     ],
     [

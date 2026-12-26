@@ -41,7 +41,7 @@ export type BtfBasis =
   | 'filing-date'
   /**
    * Filed before this month: the benefit a year after filing, so it includes
-   * delayed credits that may not be paid until January.
+   * delayed credits that may not be paid yet.
    */
   | 'paid';
 

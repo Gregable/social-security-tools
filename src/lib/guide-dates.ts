@@ -67,14 +67,14 @@ export const GUIDE_DATES = {
   },
   maximum: { published: '2019-08-03', updated: '2026-12-22' },
   mortality: { published: '2025-08-08', updated: '2026-09-17' },
-  nra: { published: '2026-01-17', updated: '2026-12-22' },
+  nra: { published: '2026-01-17', updated: '2026-12-25' },
   pia: { published: '2025-09-19', updated: '2026-12-22' },
   privacy: { published: '2025-01-14', updated: '2026-12-22' },
   'projectionlab-review': { published: '2026-02-15', updated: '2026-02-15' },
   remarriage: { published: '2026-11-11', updated: '2026-11-11' },
   'retroactive-retirement-benefits': {
     published: '2026-10-22',
-    updated: '2026-10-22',
+    updated: '2026-12-25',
   },
   'retroactive-survivor-benefits': {
     published: '2026-09-17',
@@ -89,7 +89,7 @@ export const GUIDE_DATES = {
   'state-taxes': { published: '2026-02-15', updated: '2026-12-22' },
   'strategy-vs-opensocialsecurity': {
     published: '2026-04-27',
-    updated: '2026-04-27',
+    updated: '2026-12-25',
   },
   'survivor-benefits': { published: '2026-01-19', updated: '2026-12-22' },
   'switch-to-spousal-benefits': {
@@ -104,7 +104,7 @@ export const GUIDE_DATES = {
   },
   'withdraw-or-suspend-benefits': {
     published: '2026-12-10',
-    updated: '2026-12-10',
+    updated: '2026-12-25',
   },
   'work-credits': { published: '2024-02-26', updated: '2026-09-17' },
   'working-past-full-retirement-age': {

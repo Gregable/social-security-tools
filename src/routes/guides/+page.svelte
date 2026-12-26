@@ -539,8 +539,8 @@ function postDate(slug: GuideSlug): string {
           If you delay claiming Social Security benefits past your Normal
           Retirement Age, you earn delayed retirement credits. This guide
           explains a specific nuance: a small portion of these credits may be
-          delayed until the January following the year you become eligible,
-          impacting your initial payments.
+          delayed until the January after you start benefits, or the month you
+          turn 70 if that is sooner.
         </p>
       </li>
 

@@ -325,8 +325,8 @@ function benefitByMonthSection(recipient: Recipient): string {
     '## Monthly benefit by filing age',
     '',
     "Estimated monthly benefit (today's dollars) if you start benefits at each",
-    'age. This is the eventual steady-state amount; see the January rule above',
-    'for the first-year timing of delayed credits.',
+    'age. This is the eventual steady-state amount; see the rule above for when',
+    'delayed credits take effect.',
     '',
     renderTable(['Filing age', 'Monthly benefit'], rows, ['left', 'right']),
   ].join('\n');

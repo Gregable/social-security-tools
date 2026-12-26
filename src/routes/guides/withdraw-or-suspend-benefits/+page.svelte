@@ -519,7 +519,8 @@ const faqs: FAQItem[] = [
     <a href="https://www.ecfr.gov/current/title-20/section-404.313"
       >added the following January</a
     >. If you restart before 70, the credits for the current year arrive as
-    a raise in January. At 70, all remaining credits are paid at once. Our
+    a raise in January, or the month you turn 70 if that is sooner. If you
+    restart at 70, all of them are paid at once. Our
     guide to the
     <a href="/guides/delayed-january-bump">January bump</a> explains the
     rule.

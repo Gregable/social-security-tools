@@ -85,8 +85,9 @@ schema.tags = [
   <p>
     If you turn 70 before that January, the bump comes sooner:
     <a href="https://www.law.cornell.edu/uscode/text/42/402">all of your credits count from the month you turn 70</a>.
-    For example, someone who turns 70 in July and starts benefits in June gets
-    the credits for January through May in July, not the following January.
+    For example, someone who turns 70 in July and starts benefits in June has
+    earned credits for January through May of that year. Those are added in July
+    instead of the following January.
   </p>
 
   <InlineCTA type="calculator" />
@@ -139,6 +140,10 @@ schema.tags = [
       the credits earned in the year of your 69th birthday.
     </p>
   </blockquote>
+  <p>
+    That summary does not mention that the credits are added sooner if you turn
+    70 before that January.
+  </p>
   <h2>Additional Resources</h2>
 
   <ul>

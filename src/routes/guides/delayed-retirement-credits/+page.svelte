@@ -311,8 +311,8 @@ import GuideByline from "../GuideByline.svelte";
   <p>
     This is because SSA
     <a href="https://www.ssa.gov/benefits/retirement/planner/delayret.html">applies DRCs earned in a given year on a January basis</a>.
-    The practical effect is a small initial underpayment followed by a corrected
-    higher amount in January. See our detailed guide on the
+    The practical effect is a slightly lower benefit at first, then the full
+    amount once the remaining credits are added. See our detailed guide on the
     <a href="/guides/delayed-january-bump">delayed January bump</a> for the
     full explanation.
   </p>

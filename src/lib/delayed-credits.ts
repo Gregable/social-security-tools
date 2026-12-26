@@ -23,7 +23,11 @@ export function fullCreditsEpoch(
     : january;
 }
 
-/** The first month after `filingDate` in which every delayed credit is paid. */
+/**
+ * The month the credits from the year of filing are added: the January after
+ * `filingDate`, or the month of reaching 70 if that is sooner. Someone who
+ * files in January or at 70 has every credit already.
+ */
 export function fullCreditsDate(
   recipient: Recipient,
   filingDate: MonthDate
