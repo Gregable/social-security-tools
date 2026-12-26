@@ -42,7 +42,9 @@
         {#if recipientPia}
           <div class="pia-row">
             <span class="pia-label">
-              <RecipientName r={$recipient} alwaysShowName apos /> PIA:
+              <RecipientName r={$recipient} alwaysShowName apos
+                >Your</RecipientName
+              > PIA:
             </span>
             <span class="pia-value">
               {recipientPia.wholeDollars()}
