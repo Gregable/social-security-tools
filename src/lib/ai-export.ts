@@ -113,16 +113,19 @@ function nameParam(name: string, defaultName: string): string | undefined {
  * (historical) years plus any estimated future years the user added. The AIME
  * total blends both (EarningsManager concatenates them before taking the top
  * 35), so every table derived from the earnings history must show both — or the
- * printed rows can't account for the printed AIME. Future years always fall
- * after historical ones; the sort is defensive.
+ * printed rows can't account for the printed AIME. A recorded year that is
+ * still "Not yet recorded" is left out when a future year stands in for it.
+ * Future years always fall after historical ones; the sort is defensive.
  */
 function allEarningsRecords(
   recipient: Recipient
 ): ReadonlyArray<EarningRecord> {
-  return [
-    ...recipient.earningsRecords,
-    ...recipient.futureEarningsRecords,
-  ].sort((a, b) => a.year - b.year);
+  const future = recipient.futureEarningsRecords;
+  const recorded = recipient.earningsRecords.filter(
+    (record) =>
+      !record.incomplete || !future.some((f) => f.year === record.year)
+  );
+  return [...recorded, ...future].sort((a, b) => a.year - b.year);
 }
 
 /** Eligibility: 40 work credits, with a year-by-year breakdown until reached. */
@@ -223,8 +226,20 @@ function aimeSection(recipient: Recipient): string {
   return lines.join('\n');
 }
 
-/** PIA: the worked bend-point formula applied to the AIME. */
+/**
+ * PIA: the worked bend-point formula applied to the AIME, or why there is none
+ * for someone without enough credits.
+ */
 function piaSection(recipient: Recipient): string {
+  if (!recipient.isEligible()) {
+    return [
+      '## Primary Insurance Amount (PIA)',
+      '',
+      'The PIA is $0. The PIA formula applies to the AIME only for someone with',
+      '40 credits.',
+    ].join('\n');
+  }
+
   const pia = recipient.pia();
   const aime = recipient.monthlyIndexedEarnings();
   const bend1 = pia.firstBendPoint();
@@ -450,20 +465,34 @@ function subjectName(recipient: Recipient): string {
   return name && name !== 'Self' && name !== 'Spouse' ? name : 'this person';
 }
 
+/** Joins phrases as prose: "a", "a and b", "a, b, and c". */
+const proseList = new Intl.ListFormat('en-US', { type: 'conjunction' });
+
 /**
  * Opening orientation for the AI assistant reading this document: what it is
- * and how to use it. `couple` toggles the mention of spousal/survivor coverage.
+ * and how to use it. It names only the inputs and the math that the sections
+ * below have for at least one of the `people`: see recipientSections.
  */
-function aboutSection(subject: string, couple: boolean): string {
-  const covered = couple
-    ? 'eligibility, the AIME, the PIA bend-point formula, the early/delayed-filing adjustments, and spousal and survivor benefits'
-    : 'eligibility, the AIME, the PIA bend-point formula, and the early/delayed-filing adjustments';
+function aboutSection(subject: string, people: Recipient[]): string {
+  const withEarnings = people.filter((person) => !person.isPiaOnly);
+  const inputs = proseList.format([
+    ...(withEarnings.length > 0 ? ['real earnings record'] : []),
+    ...(withEarnings.length < people.length ? ['entered PIA'] : []),
+    'date of birth',
+  ]);
+  const covered = proseList.format([
+    ...(withEarnings.length > 0 ? ['eligibility', 'the AIME'] : []),
+    ...(withEarnings.some((person) => person.isEligible())
+      ? ['the PIA bend-point formula']
+      : []),
+    'the early/delayed-filing adjustments',
+    ...(people.length > 1 ? ['spousal and survivor benefits'] : []),
+  ]);
   const intro =
     `This is a complete, self-contained derivation of ${subject}'s Social ` +
-    'Security retirement benefits, produced by ssa.tools from their real ' +
-    'earnings record and date of birth. Each section below shows both the ' +
-    `inputs and the step-by-step math behind every number — ${covered} — ` +
-    'under current SSA rules.';
+    `Security retirement benefits, produced by ssa.tools from their ${inputs}. ` +
+    'Each section below shows both the inputs and the step-by-step math ' +
+    `behind every number — ${covered} — under current SSA rules.`;
   const usage =
     `You are reading this because ${subject} pasted it in to get help ` +
     'understanding their benefits. Answer from the figures here and show your ' +
@@ -607,7 +636,7 @@ export function buildCalculatorAiExport(
       '# Social Security benefit summary (from ssa.tools)',
       options.generatedDate
     ),
-    aboutSection(subject, false),
+    aboutSection(subject, [recipient]),
     [
       '## Inputs',
       '',
@@ -835,7 +864,7 @@ export function buildCoupleCalculatorAiExport(
       '# Social Security benefit summary for a couple (from ssa.tools)',
       options.generatedDate
     ),
-    aboutSection(coupleSubject, true),
+    aboutSection(coupleSubject, [recipient, spouse]),
     personSection(recipient, 'Person 1'),
     personSection(spouse, 'Person 2'),
     spousalSection(higher, lower),

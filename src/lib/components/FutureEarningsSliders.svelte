@@ -1,3 +1,19 @@
+<script module lang="ts">
+import type { Recipient } from '#lib/recipient.ts';
+
+/** What the user has set for one person's future earnings. */
+interface FutureEarningsSettings {
+  years: number;
+  wage: number;
+  /** Whether each year is edited on its own. */
+  custom: boolean;
+}
+
+// The settings belong to the person, not to this component, so that a report
+// the user returns to with Back or Forward shows them again.
+const settingsByRecipient = new WeakMap<Recipient, FutureEarningsSettings>();
+</script>
+
 <script lang="ts">
 import { onDestroy, onMount } from 'svelte';
 import { get } from 'svelte/store';
@@ -10,7 +26,6 @@ import {
 } from '#lib/context.ts';
 import { reportTopBar } from '#lib/report-top-bar.ts';
 import { Money } from '#lib/money.ts';
-import type { Recipient } from '#lib/recipient.ts';
 import RecipientName from './RecipientName.svelte';
 import Slider from './Slider.svelte';
 
@@ -71,10 +86,21 @@ function mostRecentEarningWage(recipient: Recipient): Money {
 // the year of the normal retirement age. We want the sliders to start
 // in the same place as ssa.gov, but the user can of course move them from
 // there.
-let futureEarningYears: number = remainingEarningYears(recipient);
-let futureEarningWage: number = mostRecentEarningWage(recipient)
-  .roundToDollar()
-  .value();
+const initial: FutureEarningsSettings = settingsByRecipient.get(recipient) ?? {
+  years: remainingEarningYears(recipient),
+  wage: mostRecentEarningWage(recipient).roundToDollar().value(),
+  custom: false,
+};
+let futureEarningYears: number = initial.years;
+let futureEarningWage: number = initial.wage;
+
+function editableStoreOf(recipient: Recipient) {
+  return recipient.first
+    ? firstFutureEarningsEditable
+    : secondFutureEarningsEditable;
+}
+// The store may still hold the custom mode of an earlier report.
+editableStoreOf(recipient).set(initial.custom);
 
 // Read custom mode from the global store
 $: customMode = recipient.first
@@ -82,9 +108,13 @@ $: customMode = recipient.first
   : $secondFutureEarningsEditable;
 
 // Get the store for this recipient to set it
-$: editableStore = recipient.first
-  ? firstFutureEarningsEditable
-  : secondFutureEarningsEditable;
+$: editableStore = editableStoreOf(recipient);
+
+$: settingsByRecipient.set(recipient, {
+  years: futureEarningYears,
+  wage: futureEarningWage,
+  custom: customMode,
+});
 
 // Track if wage slider should be disabled (in custom mode)
 $: wageSliderDisabled = customMode;

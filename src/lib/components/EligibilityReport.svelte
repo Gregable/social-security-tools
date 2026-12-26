@@ -42,12 +42,10 @@ let r = recipient;
           <a href="https://www.ssa.gov/planners/credits.html" target="_blank"
             >Social Security credits</a
           >
-          required to be eligible for a normal retirement benefit. <RName {r}
-            >You</RName
-          > may still be eligible to receive spousal benefits (see spousal benefits
-          section below). The rest of this report will continue to show you what
-          <RName {r} apos>your</RName> benefit would be if <RName {r}>you</RName
-          > were eligible.
+          required to be eligible for a normal retirement benefit. Until then,
+          this report shows <RName {r} apos>your</RName> own benefit as $0.
+          <RName {r}>You</RName> may still be eligible to receive spousal benefits{#if !$recipient.only}{' '}(see
+            spousal benefits section below){/if}.
         </p>
       {/if}
     </div>

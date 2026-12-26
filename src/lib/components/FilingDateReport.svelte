@@ -150,7 +150,7 @@ function twoSignificantDigits(n: number) {
             >{recipient.earlyRetirementInflectionAge().years()} years
             {#if recipient.earlyRetirementInflectionAge().modMonths() != 0}
               and
-              {recipient.earlyRetirementInflectionAge().modMonths()} months >
+              {recipient.earlyRetirementInflectionAge().modMonths()} months
             {/if}</b
           >
           (<b

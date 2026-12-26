@@ -11,11 +11,7 @@ const r: Recipient = recipient;
 
 const exampleAge = recipient.birthdate.exampleSsaAge(constants.CURRENT_YEAR);
 
-/**
- * Whether normal retirement age is already in the past. When it is, the benefit
- * is shown in the nominal dollars actually payable at NRA (matching the
- * filing-date chart); otherwise it is shown in today's dollars.
- */
+/** Whether normal retirement age is already in the past. */
 let isPastNra = false;
 $: isPastNra = $recipient
   .normalRetirementDate()
@@ -33,12 +29,27 @@ $: benefit = benefitOnDateNominal(
   $recipient.normalRetirementDate(),
   $recipient.normalRetirementDate()
 ).floorToDollar();
+
+/**
+ * Whether cost-of-living adjustments have raised the benefit since NRA. They
+ * have not if NRA was only months ago. A PIA entered without an earnings
+ * record is already in today's dollars, so for that this is always false.
+ */
+let hasGrown = false;
+$: hasGrown = benefit.lessThan(
+  $recipient.pia().primaryInsuranceAmount().floorToDollar()
+);
 </script>
 
 <div>
   <h2>Normal Retirement Age</h2>
   <div class="text pageBreakAvoid">
-    {#if isPastNra}
+    {#if benefit.cents() === 0}
+      <p>
+        Since your primary insurance amount is <b>$0</b>, there is no benefit on
+        your own record to collect at your <u>normal retirement age</u> (NRA).
+      </p>
+    {:else if hasGrown}
       <p>
         The benefit you would have earned by collecting at your
         <u>normal retirement age</u> (NRA) in
@@ -47,6 +58,14 @@ $: benefit = benefitOnDateNominal(
         payable then; it has since grown with annual
         <u>cost-of-living adjustments</u> (COLAs), so the equivalent in today's
         dollars is higher.
+      </p>
+    {:else if isPastNra}
+      <p>
+        The primary insurance amount rounded down (<b>{benefit.wholeDollars()}</b
+        >
+        / month) is the benefit you would be receiving now if you had begun
+        collecting at your <u>normal retirement age</u> (NRA) in
+        {recipient.normalRetirementDate().toFullString()}.
       </p>
     {:else}
       <p>

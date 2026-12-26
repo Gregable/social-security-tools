@@ -132,8 +132,12 @@ function updateValidation() {
   isValid = !!parsedDate && validationErrors.length === 0;
 }
 
-// Initialize from provided birthdate (one-time) to prefill fields
-$: if (birthdate && !birthdateYearStr) {
+// Initialize from provided birthdate (one-time) to prefill fields. Once they
+// have held a birthdate, provided or typed, a field left empty is one the user
+// is correcting.
+let filled = false;
+$: if (birthdate && !filled) {
+  filled = true;
   initializeFromBirthdate();
 }
 
@@ -157,6 +161,7 @@ $: if (isValid && parsedDate) {
     birthdate.layBirthMonth() !== newBirthdate.layBirthMonth() ||
     birthdate.layBirthDayOfMonth() !== newBirthdate.layBirthDayOfMonth()
   ) {
+    filled = true;
     birthdate = newBirthdate;
     onchange?.({ birthdate: newBirthdate });
   }
