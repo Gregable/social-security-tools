@@ -125,7 +125,8 @@ function formatAnnualRaw(amount: Money): string {
         {#if recipientEntry}
           <li class="entry-item">
             <h3>
-              <RecipientName r={recipientEntry.person} /> personal Social Security
+              <RecipientName r={recipientEntry.person}>Your</RecipientName> personal
+              Social Security
             </h3>
             <div class="fireproof-card">
               <div class="field-row">

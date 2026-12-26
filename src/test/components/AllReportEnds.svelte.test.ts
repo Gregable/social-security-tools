@@ -83,8 +83,8 @@ describe('every integration ReportEnd', () => {
 
   describe.each([...REPORT_ENDS.entries()])('%s', (_id, component) => {
     it('renders for a single filer', () => {
+      // Not marked first: that is only for someone with a spouse.
       const alex = person('Alex', 3000, Birthdate.FromYMD(1965, 8, 21));
-      alex.markFirst();
       const target = render(component, { recipient: alex, spouse: null });
       expect(target.textContent?.trim()).not.toBe('');
     });

@@ -102,15 +102,16 @@ type FICalcIncome = {
   disabled: boolean;
 };
 
+/** What to call an entry in FI Calc, in the link and when typed in. */
+function incomeName(entry: Entry): string {
+  const benefit =
+    entry.type === 'personal' ? 'Personal benefit' : 'Spousal benefit';
+  return `${entry.person.name} – ${benefit}`;
+}
+
 function entryToFICalcIncome(entry: Entry): FICalcIncome {
-  let name = '';
-  if (entry.type === 'personal') {
-    name = `${entry.person.name} – Personal benefit`;
-  } else {
-    name = `${entry.person.name} – Spousal benefit`;
-  }
   return {
-    name,
+    name: incomeName(entry),
     value: entry.annualAmount.roundToDollar().value(),
     inflationAdjusted: true,
     delayInflation: false,
@@ -198,15 +199,13 @@ $: fiCalcUrl = generateFICalcLink(fiCalcIncomeArray);
         {#if recipientEntry}
           <li class="entry-item">
             <h3>
-              <RecipientName r={recipientEntry.person} /> personal Social Security
+              <RecipientName r={recipientEntry.person}>Your</RecipientName> personal
+              Social Security
             </h3>
             <div class="field-grid">
               <div>
                 <span class="field-label">Suggested FI Calc name</span>
-                <span class="field-value">
-                  <RecipientName noColor r={recipientEntry.person} /> – Personal
-                  benefit
-                </span>
+                <span class="field-value">{incomeName(recipientEntry)}</span>
               </div>
               <div>
                 <span class="field-label">Annual amount</span>
@@ -238,9 +237,7 @@ $: fiCalcUrl = generateFICalcLink(fiCalcIncomeArray);
             <div class="field-grid">
               <div>
                 <span class="field-label">Suggested FI Calc name</span>
-                <span class="field-value">
-                  <RecipientName noColor r={spouseEntry.person} /> – Personal benefit
-                </span>
+                <span class="field-value">{incomeName(spouseEntry)}</span>
               </div>
               <div>
                 <span class="field-label">Annual amount</span>
@@ -271,9 +268,7 @@ $: fiCalcUrl = generateFICalcLink(fiCalcIncomeArray);
             <div class="field-grid">
               <div>
                 <span class="field-label">Suggested FI Calc name</span>
-                <span class="field-value">
-                  <RecipientName noColor r={spousalEntry.person} /> – Spousal benefit
-                </span>
+                <span class="field-value">{incomeName(spousalEntry)}</span>
               </div>
               <div>
                 <span class="field-label">Annual amount</span>
