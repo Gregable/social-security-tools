@@ -300,22 +300,22 @@ export function anyChoiceLeft(
 
 /**
  * Loads mortality (death-probability) distributions for the recipient and, if
- * present, the spouse. The result depends on birth year, gender, and health
- * multiplier (not PIA), so callers can cache it and skip reloading when only
- * PIA changes.
+ * present, the spouse. The result depends on birth month, gender, health
+ * multiplier and the current month (not PIA), so callers can cache it and
+ * skip reloading when only PIA changes.
  */
 export async function loadDeathDistributions(
   recipient: Recipient,
   spouse: Recipient | null,
-  currentYear: number = new Date().getFullYear()
+  currentDate: MonthDate
 ): Promise<{ dist1: DeathProbability[]; dist2: DeathProbability[] | null }> {
   if (!spouse) {
-    const dist1 = await getDeathProbabilityDistribution(recipient, currentYear);
+    const dist1 = await getDeathProbabilityDistribution(recipient, currentDate);
     return { dist1, dist2: null };
   }
   const [dist1, dist2] = await Promise.all([
-    getDeathProbabilityDistribution(recipient, currentYear),
-    getDeathProbabilityDistribution(spouse, currentYear),
+    getDeathProbabilityDistribution(recipient, currentDate),
+    getDeathProbabilityDistribution(spouse, currentDate),
   ]);
   return { dist1, dist2 };
 }

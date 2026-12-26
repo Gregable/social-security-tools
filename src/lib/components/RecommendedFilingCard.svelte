@@ -14,7 +14,7 @@
     type RecommendedFiling,
   } from "#lib/components/recommended-filing-card.ts";
   import type { DeathProbability } from "#lib/life-tables.ts";
-  import type { MonthDate } from "#lib/month-time.ts";
+  import { type MonthDate, MonthDuration } from "#lib/month-time.ts";
   import type { Recipient } from "#lib/recipient.ts";
 
   export let recipient: Recipient;
@@ -31,13 +31,14 @@
   let discountRate: DiscountRateAssumption = DEFAULT_DISCOUNT_RATE_ASSUMPTION;
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   // Key the loaded distributions to the inputs that actually affect mortality
-  // (gender, birth year, health multiplier) so that PIA changes (earnings
-  // sliders) do not trigger a life-table refetch. healthMultiplier is keyed for
+  // (gender, birth month, health multiplier, and the current month) so that PIA
+  // changes (earnings sliders) do not trigger a life-table refetch. healthMultiplier is keyed for
   // correctness even though the calculator does not currently expose it.
   let distKey = "";
 
   function mortalityKey(r: Recipient): string {
-    return `${r.gender}:${r.birthdate.layBirthYear()}:${r.healthMultiplier}`;
+    const born = r.birthdate.dateAtLayAge(new MonthDuration(0));
+    return `${r.gender}:${born.monthsSinceEpoch()}:${r.healthMultiplier}`;
   }
 
   // Recipient/spouse implement the Svelte store contract; the parent re-passes
@@ -55,11 +56,16 @@
     r: Recipient,
     s: Recipient | null
   ): Promise<void> {
-    const key = `${mortalityKey(r)}|${s ? mortalityKey(s) : "none"}`;
+    const now = currentMonthDate();
+    const key = [
+      now.monthsSinceEpoch(),
+      mortalityKey(r),
+      s ? mortalityKey(s) : "none",
+    ].join("|");
     if (key === distKey) return;
     distKey = key;
     try {
-      const loaded = await loadDeathDistributions(r, s);
+      const loaded = await loadDeathDistributions(r, s, now);
       // A newer load may have started while this one was in flight; if so, let
       // the latest win rather than applying out-of-order (stale) data.
       if (distKey !== key) return;

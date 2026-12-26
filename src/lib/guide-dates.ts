@@ -66,7 +66,7 @@ export const GUIDE_DATES = {
     updated: '2022-06-26',
   },
   maximum: { published: '2019-08-03', updated: '2026-12-22' },
-  mortality: { published: '2025-08-08', updated: '2026-09-17' },
+  mortality: { published: '2025-08-08', updated: '2026-12-26' },
   nra: { published: '2026-01-17', updated: '2026-12-25' },
   pia: { published: '2025-09-19', updated: '2026-12-22' },
   privacy: { published: '2025-01-14', updated: '2026-12-22' },

@@ -78,12 +78,9 @@ function parseDateInputValue(
       errors.push(
         `Invalid day for ${ALL_MONTHS_FULL[birthdateMonth - 1]} ${birthdateYear}`
       );
+    } else if (testDate > new Date()) {
+      errors.push('Date cannot be in the future');
     } else {
-      // Check if date is not in the future
-      if (testDate > new Date()) {
-        errors.push('Date cannot be in the future');
-      }
-
       return {
         date: new Date(
           Date.UTC(birthdateYear, birthdateMonth - 1, birthdateDay)

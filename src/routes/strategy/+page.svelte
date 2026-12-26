@@ -231,8 +231,8 @@
 
   let deathAgeBuckets1: DeathAgeBucket[] = [];
   let deathAgeBuckets2: DeathAgeBucket[] = [];
-  let deathProbDistribution1: { age: number; probability: number }[] = [];
-  let deathProbDistribution2: { age: number; probability: number }[] = [];
+  let deathProbDistribution1: DeathProbability[] = [];
+  let deathProbDistribution2: DeathProbability[] = [];
   let displayAsAges: boolean = true;
   let optimalSingleResult: FilingAgeResult | undefined = undefined;
   let optimalCoupleResult: CoupleFilingAgeResult | undefined = undefined;
@@ -573,14 +573,14 @@
   let latestDistributions: Promise<DeathDistributions>;
 
   function fetchDeathProbabilityDistributions(): Promise<DeathDistributions> {
-    const currentYear = new Date().getFullYear();
+    const currentDate = currentMonthDate();
     return Promise.all([
-      getDeathProbabilityDistribution(recipients[0], currentYear),
+      getDeathProbabilityDistribution(recipients[0], currentDate),
       // Widowed mode has one living person. A late spouse's life table means
       // nothing, and for an old enough birth year it does not exist.
       mode === "widowed"
         ? []
-        : getDeathProbabilityDistribution(recipients[1], currentYear),
+        : getDeathProbabilityDistribution(recipients[1], currentDate),
     ]);
   }
 

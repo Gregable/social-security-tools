@@ -155,6 +155,8 @@ describe('formatDiscountRatePercent', () => {
 });
 
 describe('loadDeathDistributions', () => {
+  const now = MonthDate.initFromYearsMonths({ years: 2025, months: 0 });
+
   afterEach(() => vi.clearAllMocks());
 
   it('single: loads only the recipient, dist2 is null', async () => {
@@ -162,12 +164,12 @@ describe('loadDeathDistributions', () => {
     const marker = [{ age: 80, probability: 1 }];
     vi.mocked(getDeathProbabilityDistribution).mockResolvedValue(marker);
 
-    const { dist1, dist2 } = await loadDeathDistributions(r, null, 2025);
+    const { dist1, dist2 } = await loadDeathDistributions(r, null, now);
 
     expect(dist1).toBe(marker);
     expect(dist2).toBeNull();
     expect(getDeathProbabilityDistribution).toHaveBeenCalledTimes(1);
-    expect(getDeathProbabilityDistribution).toHaveBeenCalledWith(r, 2025);
+    expect(getDeathProbabilityDistribution).toHaveBeenCalledWith(r, now);
   });
 
   it('couple: loads both recipient and spouse', async () => {
@@ -179,7 +181,7 @@ describe('loadDeathDistributions', () => {
       async (rec) => (rec === r1 ? m1 : m2)
     );
 
-    const { dist1, dist2 } = await loadDeathDistributions(r1, r2, 2025);
+    const { dist1, dist2 } = await loadDeathDistributions(r1, r2, now);
 
     expect(dist1).toBe(m1);
     expect(dist2).toBe(m2);

@@ -1,10 +1,11 @@
 /**
  * Modelled deaths that are already in the past.
  *
- * The life table gives one death per age, starting with the age a person
- * reaches this calendar year, and each is placed six months after that
- * birthday. Late in the year, that first month has already passed for anyone
- * with an early birthday. Such a death pays nothing from now on.
+ * The life tables give no death before the current month, but the optimizers
+ * take any distribution. These start with the age a person reaches this
+ * calendar year, with each death six months after the birthday. Late in the
+ * year, that first month has already passed for anyone with an early birthday.
+ * Such a death pays nothing from now on.
  *
  * It matters only when spousal or survivor benefits can also start in the
  * past, which takes someone who has filed or who can backdate a filing.

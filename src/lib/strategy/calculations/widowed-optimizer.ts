@@ -43,7 +43,7 @@
 import { benefitOnDateOptimized } from '#lib/benefit-calculator.ts';
 import { MAX_BENEFIT_AGE_MONTHS } from '#lib/benefit-rounding.ts';
 import { fullCreditsDate, fullCreditsEpoch } from '#lib/delayed-credits.ts';
-import type { DeathProbability } from '#lib/life-tables.ts';
+import { type DeathProbability, modeledDeathDate } from '#lib/life-tables.ts';
 import { Money } from '#lib/money.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
@@ -133,7 +133,7 @@ interface WeightedPrefix {
 
 /**
  * An age past any death a distribution can reach: life tables stop at 120,
- * and a death age is modelled at mid-year.
+ * and a death is modelled within its year of age.
  */
 const MAX_MODELED_AGE_YEARS = 122;
 
@@ -419,14 +419,13 @@ function expectedWeights(
   // alive[j] = P(death month >= now + j), built from a difference array.
   const alive = new Float64Array(months + 1);
   let lastEpochMonth = now - 1;
-  for (const { age, probability } of deathProbDist) {
+  for (const death of deathProbDist) {
+    const { age, probability } = death;
     if (probability === 0) continue;
-    // A death age in years is modelled at mid-year, as in expectedNPVSingle.
-    const deathMonth = context.survivor.birthdate
-      .dateAtLayAge(
-        MonthDuration.initFromYearsMonths({ years: age, months: 6 })
-      )
-      .monthsSinceEpoch();
+    const deathMonth = modeledDeathDate(
+      context.survivor.birthdate,
+      death
+    ).monthsSinceEpoch();
     if (deathMonth < now) continue;
     if (deathMonth + 1 - now > months) {
       throw new Error(`death age ${age} is beyond the modeled ages`);
