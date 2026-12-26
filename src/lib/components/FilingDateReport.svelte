@@ -184,7 +184,7 @@ function twoSignificantDigits(n: number) {
                   (recipient.delayedRetirementIncrease() * 100) / 12
                 )}%</b
               >
-              per month (<b>{recipient.delayedRetirementIncrease() * 100}%</b>
+              per month (<b>{+(recipient.delayedRetirementIncrease() * 100).toFixed(2)}%</b>
               per year) for each month after normal retirement age, up age 70.
             </li>
           {/if}

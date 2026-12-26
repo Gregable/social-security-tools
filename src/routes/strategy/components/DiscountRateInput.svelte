@@ -4,6 +4,12 @@ import InfoTip from '#lib/components/InfoTip.svelte';
 import { getRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
 
 export let discountRatePercent: number;
+/**
+ * Whether the user typed this rate or picked a preset. Until they do, the
+ * rate follows the Treasury rate. Bind it to state that outlives this
+ * component, which fetches the Treasury rate every time it mounts.
+ */
+export let isUserSet: boolean = false;
 export let isStuck: boolean = false;
 // Two-way binding now used instead of explicit change callback.
 export let onValidityChange: ((isValid: boolean) => void) | undefined =
@@ -29,7 +35,7 @@ onMount(async () => {
     // getRecommendedDiscountRate returns the rate as a decimal (e.g., 0.038 for 3.8%)
     const rate = await getRecommendedDiscountRate();
     treasuryRate = parseFloat((rate * 100).toFixed(2));
-    handleDiscountRateChange(treasuryRate);
+    if (!isUserSet) handleDiscountRateChange(treasuryRate);
   } catch (error) {
     console.error('Failed to fetch recommended discount rate:', error);
     // Keep default 2.5% if fetch fails.
@@ -41,6 +47,11 @@ function handleDiscountRateChange(newValue: number) {
   validateDiscountRate(newValue);
   // Assign to exported prop to trigger two-way binding update in parent.
   discountRatePercent = newValue;
+}
+
+function handleUserChange(newValue: number) {
+  isUserSet = true;
+  handleDiscountRateChange(newValue);
 }
 
 // Validate discount rate
@@ -86,7 +97,7 @@ $: validateDiscountRate(discountRatePercent);
         value={discountRatePercent}
         on:input={(event) => {
           const value = parseFloat(event.currentTarget.value) || 0;
-          handleDiscountRateChange(value);
+          handleUserChange(value);
         }}
         class:highlight={highlightInput}
         class:invalid={!isValid}
@@ -99,7 +110,7 @@ $: validateDiscountRate(discountRatePercent);
         class="preset-button"
         class:active={discountRatePercent === preset.value}
         on:click={() => {
-          handleDiscountRateChange(preset.value);
+          handleUserChange(preset.value);
           highlightInput = true;
         }}
       >

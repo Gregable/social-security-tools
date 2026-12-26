@@ -3,6 +3,7 @@ import {
   calculateAgeRangePercentages,
   formatPercentagesToCssGridTemplate,
   generateDeathAgeRange,
+  generateMonthlyBuckets,
   generateOneYearBuckets,
   generateThreeYearBuckets,
 } from '#lib/strategy/ui/grid-sizing.ts';
@@ -251,6 +252,37 @@ describe('grid-sizing', () => {
 
       // Each 1-year bucket should have probability of 0.02
       expect(buckets[0].probability).toBeCloseTo(0.02, 3);
+    });
+  });
+
+  describe('the last, open-ended bucket', () => {
+    /** The last bucket each generator makes for someone aged `years`. */
+    function lastBuckets(years: number, months = 0) {
+      return {
+        monthly: generateMonthlyBuckets(years * 12 + months, []).at(-1),
+        yearly: generateOneYearBuckets(years, []).at(-1),
+        threeYear: generateThreeYearBuckets(years, []).at(-1),
+      };
+    }
+
+    it('is modeled at 102 and a half for anyone up to 101', () => {
+      for (const years of [62, 63, 64, 99, 100, 101]) {
+        for (const bucket of Object.values(lastBuckets(years))) {
+          expect(bucket?.expectedAge.asMonths()).toBe(102 * 12 + 6);
+        }
+      }
+    });
+
+    it('is modeled in the future for anyone older', () => {
+      for (const years of [102, 103, 110, 119]) {
+        // Ages are given in whole years, so they can be 11 months behind.
+        const oldest = years * 12 + 11;
+        for (const bucket of Object.values(lastBuckets(years))) {
+          expect(bucket?.expectedAge.asMonths()).toBeGreaterThan(oldest);
+        }
+        const { monthly } = lastBuckets(years, 11);
+        expect(monthly?.expectedAge.asMonths()).toBeGreaterThan(oldest);
+      }
     });
   });
 

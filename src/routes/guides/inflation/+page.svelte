@@ -10,8 +10,8 @@ import HeroImage from './hero.png';
 // Generate a dynamic earnings example
 // Use MAX_WAGE_INDEX_YEAR as the indexing year (simulating someone who turned 60 that year)
 const indexingYear = MAX_WAGE_INDEX_YEAR;
-const startYear = indexingYear - 11; // Show 12 years of earnings
-const startAge = 27; // Starting age for the example person
+const startYear = indexingYear - 11;
+const startAge = 60 - (indexingYear - startYear);
 
 interface EarningsRow {
   year: number;

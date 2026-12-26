@@ -69,17 +69,17 @@ schema.tags = [
   </p>
 
   <p>
-    However, due to a little known quirk in the way the credits work, you only
-    earn credits based on the
-    <a href="https://secure.ssa.gov/poms.nsf/lnx/0300615690">months delayed in the previous calendar year</a>.
+    However, due to a little known quirk in the way the credits work, your
+    benefit only includes the credits you earned
+    <a href="https://secure.ssa.gov/poms.nsf/lnx/0300615690">through the end of the previous calendar year</a>.
   </p>
 
   <p>
     In the example image above, the recipient began their benefit in November
-    2018, so intially the benefit was based only on months delayed in 2017. The
-    additional 10 months of delayed credits were in 2018 and are not yet
-    credited to the recipient. In Jan 2019, those credits kick in and the
-    additional bump in benefits does as well.
+    2018, so initially the benefit included only the 19 months of credits earned
+    through the end of 2017. The additional 10 months of delayed credits were in
+    2018 and are not yet credited to the recipient. In Jan 2019, those credits
+    kick in and the additional bump in benefits does as well.
   </p>
 
   <InlineCTA type="calculator" />
@@ -98,8 +98,11 @@ schema.tags = [
     </li>
     <li>
       <u>Spousal Benefits</u>:
-      <a href="https://secure.ssa.gov/poms.nsf/lnx/0300202001">Spousal benefits are not affected by delayed credits</a>
-      and so are unaffected by this rule.
+      <a href="https://secure.ssa.gov/poms.nsf/lnx/0300202001">Spousal benefits do not grow with the worker's delayed credits</a>,
+      so the worker's January increase does not change them. Your own delayed
+      credits do count: when they raise your own benefit in January,
+      <a href="https://secure.ssa.gov/poms.nsf/lnx/0300615694">your spousal benefit goes down by the same amount</a>,
+      to no less than $0.
     </li>
   </ol>
 

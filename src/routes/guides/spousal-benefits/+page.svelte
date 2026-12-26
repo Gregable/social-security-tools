@@ -343,7 +343,10 @@ const faqs: FAQItem[] = [
   <p>
     If you remarry, you can claim spousal benefits on your new spouse's
     record once the marriage has lasted one year. The one-year wait is waived
-    only if you were entitled to certain benefits in the month before the
+    only if you and your new spouse are the
+    <a href="https://www.ssa.gov/OP_Home/cfr20/404/404-0330.htm"
+      >natural parents of a child together</a
+    >, or if you were entitled to certain benefits in the month before the
     marriage, such as spouse's, widow's or widower's, parent's, or childhood
     disability benefits. Receiving your own retirement benefit does not waive
     it. If you receive benefits on a former or late spouse's record, see our
@@ -435,8 +438,8 @@ const faqs: FAQItem[] = [
     own benefit, the spousal top-up, and how the combined amount changes with
     every filing date. The
     <a href="/strategy">strategy optimizer</a> then finds the pair of filing
-    dates that maximizes your expected lifetime benefits, including the
-    survivor benefit that depends on the higher earner's choice.
+    dates that maximizes your expected lifetime benefits, including survivor
+    benefits.
   </p>
 
   <h2>Additional Resources</h2>

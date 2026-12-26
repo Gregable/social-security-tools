@@ -12,6 +12,44 @@ import {
 } from '#lib/constants.ts';
 
 describe('Retirement age bracket invariants', () => {
+  // 20 CFR 404.313(b): the credit for each month, as a fraction of 1%.
+  it.each([
+    [1916, 1 / 12],
+    [1917, 1 / 4],
+    [1924, 1 / 4],
+    [1925, 7 / 24],
+    [1926, 7 / 24],
+    [1927, 1 / 3],
+    [1928, 1 / 3],
+    [1929, 3 / 8],
+    [1930, 3 / 8],
+    [1931, 5 / 12],
+    [1932, 5 / 12],
+    [1933, 11 / 24],
+    [1934, 11 / 24],
+    [1935, 1 / 2],
+    [1936, 1 / 2],
+    [1937, 13 / 24],
+    [1938, 13 / 24],
+    [1939, 7 / 12],
+    [1940, 7 / 12],
+    [1941, 5 / 8],
+    [1942, 5 / 8],
+    [1943, 2 / 3],
+    [1960, 2 / 3],
+  ])(
+    'gives someone born in %i the delayed credit in the regulation',
+    (year, monthly) => {
+      const bracket = FULL_RETIREMENT_AGE.find(
+        ({ minYear, maxYear }) => minYear <= year && year <= maxYear
+      );
+      expect(bracket?.delayedIncreaseAnnual).toBeCloseTo(
+        (monthly * 12) / 100,
+        10
+      );
+    }
+  );
+
   describe('FULL_RETIREMENT_AGE coverage', () => {
     it('should have complete year coverage with no gaps', () => {
       let expectedMinYear = 0;

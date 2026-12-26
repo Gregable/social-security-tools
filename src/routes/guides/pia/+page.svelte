@@ -447,7 +447,8 @@ import GuideByline from "../GuideByline.svelte";
       Up to 50% of your PIA (not 50% of your actual benefit if you delay past FRA)
     </li>
     <li>
-      <strong>Survivor benefits:</strong> Up to 100% of your PIA (see SSA's
+      <strong>Survivor benefits:</strong> Based on your PIA, plus any delayed
+      credits you earned, so they can be more than 100% of your PIA (see SSA's
       <a href="https://www.ssa.gov/benefits/retirement/planner/applying7.html"
         >family benefits</a
       > page)

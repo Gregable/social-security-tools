@@ -3,6 +3,8 @@ import { benefitAtAge } from '#lib/benefit-calculator.ts';
 import { MAX_YEAR, MAXIMUM_EARNINGS } from '#lib/constants.ts';
 import {
   createMaxEarnerForBirthYear,
+  delayedCreditPercentAt70,
+  maximumBenefitAtFraInYear,
   maximumBenefitInYear,
 } from '#lib/max-earner.ts';
 import { MonthDuration } from '#lib/month-time.ts';
@@ -112,10 +114,9 @@ describe('maximumBenefitInYear', () => {
     expect(maximumBenefitInYear(at(70), 2027).wholeDollars()).toBe('$5,358');
   });
 
-  it('follows the cohort a caller names for the full-retirement-age figure', () => {
+  it('follows the birth year a caller names, for an age that is not whole years', () => {
     // SSA's fact sheet "maximum benefit, worker retiring at full retirement
-    // age": $4,152 for 2026 and $4,188 for 2027. The maximum guide follows the
-    // cohort born in year - 67, whose FRA is not a whole number of years.
+    // age": $4,152 for 2026 and $4,188 for 2027.
     const fraOf = (birthYear: number) =>
       createMaxEarnerForBirthYear(birthYear).normalRetirementAge();
     expect(maximumBenefitInYear(fraOf(1959), 2026, 1959).wholeDollars()).toBe(
@@ -145,5 +146,42 @@ describe('maximumBenefitInYear', () => {
     // SSA's published 2025 age-70 maximum. Delayed credits apply to the
     // dime-rounded PIA: $3,909.60 x 1.306667 = $5,108.54.
     expect(maximumBenefitInYear(at(70), 2025).wholeDollars()).toBe('$5,108');
+  });
+});
+
+/**
+ * "Maximum Social Security Benefit: Worker Retiring at Full Retirement Age"
+ * from SSA's yearly fact sheets,
+ * https://www.ssa.gov/news/en/cola/factsheets/2027.html and the same page for
+ * the years before it.
+ */
+describe('maximumBenefitAtFraInYear', () => {
+  it.each([
+    [2020, '$3,011'],
+    [2021, '$3,148'],
+    [2022, '$3,345'],
+    [2023, '$3,627'],
+    [2024, '$3,822'],
+    [2025, '$4,018'],
+    [2026, '$4,152'],
+    [2027, '$4,188'],
+  ])('matches the fact sheet for %i', (year, published) => {
+    expect(maximumBenefitAtFraInYear(year).wholeDollars()).toBe(published);
+  });
+});
+
+/**
+ * Age-70 column, less 100, of
+ * https://www.ssa.gov/oact/ProgData/ar_drc.html
+ */
+describe('delayedCreditPercentAt70', () => {
+  it.each([
+    [1954, 32],
+    [1957, 28],
+    [1958, 26 + 2 / 3],
+    [1959, 25 + 1 / 3],
+    [1960, 24],
+  ])('gives the full credit for a worker born in %i', (birthYear, percent) => {
+    expect(delayedCreditPercentAt70(birthYear)).toBeCloseTo(percent, 10);
   });
 });

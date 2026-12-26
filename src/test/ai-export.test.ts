@@ -370,6 +370,17 @@ describe('buildCalculatorAiExport (single, earnings-based)', () => {
     expect(md).toContain(r.pia().primaryInsuranceAmount().wholeDollars());
   });
 
+  it.each([
+    [1926, '3.5% per year (about 0.29% per month)'],
+    [1940, '7% per year (about 0.58% per month)'],
+    [1960, '8% per year (2/3 of 1% per month)'],
+  ])('gives the delayed credit rate of someone born in %i', (year, rate) => {
+    const recipient = piaOnlyRecipient();
+    recipient.birthdate = Birthdate.FromYMD(year, 5, 15);
+    const flat = buildCalculatorAiExport(recipient).replace(/\s+/g, ' ');
+    expect(flat).toContain(`delayed retirement credits of ${rate}, up to`);
+  });
+
   it('explains the early/delayed filing rules and the January DRC rule', () => {
     const md = buildCalculatorAiExport(eligibleRecipient());
     // Phrases may wrap across lines in the prose, so allow internal whitespace.

@@ -158,7 +158,19 @@
           it with people you trust.
         </p>
       {:else if copyError}
-        <p class="share-error">Could not copy — please copy the URL from your browser's address bar.</p>
+        <label class="share-fallback">
+          <span class="share-error" role="alert">
+            Could not copy the link. You can copy it from here instead. It
+            contains your birthdate and PIA, so only share it with people you
+            trust.
+          </span>
+          <input
+            type="text"
+            readonly
+            value={shareUrl}
+            on:focus={(event) => event.currentTarget.select()}
+          />
+        </label>
       {/if}
     </div>
   {/if}
@@ -220,8 +232,25 @@
     line-height: 1.45;
   }
 
+  .share-fallback {
+    flex: 1 1 100%;
+  }
+
+  .share-fallback input {
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    box-sizing: border-box;
+    margin-top: 0.35rem;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: #0b0c0c;
+  }
+
   .share-error {
-    margin: 0;
     font-size: 0.8rem;
     color: #d4351c;
     line-height: 1.45;

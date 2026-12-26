@@ -139,7 +139,7 @@ import GuideByline from "../GuideByline.svelte";
       src={EarlyFileImage}
       width="636"
       height="575"
-      alt="Screenshot of benefit chart for two users, Alex and Chris. Both have filed for benefits at age 62 and 1 month. Alex's benefit is $704 / mo and Chris's benefit is $345 / mo."
+      alt="Screenshot of benefit chart for two users, Alex and Chris. Both have filed for benefits at age 62 and 1 month. Alex's benefit is $704 / mo and Chris's benefit is $327 / mo."
     />
   </figure>
 

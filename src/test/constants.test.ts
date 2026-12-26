@@ -31,6 +31,20 @@ describe('constants.ts', () => {
     });
   }
 
+  // https://www.ssa.gov/oact/progdata/oasdiRates.html
+  it.each([
+    [1979, 0.0433],
+    [1980, 0.0452],
+    [1981, 0.047],
+    [2015, 0.053],
+    [2016, 0.05015],
+    [2017, 0.05015],
+    [2018, 0.05015],
+    [2019, 0.053],
+  ])('has the OASI tax rate SSA publishes for %i', (year, rate) => {
+    expect(TAX_RATES[year]).toBe(rate);
+  });
+
   // The first year for wage indices is 1951.
   // Wage indices only go up to MAX_WAGE_INDEX_YEAR (roughly MAX_YEAR - 2).
   for (let year = 1952; year <= MAX_WAGE_INDEX_YEAR; year++) {

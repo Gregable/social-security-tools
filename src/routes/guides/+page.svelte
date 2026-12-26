@@ -1,4 +1,5 @@
 <script lang="ts">
+import { type GuideSlug, guideDates } from '#lib/guide-dates.ts';
 import { renderWebsiteSocialMeta } from '#lib/schema-org.ts';
 
 const pageTitle = 'Social Security Guides & Resources - SSA.tools';
@@ -6,6 +7,17 @@ const pageDescription =
   'Explore comprehensive guides on Social Security benefits, eligibility, taxes, and retirement planning. Find answers to common questions and understand how Social Security works.';
 const pageUrl = 'https://ssa.tools/guides';
 const pageImageAlt = 'Social Security guides and educational resources';
+
+const postDateFormat = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+function postDate(slug: GuideSlug): string {
+  return postDateFormat.format(guideDates(slug).publishDate);
+}
 </script>
 
 <svelte:head>
@@ -27,7 +39,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
     <h1>Social Security Guides</h1>
     <ul class="guides">
       <li>
-        <span class="postdate">Dec 21, 2026</span>
+        <span class="postdate">{postDate('switch-to-spousal-benefits')}</span>
         <h3 class="posttitle">
           <a href="/guides/switch-to-spousal-benefits">
             Can You Claim Your Own Social Security at 62 and Switch to
@@ -43,7 +55,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Dec 10, 2026</span>
+        <span class="postdate">{postDate('withdraw-or-suspend-benefits')}</span>
         <h3 class="posttitle">
           <a href="/guides/withdraw-or-suspend-benefits">
             Withdrawing or Suspending Social Security Retirement Benefits
@@ -59,7 +71,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Nov 27, 2026</span>
+        <span class="postdate">{postDate('claiming-age-clarity-act')}</span>
         <h3 class="posttitle">
           <a href="/guides/claiming-age-clarity-act">
             Claiming Age Clarity Act: New Names for Ages 62, Full Retirement
@@ -74,7 +86,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Nov 18, 2026</span>
+        <span class="postdate">{postDate('government-pension-offset')}</span>
         <h3 class="posttitle">
           <a href="/guides/government-pension-offset">
             Government Pension Offset (GPO) Repeal: Spousal and Survivor
@@ -90,7 +102,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Nov 11, 2026</span>
+        <span class="postdate">{postDate('remarriage')}</span>
         <h3 class="posttitle">
           <a href="/guides/remarriage">
             How Remarriage Affects Social Security Benefits: What Ends, What
@@ -106,7 +118,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Oct 22, 2026</span>
+        <span class="postdate">{postDate('retroactive-retirement-benefits')}</span>
         <h3 class="posttitle">
           <a href="/guides/retroactive-retirement-benefits">
             Retroactive Social Security Retirement Benefits: Six Months of
@@ -122,7 +134,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Oct 16, 2026</span>
+        <span class="postdate">{postDate('benefit-estimate-differences')}</span>
         <h3 class="posttitle">
           <a href="/guides/benefit-estimate-differences">
             Why Your Social Security Benefit Doesn't Match the Estimate
@@ -138,7 +150,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Oct 11, 2026</span>
+        <span class="postdate">{postDate('break-even-age')}</span>
         <h3 class="posttitle">
           <a href="/guides/break-even-age">
             Social Security Break-Even Age: Claiming at 62 vs 67 vs 70
@@ -153,7 +165,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Oct 10, 2026</span>
+        <span class="postdate">{postDate('child-benefits')}</span>
         <h3 class="posttitle">
           <a href="/guides/child-benefits">
             Social Security Benefits for Children When a Parent Retires: Who
@@ -169,7 +181,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Sep 18, 2026</span>
+        <span class="postdate">{postDate('working-past-full-retirement-age')}</span>
         <h3 class="posttitle">
           <a href="/guides/working-past-full-retirement-age">
             Working Past Full Retirement Age: Will Your Social Security
@@ -185,7 +197,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Sep 17, 2026</span>
+        <span class="postdate">{postDate('retroactive-survivor-benefits')}</span>
         <h3 class="posttitle">
           <a href="/guides/retroactive-survivor-benefits">
             Retroactive Survivor Benefits: How Far Back Social Security Pays
@@ -200,7 +212,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Sep 10, 2026</span>
+        <span class="postdate">{postDate('cola')}</span>
         <h3 class="posttitle">
           <a href="/guides/cola">
             Social Security COLA: How the Annual Increase Works
@@ -214,7 +226,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Sep 9, 2026</span>
+        <span class="postdate">{postDate('spousal-benefits')}</span>
         <h3 class="posttitle">
           <a href="/guides/spousal-benefits">
             Social Security Spousal Benefits: Eligibility, How Much You Get,
@@ -229,7 +241,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Apr 27, 2026</span>
+        <span class="postdate">{postDate('strategy-vs-opensocialsecurity')}</span>
         <h3 class="posttitle">
           <a href="/guides/strategy-vs-opensocialsecurity">
             SSA.tools vs OpenSocialSecurity
@@ -244,7 +256,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Feb 18, 2026</span>
+        <span class="postdate">{postDate('delayed-retirement-credits')}</span>
         <h3 class="posttitle">
           <a href="/guides/delayed-retirement-credits">
             Delayed Retirement Credits: How Waiting Past Full Retirement Age
@@ -260,7 +272,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Feb 15, 2026</span>
+        <span class="postdate">{postDate('state-taxes')}</span>
         <h3 class="posttitle">
           <a href="/guides/state-taxes">
             State Taxes on Social Security Benefits: Which States Tax Your
@@ -275,7 +287,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Feb 15, 2026</span>
+        <span class="postdate">{postDate('projectionlab-review')}</span>
         <h3 class="posttitle">
           <a href="/guides/projectionlab-review">
             ProjectionLab Review and Coupon Code: Retirement Planning Beyond Social Security
@@ -289,7 +301,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Feb 2, 2026</span>
+        <span class="postdate">{postDate('senior-tax-deduction')}</span>
         <h3 class="posttitle">
           <a href="/guides/senior-tax-deduction">
             The New Senior Tax Deduction: What It Means for Social Security
@@ -297,7 +309,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
           </a>
         </h3>
         <p class="description">
-          The One Big Beautiful Bill Act created a new $4,000-$6,000 tax
+          The One Big Beautiful Bill Act created a new $6,000 tax
           deduction for seniors 65+. Learn who qualifies, income phase-outs,
           how it interacts with Social Security benefit taxation, and planning
           strategies for 2025-2028.
@@ -305,7 +317,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Jan 26, 2026</span>
+        <span class="postdate">{postDate('earnings-test')}</span>
         <h3 class="posttitle">
           <a href="/guides/earnings-test">
             Working While Receiving Social Security: The Earnings Test Explained
@@ -320,35 +332,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Jan 21, 2026</span>
-        <h3 class="posttitle">
-          <a href="/guides/indexing-factors">
-            Social Security Wage Indexing: How Your Earnings Are Adjusted
-          </a>
-        </h3>
-        <p class="description">
-          Learn how Social Security uses wage indexing to adjust your earnings
-          for inflation. Understand indexing factors, the AWI formula, and why
-          your benefit is shown in today's dollars.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Jan 21, 2026</span>
-        <h3 class="posttitle">
-          <a href="/guides/inflation">
-            How Inflation Affects Your Social Security Benefits: AWI and COLA Explained
-          </a>
-        </h3>
-        <p class="description">
-          Discover how Social Security protects your benefits from inflation
-          through wage indexing (AWI) during your working years and Cost of
-          Living Adjustments (COLA) after retirement.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Jan 19, 2026</span>
+        <span class="postdate">{postDate('survivor-benefits')}</span>
         <h3 class="posttitle">
           <a href="/guides/survivor-benefits"
             >Social Security Survivor Benefits</a
@@ -362,7 +346,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Jan 18, 2026</span>
+        <span class="postdate">{postDate('divorced-spouse')}</span>
         <h3 class="posttitle">
           <a href="/guides/divorced-spouse"
             >Social Security Benefits for Divorced Spouses</a
@@ -377,7 +361,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Jan 17, 2026</span>
+        <span class="postdate">{postDate('nra')}</span>
         <h3 class="posttitle">
           <a href="/guides/nra">Normal Retirement Age (NRA)</a>
         </h3>
@@ -390,7 +374,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Jan 16, 2026</span>
+        <span class="postdate">{postDate('wep')}</span>
         <h3 class="posttitle">
           <a href="/guides/wep">Windfall Elimination Provision (WEP)</a>
         </h3>
@@ -403,19 +387,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Jan 14, 2026</span>
-        <h3 class="posttitle">
-          <a href="/guides/privacy">Privacy & Security</a>
-        </h3>
-        <p class="description">
-          SSA.tools is designed with privacy as a core principle. Learn how your
-          Social Security earnings data never leaves your computer. All
-          calculations happen entirely in your browser with no server storage.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Dec 20, 2025</span>
+        <span class="postdate">{postDate('integrations')}</span>
         <h3 class="posttitle">
           <a href="/guides/integrations">Third-Party Integrations</a>
         </h3>
@@ -427,7 +399,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Oct 7, 2025</span>
+        <span class="postdate">{postDate('url-parameters')}</span>
         <h3 class="posttitle">
           <a href="/guides/url-parameters"
             >Sharing Social Security Scenarios with URL Parameters</a
@@ -443,7 +415,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Sep 30, 2025</span>
+        <span class="postdate">{postDate('government-shutdown')}</span>
         <h3 class="posttitle">
           <a href="/guides/government-shutdown"
             >How Government Shutdowns Affect Social Security</a
@@ -452,13 +424,39 @@ const pageImageAlt = 'Social Security guides and educational resources';
         <p class="description">
           Government shutdowns never stop Social Security payments, but they
           severely disrupt services. Learn what continues, what stops, and how
-          to protect yourself during funding gaps. Understand the current
-          shutdown threat and prepare for potential service disruptions.
+          to protect yourself during funding gaps. Covers the 43-day shutdown of
+          2025 and when current funding runs out.
         </p>
       </li>
 
       <li>
-        <span class="postdate">Aug 8, 2025</span>
+        <span class="postdate">{postDate('aime')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/aime">Averaged Indexed Monthly Earnings (AIME)</a>
+        </h3>
+        <p class="description">
+          Understanding how Social Security calculates your Averaged Indexed
+          Monthly Earnings (AIME) and its impact on your benefits. Learn about
+          the three-step process, common misconceptions, and strategies to
+          maximize your AIME.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('pia')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/pia">Primary Insurance Amount (PIA)</a>
+        </h3>
+        <p class="description">
+          Learn how Social Security calculates your Primary Insurance Amount
+          (PIA) using bendpoints, the implications of earning more money late in
+          your career, and how PIA forms the foundation of all Social Security
+          benefits.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('mortality')}</span>
         <h3 class="posttitle">
           <a href="/guides/mortality">
             Mortality Tables and Health Adjustments
@@ -473,33 +471,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Sep 19, 2025</span>
-        <h3 class="posttitle">
-          <a href="/guides/aime">Averaged Indexed Monthly Earnings (AIME)</a>
-        </h3>
-        <p class="description">
-          Understanding how Social Security calculates your Averaged Indexed
-          Monthly Earnings (AIME) and its impact on your benefits. Learn about
-          the three-step process, common misconceptions, and strategies to
-          maximize your AIME.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Sep 19, 2025</span>
-        <h3 class="posttitle">
-          <a href="/guides/pia">Primary Insurance Amount (PIA)</a>
-        </h3>
-        <p class="description">
-          Learn how Social Security calculates your Primary Insurance Amount
-          (PIA) using bendpoints, the implications of earning more money late in
-          your career, and how PIA forms the foundation of all Social Security
-          benefits.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Jun 15, 2025</span>
+        <span class="postdate">{postDate('25k-income')}</span>
         <h3 class="posttitle">
           How much Social Security will I get based on my income?
         </h3>
@@ -517,23 +489,34 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Apr 29, 2025</span>
+        <span class="postdate">{postDate('agency-changes')}</span>
         <h3 class="posttitle">
           <a href="/guides/agency-changes"
             >Navigating Social Security During Administrative Changes</a
           >
         </h3>
         <p class="description">
-          If you've tried to access Social Security services recently, you may
-          have encountered longer wait times, website outages, or difficulty
-          reaching representatives. These challenges are not coincidental but
-          stem from significant administrative changes implemented by the Trump
-          administration in 2025.
+          In 2025, administrative changes made by the Trump administration
+          were followed by long wait times and website outages at Social
+          Security. This guide covers what changed, what has improved since,
+          and how to get help.
         </p>
       </li>
 
       <li>
-        <span class="postdate">Feb 26, 2023</span>
+        <span class="postdate">{postDate('privacy')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/privacy">Privacy & Security</a>
+        </h3>
+        <p class="description">
+          SSA.tools is designed with privacy as a core principle. Learn how your
+          Social Security earnings data never leaves your computer. All
+          calculations happen entirely in your browser with no server storage.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('work-credits')}</span>
         <h3 class="posttitle">
           <a href="/guides/work-credits">Social Security Work Credits</a>
         </h3>
@@ -546,64 +529,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Sep 12, 2023</span>
-        <h3 class="posttitle">
-          <a href="/guides/earnings-record-paste"
-            >Possible causes of Parsing Errors
-          </a>
-        </h3>
-        <p class="description">
-          SSA.tools relies on accurate parsing of your earnings record from the
-          Social Security Administration's website. If your earnings data isn't
-          loading correctly, this guide identifies common reasons for parsing
-          errors and provides troubleshooting tips to help you resolve them.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Sep 6, 2023</span>
-        <h3 class="posttitle">
-          <a href="/guides/spousal-benefit-filing-date"
-            >Deep look at Spousal Benefits and Filing Dates
-          </a>
-        </h3>
-        <p class="description">
-          Spousal Benefits are sometimes commonly misunderstood to be equal to
-          half of the other spouse's benefit. This guide takes a deep dive into
-          how spousal benefits are calculated and how different filing dates can
-          affect the final benefit calculation in confusing ways.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Aug 18, 2023</span>
-        <h3 class="posttitle">
-          <a href="/guides/filing-date-chart">Navigate the Filing Date Chart</a>
-        </h3>
-        <p class="description">
-          The SSA.tools calculator features a detailed chart illustrating how
-          different Social Security filing dates impact your benefit amount.
-          This guide demystifies the chart, helping you interpret its data to
-          make informed decisions about when to claim your benefits.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Aug 11, 2023</span>
-        <h3 class="posttitle">
-          <a href="/guides/will-social-security-run-out">
-            Will Social Security Run Out?
-          </a>
-        </h3>
-        <p class="description">
-          And what happens if it does? Learn more about the Social Security
-          Trust Fund, how it's slowly running out, and how what happens next
-          could affect your benefits.
-        </p>
-      </li>
-
-      <li>
-        <span class="postdate">Apr 29, 2023</span>
+        <span class="postdate">{postDate('delayed-january-bump')}</span>
         <h3 class="posttitle">
           <a href="/guides/delayed-january-bump">
             Bump in delayed benefits after January
@@ -619,7 +545,64 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Dec 4, 2022</span>
+        <span class="postdate">{postDate('earnings-record-paste')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/earnings-record-paste"
+            >Possible causes of Parsing Errors
+          </a>
+        </h3>
+        <p class="description">
+          SSA.tools relies on accurate parsing of your earnings record from the
+          Social Security Administration's website. If your earnings data isn't
+          loading correctly, this guide identifies common reasons for parsing
+          errors and provides troubleshooting tips to help you resolve them.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('spousal-benefit-filing-date')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/spousal-benefit-filing-date"
+            >Deep look at Spousal Benefits and Filing Dates
+          </a>
+        </h3>
+        <p class="description">
+          Spousal Benefits are sometimes commonly misunderstood to be equal to
+          half of the other spouse's benefit. This guide takes a deep dive into
+          how spousal benefits are calculated and how different filing dates can
+          affect the final benefit calculation in confusing ways.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('filing-date-chart')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/filing-date-chart">Navigate the Filing Date Chart</a>
+        </h3>
+        <p class="description">
+          The SSA.tools calculator features a detailed chart illustrating how
+          different Social Security filing dates impact your benefit amount.
+          This guide demystifies the chart, helping you interpret its data to
+          make informed decisions about when to claim your benefits.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('will-social-security-run-out')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/will-social-security-run-out">
+            Will Social Security Run Out?
+          </a>
+        </h3>
+        <p class="description">
+          And what happens if it does? Learn more about the Social Security
+          Trust Fund, how it's slowly running out, and how what happens next
+          could affect your benefits.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('federal-taxes')}</span>
         <h3 class="posttitle">
           <a href="/guides/federal-taxes">
             Federal Taxation of Social Security Benefits
@@ -633,7 +616,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Jun 26, 2022</span>
+        <span class="postdate">{postDate('international-agreements')}</span>
         <h3 class="posttitle">
           <a href="/guides/international-agreements">
             International Agreements
@@ -648,7 +631,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Jun 5, 2022</span>
+        <span class="postdate">{postDate('1st-and-2nd-of-month')}</span>
         <h3 class="posttitle">
           <a href="/guides/1st-and-2nd-of-month">
             Rules for those born on the 1st or 2nd of the month
@@ -663,22 +646,36 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Dec 1, 2020</span>
+        <span class="postdate">{postDate('indexing-factors')}</span>
         <h3 class="posttitle">
-          <a href="/guides/covid-awi-drop">
-            The effect of AWI declining in 2020 due to Covid
+          <a href="/guides/indexing-factors">
+            Social Security Wage Indexing: How Your Earnings Are Adjusted
           </a>
         </h3>
         <p class="description">
-          The Average Wage Index (AWI) plays a crucial role in calculating
-          Social Security benefits. This guide examines how the unexpected
-          decline in AWI during 2020 due to the COVID-19 pandemic specifically
-          impacts the lifetime benefits of individuals born in 1960.
+          Learn how Social Security uses wage indexing to adjust your earnings
+          for inflation. Understand indexing factors, the AWI formula, and why
+          your benefit is shown in today's dollars.
         </p>
       </li>
 
       <li>
-        <span class="postdate">Nov 28, 2020</span>
+        <span class="postdate">{postDate('covid-awi-drop')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/covid-awi-drop">
+            Effect of Covid-19 on Social Security Benefits
+          </a>
+        </h3>
+        <p class="description">
+          The Average Wage Index (AWI) plays a crucial role in calculating
+          Social Security benefits. In 2020, a drop in the AWI was expected to
+          cut the benefits of people born in 1960. The AWI rose instead. This
+          guide explains what a drop would have done.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('earnings-cap')}</span>
         <h3 class="posttitle">
           <a href="/guides/earnings-cap">Earnings Caps</a>
         </h3>
@@ -692,7 +689,7 @@ const pageImageAlt = 'Social Security guides and educational resources';
       </li>
 
       <li>
-        <span class="postdate">Aug 3, 2019</span>
+        <span class="postdate">{postDate('maximum')}</span>
         <h3 class="posttitle">
           <a href="/guides/maximum">Maximum Benefits </a>
         </h3>
@@ -701,6 +698,20 @@ const pageImageAlt = 'Social Security guides and educational resources';
           explains the factors that determine the maximum monthly payment,
           including your earnings history and the age at which you claim
           benefits, providing insight into the upper limits of Social Security.
+        </p>
+      </li>
+
+      <li>
+        <span class="postdate">{postDate('inflation')}</span>
+        <h3 class="posttitle">
+          <a href="/guides/inflation">
+            How Inflation Affects Your Social Security Benefits: AWI and COLA Explained
+          </a>
+        </h3>
+        <p class="description">
+          Discover how Social Security protects your benefits from inflation
+          through wage indexing (AWI) during your working years and Cost of
+          Living Adjustments (COLA) after retirement.
         </p>
       </li>
     </ul>
