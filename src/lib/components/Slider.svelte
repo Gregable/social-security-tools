@@ -4,8 +4,6 @@ import { afterUpdate, onMount, tick } from 'svelte';
 let sliderEl: HTMLDivElement;
 let handleEl: HTMLSpanElement;
 let handleLabelEl: HTMLSpanElement;
-let mounted: boolean = false;
-let initialCalculationDone: boolean = false;
 
 export let value: number = 0;
 
@@ -107,60 +105,35 @@ export let onchange: ((event: { value: number }) => void) | undefined =
 // Reactive statement to call the callback when value changes
 $: onchange?.({ value });
 
-// By binding to window.innerWidth, we can update the width when the
-// window is resized and update the slider position visibly.
-function getWidth(_windowWidth: number, el: HTMLDivElement): number {
-  if (el !== undefined) {
-    return el.getBoundingClientRect().width;
-  } else {
-    return 1;
-  }
-}
-let innerWidth: number = window.innerWidth;
+// The width of the slider in pixels, which places the handle and the ticks. It
+// is 0 until the slider is laid out, and while it is hidden.
 let width: number = 0;
-$: width =
-  mounted && initialCalculationDone && sliderEl
-    ? getWidth(innerWidth, sliderEl)
-    : 0;
-
-// Similarly, we want to bind to print events so we resize correctly for those
-// too:
-let printMediaQuery: MediaQueryList;
-function onPrintMediaChange() {
-  if (mounted && sliderEl) {
-    width = getWidth(innerWidth, sliderEl);
-  }
-}
-function removeMediaQueryListener() {
-  if (printMediaQuery) {
-    printMediaQuery.removeEventListener('change', onPrintMediaChange);
-  }
+function measure() {
+  width = sliderEl.getBoundingClientRect().width;
 }
 onMount(() => {
-  const initAsync = async () => {
-    mounted = true;
-    // Wait for the DOM to be fully updated before calculating dimensions
-    await tick();
+  // Observing the slider rather than the window catches every change to its
+  // width, such as a chart that lines its slider up again after a resize.
+  const observer = new ResizeObserver(measure);
+  observer.observe(sliderEl);
 
-    // Additional timeout to ensure everything is fully rendered
-    setTimeout(() => {
-      if (sliderEl) {
-        const newWidth = getWidth(innerWidth, sliderEl);
-        if (newWidth > 0) {
-          width = newWidth;
-          initialCalculationDone = true;
-        }
-      }
-    }, 0);
-
+  // The observer does not run when the page is laid out for print, so listen
+  // for that too. A chart does the same to line its slider up again, and the
+  // slider has to measure after that. Browsers go through media queries in the
+  // order they were created, and the chart creates its own as it mounts, which
+  // is just after this.
+  let printMediaQuery: MediaQueryList | null = null;
+  let destroyed = false;
+  tick().then(() => {
+    if (destroyed) return;
     printMediaQuery = window.matchMedia('print');
-    printMediaQuery.addEventListener('change', onPrintMediaChange);
-  };
-
-  initAsync();
+    printMediaQuery.addEventListener('change', measure);
+  });
 
   return () => {
-    removeMediaQueryListener();
+    destroyed = true;
+    observer.disconnect();
+    printMediaQuery?.removeEventListener('change', measure);
   };
 });
 
@@ -248,7 +221,7 @@ function onKeyDown(event: KeyboardEvent) {
  * @param eventX The x coordinate of the event.
  */
 function dragTo(eventX: number) {
-  if (!mounted || !initialCalculationDone || !sliderEl || width <= 0) return;
+  if (width <= 0) return;
   const percent = (eventX - sliderEl.getBoundingClientRect().left) / width;
   let val = floor + percent * (ceiling - floor);
   val = Math.round(val / step) * step;
@@ -278,7 +251,7 @@ function valueToPosition(
 }
 let sliderPosition: string = '0px';
 $: sliderPosition =
-  mounted && initialCalculationDone && width > 0
+  width > 0
     ? `${valueToPosition(value, floor, ceiling, width)}px`
     : '0px';
 
@@ -292,26 +265,13 @@ $: handleLabel = translate(value, 'value');
  * element width. Called in afterUpdate to ensure that the label has been
  * rendered before we try to measure it.
  */
-function updateHandleLabel(widthIn = width) {
-  if (!mounted || !initialCalculationDone || !handleLabelEl || widthIn <= 0)
-    return;
+function updateHandleLabel() {
+  if (width <= 0) return;
   const rect = handleLabelEl.getBoundingClientRect();
   const percent = (value - floor) / (ceiling - floor);
-  handleLabelEl.style.left = `${Math.round(percent * widthIn) - rect.width / 2}px`;
+  handleLabelEl.style.left = `${Math.round(percent * width) - rect.width / 2}px`;
 }
-afterUpdate(() => {
-  updateHandleLabel();
-  // Force recalculation of width and ticks after DOM updates
-  if (mounted && sliderEl && !initialCalculationDone) {
-    const newWidth = getWidth(innerWidth, sliderEl);
-    if (newWidth > 0) {
-      width = newWidth;
-      initialCalculationDone = true;
-    }
-  }
-});
-
-$: mounted && initialCalculationDone && width > 0 && updateHandleLabel(width);
+afterUpdate(updateHandleLabel);
 
 /**
  * Update the list of ticks based on the current input values.
@@ -364,12 +324,11 @@ let ticks: Array<{
   x?: number;
 }> = [];
 $: ticks =
-  mounted && initialCalculationDone && width > 0
+  width > 0
     ? updateTicks(width, floor, ceiling, step, showTicks, ticksArray)
     : [];
 </script>
 
-<svelte:window bind:innerWidth />
 <svelte:document
   on:pointermove={onMove}
   on:pointerdown={onBlur}
