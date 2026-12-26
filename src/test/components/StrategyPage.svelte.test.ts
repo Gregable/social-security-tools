@@ -224,9 +224,9 @@ describe('/strategy', () => {
       Error | undefined
     >();
     vi.mocked(getDeathProbabilityDistribution).mockImplementation(
-      async (person, year) => {
+      async (person, now) => {
         const held = matches(person.healthMultiplier);
-        const table = await real.getDeathProbabilityDistribution(person, year);
+        const table = await real.getDeathProbabilityDistribution(person, now);
         const error = held ? await released : undefined;
         if (error) throw error;
         return table;

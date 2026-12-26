@@ -163,6 +163,12 @@ schema.tags = ['Life Expectancy', 'Social Security', 'Mortality', 'Actuarial'];
     </li>
   </ol>
   <p>
+    Few people are exactly at a birthday, so the first age counts only the
+    months still to come. Someone who is 69 and 9 months has three months left
+    of that year, and the chance of dying in it is reduced to match, taking
+    deaths to be spread evenly over the year.
+  </p>
+  <p>
     The resulting list of <code>&#123; age, probability &#125;</code> pairs forms
     a discrete distribution used to scale the row and column segment sizes in the
     strategy matrix. Larger segments correspond to more likely death age ranges.

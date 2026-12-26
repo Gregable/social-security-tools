@@ -1,23 +1,34 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Birthdate } from '#lib/birthday.ts';
 import {
   DataNotFoundError,
-  getCurrentAge,
   getDeathProbabilityDistribution,
   getLifeTableData,
   isLifeTableDataAvailable,
   LifeTableError,
+  modeledDeathDate,
 } from '#lib/life-tables.ts';
+import { MonthDate } from '#lib/month-time.ts';
+
+/** `month(2025, 1)` is January 2025. */
+function month(year: number, calendarMonth: number): MonthDate {
+  return MonthDate.initFromYearsMonths({
+    years: year,
+    months: calendarMonth - 1,
+  });
+}
 
 // Helper to build a minimal recipient-like object without importing Recipient (avoids potential circular deps in unit tests)
 function makeRecipient(
   gender: 'male' | 'female' | 'blended',
   birthYear: number,
-  healthMultiplier = 1.0
+  healthMultiplier = 1.0,
+  birthMonth = 1
 ) {
   return {
     gender,
     healthMultiplier,
-    birthdate: { layBirthYear: () => birthYear },
+    birthdate: Birthdate.FromYMD(birthYear, birthMonth - 1, 15),
   } as const;
 }
 
@@ -119,7 +130,7 @@ describe('Life Tables', () => {
 
       const result = await getDeathProbabilityDistribution(
         makeRecipient('male', 2000),
-        2025
+        month(2025, 1)
       );
 
       expect(result).toHaveLength(3); // Ages 25, 26, plus age 120
@@ -137,7 +148,10 @@ describe('Life Tables', () => {
 
     it('throws error for negative current age', async () => {
       await expect(
-        getDeathProbabilityDistribution(makeRecipient('male', 2030), 2025) // Born in future
+        getDeathProbabilityDistribution(
+          makeRecipient('male', 2030),
+          month(2025, 1)
+        ) // Born in future
       ).rejects.toThrow(LifeTableError);
     });
 
@@ -148,17 +162,111 @@ describe('Life Tables', () => {
       } as Response);
 
       await expect(
-        getDeathProbabilityDistribution(makeRecipient('male', 1980), 2025)
+        getDeathProbabilityDistribution(
+          makeRecipient('male', 1980),
+          month(2025, 1)
+        )
       ).rejects.toThrow(DataNotFoundError);
     });
   });
 
-  describe('Utility Functions', () => {
-    it('calculates current age correctly', () => {
-      expect(getCurrentAge(1980, 2025)).toBe(45);
-      expect(getCurrentAge(2000)).toBe(new Date().getFullYear() - 2000); // Uses current year
+  describe('the age someone is now', () => {
+    /** 12% die in each year of age from 68 to 70, and the rest at 120. */
+    const table = [68, 69, 70].map((x) => ({ x, q_x: 0.12 }));
+
+    function distribution(
+      birthMonth: number,
+      now: MonthDate,
+      healthMultiplier = 1
+    ) {
+      vi.mocked(fetch).mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve(table),
+      } as Response);
+      return getDeathProbabilityDistribution(
+        makeRecipient('male', 1957, healthMultiplier, birthMonth),
+        now
+      );
+    }
+
+    it('is a year less before the birthday than after it', async () => {
+      expect((await distribution(7, month(2026, 6)))[0].age).toBe(68);
+      expect((await distribution(7, month(2026, 7)))[0].age).toBe(69);
     });
 
+    it('does not go up on January 1', async () => {
+      expect((await distribution(12, month(2026, 12)))[0].age).toBe(69);
+      expect((await distribution(12, month(2027, 1)))[0].age).toBe(69);
+    });
+
+    it('counts only the rest of the current year of age', async () => {
+      // Nine months past 69. Of 100 alive at 69, 9 have died and 3 more will
+      // before 70: 3 of the 91 still alive.
+      const [first, second] = await distribution(1, month(2026, 10));
+      expect(first).toEqual({
+        age: 69,
+        probability: expect.closeTo(3 / 91, 10),
+        monthsElapsed: 9,
+      });
+      // The next year of age is whole.
+      expect(second).toEqual({
+        age: 70,
+        probability: expect.closeTo((1 - 3 / 91) * 0.12, 10),
+      });
+    });
+
+    it('counts the whole year in the month of the birthday', async () => {
+      const [first] = await distribution(10, month(2026, 10));
+      expect(first).toEqual({ age: 69, probability: expect.closeTo(0.12, 10) });
+    });
+
+    it.each([1, 2.5, 100])(
+      'gives chances that add up to 1 at %s times the usual rates',
+      async (healthMultiplier) => {
+        for (let birthMonth = 1; birthMonth <= 12; birthMonth++) {
+          const deaths = await distribution(
+            birthMonth,
+            month(2026, 11),
+            healthMultiplier
+          );
+          for (const { probability } of deaths) {
+            expect(probability).toBeGreaterThanOrEqual(0);
+            expect(probability).toBeLessThanOrEqual(1);
+          }
+          expect(
+            deaths.reduce((sum, { probability }) => sum + probability, 0)
+          ).toBeCloseTo(1, 10);
+        }
+      }
+    );
+  });
+
+  describe('modeledDeathDate', () => {
+    const born = Birthdate.FromYMD(1957, 0, 15);
+
+    it('is six months after the birthday', () => {
+      expect(
+        modeledDeathDate(born, { age: 80, probability: 1 }).toString()
+      ).toBe('Jul 2037');
+    });
+
+    it('is halfway through what is left of the current year of age', () => {
+      const dates = Array.from({ length: 12 }, (_, monthsElapsed) =>
+        modeledDeathDate(born, {
+          age: 69,
+          probability: 1,
+          monthsElapsed,
+        }).toString()
+      );
+      expect(dates).toEqual([
+        ...['Jul 2026', 'Jul 2026', 'Aug 2026', 'Aug 2026'],
+        ...['Sep 2026', 'Sep 2026', 'Oct 2026', 'Oct 2026'],
+        ...['Nov 2026', 'Nov 2026', 'Dec 2026', 'Dec 2026'],
+      ]);
+    });
+  });
+
+  describe('Utility Functions', () => {
     it('checks data availability', async () => {
       vi.mocked(fetch).mockResolvedValueOnce({
         ok: true,

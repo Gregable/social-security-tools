@@ -1,3 +1,6 @@
+import type { Birthdate } from '#lib/birthday.ts';
+import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
+
 export interface LifeTableEntry {
   age: number; // Renamed from 'x' for clarity
   mortalityRate: number; // Renamed from 'q_x' for clarity
@@ -5,9 +8,34 @@ export interface LifeTableEntry {
 
 export type GenderOption = 'male' | 'female' | 'blended';
 
+/** The chance of dying at `age`, in whole years. */
 export interface DeathProbability {
   age: number;
   probability: number;
+  /**
+   * For the age someone is now: how many months of that year of age are
+   * already past. `probability` is for the rest of it. Left out for a whole
+   * year.
+   */
+  monthsElapsed?: number;
+}
+
+const MONTHS_IN_YEAR = 12;
+
+/**
+ * The one month in which deaths at an age are modeled: halfway through the
+ * year of age, or through what is left of it.
+ */
+export function modeledDeathDate(
+  birthdate: Birthdate,
+  { age, monthsElapsed = 0 }: DeathProbability
+): MonthDate {
+  return birthdate.dateAtLayAge(
+    MonthDuration.initFromYearsMonths({
+      years: age,
+      months: Math.floor((monthsElapsed + MONTHS_IN_YEAR) / 2),
+    })
+  );
 }
 
 // Configuration constants
@@ -149,23 +177,18 @@ export async function getLifeTableData(
 }
 
 /**
- * Returns the probability of death at each future age for a person currently
- * alive.
- * @param gender The gender ('male', 'female', or 'blended').
- * @param birthYear The year the person was born.
- * @param currentYear The current year (defaults to current date's year if not
- * provided).
- * @returns A promise that resolves to an array of objects containing age and
- * probability of death at that age.
+ * Returns the probability of death at each age from now on, for someone alive
+ * in `currentDate`. The first age is the one they are now, and counts only the
+ * months of it still to come.
  */
 export async function getDeathProbabilityDistribution(
   recipient: {
     gender: GenderOption;
-    birthdate: { layBirthYear(): number };
+    birthdate: Birthdate;
     healthMultiplier: number;
   },
-  currentYear: number = new Date().getFullYear()
-): Promise<{ age: number; probability: number }[]> {
+  currentDate: MonthDate
+): Promise<DeathProbability[]> {
   const gender = recipient.gender;
   const birthYear = recipient.birthdate.layBirthYear();
   const healthMultiplier = recipient.healthMultiplier;
@@ -173,8 +196,10 @@ export async function getDeathProbabilityDistribution(
   validateGender(gender);
   validateBirthYear(birthYear);
 
-  // Calculate current age
-  const currentAge = currentYear - birthYear;
+  const birthMonth = recipient.birthdate.dateAtLayAge(new MonthDuration(0));
+  const ageMonths =
+    currentDate.monthsSinceEpoch() - birthMonth.monthsSinceEpoch();
+  const currentAge = Math.floor(ageMonths / MONTHS_IN_YEAR);
   validateCurrentAge(currentAge);
 
   // Get the life table data
@@ -199,31 +224,47 @@ export async function getDeathProbabilityDistribution(
     );
   }
 
-  return calculateDeathProbabilities(relevantData);
+  return calculateDeathProbabilities(
+    relevantData,
+    ageMonths - currentAge * MONTHS_IN_YEAR
+  );
 }
 
 /**
- * Pure function to calculate death probabilities from life table data.
- * Separated for easier testing and reusability.
+ * The chance of dying in the rest of a year of age, for someone who is alive
+ * `monthsElapsed` months into it. Deaths are spread evenly over the year.
+ */
+function mortalityRateForRestOfYear(
+  yearlyRate: number,
+  monthsElapsed: number
+): number {
+  const elapsed = monthsElapsed / MONTHS_IN_YEAR;
+  return (yearlyRate * (1 - elapsed)) / (1 - yearlyRate * elapsed);
+}
+
+/**
+ * Pure function to calculate death probabilities from life table data that
+ * starts at the current age, `monthsElapsed` months after the last birthday.
  */
 function calculateDeathProbabilities(
-  lifeTableData: LifeTableEntry[]
+  lifeTableData: LifeTableEntry[],
+  monthsElapsed: number
 ): DeathProbability[] {
   const deathProbabilities: DeathProbability[] = [];
   let survivalProbability = 1.0;
 
-  for (const entry of lifeTableData) {
-    // Probability of death at this age = P(survive to this age) × P(die during this year)
-    const deathProbability = survivalProbability * entry.mortalityRate;
-
-    deathProbabilities.push({
-      age: entry.age,
-      probability: deathProbability,
-    });
-
-    // Update survival probability for next iteration
-    survivalProbability *= 1 - entry.mortalityRate;
-  }
+  lifeTableData.forEach(({ age, mortalityRate }, index) => {
+    const elapsed = index === 0 ? monthsElapsed : 0;
+    const rate = mortalityRateForRestOfYear(mortalityRate, elapsed);
+    // Probability of death at this age = P(survive to this age) × P(die in it)
+    const probability = survivalProbability * rate;
+    deathProbabilities.push(
+      elapsed > 0
+        ? { age, probability, monthsElapsed: elapsed }
+        : { age, probability }
+    );
+    survivalProbability *= 1 - rate;
+  });
 
   // Ensure any remaining probability goes to max age
   if (survivalProbability > 0) {
@@ -234,19 +275,6 @@ function calculateDeathProbabilities(
   }
 
   return deathProbabilities;
-}
-
-/**
- * Utility function to get the current age of a person.
- */
-export function getCurrentAge(
-  birthYear: number,
-  currentYear: number = new Date().getFullYear()
-): number {
-  validateBirthYear(birthYear);
-  const age = currentYear - birthYear;
-  validateCurrentAge(age);
-  return age;
 }
 
 /**

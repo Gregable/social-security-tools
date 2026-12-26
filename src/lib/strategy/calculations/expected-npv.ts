@@ -46,7 +46,7 @@ import {
   floorToDollarCents,
 } from '#lib/benefit-rounding.ts';
 import { fullCreditsEpoch } from '#lib/delayed-credits.ts';
-import type { DeathProbability } from '#lib/life-tables.ts';
+import { type DeathProbability, modeledDeathDate } from '#lib/life-tables.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
 import { type AlreadyFiled, NOT_FILED } from './already-filed';
@@ -103,16 +103,10 @@ export function expectedNPVSingle(
     const filingAge = new MonthDuration(f);
     let expectedNPVCents = 0;
 
-    for (const { age: deathAge, probability } of deathProbDist) {
-      if (probability === 0) continue;
+    for (const death of deathProbDist) {
+      if (death.probability === 0) continue;
 
-      // Convert death age (yearly) to a MonthDate
-      // Use mid-year (6 months) as the representative death month
-      const deathAgeDuration = MonthDuration.initFromYearsMonths({
-        years: deathAge,
-        months: 6,
-      });
-      const finalDate = recipient.birthdate.dateAtLayAge(deathAgeDuration);
+      const finalDate = modeledDeathDate(recipient.birthdate, death);
 
       // If death occurs before filing, NPV is 0 for this scenario
       const filingDate = recipient.birthdate.dateAtSsaAge(filingAge);
@@ -126,7 +120,7 @@ export function expectedNPVSingle(
         filingAge
       );
 
-      expectedNPVCents += probability * npvCents;
+      expectedNPVCents += death.probability * npvCents;
     }
 
     results.push({ filingAge, expectedNPVCents });
@@ -301,14 +295,10 @@ export function expectedNPVCoupleOptimized(
   const edP = new Float64Array(nED);
   let maxDeath = 0;
   for (let i = 0; i < nED; i++) {
-    edE[i] = earner.birthdate
-      .dateAtLayAge(
-        MonthDuration.initFromYearsMonths({
-          years: eDeathProbs[i].age,
-          months: 6,
-        })
-      )
-      .monthsSinceEpoch();
+    edE[i] = modeledDeathDate(
+      earner.birthdate,
+      eDeathProbs[i]
+    ).monthsSinceEpoch();
     edP[i] = eDeathProbs[i].probability;
     if (edE[i] > maxDeath) maxDeath = edE[i];
   }
@@ -316,14 +306,10 @@ export function expectedNPVCoupleOptimized(
   const ddE = new Int32Array(nDD);
   const ddP = new Float64Array(nDD);
   for (let i = 0; i < nDD; i++) {
-    ddE[i] = dependent.birthdate
-      .dateAtLayAge(
-        MonthDuration.initFromYearsMonths({
-          years: dDeathProbs[i].age,
-          months: 6,
-        })
-      )
-      .monthsSinceEpoch();
+    ddE[i] = modeledDeathDate(
+      dependent.birthdate,
+      dDeathProbs[i]
+    ).monthsSinceEpoch();
     ddP[i] = dDeathProbs[i].probability;
     if (ddE[i] > maxDeath) maxDeath = ddE[i];
   }
@@ -789,12 +775,8 @@ export function expectedNPVCouple(
   // Pre-compute death dates for each death age to avoid repeated allocation
   const deathDates: [MonthDate[], MonthDate[]] = [[], []];
   for (let i = 0; i < 2; i++) {
-    for (const { age } of deathProbDists[i]) {
-      deathDates[i].push(
-        recipients[i].birthdate.dateAtLayAge(
-          MonthDuration.initFromYearsMonths({ years: age, months: 6 })
-        )
-      );
+    for (const death of deathProbDists[i]) {
+      deathDates[i].push(modeledDeathDate(recipients[i].birthdate, death));
     }
   }
 

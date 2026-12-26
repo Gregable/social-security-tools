@@ -1,6 +1,7 @@
 <script lang="ts">
   import { filedBeforeDeath } from "#lib/benefit-calculator.ts";
   import HowToReadChart from "#lib/components/HowToReadChart.svelte";
+  import type { DeathProbability } from "#lib/life-tables.ts";
   import { MonthDuration } from "#lib/month-time.ts";
   import type { Recipient } from "#lib/recipient.ts";
   import {
@@ -8,6 +9,10 @@
     NEVER_FILES_LABEL,
     type StrategyResult,
   } from "#lib/strategy/ui/index.ts";
+  import {
+    cumulativeProbabilityAt,
+    mortalityCurve,
+  } from "#lib/strategy/ui/mortality-curve.ts";
   import {
     deathAgeAxisRange,
     type PlotSeries,
@@ -27,7 +32,7 @@
   export let calculationResults: CalculationResults;
   /** The death probability distribution for the recipient.
    *  Must be sorted by age. */
-  export let deathProbDistribution: { age: number; probability: number }[];
+  export let deathProbDistribution: DeathProbability[];
   /** Whether to display the filing date as an age (true) or a calendar date
    * (false). */
   export let displayAsAges: boolean;
@@ -109,38 +114,10 @@
   $: minDeathAge = xAxisRange.min;
   $: maxDeathAge = xAxisRange.max;
 
-  $: mortalityPoints = (() => {
-    if (deathProbDistribution.length === 0) return [];
-
-    const currentAge = deathProbDistribution[0].age;
-    const startAge = Math.max(currentAge, Math.floor(minFilingAgeMonths / 12));
-
-    // Filter to relevant ages
-    const relevantDist = deathProbDistribution.filter((d) => d.age >= startAge);
-
-    if (relevantDist.length === 0) return [];
-
-    // Calculate total probability mass for normalization to ensure we reach 100%
-    // since we are conditioning on reaching startAge.
-    const totalProbability = relevantDist.reduce(
-      (acc, d) => acc + d.probability,
-      0
-    );
-
-    let sum = 0;
-    // Start with 0 probability at the startAge
-    const points = [{ age: startAge, cumulativeProb: 0 }];
-
-    relevantDist.forEach((d) => {
-      sum += d.probability;
-      // The probability applies to the year following the birthday, so the
-      // cumulative probability is reached at the next birthday.
-      const normalizedProb = totalProbability > 0 ? sum / totalProbability : 0;
-      points.push({ age: d.age + 1, cumulativeProb: normalizedProb });
-    });
-
-    return points;
-  })();
+  $: mortalityPoints = mortalityCurve(
+    deathProbDistribution,
+    Math.floor(minFilingAgeMonths / 12)
+  );
 
   // Scales
   function xScale(deathAge: number) {
@@ -206,20 +183,6 @@
     return displayAsAges
       ? formatAge(filingAgeMonths)
       : formatDate(filingAgeMonths);
-  }
-
-  /** The cumulative death probability at a death age, interpolated. */
-  function cumulativeProbabilityAt(deathAge: number): number | null {
-    const p1 = mortalityPoints.find((d) => d.age === Math.floor(deathAge));
-    const p2 = mortalityPoints.find((d) => d.age === Math.ceil(deathAge));
-    if (p1 && p2) {
-      if (p1.age === p2.age) return p1.cumulativeProb;
-      const ratio = (deathAge - p1.age) / (p2.age - p1.age);
-      return p1.cumulativeProb + ratio * (p2.cumulativeProb - p1.cumulativeProb);
-    }
-    if (p1) return p1.cumulativeProb;
-    if (p2) return p2.cumulativeProb;
-    return null;
   }
 
   /** The y positions of every series with a point at `index`. */
@@ -411,7 +374,10 @@
     if (selectedRowIndex !== null && selectedRow) {
       const sx = xScale(selectedRow.deathAge);
       const marks = pointsAt(selectedRowIndex);
-      const selectedProb = cumulativeProbabilityAt(selectedRow.deathAge);
+      const selectedProb = cumulativeProbabilityAt(
+        mortalityPoints,
+        selectedRow.deathAge
+      );
 
       let topY = marks.length > 0 ? Math.min(...marks.map((m) => m.y)) : height - padding.bottom;
       let probY = 0;
@@ -484,7 +450,10 @@
     if (hoveredIndex !== null && hoveredRow) {
       const x = xScale(hoveredRow.deathAge);
       const marks = pointsAt(hoveredIndex);
-      const interpolatedProb = cumulativeProbabilityAt(hoveredRow.deathAge);
+      const interpolatedProb = cumulativeProbabilityAt(
+        mortalityPoints,
+        hoveredRow.deathAge
+      );
 
       let topY = marks.length > 0 ? Math.min(...marks.map((m) => m.y)) : height - padding.bottom;
       let probY = 0;
