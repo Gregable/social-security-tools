@@ -32,7 +32,7 @@ export const GUIDE_DATES = {
   aime: { published: '2025-09-19', updated: '2026-10-14' },
   'benefit-estimate-differences': {
     published: '2026-10-16',
-    updated: '2026-12-20',
+    updated: '2026-12-25',
   },
   'break-even-age': { published: '2026-10-11', updated: '2026-12-22' },
   'child-benefits': { published: '2026-10-10', updated: '2026-10-14' },
@@ -42,10 +42,10 @@ export const GUIDE_DATES = {
   },
   cola: { published: '2026-09-10', updated: '2026-12-22' },
   'covid-awi-drop': { published: '2020-12-01', updated: '2026-12-22' },
-  'delayed-january-bump': { published: '2023-12-29', updated: '2026-12-22' },
+  'delayed-january-bump': { published: '2023-12-29', updated: '2026-12-25' },
   'delayed-retirement-credits': {
     published: '2026-02-18',
-    updated: '2026-12-22',
+    updated: '2026-12-25',
   },
   'divorced-spouse': { published: '2026-01-18', updated: '2026-12-22' },
   'earnings-cap': { published: '2020-11-28', updated: '2026-09-17' },
@@ -109,7 +109,7 @@ export const GUIDE_DATES = {
   'work-credits': { published: '2024-02-26', updated: '2026-09-17' },
   'working-past-full-retirement-age': {
     published: '2026-09-18',
-    updated: '2026-11-28',
+    updated: '2026-12-25',
   },
 } as const satisfies Record<string, GuideDateEntry>;
 

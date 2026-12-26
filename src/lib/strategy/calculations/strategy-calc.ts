@@ -5,6 +5,7 @@ import {
   survivorBenefit,
 } from '#lib/benefit-calculator.ts';
 import { MAX_BENEFIT_AGE_MONTHS } from '#lib/benefit-rounding.ts';
+import { fullCreditsDate } from '#lib/delayed-credits.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
@@ -682,8 +683,8 @@ function ownAndSurvivorPeriods(
 
 /**
  * The dependent's spousal benefit, from when both have filed until either
- * dies. It can fall once, in the January after the dependent files: delayed
- * credits that arrive then raise their own benefit and lower this one.
+ * dies. It can fall once, when the dependent's last delayed credits arrive
+ * (see fullCreditsDate): they raise their own benefit and lower this one.
  */
 function spousalPeriods(
   roles: CoupleRoles,
@@ -710,21 +711,18 @@ function spousalPeriods(
     benefitPeriod(BenefitType.Spousal, roles.dependentIndex, amount, from, to);
 
   const firstAmount = amountFrom(startDate);
-  const january = MonthDate.initFromYearsMonths({
-    years: dependentFilingDate.year() + 1,
-    months: 0,
-  });
+  const creditsDate = fullCreditsDate(roles.dependent, dependentFilingDate);
   const periods: BenefitPeriod[] = [];
-  if (january.greaterThan(startDate) && !january.greaterThan(endDate)) {
-    const laterAmount = amountFrom(january);
+  if (creditsDate.greaterThan(startDate) && !creditsDate.greaterThan(endDate)) {
+    const laterAmount = amountFrom(creditsDate);
     if (!laterAmount.equals(firstAmount)) {
       periods.push(
         spousalPeriod(
           firstAmount,
           startDate,
-          january.subtractDuration(new MonthDuration(1))
+          creditsDate.subtractDuration(new MonthDuration(1))
         ),
-        spousalPeriod(laterAmount, january, endDate)
+        spousalPeriod(laterAmount, creditsDate, endDate)
       );
     }
   }

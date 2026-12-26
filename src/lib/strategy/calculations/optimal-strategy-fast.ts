@@ -22,8 +22,8 @@
  * 2. Pre-tabulated discount-factor table `dkF[k] = (1+r)^-k` covering the
  *    entire range from currentDate to max(earnerDeath, depDeath). Replaces
  *    `Math.pow` calls with O(1) array lookups.
- * 3. Per-filing-age benefit amounts (filing-year and post-January) are
- *    pre-tabulated per recipient (nEF + nDF values).
+ * 3. Per-filing-age benefit amounts (at filing, and once every delayed
+ *    credit has arrived) are pre-tabulated per recipient (nEF + nDF values).
  * 4. Each spouse's personal NPV, both in full and cut short where a survivor
  *    benefit takes over, is independent of the other's filing age;
  *    precomputed once per filing age.
@@ -46,6 +46,7 @@ import {
   floorToDollarCents,
   MAX_BENEFIT_AGE_MONTHS,
 } from '#lib/benefit-rounding.ts';
+import { fullCreditsEpoch } from '#lib/delayed-credits.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
 import { type AlreadyFiled, NOT_FILED } from './already-filed';
@@ -206,10 +207,12 @@ export function optimalStrategyCoupleFast(
   };
 
   // Personal NPV for a recipient filing at `fileEpoch` and dying at
-  // `deathEpoch`, with year-1 amount `fyCents` and post-January amount
-  // `pjCents`. Mirrors strategySumPeriodsCouple's personal-benefit split.
+  // `deathEpoch`, with `fyCents` a month until `creditsEpoch`, when the last
+  // delayed credits arrive (see fullCreditsEpoch), and `pjCents` from then on.
+  // Mirrors strategySumPeriodsCouple's personal-benefit split.
   const personalNPV = (
     fileEpoch: number,
+    creditsEpoch: number,
     deathEpoch: number,
     fyCents: number,
     pjCents: number
@@ -218,11 +221,11 @@ export function optimalStrategyCoupleFast(
     // Payments arrive end-of-month for the prior month, so the first payment
     // is at fileEpoch+1 (one month after filing) and the last is at
     // deathEpoch+1 (the month after death).
-    const janEpoch = fileEpoch + (12 - (fileEpoch % 12));
-    const part1End = janEpoch - 1 < deathEpoch ? janEpoch - 1 : deathEpoch;
+    const part1End =
+      creditsEpoch - 1 < deathEpoch ? creditsEpoch - 1 : deathEpoch;
     let npv = npvConstant(fyCents, fileEpoch + 1, part1End + 1);
-    if (deathEpoch >= janEpoch) {
-      npv += npvConstant(pjCents, janEpoch + 1, deathEpoch + 1);
+    if (deathEpoch >= creditsEpoch) {
+      npv += npvConstant(pjCents, creditsEpoch + 1, deathEpoch + 1);
     }
     return npv;
   };
@@ -270,8 +273,9 @@ export function optimalStrategyCoupleFast(
     const eFile = eSsaBirth + age;
     ePJ[i] = benefitCentsAtAge(ePiaCents, eNra, eDri, age);
     eFY[i] = filingYearCents(ePiaCents, eNra, eDri, age, eSsaBirth, eNraEpoch);
-    ePersFullNPV[i] = personalNPV(eFile, eDeath, eFY[i], ePJ[i]);
-    ePersTruncNPV[i] = personalNPV(eFile, firstDeath, eFY[i], ePJ[i]);
+    const eCredits = fullCreditsEpoch(eFile, earnerFacts.age70Epoch);
+    ePersFullNPV[i] = personalNPV(eFile, eCredits, eDeath, eFY[i], ePJ[i]);
+    ePersTruncNPV[i] = personalNPV(eFile, eCredits, firstDeath, eFY[i], ePJ[i]);
   }
 
   // The dependent's own benefit at the dime (dFYDimes, dPJDimes), which the
@@ -299,8 +303,15 @@ export function optimalStrategyCoupleFast(
       dPJ[i] = floorToDollarCents(dPJDimes[i]);
       dFY[i] = floorToDollarCents(dFYDimes[i]);
       const dFile = dSsaBirth + age;
-      dPersFullNPV[i] = personalNPV(dFile, dDeath, dFY[i], dPJ[i]);
-      dPersTruncNPV[i] = personalNPV(dFile, firstDeath, dFY[i], dPJ[i]);
+      const dCredits = fullCreditsEpoch(dFile, dependentFacts.age70Epoch);
+      dPersFullNPV[i] = personalNPV(dFile, dCredits, dDeath, dFY[i], dPJ[i]);
+      dPersTruncNPV[i] = personalNPV(
+        dFile,
+        dCredits,
+        firstDeath,
+        dFY[i],
+        dPJ[i]
+      );
     }
   }
 
@@ -358,11 +369,11 @@ export function optimalStrategyCoupleFast(
         (dSurvivorNPV > 0 ? dPersTruncNPV[fdI] : dPersFullNPV[fdI]) +
         dSurvivorNPV;
 
-      // Spousal period: from when both have filed until either dies. Delayed
-      // credits that arrive the January after the dependent files change it.
+      // Spousal period: from when both have filed until either dies. It
+      // changes when the dependent's last delayed credits arrive.
       const spStart = eFile > dFile ? eFile : dFile;
       if (spEligible && firstDeath >= spStart) {
-        const dJan = dFile + (12 - (dFile % 12));
+        const dCredits = fullCreditsEpoch(dFile, dependentFacts.age70Epoch);
         const spousalCents = (ownDimes: number): number =>
           spousalCentsForPair(
             dPiaCents,
@@ -375,11 +386,11 @@ export function optimalStrategyCoupleFast(
         total += npvConstant(
           spousalCents(dFYDimes[fdI]),
           spStart + 1,
-          Math.min(dJan - 1, firstDeath) + 1
+          Math.min(dCredits - 1, firstDeath) + 1
         );
         total += npvConstant(
           spousalCents(dPJDimes[fdI]),
-          Math.max(spStart, dJan) + 1,
+          Math.max(spStart, dCredits) + 1,
           firstDeath + 1
         );
       }

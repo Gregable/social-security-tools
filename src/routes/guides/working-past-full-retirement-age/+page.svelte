@@ -372,7 +372,7 @@ const faqs: FAQItem[] = [
 
   <p>
     There is a timing wrinkle: credits earned in one year are not applied
-    until the following January, unless you claim at 70. The
+    until the following January, or the month you turn 70 if that is sooner. The
     <a href="/guides/delayed-retirement-credits"
       >delayed retirement credits guide</a
     >

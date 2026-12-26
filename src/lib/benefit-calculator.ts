@@ -9,6 +9,7 @@ import {
   widowLimitFloorDimes,
 } from '#lib/benefit-rounding.ts';
 import * as constants from '#lib/constants.ts';
+import { fullCreditsDate } from '#lib/delayed-credits.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
@@ -192,7 +193,8 @@ export function benefitOnDateNominal(
  * filed at `filingAge`. Usually that is the filing age itself; filing after
  * full retirement age in a month other than January, before 70, credits only
  * the months before January of the filing year (or full retirement age, if
- * later) until the following January.
+ * later) until `fullCreditsDate`: the following January, or the month they
+ * reach 70 if that is sooner.
  */
 function creditedAgeOnDate(
   recipient: Recipient,
@@ -200,9 +202,6 @@ function creditedAgeOnDate(
   atDate: MonthDate,
   filingAge: MonthDuration
 ): MonthDuration {
-  // If this is the year after filing, delayed credits are fully applied.
-  if (filingDate.year() < atDate.year()) return filingAge;
-
   const normalRetirementDate: MonthDate = recipient.normalRetirementDate();
 
   // If you are filing before normal retirement, no delayed credits apply.
@@ -215,6 +214,10 @@ function creditedAgeOnDate(
 
   // If you file in January, delayed credits are fully applied.
   if (filingDate.monthIndex() === 0) return filingAge;
+
+  // By now the credits from the year of filing have been added.
+  if (!atDate.lessThan(fullCreditsDate(recipient, filingDate)))
+    return filingAge;
 
   // Otherwise, you only get credits up to January of this year,
   // or NRA, whichever is later.

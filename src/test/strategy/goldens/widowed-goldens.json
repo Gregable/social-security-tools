@@ -14811,9 +14811,9 @@
    {
     "deathMonth": 24401,
     "best": {
-     "npvCents": 5329889.850689353,
+     "npvCents": 5330510.283932203,
      "survivorStartMonths": 775,
-     "ownStartMonths": 840
+     "ownStartMonths": 839
     }
    }
   ],

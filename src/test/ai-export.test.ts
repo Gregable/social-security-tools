@@ -387,7 +387,9 @@ describe('buildCalculatorAiExport (single, earnings-based)', () => {
     expect(md).toMatch(/5\/9 of 1% per\s+month/);
     expect(md).toMatch(/5\/12 of 1% per\s+month/);
     expect(md).toMatch(/delayed retirement credits/i);
-    expect(md).toMatch(/do not take effect until January/i);
+    expect(md).toMatch(
+      /do not take effect\s+until January of the following year, or the month of turning 70 if that\s+is sooner/
+    );
   });
 
   it('lists the benefit for every filing month from earliest through 70', () => {

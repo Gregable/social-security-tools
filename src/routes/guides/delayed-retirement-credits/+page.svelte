@@ -305,7 +305,7 @@ import GuideByline from "../GuideByline.svelte";
     There is a subtle nuance to how DRCs are applied. If you claim benefits
     between February and December of a year, a portion of your DRCs for that
     year may not appear in your initial benefit check. They are delayed until
-    January of the following year.
+    January of the following year, or the month you turn 70 if that is sooner.
   </p>
 
   <p>

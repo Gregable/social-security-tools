@@ -300,9 +300,10 @@ function filingRulesSection(recipient: Recipient): string {
     '  month (about 0.417%/mo, 5%/yr) for each earlier month beyond 36.',
     `- Filing after FRA adds delayed retirement credits of ${asPercent(dri)} per year`,
     `  (${monthlyDri} per month), up to age 70.`,
-    '- Delayed retirement credits do not take effect until January of the',
-    '  following year — except at age 70, which receives them immediately. So',
-    '  someone who files mid-year may see their benefit step up the next January.',
+    '- Delayed retirement credits from the year of filing do not take effect',
+    '  until January of the following year, or the month of turning 70 if that',
+    '  is sooner. So someone who files mid-year may see their benefit step up',
+    '  then. Someone who files at 70 receives them immediately.',
   ].join('\n');
 }
 

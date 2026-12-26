@@ -9,7 +9,7 @@ import HeroImage from './delayed-bump.png';
 
 const title = 'Bump in delayed Social Security benefits after January';
 const description =
-  'For those starting benefits after Normal Retirement Age, there is a small delay in some of the delayed credits until the following January.';
+  'For those starting benefits after Normal Retirement Age, there is a small delay in some of the delayed credits until the following January, or age 70 if that is sooner.';
 const { publishDate, updateDate } = guideDates('delayed-january-bump');
 
 let schema: GuidesSchema = new GuidesSchema();
@@ -82,6 +82,13 @@ schema.tags = [
     kick in and the additional bump in benefits does as well.
   </p>
 
+  <p>
+    If you turn 70 before that January, the bump comes sooner:
+    <a href="https://www.law.cornell.edu/uscode/text/42/402">all of your credits count from the month you turn 70</a>.
+    For example, someone who turns 70 in July and starts benefits in June gets
+    the credits for January through May in July, not the following January.
+  </p>
+
   <InlineCTA type="calculator" />
 
   <p>There are a few cases where this bump does not appear:</p>
@@ -99,8 +106,8 @@ schema.tags = [
     <li>
       <u>Spousal Benefits</u>:
       <a href="https://secure.ssa.gov/poms.nsf/lnx/0300202001">Spousal benefits do not grow with the worker's delayed credits</a>,
-      so the worker's January increase does not change them. Your own delayed
-      credits do count: when they raise your own benefit in January,
+      so the worker's increase does not change them. Your own delayed
+      credits do count: when they raise your own benefit,
       <a href="https://secure.ssa.gov/poms.nsf/lnx/0300615694">your spousal benefit goes down by the same amount</a>,
       to no less than $0.
     </li>
