@@ -122,9 +122,14 @@ fraTable.push({
       </thead>
       <tbody>
         <tr>
-          <td>1937 or earlier</td>
+          <td>1936 or earlier</td>
           <td>65</td>
-          <td>6.5% or less</td>
+          <td>1% to 6%</td>
+        </tr>
+        <tr>
+          <td>1937</td>
+          <td>65</td>
+          <td>6.5%</td>
         </tr>
         {#each fraTable as row}
           <tr>

@@ -7,7 +7,7 @@
     "build": "vite build && node scripts/check-integration-stylesheets.js",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
-    "lint": "biome check .",
+    "lint": "biome check --error-on-warnings .",
     "fix": "biome check --write .",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
