@@ -14,8 +14,8 @@
  *
  * The comparisons are nominal and ignore mortality, like the break-even
  * guide's. They also ignore the January crediting rule (credits earned in
- * the year payments restart are added the following January, unless the
- * restart is at 70), which can delay part of the increase by up to 11
+ * the year payments restart are added the following January, or the month of
+ * reaching 70 if that is sooner), which can delay part of the increase by up to 11
  * months but does not change which choice pays more in the long run.
  *
  * The result records are plain readonly interfaces produced only by the

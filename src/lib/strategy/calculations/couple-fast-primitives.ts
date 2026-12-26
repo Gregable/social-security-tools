@@ -66,16 +66,18 @@ export function recipientFacts(recipient: Recipient): RecipientFacts {
 }
 
 /**
- * Personal benefit during the filing year, at the dime, in cents.
+ * Personal benefit until the last delayed credits arrive, at the dime, in
+ * cents. That is in January, or in the month of turning 70 if that is sooner:
+ * see fullCreditsEpoch.
  *
  * Replicates benefitDimesOnDateCore(r, fd, fd, age) from
  * benefit-calculator.ts.
  *
  * The "January bump": for recipients filing after NRA but before age 70 in
  * a non-January month, SSA only grants delayed credits up to the previous
- * January. Full credits kick in the following January. This helper returns
- * the *reduced* amount that applies during the filing year; the full amount
- * is `benefitDimesAtAge` of the filing age.
+ * January. Full credits kick in later. This helper returns the *reduced*
+ * amount that applies until then; the full amount is `benefitDimesAtAge` of
+ * the filing age.
  *
  * When the bump doesn't apply (filed before/at NRA, at 70, or in January),
  * returns the same value as `benefitDimesAtAge`.
@@ -112,8 +114,8 @@ export function filingYearDimes(
 }
 
 /**
- * Personal benefit paid during the filing year, in cents: filingYearDimes
- * truncated to the dollar. Same parameters.
+ * Personal benefit paid until the last delayed credits arrive, in cents:
+ * filingYearDimes truncated to the dollar. Same parameters.
  */
 export function filingYearCents(
   piaCents: number,
@@ -149,9 +151,9 @@ export function filingYearCents(
  *     with credits, at the dime.
  *
  * `depPersonalDimes` is the dependent's own benefit at the dime, in the months
- * the amount is for: filingYearDimes during the filing year, and
- * benefitDimesAtAge from the following January. With delayed credits the two
- * differ, and so does the spousal benefit.
+ * the amount is for: filingYearDimes at first, and benefitDimesAtAge once the
+ * last delayed credits have arrived. With delayed credits the two differ, and
+ * so does the spousal benefit.
  *
  * Returns 0 if the dependent has higher earnings or the excess is non-positive.
  */

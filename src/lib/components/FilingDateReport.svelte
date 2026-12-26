@@ -190,8 +190,9 @@ function twoSignificantDigits(n: number) {
           {/if}
         </ul>
         <p>
-          Increases due to delaying your benefit do not take effect until
-          January, except at the full age of 70. <a
+          Increases earned in the year <RName {r} suffix=" files">you file</RName
+          > do not take effect until the following January, or the month
+          <RName {r} suffix=" turns">you turn</RName> 70 if that is sooner. <a
             href="/guides/delayed-january-bump"
             target="_blank"
             class="noprint">Learn more</a

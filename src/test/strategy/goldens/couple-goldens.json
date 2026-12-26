@@ -1034,34 +1034,34 @@
       ]
     },
     "output": {
-      "filingAge0Months": 840,
+      "filingAge0Months": 839,
       "filingAge1Months": 811,
-      "expectedNPVCents": 29183320.980604257,
+      "expectedNPVCents": 29184190.807507064,
       "top5": [
+        {
+          "filingAge0Months": 839,
+          "filingAge1Months": 811,
+          "expectedNPVCents": 29184190.807507064
+        },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 811,
           "expectedNPVCents": 29183320.980604257
         },
         {
-          "filingAge0Months": 839,
-          "filingAge1Months": 811,
-          "expectedNPVCents": 29178643.643154383
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 812,
-          "expectedNPVCents": 29162516.054139294
-        },
-        {
           "filingAge0Months": 837,
           "filingAge1Months": 811,
-          "expectedNPVCents": 29161942.60871519
+          "expectedNPVCents": 29166400.15149859
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 811,
-          "expectedNPVCents": 29160387.83180086
+          "expectedNPVCents": 29165340.657115772
+        },
+        {
+          "filingAge0Months": 839,
+          "filingAge1Months": 812,
+          "expectedNPVCents": 29163385.88104211
         }
       ]
     }
@@ -2351,32 +2351,32 @@
     "output": {
       "filingAge0Months": 834,
       "filingAge1Months": 804,
-      "expectedNPVCents": 71841599.34032962,
+      "expectedNPVCents": 71848122.35749285,
       "top5": [
         {
           "filingAge0Months": 834,
           "filingAge1Months": 804,
-          "expectedNPVCents": 71841599.34032962
+          "expectedNPVCents": 71848122.35749285
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 790,
-          "expectedNPVCents": 71837297.33095019
+          "expectedNPVCents": 71843820.34811345
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 791,
-          "expectedNPVCents": 71836697.33095014
+          "expectedNPVCents": 71843220.34811348
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 792,
-          "expectedNPVCents": 71836097.33095022
+          "expectedNPVCents": 71842620.34811342
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 793,
-          "expectedNPVCents": 71835497.33095016
+          "expectedNPVCents": 71842020.34811342
         }
       ]
     }
@@ -4081,19 +4081,19 @@
           "expectedNPVCents": 26300027.501506265
         },
         {
-          "filingAge0Months": 831,
+          "filingAge0Months": 835,
           "filingAge1Months": 820,
-          "expectedNPVCents": 26300027.50150626
+          "expectedNPVCents": 26300027.501506265
         },
         {
-          "filingAge0Months": 835,
+          "filingAge0Months": 831,
           "filingAge1Months": 820,
           "expectedNPVCents": 26300027.50150626
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 820,
-          "expectedNPVCents": 26292177.6613213
+          "expectedNPVCents": 26291594.696385425
         }
       ]
     }
@@ -5028,14 +5028,14 @@
           "expectedNPVCents": 36347510.10151942
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 801,
-          "expectedNPVCents": 36331995.05910205
+          "filingAge0Months": 839,
+          "filingAge1Months": 798,
+          "expectedNPVCents": 36345294.92064482
         },
         {
           "filingAge0Months": 840,
-          "filingAge1Months": 802,
-          "expectedNPVCents": 36330586.463435
+          "filingAge1Months": 801,
+          "expectedNPVCents": 36331995.05910205
         }
       ]
     }
@@ -6636,9 +6636,9 @@
           "expectedNPVCents": 58098267.64578216
         },
         {
-          "filingAge0Months": 835,
-          "filingAge1Months": 751,
-          "expectedNPVCents": 58093403.673865706
+          "filingAge0Months": 837,
+          "filingAge1Months": 749,
+          "expectedNPVCents": 58096982.083726235
         }
       ]
     }
@@ -7885,22 +7885,22 @@
     "output": {
       "filingAge0Months": 832,
       "filingAge1Months": 840,
-      "expectedNPVCents": 76416279.92766197,
+      "expectedNPVCents": 76417979.92766197,
       "top5": [
         {
           "filingAge0Months": 832,
           "filingAge1Months": 840,
-          "expectedNPVCents": 76416279.92766197
+          "expectedNPVCents": 76417979.92766197
         },
         {
           "filingAge0Months": 830,
           "filingAge1Months": 840,
-          "expectedNPVCents": 76415782.79614541
+          "expectedNPVCents": 76416382.79614538
         },
         {
           "filingAge0Months": 831,
           "filingAge1Months": 840,
-          "expectedNPVCents": 76409865.52671887
+          "expectedNPVCents": 76410965.52671884
         },
         {
           "filingAge0Months": 829,
@@ -10040,27 +10040,27 @@
     },
     "output": {
       "filingAge0Months": 834,
-      "filingAge1Months": 831,
-      "expectedNPVCents": 124216911.41066286,
+      "filingAge1Months": 834,
+      "expectedNPVCents": 124221111.41066277,
       "top5": [
         {
           "filingAge0Months": 834,
-          "filingAge1Months": 831,
-          "expectedNPVCents": 124216911.41066286
-        },
-        {
-          "filingAge0Months": 834,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 124216911.41066286
+          "filingAge1Months": 834,
+          "expectedNPVCents": 124221111.41066277
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 833,
-          "expectedNPVCents": 124216911.41066286
+          "expectedNPVCents": 124219611.41066277
         },
         {
           "filingAge0Months": 834,
-          "filingAge1Months": 834,
+          "filingAge1Months": 832,
+          "expectedNPVCents": 124218411.41066279
+        },
+        {
+          "filingAge0Months": 834,
+          "filingAge1Months": 831,
           "expectedNPVCents": 124216911.41066286
         },
         {
@@ -11357,33 +11357,33 @@
     },
     "output": {
       "filingAge0Months": 745,
-      "filingAge1Months": 835,
-      "expectedNPVCents": 20580173.29308129,
+      "filingAge1Months": 836,
+      "expectedNPVCents": 20586523.727258436,
       "top5": [
         {
           "filingAge0Months": 745,
-          "filingAge1Months": 835,
-          "expectedNPVCents": 20580173.29308129
-        },
-        {
-          "filingAge0Months": 745,
           "filingAge1Months": 836,
-          "expectedNPVCents": 20580122.50843146
-        },
-        {
-          "filingAge0Months": 745,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 20579978.684419088
-        },
-        {
-          "filingAge0Months": 746,
-          "filingAge1Months": 835,
-          "expectedNPVCents": 20579874.00524142
+          "expectedNPVCents": 20586523.727258436
         },
         {
           "filingAge0Months": 746,
           "filingAge1Months": 836,
-          "expectedNPVCents": 20579823.220591586
+          "expectedNPVCents": 20586224.439418565
+        },
+        {
+          "filingAge0Months": 747,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 20585750.399531726
+        },
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 835,
+          "expectedNPVCents": 20583373.902494773
+        },
+        {
+          "filingAge0Months": 746,
+          "filingAge1Months": 835,
+          "expectedNPVCents": 20583074.614654902
         }
       ]
     }
@@ -11515,32 +11515,32 @@
     "output": {
       "filingAge0Months": 835,
       "filingAge1Months": 844,
-      "expectedNPVCents": 24371420.42286548,
+      "expectedNPVCents": 24383420.422865476,
       "top5": [
         {
           "filingAge0Months": 835,
           "filingAge1Months": 844,
-          "expectedNPVCents": 24371420.42286548
+          "expectedNPVCents": 24383420.422865476
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 844,
-          "expectedNPVCents": 24282022.922755323
+          "expectedNPVCents": 24298022.922755327
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 844,
-          "expectedNPVCents": 24274117.92297566
+          "expectedNPVCents": 24282117.92297565
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 844,
-          "expectedNPVCents": 24192625.42264514
+          "expectedNPVCents": 24212625.42264517
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 844,
-          "expectedNPVCents": 24176815.423085798
+          "expectedNPVCents": 24180815.423085812
         }
       ]
     }
@@ -11813,32 +11813,32 @@
     "output": {
       "filingAge0Months": 875,
       "filingAge1Months": 834,
-      "expectedNPVCents": 37931233.51876793,
+      "expectedNPVCents": 37943556.928710364,
       "top5": [
         {
           "filingAge0Months": 875,
           "filingAge1Months": 834,
-          "expectedNPVCents": 37931233.51876793
+          "expectedNPVCents": 37943556.928710364
         },
         {
           "filingAge0Months": 875,
           "filingAge1Months": 835,
-          "expectedNPVCents": 37818953.27351411
+          "expectedNPVCents": 37835384.48677071
         },
         {
           "filingAge0Months": 875,
           "filingAge1Months": 833,
-          "expectedNPVCents": 37783599.0700166
+          "expectedNPVCents": 37791814.67664488
         },
         {
           "filingAge0Months": 875,
           "filingAge1Months": 836,
-          "expectedNPVCents": 37707313.30754673
+          "expectedNPVCents": 37727852.324117385
         },
         {
           "filingAge0Months": 875,
           "filingAge1Months": 832,
-          "expectedNPVCents": 37635964.62126525
+          "expectedNPVCents": 37640072.42457939
         }
       ]
     }
@@ -12289,19 +12289,19 @@
           "expectedNPVCents": 37438290.159269005
         },
         {
+          "filingAge0Months": 839,
+          "filingAge1Months": 748,
+          "expectedNPVCents": 37428848.00817174
+        },
+        {
+          "filingAge0Months": 838,
+          "filingAge1Months": 748,
+          "expectedNPVCents": 37423366.135223195
+        },
+        {
           "filingAge0Months": 840,
           "filingAge1Months": 750,
           "expectedNPVCents": 37420546.26222882
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 751,
-          "expectedNPVCents": 37416391.39092858
-        },
-        {
-          "filingAge0Months": 839,
-          "filingAge1Months": 748,
-          "expectedNPVCents": 37410548.21979194
         }
       ]
     }
@@ -13667,22 +13667,22 @@
         {
           "filingAge0Months": 765,
           "filingAge1Months": 839,
-          "expectedNPVCents": 40319252.71977717
+          "expectedNPVCents": 40331992.71978005
         },
         {
           "filingAge0Months": 765,
           "filingAge1Months": 837,
-          "expectedNPVCents": 40311997.7776592
+          "expectedNPVCents": 40322007.77766146
         },
         {
           "filingAge0Months": 765,
           "filingAge1Months": 838,
-          "expectedNPVCents": 40307570.2766963
+          "expectedNPVCents": 40318854.27669885
         },
         {
-          "filingAge0Months": 766,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 40305172.919424936
+          "filingAge0Months": 765,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 40310463.19592526
         }
       ]
     }
@@ -13963,12 +13963,17 @@
     "output": {
       "filingAge0Months": 832,
       "filingAge1Months": 746,
-      "expectedNPVCents": 36592406.947845556,
+      "expectedNPVCents": 36594749.66507059,
       "top5": [
         {
           "filingAge0Months": 832,
           "filingAge1Months": 746,
-          "expectedNPVCents": 36592406.947845556
+          "expectedNPVCents": 36594749.66507059
+        },
+        {
+          "filingAge0Months": 833,
+          "filingAge1Months": 746,
+          "expectedNPVCents": 36591110.594218284
         },
         {
           "filingAge0Months": 829,
@@ -13976,19 +13981,14 @@
           "expectedNPVCents": 36590371.38290677
         },
         {
-          "filingAge0Months": 833,
+          "filingAge0Months": 834,
           "filingAge1Months": 746,
-          "expectedNPVCents": 36588014.86074227
-        },
-        {
-          "filingAge0Months": 830,
-          "filingAge1Months": 746,
-          "expectedNPVCents": 36585785.0845459
+          "expectedNPVCents": 36587536.20262443
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 745,
-          "expectedNPVCents": 36585121.61457981
+          "expectedNPVCents": 36587464.33180488
         }
       ]
     }
@@ -14431,6 +14431,11 @@
           "expectedNPVCents": 88660185.97100928
         },
         {
+          "filingAge0Months": 816,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 88651758.68829843
+        },
+        {
           "filingAge0Months": 817,
           "filingAge1Months": 840,
           "expectedNPVCents": 88640949.8156204
@@ -14439,11 +14444,6 @@
           "filingAge0Months": 814,
           "filingAge1Months": 840,
           "expectedNPVCents": 88629954.04870375
-        },
-        {
-          "filingAge0Months": 816,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 88619373.4460608
         }
       ]
     }
@@ -14748,24 +14748,24 @@
           "expectedNPVCents": 62094585.38468786
         },
         {
+          "filingAge0Months": 839,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 62068202.872213
+        },
+        {
           "filingAge0Months": 840,
           "filingAge1Months": 746,
           "expectedNPVCents": 62067998.59071988
         },
         {
-          "filingAge0Months": 839,
-          "filingAge1Months": 745,
-          "expectedNPVCents": 62057772.68810229
-        },
-        {
           "filingAge0Months": 838,
           "filingAge1Months": 745,
-          "expectedNPVCents": 62032621.69617531
+          "expectedNPVCents": 62041980.286028035
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 746,
-          "expectedNPVCents": 62031185.8941344
+          "expectedNPVCents": 62041616.078245066
         }
       ]
     }
@@ -14889,24 +14889,24 @@
           "expectedNPVCents": 77425990.02047995
         },
         {
+          "filingAge0Months": 837,
+          "filingAge1Months": 804,
+          "expectedNPVCents": 77414794.40631805
+        },
+        {
           "filingAge0Months": 835,
           "filingAge1Months": 804,
           "expectedNPVCents": 77414224.80451524
         },
         {
+          "filingAge0Months": 838,
+          "filingAge1Months": 804,
+          "expectedNPVCents": 77403939.3270617
+        },
+        {
           "filingAge0Months": 836,
           "filingAge1Months": 803,
           "expectedNPVCents": 77403352.12529631
-        },
-        {
-          "filingAge0Months": 837,
-          "filingAge1Months": 804,
-          "expectedNPVCents": 77403328.05864866
-        },
-        {
-          "filingAge0Months": 834,
-          "filingAge1Months": 804,
-          "expectedNPVCents": 77402781.8071723
         }
       ]
     }
@@ -15186,9 +15186,14 @@
     },
     "output": {
       "filingAge0Months": 888,
-      "filingAge1Months": 840,
-      "expectedNPVCents": 59257132.92578879,
+      "filingAge1Months": 839,
+      "expectedNPVCents": 59282703.58573882,
       "top5": [
+        {
+          "filingAge0Months": 888,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 59282703.58573882
+        },
         {
           "filingAge0Months": 888,
           "filingAge1Months": 840,
@@ -15196,18 +15201,13 @@
         },
         {
           "filingAge0Months": 888,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 59253900.305023216
-        },
-        {
-          "filingAge0Months": 888,
           "filingAge1Months": 838,
-          "expectedNPVCents": 59070787.249473356
+          "expectedNPVCents": 59090248.92563252
         },
         {
           "filingAge0Months": 888,
           "filingAge1Months": 837,
-          "expectedNPVCents": 58887674.19392346
+          "expectedNPVCents": 58897794.26552627
         },
         {
           "filingAge0Months": 888,
@@ -16088,9 +16088,9 @@
           "expectedNPVCents": 40893382.161750175
         },
         {
-          "filingAge0Months": 784,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 40891746.28082658
+          "filingAge0Months": 782,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 40892575.46308144
         }
       ]
     }
@@ -18594,32 +18594,32 @@
     "output": {
       "filingAge0Months": 816,
       "filingAge1Months": 833,
-      "expectedNPVCents": 44360331.33784939,
+      "expectedNPVCents": 44364731.36823553,
       "top5": [
         {
           "filingAge0Months": 816,
           "filingAge1Months": 833,
-          "expectedNPVCents": 44360331.33784939
+          "expectedNPVCents": 44364731.36823553
         },
         {
           "filingAge0Months": 817,
           "filingAge1Months": 833,
-          "expectedNPVCents": 44332922.71243432
+          "expectedNPVCents": 44337322.742820494
         },
         {
           "filingAge0Months": 816,
           "filingAge1Months": 834,
-          "expectedNPVCents": 44296288.72963434
+          "expectedNPVCents": 44302219.20537218
         },
         {
           "filingAge0Months": 818,
           "filingAge1Months": 833,
-          "expectedNPVCents": 44293274.72305746
+          "expectedNPVCents": 44297674.7534436
         },
         {
           "filingAge0Months": 816,
           "filingAge1Months": 832,
-          "expectedNPVCents": 44280549.012811154
+          "expectedNPVCents": 44283418.597845584
         }
       ]
     }
@@ -18894,7 +18894,7 @@
         {
           "filingAge0Months": 830,
           "filingAge1Months": 783,
-          "expectedNPVCents": 52931301.101360634
+          "expectedNPVCents": 52932330.50824059
         },
         {
           "filingAge0Months": 829,
@@ -18902,14 +18902,14 @@
           "expectedNPVCents": 52928680.33718287
         },
         {
-          "filingAge0Months": 829,
-          "filingAge1Months": 784,
-          "expectedNPVCents": 52927081.71994122
+          "filingAge0Months": 830,
+          "filingAge1Months": 780,
+          "expectedNPVCents": 52927775.65643993
         },
         {
           "filingAge0Months": 829,
-          "filingAge1Months": 781,
-          "expectedNPVCents": 52926853.317537814
+          "filingAge1Months": 784,
+          "expectedNPVCents": 52927081.71994122
         }
       ]
     }
@@ -19197,27 +19197,27 @@
     },
     "output": {
       "filingAge0Months": 840,
-      "filingAge1Months": 836,
-      "expectedNPVCents": 162883219.64437106,
+      "filingAge1Months": 839,
+      "expectedNPVCents": 162886819.64437112,
       "top5": [
         {
           "filingAge0Months": 840,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 162883219.64437106
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 837,
-          "expectedNPVCents": 162883219.64437106
+          "filingAge1Months": 839,
+          "expectedNPVCents": 162886819.64437112
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 838,
-          "expectedNPVCents": 162883219.64437106
+          "expectedNPVCents": 162885619.64437103
         },
         {
           "filingAge0Months": 840,
-          "filingAge1Months": 839,
+          "filingAge1Months": 837,
+          "expectedNPVCents": 162884419.64437097
+        },
+        {
+          "filingAge0Months": 840,
+          "filingAge1Months": 836,
           "expectedNPVCents": 162883219.64437106
         },
         {
@@ -19653,32 +19653,32 @@
     "output": {
       "filingAge0Months": 832,
       "filingAge1Months": 840,
-      "expectedNPVCents": 17630893.973817904,
+      "expectedNPVCents": 17632228.17243271,
       "top5": [
         {
           "filingAge0Months": 832,
           "filingAge1Months": 840,
-          "expectedNPVCents": 17630893.973817904
+          "expectedNPVCents": 17632228.17243271
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 839,
-          "expectedNPVCents": 17605814.0836519
+          "expectedNPVCents": 17607148.28226671
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 840,
-          "expectedNPVCents": 17604188.27463317
+          "expectedNPVCents": 17605998.972753268
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 839,
-          "expectedNPVCents": 17579108.384467173
+          "expectedNPVCents": 17580919.082587253
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 840,
-          "expectedNPVCents": 17577899.725175012
+          "expectedNPVCents": 17580186.922800392
         }
       ]
     }
@@ -20281,27 +20281,27 @@
     "output": {
       "filingAge0Months": 844,
       "filingAge1Months": 833,
-      "expectedNPVCents": 38164275.34296953,
+      "expectedNPVCents": 38173576.24037962,
       "top5": [
         {
           "filingAge0Months": 844,
           "filingAge1Months": 833,
-          "expectedNPVCents": 38164275.34296953
+          "expectedNPVCents": 38173576.24037962
         },
         {
           "filingAge0Months": 844,
           "filingAge1Months": 832,
-          "expectedNPVCents": 38009148.91192518
+          "expectedNPVCents": 38015349.51019853
         },
         {
           "filingAge0Months": 844,
           "filingAge1Months": 834,
-          "expectedNPVCents": 37921462.463109314
+          "expectedNPVCents": 37933863.659655996
         },
         {
           "filingAge0Months": 844,
           "filingAge1Months": 831,
-          "expectedNPVCents": 37854022.48088081
+          "expectedNPVCents": 37857122.7800175
         },
         {
           "filingAge0Months": 844,
@@ -20728,32 +20728,32 @@
     "output": {
       "filingAge0Months": 812,
       "filingAge1Months": 838,
-      "expectedNPVCents": 32263576.783919107,
+      "expectedNPVCents": 32281181.87497599,
       "top5": [
         {
           "filingAge0Months": 812,
           "filingAge1Months": 838,
-          "expectedNPVCents": 32263576.783919107
+          "expectedNPVCents": 32281181.87497599
         },
         {
           "filingAge0Months": 813,
           "filingAge1Months": 838,
-          "expectedNPVCents": 32226191.317712147
+          "expectedNPVCents": 32243796.408768993
         },
         {
           "filingAge0Months": 812,
           "filingAge1Months": 837,
-          "expectedNPVCents": 32211888.214577492
+          "expectedNPVCents": 32223399.23565314
         },
         {
           "filingAge0Months": 814,
           "filingAge1Months": 838,
-          "expectedNPVCents": 32177865.583264805
+          "expectedNPVCents": 32195470.674321692
         },
         {
           "filingAge0Months": 813,
           "filingAge1Months": 837,
-          "expectedNPVCents": 32174502.748370513
+          "expectedNPVCents": 32186013.769446157
         }
       ]
     }
@@ -21814,13 +21814,13 @@
         },
         {
           "filingAge0Months": 745,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 38380684.39814789
+          "filingAge1Months": 838,
+          "expectedNPVCents": 38382058.63158476
         },
         {
-          "filingAge0Months": 746,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 38380325.619620584
+          "filingAge0Months": 745,
+          "filingAge1Months": 833,
+          "expectedNPVCents": 38380684.39814789
         }
       ]
     }
@@ -22253,33 +22253,33 @@
     },
     "output": {
       "filingAge0Months": 779,
-      "filingAge1Months": 840,
-      "expectedNPVCents": 23436727.143721893,
+      "filingAge1Months": 838,
+      "expectedNPVCents": 23440651.095330965,
       "top5": [
         {
           "filingAge0Months": 779,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 23436727.143721893
+          "filingAge1Months": 838,
+          "expectedNPVCents": 23440651.095330965
         },
         {
           "filingAge0Months": 778,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 23436069.484894466
+          "filingAge1Months": 838,
+          "expectedNPVCents": 23439993.436503526
         },
         {
           "filingAge0Months": 777,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 23435211.826067034
+          "filingAge1Months": 838,
+          "expectedNPVCents": 23439135.777676113
         },
         {
           "filingAge0Months": 779,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 23429917.297825307
+          "filingAge1Months": 839,
+          "expectedNPVCents": 23438689.11952643
         },
         {
           "filingAge0Months": 778,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 23429259.638997868
+          "filingAge1Months": 839,
+          "expectedNPVCents": 23438031.460699
         }
       ]
     }
@@ -22409,10 +22409,15 @@
       ]
     },
     "output": {
-      "filingAge0Months": 836,
+      "filingAge0Months": 838,
       "filingAge1Months": 834,
-      "expectedNPVCents": 70097294.08061826,
+      "expectedNPVCents": 70100094.08061826,
       "top5": [
+        {
+          "filingAge0Months": 838,
+          "filingAge1Months": 834,
+          "expectedNPVCents": 70100094.08061826
+        },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 834,
@@ -22420,8 +22425,8 @@
         },
         {
           "filingAge0Months": 838,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 70097294.08061826
+          "filingAge1Months": 833,
+          "expectedNPVCents": 70096698.93178125
         },
         {
           "filingAge0Months": 835,
@@ -22430,11 +22435,6 @@
         },
         {
           "filingAge0Months": 836,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 70094598.93178126
-        },
-        {
-          "filingAge0Months": 838,
           "filingAge1Months": 833,
           "expectedNPVCents": 70094598.93178126
         }
@@ -22999,24 +22999,24 @@
           "expectedNPVCents": 100253059.95694922
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 802,
-          "expectedNPVCents": 100191957.77584839
+          "filingAge0Months": 839,
+          "filingAge1Months": 801,
+          "expectedNPVCents": 100228165.17559463
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 801,
-          "expectedNPVCents": 100169046.98593956
-        },
-        {
-          "filingAge0Months": 839,
-          "filingAge1Months": 801,
-          "expectedNPVCents": 100163879.35441287
+          "expectedNPVCents": 100222867.67344047
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 801,
-          "expectedNPVCents": 100155450.57789205
+          "expectedNPVCents": 100198307.7920131
+        },
+        {
+          "filingAge0Months": 840,
+          "filingAge1Months": 802,
+          "expectedNPVCents": 100191957.77584839
         }
       ]
     }
@@ -23156,22 +23156,22 @@
     "output": {
       "filingAge0Months": 836,
       "filingAge1Months": 897,
-      "expectedNPVCents": 133222098.94296792,
+      "expectedNPVCents": 133256730.17680095,
       "top5": [
         {
           "filingAge0Months": 836,
           "filingAge1Months": 897,
-          "expectedNPVCents": 133222098.94296792
-        },
-        {
-          "filingAge0Months": 835,
-          "filingAge1Months": 897,
-          "expectedNPVCents": 133010353.4502333
+          "expectedNPVCents": 133256730.17680095
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 897,
-          "expectedNPVCents": 132997093.9119908
+          "expectedNPVCents": 133043103.97979699
+        },
+        {
+          "filingAge0Months": 835,
+          "filingAge1Months": 897,
+          "expectedNPVCents": 133033605.8500925
         },
         {
           "filingAge0Months": 840,
@@ -23179,9 +23179,9 @@
           "expectedNPVCents": 132844857.22516634
         },
         {
-          "filingAge0Months": 834,
+          "filingAge0Months": 838,
           "filingAge1Months": 897,
-          "expectedNPVCents": 132789401.63172762
+          "expectedNPVCents": 132839203.57651909
         }
       ]
     }
@@ -27903,17 +27903,17 @@
     "output": {
       "filingAge0Months": 888,
       "filingAge1Months": 838,
-      "expectedNPVCents": 40707729.91160029,
+      "expectedNPVCents": 40728863.321422696,
       "top5": [
         {
           "filingAge0Months": 888,
           "filingAge1Months": 838,
-          "expectedNPVCents": 40707729.91160029
+          "expectedNPVCents": 40728863.321422696
         },
         {
           "filingAge0Months": 888,
           "filingAge1Months": 839,
-          "expectedNPVCents": 40671641.87105498
+          "expectedNPVCents": 40700274.2327498
         },
         {
           "filingAge0Months": 888,
@@ -27923,12 +27923,12 @@
         {
           "filingAge0Months": 888,
           "filingAge1Months": 837,
-          "expectedNPVCents": 40563247.558291405
+          "expectedNPVCents": 40577563.73913887
         },
         {
           "filingAge0Months": 888,
           "filingAge1Months": 836,
-          "expectedNPVCents": 40418765.20498253
+          "expectedNPVCents": 40426264.15685499
         }
       ]
     }
@@ -28044,32 +28044,32 @@
     "output": {
       "filingAge0Months": 837,
       "filingAge1Months": 836,
-      "expectedNPVCents": 39427420.68849245,
+      "expectedNPVCents": 39448103.20107726,
       "top5": [
         {
           "filingAge0Months": 837,
           "filingAge1Months": 836,
-          "expectedNPVCents": 39427420.68849245
-        },
-        {
-          "filingAge0Months": 831,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 39420384.1416877
-        },
-        {
-          "filingAge0Months": 832,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 39420384.1416877
-        },
-        {
-          "filingAge0Months": 833,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 39420384.1416877
+          "expectedNPVCents": 39448103.20107726
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 836,
-          "expectedNPVCents": 39420384.1416877
+          "expectedNPVCents": 39440490.61155495
+        },
+        {
+          "filingAge0Months": 831,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 39440490.61155494
+        },
+        {
+          "filingAge0Months": 832,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 39440490.61155494
+        },
+        {
+          "filingAge0Months": 833,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 39440490.61155494
         }
       ]
     }
@@ -32107,32 +32107,32 @@
     "output": {
       "filingAge0Months": 837,
       "filingAge1Months": 808,
-      "expectedNPVCents": 71085599.237581,
+      "expectedNPVCents": 71119694.899726,
       "top5": [
         {
           "filingAge0Months": 837,
           "filingAge1Months": 808,
-          "expectedNPVCents": 71085599.237581
+          "expectedNPVCents": 71119694.899726
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 808,
-          "expectedNPVCents": 70988812.71684217
+          "expectedNPVCents": 71034665.50386478
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 807,
-          "expectedNPVCents": 70988070.98712839
+          "expectedNPVCents": 71022166.64927341
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 809,
-          "expectedNPVCents": 70979342.27343272
+          "expectedNPVCents": 71013437.93557775
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 807,
-          "expectedNPVCents": 70891284.4663896
+          "expectedNPVCents": 70937137.25341219
         }
       ]
     }
@@ -32431,22 +32431,22 @@
         {
           "filingAge0Months": 839,
           "filingAge1Months": 851,
-          "expectedNPVCents": 84705165.464004
-        },
-        {
-          "filingAge0Months": 837,
-          "filingAge1Months": 851,
-          "expectedNPVCents": 84690653.95666172
+          "expectedNPVCents": 84752356.80434042
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 851,
-          "expectedNPVCents": 84688305.51181287
+          "expectedNPVCents": 84725939.11233383
+        },
+        {
+          "filingAge0Months": 837,
+          "filingAge1Months": 851,
+          "expectedNPVCents": 84719327.17610675
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 851,
-          "expectedNPVCents": 84673828.85309038
+          "expectedNPVCents": 84692944.33272013
         }
       ]
     }
@@ -33645,12 +33645,12 @@
     "output": {
       "filingAge0Months": 890,
       "filingAge1Months": 839,
-      "expectedNPVCents": 30010414.833610542,
+      "expectedNPVCents": 30038161.40405349,
       "top5": [
         {
           "filingAge0Months": 890,
           "filingAge1Months": 839,
-          "expectedNPVCents": 30010414.833610542
+          "expectedNPVCents": 30038161.40405349
         },
         {
           "filingAge0Months": 890,
@@ -33660,12 +33660,12 @@
         {
           "filingAge0Months": 890,
           "filingAge1Months": 838,
-          "expectedNPVCents": 29896053.378963552
+          "expectedNPVCents": 29914551.092592187
         },
         {
           "filingAge0Months": 890,
           "filingAge1Months": 837,
-          "expectedNPVCents": 29781691.92431659
+          "expectedNPVCents": 29790940.7811309
         },
         {
           "filingAge0Months": 890,
@@ -36548,32 +36548,32 @@
     "output": {
       "filingAge0Months": 870,
       "filingAge1Months": 835,
-      "expectedNPVCents": 19452870.049917273,
+      "expectedNPVCents": 19459796.514459115,
       "top5": [
         {
           "filingAge0Months": 870,
           "filingAge1Months": 835,
-          "expectedNPVCents": 19452870.049917273
+          "expectedNPVCents": 19459796.514459115
         },
         {
           "filingAge0Months": 870,
           "filingAge1Months": 836,
-          "expectedNPVCents": 19416295.83742463
+          "expectedNPVCents": 19425531.12348045
         },
         {
           "filingAge0Months": 870,
           "filingAge1Months": 837,
-          "expectedNPVCents": 19380224.5539341
+          "expectedNPVCents": 19391768.661503874
         },
         {
           "filingAge0Months": 870,
           "filingAge1Months": 834,
-          "expectedNPVCents": 19378857.023925602
+          "expectedNPVCents": 19383474.666953504
         },
         {
           "filingAge0Months": 870,
           "filingAge1Months": 838,
-          "expectedNPVCents": 19344653.912223447
+          "expectedNPVCents": 19358506.84130718
         }
       ]
     }
@@ -37003,27 +37003,27 @@
     "output": {
       "filingAge0Months": 840,
       "filingAge1Months": 834,
-      "expectedNPVCents": 52110844.89337365,
+      "expectedNPVCents": 52131188.08609542,
       "top5": [
         {
           "filingAge0Months": 840,
           "filingAge1Months": 834,
-          "expectedNPVCents": 52110844.89337365
+          "expectedNPVCents": 52131188.08609542
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 833,
-          "expectedNPVCents": 51889538.76206126
+          "expectedNPVCents": 51902907.145849794
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 835,
-          "expectedNPVCents": 51722981.93179876
+          "expectedNPVCents": 51750009.316414826
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 832,
-          "expectedNPVCents": 51677453.71955347
+          "expectedNPVCents": 51684137.91144777
         },
         {
           "filingAge0Months": 840,
@@ -37625,22 +37625,22 @@
         {
           "filingAge0Months": 745,
           "filingAge1Months": 838,
-          "expectedNPVCents": 55229488.43244487
+          "expectedNPVCents": 55252984.603149876
+        },
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 55246605.282525964
         },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 837,
-          "expectedNPVCents": 55227892.279782295
+          "expectedNPVCents": 55243556.39358562
         },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 836,
-          "expectedNPVCents": 55226625.892739005
-        },
-        {
-          "filingAge0Months": 745,
-          "filingAge1Months": 835,
-          "expectedNPVCents": 55225689.81409288
+          "expectedNPVCents": 55234457.94964065
         }
       ]
     }
@@ -38185,10 +38185,15 @@
       ]
     },
     "output": {
-      "filingAge0Months": 840,
+      "filingAge0Months": 839,
       "filingAge1Months": 828,
-      "expectedNPVCents": 18055838.45412039,
+      "expectedNPVCents": 18060756.911821537,
       "top5": [
+        {
+          "filingAge0Months": 839,
+          "filingAge1Months": 828,
+          "expectedNPVCents": 18060756.911821537
+        },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 828,
@@ -38196,23 +38201,18 @@
         },
         {
           "filingAge0Months": 839,
-          "filingAge1Months": 828,
-          "expectedNPVCents": 18050491.963460237
+          "filingAge1Months": 827,
+          "expectedNPVCents": 18035300.177610863
+        },
+        {
+          "filingAge0Months": 839,
+          "filingAge1Months": 829,
+          "expectedNPVCents": 18032820.97785215
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 827,
           "expectedNPVCents": 18030381.71990971
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 829,
-          "expectedNPVCents": 18027902.520150993
-        },
-        {
-          "filingAge0Months": 839,
-          "filingAge1Months": 827,
-          "expectedNPVCents": 18025035.229249567
         }
       ]
     }
@@ -38338,14 +38338,14 @@
           "expectedNPVCents": 78608320.32981828
         },
         {
-          "filingAge0Months": 836,
-          "filingAge1Months": 749,
-          "expectedNPVCents": 78602857.9387672
+          "filingAge0Months": 837,
+          "filingAge1Months": 746,
+          "expectedNPVCents": 78608258.72693326
         },
         {
-          "filingAge0Months": 836,
-          "filingAge1Months": 748,
-          "expectedNPVCents": 78598449.97889742
+          "filingAge0Months": 837,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 78602951.54884818
         }
       ]
     }
@@ -39255,32 +39255,32 @@
     "output": {
       "filingAge0Months": 818,
       "filingAge1Months": 832,
-      "expectedNPVCents": 20178561.08099982,
+      "expectedNPVCents": 20179161.080999814,
       "top5": [
         {
           "filingAge0Months": 818,
           "filingAge1Months": 832,
-          "expectedNPVCents": 20178561.08099982
+          "expectedNPVCents": 20179161.080999814
         },
         {
           "filingAge0Months": 818,
           "filingAge1Months": 833,
-          "expectedNPVCents": 20173023.82593459
+          "expectedNPVCents": 20173823.825934593
         },
         {
           "filingAge0Months": 819,
           "filingAge1Months": 832,
-          "expectedNPVCents": 20171133.056631662
+          "expectedNPVCents": 20171733.056631666
         },
         {
           "filingAge0Months": 817,
           "filingAge1Months": 832,
-          "expectedNPVCents": 20167693.54664267
+          "expectedNPVCents": 20168293.546642665
         },
         {
-          "filingAge0Months": 818,
-          "filingAge1Months": 831,
-          "expectedNPVCents": 20166011.640603855
+          "filingAge0Months": 819,
+          "filingAge1Months": 833,
+          "expectedNPVCents": 20166579.39352793
         }
       ]
     }
@@ -39404,32 +39404,32 @@
     "output": {
       "filingAge0Months": 835,
       "filingAge1Months": 819,
-      "expectedNPVCents": 87337270.26329036,
+      "expectedNPVCents": 87366433.95175442,
       "top5": [
         {
           "filingAge0Months": 835,
           "filingAge1Months": 819,
-          "expectedNPVCents": 87337270.26329036
+          "expectedNPVCents": 87366433.95175442
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 818,
-          "expectedNPVCents": 87196182.18415473
+          "expectedNPVCents": 87225345.87261885
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 819,
-          "expectedNPVCents": 87161761.50967818
+          "expectedNPVCents": 87200518.51671587
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 820,
-          "expectedNPVCents": 87113838.08105458
+          "expectedNPVCents": 87143001.76951858
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 817,
-          "expectedNPVCents": 87055094.10501914
+          "expectedNPVCents": 87084257.79348324
         }
       ]
     }
@@ -39694,32 +39694,32 @@
     "output": {
       "filingAge0Months": 817,
       "filingAge1Months": 836,
-      "expectedNPVCents": 90077591.41627043,
+      "expectedNPVCents": 90108285.53399996,
       "top5": [
         {
           "filingAge0Months": 817,
           "filingAge1Months": 836,
-          "expectedNPVCents": 90077591.41627043
+          "expectedNPVCents": 90108285.53399996
         },
         {
           "filingAge0Months": 818,
           "filingAge1Months": 836,
-          "expectedNPVCents": 89987288.26949662
+          "expectedNPVCents": 90017982.38722612
         },
         {
           "filingAge0Months": 817,
           "filingAge1Months": 835,
-          "expectedNPVCents": 89934924.4847749
+          "expectedNPVCents": 89955229.824196
         },
         {
           "filingAge0Months": 819,
           "filingAge1Months": 836,
-          "expectedNPVCents": 89910782.62326209
+          "expectedNPVCents": 89941476.7409915
         },
         {
           "filingAge0Months": 818,
           "filingAge1Months": 835,
-          "expectedNPVCents": 89844621.33800104
+          "expectedNPVCents": 89864926.67742214
         }
       ]
     }
@@ -40743,12 +40743,12 @@
         {
           "filingAge0Months": 886,
           "filingAge1Months": 839,
-          "expectedNPVCents": 65398720.338519156
+          "expectedNPVCents": 65428800.660448164
         },
         {
           "filingAge0Months": 886,
           "filingAge1Months": 838,
-          "expectedNPVCents": 65137756.09981293
+          "expectedNPVCents": 65152796.260777414
         },
         {
           "filingAge0Months": 886,
@@ -44041,32 +44041,32 @@
     "output": {
       "filingAge0Months": 846,
       "filingAge1Months": 834,
-      "expectedNPVCents": 25820868.471815325,
+      "expectedNPVCents": 25828331.921174698,
       "top5": [
         {
           "filingAge0Months": 846,
           "filingAge1Months": 834,
-          "expectedNPVCents": 25820868.471815325
+          "expectedNPVCents": 25828331.921174698
         },
         {
           "filingAge0Months": 846,
           "filingAge1Months": 833,
-          "expectedNPVCents": 25717392.262647163
+          "expectedNPVCents": 25722272.21030523
         },
         {
           "filingAge0Months": 846,
           "filingAge1Months": 835,
-          "expectedNPVCents": 25700648.38725169
+          "expectedNPVCents": 25710695.33831238
         },
         {
           "filingAge0Months": 846,
           "filingAge1Months": 832,
-          "expectedNPVCents": 25625413.41005326
+          "expectedNPVCents": 25627996.91175458
         },
         {
           "filingAge0Months": 846,
           "filingAge1Months": 836,
-          "expectedNPVCents": 25581522.081044428
+          "expectedNPVCents": 25594152.53380644
         }
       ]
     }
@@ -44701,24 +44701,24 @@
           "expectedNPVCents": 26889112.68118104
         },
         {
-          "filingAge0Months": 835,
+          "filingAge0Months": 839,
           "filingAge1Months": 849,
-          "expectedNPVCents": 26876924.583521184
-        },
-        {
-          "filingAge0Months": 836,
-          "filingAge1Months": 849,
-          "expectedNPVCents": 26875410.70573025
-        },
-        {
-          "filingAge0Months": 837,
-          "filingAge1Months": 849,
-          "expectedNPVCents": 26874009.107134774
+          "expectedNPVCents": 26887799.091519885
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 849,
-          "expectedNPVCents": 26872719.671945035
+          "expectedNPVCents": 26886597.434043117
+        },
+        {
+          "filingAge0Months": 837,
+          "filingAge1Months": 849,
+          "expectedNPVCents": 26885507.82430173
+        },
+        {
+          "filingAge0Months": 836,
+          "filingAge1Months": 849,
+          "expectedNPVCents": 26884530.377966125
         }
       ]
     }
@@ -44859,7 +44859,7 @@
         {
           "filingAge0Months": 792,
           "filingAge1Months": 834,
-          "expectedNPVCents": 63786590.7199179
+          "expectedNPVCents": 63786590.71991789
         }
       ]
     }
@@ -46799,32 +46799,32 @@
     "output": {
       "filingAge0Months": 840,
       "filingAge1Months": 834,
-      "expectedNPVCents": 113070100.35840052,
+      "expectedNPVCents": 113079361.88354662,
       "top5": [
         {
           "filingAge0Months": 840,
           "filingAge1Months": 834,
-          "expectedNPVCents": 113070100.35840052
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 835,
-          "expectedNPVCents": 113006769.33001532
-        },
-        {
-          "filingAge0Months": 838,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 112983815.51658556
+          "expectedNPVCents": 113079361.88354662
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 834,
-          "expectedNPVCents": 112977874.13857701
+          "expectedNPVCents": 113049932.8766045
+        },
+        {
+          "filingAge0Months": 838,
+          "filingAge1Months": 834,
+          "expectedNPVCents": 113040523.82479753
         },
         {
           "filingAge0Months": 840,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 112956185.1597518
+          "filingAge1Months": 835,
+          "expectedNPVCents": 113019018.44391818
+        },
+        {
+          "filingAge0Months": 839,
+          "filingAge1Months": 835,
+          "expectedNPVCents": 112989589.4369761
         }
       ]
     }
@@ -47284,18 +47284,18 @@
         },
         {
           "filingAge0Months": 788,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 54809826.562669724
+          "filingAge1Months": 839,
+          "expectedNPVCents": 54817302.785498776
         },
         {
           "filingAge0Months": 789,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 54807994.63820384
+          "filingAge1Months": 839,
+          "expectedNPVCents": 54815470.861032896
         },
         {
           "filingAge0Months": 788,
-          "filingAge1Months": 837,
-          "expectedNPVCents": 54803491.80001157
+          "filingAge1Months": 838,
+          "expectedNPVCents": 54814532.303963475
         }
       ]
     }
@@ -47687,7 +47687,7 @@
         {
           "filingAge0Months": 832,
           "filingAge1Months": 745,
-          "expectedNPVCents": 74581127.09869128
+          "expectedNPVCents": 74585337.01851614
         },
         {
           "filingAge0Months": 831,
@@ -47700,9 +47700,9 @@
           "expectedNPVCents": 74580731.88127825
         },
         {
-          "filingAge0Months": 829,
+          "filingAge0Months": 833,
           "filingAge1Months": 745,
-          "expectedNPVCents": 74570104.79101141
+          "expectedNPVCents": 74578593.06651734
         }
       ]
     }
@@ -50458,32 +50458,32 @@
     "output": {
       "filingAge0Months": 834,
       "filingAge1Months": 867,
-      "expectedNPVCents": 86308662.4678859,
+      "expectedNPVCents": 86327559.55839448,
       "top5": [
         {
           "filingAge0Months": 834,
           "filingAge1Months": 867,
-          "expectedNPVCents": 86308662.4678859
+          "expectedNPVCents": 86327559.55839448
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 867,
-          "expectedNPVCents": 86202547.05036922
+          "expectedNPVCents": 86227840.07920381
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 867,
-          "expectedNPVCents": 86097826.94791506
+          "expectedNPVCents": 86129515.91507553
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 867,
-          "expectedNPVCents": 86014283.16731355
+          "expectedNPVCents": 86026784.31949607
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 867,
-          "expectedNPVCents": 85981116.42197654
+          "expectedNPVCents": 86018910.6029936
         }
       ]
     }
@@ -51705,9 +51705,14 @@
     },
     "output": {
       "filingAge0Months": 746,
-      "filingAge1Months": 837,
-      "expectedNPVCents": 12637511.733045127,
+      "filingAge1Months": 839,
+      "expectedNPVCents": 12637783.173093682,
       "top5": [
+        {
+          "filingAge0Months": 746,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 12637783.173093682
+        },
         {
           "filingAge0Months": 746,
           "filingAge1Months": 837,
@@ -51719,19 +51724,14 @@
           "expectedNPVCents": 12637236.345328255
         },
         {
-          "filingAge0Months": 746,
+          "filingAge0Months": 747,
           "filingAge1Months": 839,
-          "expectedNPVCents": 12634540.635288911
+          "expectedNPVCents": 12633419.779834582
         },
         {
           "filingAge0Months": 747,
           "filingAge1Months": 837,
           "expectedNPVCents": 12633148.339786028
-        },
-        {
-          "filingAge0Months": 747,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 12632872.952069156
         }
       ]
     }
@@ -51889,14 +51889,14 @@
           "expectedNPVCents": 49587045.09874862
         },
         {
-          "filingAge0Months": 748,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 49582564.841442235
+          "filingAge0Months": 746,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 49585846.89871525
         },
         {
-          "filingAge0Months": 751,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 49582341.08144423
+          "filingAge0Months": 750,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 49583588.51243652
         }
       ]
     }
@@ -52655,9 +52655,24 @@
     },
     "output": {
       "filingAge0Months": 745,
-      "filingAge1Months": 837,
-      "expectedNPVCents": 60958494.30312221,
+      "filingAge1Months": 839,
+      "expectedNPVCents": 60963569.71777399,
       "top5": [
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 60963569.71777399
+        },
+        {
+          "filingAge0Months": 746,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 60962382.7665788
+        },
+        {
+          "filingAge0Months": 747,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 60960193.16858746
+        },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 837,
@@ -52667,21 +52682,6 @@
           "filingAge0Months": 745,
           "filingAge1Months": 840,
           "expectedNPVCents": 60957791.48329814
-        },
-        {
-          "filingAge0Months": 746,
-          "filingAge1Months": 837,
-          "expectedNPVCents": 60957307.35192707
-        },
-        {
-          "filingAge0Months": 746,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 60956604.53210295
-        },
-        {
-          "filingAge0Months": 747,
-          "filingAge1Months": 837,
-          "expectedNPVCents": 60955117.753935724
         }
       ]
     }
@@ -53453,24 +53453,24 @@
           "expectedNPVCents": 92617818.74834877
         },
         {
+          "filingAge0Months": 786,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 92617224.50168075
+        },
+        {
+          "filingAge0Months": 786,
+          "filingAge1Months": 837,
+          "expectedNPVCents": 92616630.25501278
+        },
+        {
           "filingAge0Months": 787,
           "filingAge1Months": 835,
           "expectedNPVCents": 92616314.44894597
         },
         {
           "filingAge0Months": 786,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 92614847.51500878
-        },
-        {
-          "filingAge0Months": 787,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 92613343.21560603
-        },
-        {
-          "filingAge0Months": 788,
-          "filingAge1Months": 835,
-          "expectedNPVCents": 92612810.14954323
+          "filingAge1Months": 838,
+          "expectedNPVCents": 92616036.0083448
         }
       ]
     }
@@ -54350,9 +54350,14 @@
     },
     "output": {
       "filingAge0Months": 772,
-      "filingAge1Months": 837,
-      "expectedNPVCents": 66919734.19378961,
+      "filingAge1Months": 838,
+      "expectedNPVCents": 66920990.29211668,
       "top5": [
+        {
+          "filingAge0Months": 772,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 66920990.29211668
+        },
         {
           "filingAge0Months": 772,
           "filingAge1Months": 837,
@@ -54365,18 +54370,13 @@
         },
         {
           "filingAge0Months": 772,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 66907413.982385494
-        },
-        {
-          "filingAge0Months": 772,
           "filingAge1Months": 840,
           "expectedNPVCents": 66907365.7169411
         },
         {
           "filingAge0Months": 772,
-          "filingAge1Months": 835,
-          "expectedNPVCents": 66891164.512167
+          "filingAge1Months": 839,
+          "expectedNPVCents": 66905438.71144658
         }
       ]
     }
@@ -54633,32 +54633,32 @@
     "output": {
       "filingAge0Months": 806,
       "filingAge1Months": 834,
-      "expectedNPVCents": 22520292.922256216,
+      "expectedNPVCents": 22524618.286787808,
       "top5": [
         {
           "filingAge0Months": 806,
           "filingAge1Months": 834,
-          "expectedNPVCents": 22520292.922256216
+          "expectedNPVCents": 22524618.286787808
         },
         {
           "filingAge0Months": 806,
           "filingAge1Months": 835,
-          "expectedNPVCents": 22496356.375611085
+          "expectedNPVCents": 22502123.52831986
         },
         {
           "filingAge0Months": 807,
           "filingAge1Months": 834,
-          "expectedNPVCents": 22493727.365751885
+          "expectedNPVCents": 22498052.730283476
         },
         {
           "filingAge0Months": 808,
           "filingAge1Months": 834,
-          "expectedNPVCents": 22477671.662452444
+          "expectedNPVCents": 22481997.026984017
         },
         {
           "filingAge0Months": 806,
           "filingAge1Months": 836,
-          "expectedNPVCents": 22472824.86069557
+          "expectedNPVCents": 22480033.801581528
         }
       ]
     }
@@ -56512,33 +56512,33 @@
     },
     "output": {
       "filingAge0Months": 839,
-      "filingAge1Months": 814,
-      "expectedNPVCents": 110278959.72136563,
+      "filingAge1Months": 811,
+      "expectedNPVCents": 110338688.38051313,
       "top5": [
         {
           "filingAge0Months": 839,
-          "filingAge1Months": 814,
-          "expectedNPVCents": 110278959.72136563
-        },
-        {
-          "filingAge0Months": 839,
           "filingAge1Months": 811,
-          "expectedNPVCents": 110278959.7213656
+          "expectedNPVCents": 110338688.38051313
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 812,
-          "expectedNPVCents": 110278959.7213656
+          "expectedNPVCents": 110338688.38051313
+        },
+        {
+          "filingAge0Months": 839,
+          "filingAge1Months": 814,
+          "expectedNPVCents": 110338688.38051313
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 816,
-          "expectedNPVCents": 110278959.7213656
+          "expectedNPVCents": 110338688.38051313
         },
         {
           "filingAge0Months": 839,
-          "filingAge1Months": 817,
-          "expectedNPVCents": 110268476.68556945
+          "filingAge1Months": 815,
+          "expectedNPVCents": 110328205.34471703
         }
       ]
     }
@@ -57635,7 +57635,7 @@
         {
           "filingAge0Months": 839,
           "filingAge1Months": 795,
-          "expectedNPVCents": 43594841.88871019
+          "expectedNPVCents": 43614788.36156333
         },
         {
           "filingAge0Months": 840,
@@ -57645,7 +57645,7 @@
         {
           "filingAge0Months": 839,
           "filingAge1Months": 796,
-          "expectedNPVCents": 43485220.71165783
+          "expectedNPVCents": 43505167.18451093
         }
       ]
     }
@@ -58405,32 +58405,32 @@
     "output": {
       "filingAge0Months": 855,
       "filingAge1Months": 833,
-      "expectedNPVCents": 54061667.91434197,
+      "expectedNPVCents": 54071711.83507956,
       "top5": [
         {
           "filingAge0Months": 855,
           "filingAge1Months": 833,
-          "expectedNPVCents": 54061667.91434197
+          "expectedNPVCents": 54071711.83507956
         },
         {
           "filingAge0Months": 855,
           "filingAge1Months": 834,
-          "expectedNPVCents": 53908295.42738541
+          "expectedNPVCents": 53921622.93759482
         },
         {
           "filingAge0Months": 855,
           "filingAge1Months": 832,
-          "expectedNPVCents": 53840497.66829517
+          "expectedNPVCents": 53847257.999560796
         },
         {
           "filingAge0Months": 855,
           "filingAge1Months": 835,
-          "expectedNPVCents": 53756294.00852177
+          "expectedNPVCents": 53772905.108203135
         },
         {
           "filingAge0Months": 855,
           "filingAge1Months": 836,
-          "expectedNPVCents": 53618668.65323053
+          "expectedNPVCents": 53638756.494705625
         }
       ]
     }
@@ -58554,32 +58554,32 @@
     "output": {
       "filingAge0Months": 894,
       "filingAge1Months": 834,
-      "expectedNPVCents": 49227303.496296994,
+      "expectedNPVCents": 49242622.60228301,
       "top5": [
         {
           "filingAge0Months": 894,
           "filingAge1Months": 834,
-          "expectedNPVCents": 49227303.496296994
-        },
-        {
-          "filingAge0Months": 894,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 49023229.802185714
+          "expectedNPVCents": 49242622.60228301
         },
         {
           "filingAge0Months": 894,
           "filingAge1Months": 835,
-          "expectedNPVCents": 49015103.29026122
+          "expectedNPVCents": 49035336.071752176
         },
         {
           "filingAge0Months": 894,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 48830493.53552503
+          "filingAge1Months": 833,
+          "expectedNPVCents": 49033346.19293114
         },
         {
           "filingAge0Months": 894,
           "filingAge1Months": 836,
-          "expectedNPVCents": 48815911.87038932
+          "expectedNPVCents": 48841347.367120825
+        },
+        {
+          "filingAge0Months": 894,
+          "filingAge1Months": 832,
+          "expectedNPVCents": 48835696.25076558
         }
       ]
     }
@@ -59321,13 +59321,13 @@
         },
         {
           "filingAge0Months": 773,
-          "filingAge1Months": 829,
-          "expectedNPVCents": 123940660.2205731
+          "filingAge1Months": 832,
+          "expectedNPVCents": 123945536.26579757
         },
         {
           "filingAge0Months": 773,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 123937971.7330582
+          "filingAge1Months": 829,
+          "expectedNPVCents": 123940660.2205731
         },
         {
           "filingAge0Months": 773,
@@ -60141,17 +60141,17 @@
     "output": {
       "filingAge0Months": 848,
       "filingAge1Months": 839,
-      "expectedNPVCents": 18705837.04510923,
+      "expectedNPVCents": 18710511.260202754,
       "top5": [
         {
           "filingAge0Months": 848,
           "filingAge1Months": 839,
-          "expectedNPVCents": 18705837.04510923
+          "expectedNPVCents": 18710511.260202754
         },
         {
           "filingAge0Months": 848,
           "filingAge1Months": 838,
-          "expectedNPVCents": 18690400.606684577
+          "expectedNPVCents": 18693516.75008026
         },
         {
           "filingAge0Months": 848,
@@ -60161,7 +60161,7 @@
         {
           "filingAge0Months": 848,
           "filingAge1Months": 837,
-          "expectedNPVCents": 18674964.168259926
+          "expectedNPVCents": 18676522.23995776
         },
         {
           "filingAge0Months": 848,
@@ -60308,14 +60308,14 @@
           "expectedNPVCents": 40238968.1069593
         },
         {
+          "filingAge0Months": 807,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 40238503.256449394
+        },
+        {
           "filingAge0Months": 814,
           "filingAge1Months": 840,
           "expectedNPVCents": 40238371.805902965
-        },
-        {
-          "filingAge0Months": 809,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 40236290.08790664
         }
       ]
     }
@@ -62430,7 +62430,7 @@
         {
           "filingAge0Months": 891,
           "filingAge1Months": 839,
-          "expectedNPVCents": 44613630.750337884
+          "expectedNPVCents": 44630129.53545524
         },
         {
           "filingAge0Months": 891,
@@ -63966,32 +63966,32 @@
     "output": {
       "filingAge0Months": 830,
       "filingAge1Months": 758,
-      "expectedNPVCents": 19723331.8053617,
+      "expectedNPVCents": 19723768.007626154,
       "top5": [
         {
           "filingAge0Months": 830,
           "filingAge1Months": 758,
-          "expectedNPVCents": 19723331.8053617
+          "expectedNPVCents": 19723768.007626154
         },
         {
           "filingAge0Months": 830,
           "filingAge1Months": 759,
-          "expectedNPVCents": 19723331.8053617
+          "expectedNPVCents": 19723768.007626154
         },
         {
           "filingAge0Months": 830,
           "filingAge1Months": 760,
-          "expectedNPVCents": 19723331.8053617
+          "expectedNPVCents": 19723768.007626154
         },
         {
           "filingAge0Months": 830,
           "filingAge1Months": 761,
-          "expectedNPVCents": 19723331.8053617
+          "expectedNPVCents": 19723768.007626154
         },
         {
           "filingAge0Months": 830,
           "filingAge1Months": 762,
-          "expectedNPVCents": 19723331.8053617
+          "expectedNPVCents": 19723768.007626154
         }
       ]
     }
@@ -64745,22 +64745,22 @@
         {
           "filingAge0Months": 839,
           "filingAge1Months": 886,
-          "expectedNPVCents": 48023015.49676454
+          "expectedNPVCents": 48048984.345272966
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 886,
-          "expectedNPVCents": 48019059.81502255
+          "expectedNPVCents": 48041033.456068054
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 886,
-          "expectedNPVCents": 47992561.87544015
+          "expectedNPVCents": 48010040.90809003
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 886,
-          "expectedNPVCents": 47966090.406092495
+          "expectedNPVCents": 47979074.830346696
         }
       ]
     }
@@ -66515,22 +66515,22 @@
     "output": {
       "filingAge0Months": 853,
       "filingAge1Months": 838,
-      "expectedNPVCents": 29775601.257020388,
+      "expectedNPVCents": 29795134.305736396,
       "top5": [
         {
           "filingAge0Months": 853,
           "filingAge1Months": 838,
-          "expectedNPVCents": 29775601.257020388
-        },
-        {
-          "filingAge0Months": 853,
-          "filingAge1Months": 837,
-          "expectedNPVCents": 29690938.348917075
+          "expectedNPVCents": 29795134.305736396
         },
         {
           "filingAge0Months": 853,
           "filingAge1Months": 839,
-          "expectedNPVCents": 29687786.80383091
+          "expectedNPVCents": 29714055.386586912
+        },
+        {
+          "filingAge0Months": 853,
+          "filingAge1Months": 837,
+          "expectedNPVCents": 29704409.416997083
         },
         {
           "filingAge0Months": 853,
@@ -66540,7 +66540,7 @@
         {
           "filingAge0Months": 853,
           "filingAge1Months": 836,
-          "expectedNPVCents": 29596868.451024476
+          "expectedNPVCents": 29603603.985064484
         }
       ]
     }
@@ -66947,32 +66947,32 @@
     "output": {
       "filingAge0Months": 835,
       "filingAge1Months": 831,
-      "expectedNPVCents": 90609776.44017653,
+      "expectedNPVCents": 90631063.72964922,
       "top5": [
         {
           "filingAge0Months": 835,
           "filingAge1Months": 831,
-          "expectedNPVCents": 90609776.44017653
+          "expectedNPVCents": 90631063.72964922
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 825,
-          "expectedNPVCents": 90598302.59677586
+          "expectedNPVCents": 90619589.88624842
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 826,
-          "expectedNPVCents": 90598302.59677586
+          "expectedNPVCents": 90619589.88624842
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 827,
-          "expectedNPVCents": 90598302.59677586
+          "expectedNPVCents": 90619589.88624842
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 828,
-          "expectedNPVCents": 90598302.59677586
+          "expectedNPVCents": 90619589.88624842
         }
       ]
     }
@@ -67103,9 +67103,9 @@
           "expectedNPVCents": 76164000.16668847
         },
         {
-          "filingAge0Months": 749,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 76158564.60455461
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 76163561.57540038
         }
       ]
     }
@@ -67511,24 +67511,24 @@
           "expectedNPVCents": 109351554.29648332
         },
         {
+          "filingAge0Months": 839,
+          "filingAge1Months": 824,
+          "expectedNPVCents": 109323980.51341994
+        },
+        {
           "filingAge0Months": 840,
           "filingAge1Months": 825,
           "expectedNPVCents": 109305552.9773499
         },
         {
           "filingAge0Months": 839,
-          "filingAge1Months": 824,
-          "expectedNPVCents": 109264516.55102113
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 826,
-          "expectedNPVCents": 109259551.65821646
+          "filingAge1Months": 825,
+          "expectedNPVCents": 109277979.19428651
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 824,
-          "expectedNPVCents": 109232647.59555109
+          "expectedNPVCents": 109276899.8466385
         }
       ]
     }
@@ -68087,32 +68087,32 @@
     "output": {
       "filingAge0Months": 837,
       "filingAge1Months": 840,
-      "expectedNPVCents": 75589811.43066369,
+      "expectedNPVCents": 75612486.79422602,
       "top5": [
         {
           "filingAge0Months": 837,
           "filingAge1Months": 840,
-          "expectedNPVCents": 75589811.43066369
+          "expectedNPVCents": 75612486.79422602
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 839,
-          "expectedNPVCents": 75535988.30900927
+          "expectedNPVCents": 75589361.0620956
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 838,
-          "expectedNPVCents": 75516909.56924923
-        },
-        {
-          "filingAge0Months": 837,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 75498904.18820468
+          "expectedNPVCents": 75566407.89453155
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 837,
-          "expectedNPVCents": 75498003.52024148
+          "expectedNPVCents": 75543627.4177198
+        },
+        {
+          "filingAge0Months": 837,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 75540951.69078699
         }
       ]
     }
@@ -68683,24 +68683,24 @@
           "expectedNPVCents": 19770334.01945349
         },
         {
+          "filingAge0Months": 839,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 19765055.954617888
+        },
+        {
           "filingAge0Months": 840,
           "filingAge1Months": 746,
           "expectedNPVCents": 19760578.666011326
         },
         {
           "filingAge0Months": 839,
-          "filingAge1Months": 745,
-          "expectedNPVCents": 19755852.09857664
+          "filingAge1Months": 746,
+          "expectedNPVCents": 19755300.601175737
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 747,
           "expectedNPVCents": 19750309.21616303
-        },
-        {
-          "filingAge0Months": 839,
-          "filingAge1Months": 746,
-          "expectedNPVCents": 19746096.74513449
         }
       ]
     }
@@ -69724,34 +69724,34 @@
       ]
     },
     "output": {
-      "filingAge0Months": 829,
+      "filingAge0Months": 830,
       "filingAge1Months": 745,
-      "expectedNPVCents": 33685390.41997671,
+      "expectedNPVCents": 33685540.5389983,
       "top5": [
         {
-          "filingAge0Months": 829,
+          "filingAge0Months": 830,
           "filingAge1Months": 745,
-          "expectedNPVCents": 33685390.41997671
+          "expectedNPVCents": 33685540.5389983
         },
         {
-          "filingAge0Months": 829,
+          "filingAge0Months": 830,
           "filingAge1Months": 746,
-          "expectedNPVCents": 33685390.41997671
+          "expectedNPVCents": 33685540.5389983
         },
         {
-          "filingAge0Months": 829,
+          "filingAge0Months": 830,
           "filingAge1Months": 747,
-          "expectedNPVCents": 33685390.41997671
+          "expectedNPVCents": 33685540.5389983
         },
         {
-          "filingAge0Months": 829,
+          "filingAge0Months": 830,
           "filingAge1Months": 748,
-          "expectedNPVCents": 33685390.41997671
+          "expectedNPVCents": 33685540.5389983
         },
         {
-          "filingAge0Months": 829,
+          "filingAge0Months": 830,
           "filingAge1Months": 749,
-          "expectedNPVCents": 33685390.41997671
+          "expectedNPVCents": 33685540.5389983
         }
       ]
     }
@@ -69891,24 +69891,24 @@
           "expectedNPVCents": 109425641.73925592
         },
         {
+          "filingAge0Months": 760,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 109392399.23757614
+        },
+        {
+          "filingAge0Months": 760,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 109378307.0066831
+        },
+        {
           "filingAge0Months": 761,
           "filingAge1Months": 840,
           "expectedNPVCents": 109376814.27840951
         },
         {
           "filingAge0Months": 760,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 109373882.54357001
-        },
-        {
-          "filingAge0Months": 760,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 109361603.80332695
-        },
-        {
-          "filingAge0Months": 760,
           "filingAge1Months": 837,
-          "expectedNPVCents": 109350037.84592229
+          "expectedNPVCents": 109364927.55862826
         }
       ]
     }
@@ -70833,32 +70833,32 @@
     "output": {
       "filingAge0Months": 869,
       "filingAge1Months": 834,
-      "expectedNPVCents": 45921214.81580328,
+      "expectedNPVCents": 45937707.09230164,
       "top5": [
         {
           "filingAge0Months": 869,
           "filingAge1Months": 834,
-          "expectedNPVCents": 45921214.81580328
+          "expectedNPVCents": 45937707.09230164
         },
         {
           "filingAge0Months": 869,
           "filingAge1Months": 833,
-          "expectedNPVCents": 45737314.20439867
+          "expectedNPVCents": 45748309.05539758
         },
         {
           "filingAge0Months": 869,
           "filingAge1Months": 835,
-          "expectedNPVCents": 45698796.46205153
+          "expectedNPVCents": 45720786.16404936
         },
         {
           "filingAge0Months": 869,
           "filingAge1Months": 832,
-          "expectedNPVCents": 45553413.592994064
+          "expectedNPVCents": 45558911.01849354
         },
         {
           "filingAge0Months": 869,
           "filingAge1Months": 836,
-          "expectedNPVCents": 45478008.75669841
+          "expectedNPVCents": 45505495.88419567
         }
       ]
     }
@@ -71431,22 +71431,22 @@
         {
           "filingAge0Months": 839,
           "filingAge1Months": 848,
-          "expectedNPVCents": 26891752.37049701
+          "expectedNPVCents": 26896536.559312683
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 848,
-          "expectedNPVCents": 26875088.81530906
+          "expectedNPVCents": 26879403.96600554
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 848,
-          "expectedNPVCents": 26858542.36361512
+          "expectedNPVCents": 26862388.476192426
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 848,
-          "expectedNPVCents": 26842113.17811524
+          "expectedNPVCents": 26845490.252573363
         }
       ]
     }
@@ -71599,19 +71599,19 @@
           "expectedNPVCents": 56307188.56958393
         },
         {
+          "filingAge0Months": 839,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 56306964.99809573
+        },
+        {
           "filingAge0Months": 840,
           "filingAge1Months": 746,
           "expectedNPVCents": 56302867.50981491
         },
         {
-          "filingAge0Months": 837,
-          "filingAge1Months": 746,
-          "expectedNPVCents": 56295069.77966286
-        },
-        {
           "filingAge0Months": 838,
           "filingAge1Months": 745,
-          "expectedNPVCents": 56289677.78366244
+          "expectedNPVCents": 56299260.15836939
         }
       ]
     }
@@ -71751,12 +71751,17 @@
     "output": {
       "filingAge0Months": 779,
       "filingAge1Months": 838,
-      "expectedNPVCents": 48037661.44236378,
+      "expectedNPVCents": 48057578.314393885,
       "top5": [
         {
           "filingAge0Months": 779,
           "filingAge1Months": 838,
-          "expectedNPVCents": 48037661.44236378
+          "expectedNPVCents": 48057578.314393885
+        },
+        {
+          "filingAge0Months": 779,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 48043837.32148756
         },
         {
           "filingAge0Months": 779,
@@ -71764,19 +71769,14 @@
           "expectedNPVCents": 48030597.67363762
         },
         {
-          "filingAge0Months": 779,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 48017052.56255054
-        },
-        {
           "filingAge0Months": 780,
           "filingAge1Months": 838,
-          "expectedNPVCents": 47998930.20842954
+          "expectedNPVCents": 48018847.08045968
         },
         {
           "filingAge0Months": 780,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 47991866.43970338
+          "filingAge1Months": 839,
+          "expectedNPVCents": 48005106.08755334
         }
       ]
     }
@@ -72678,7 +72678,7 @@
         {
           "filingAge0Months": 843,
           "filingAge1Months": 834,
-          "expectedNPVCents": 15827427.968758667
+          "expectedNPVCents": 15827427.96875864
         }
       ]
     }
@@ -72824,18 +72824,18 @@
         },
         {
           "filingAge0Months": 847,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 45402079.05416153
+        },
+        {
+          "filingAge0Months": 847,
           "filingAge1Months": 829,
           "expectedNPVCents": 45397844.449024394
         },
         {
           "filingAge0Months": 847,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 45389569.34029535
-        },
-        {
-          "filingAge0Months": 847,
           "filingAge1Months": 838,
-          "expectedNPVCents": 45387440.814279936
+          "expectedNPVCents": 45393695.671213076
         }
       ]
     }
@@ -72999,8 +72999,8 @@
         },
         {
           "filingAge0Months": 822,
-          "filingAge1Months": 827,
-          "expectedNPVCents": 48814742.42127668
+          "filingAge1Months": 831,
+          "expectedNPVCents": 48815297.66959953
         }
       ]
     }
@@ -73289,32 +73289,32 @@
     "output": {
       "filingAge0Months": 840,
       "filingAge1Months": 834,
-      "expectedNPVCents": 63365143.363907516,
+      "expectedNPVCents": 63379332.71852338,
       "top5": [
         {
           "filingAge0Months": 840,
           "filingAge1Months": 834,
-          "expectedNPVCents": 63365143.363907516
+          "expectedNPVCents": 63379332.71852338
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 835,
-          "expectedNPVCents": 63296595.026232526
+          "expectedNPVCents": 63315707.218164004
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 834,
-          "expectedNPVCents": 63276419.231940135
+          "expectedNPVCents": 63290608.586555935
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 836,
-          "expectedNPVCents": 63229241.479103565
+          "expectedNPVCents": 63253276.50835065
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 835,
-          "expectedNPVCents": 63207870.89426505
+          "expectedNPVCents": 63226983.08619653
         }
       ]
     }
@@ -73768,24 +73768,24 @@
           "expectedNPVCents": 50984202.242332496
         },
         {
+          "filingAge0Months": 822,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 50969597.79160788
+        },
+        {
+          "filingAge0Months": 822,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 50955289.11183469
+        },
+        {
           "filingAge0Months": 823,
           "filingAge1Months": 840,
           "expectedNPVCents": 50954575.719579525
         },
         {
           "filingAge0Months": 822,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 50938109.93821384
-        },
-        {
-          "filingAge0Months": 824,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 50937549.480102494
-        },
-        {
-          "filingAge0Months": 822,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 50929049.23400631
+          "filingAge1Months": 837,
+          "expectedNPVCents": 50941276.66346994
         }
       ]
     }
@@ -73932,28 +73932,28 @@
     },
     "output": {
       "filingAge0Months": 745,
-      "filingAge1Months": 840,
-      "expectedNPVCents": 14055919.112930516,
+      "filingAge1Months": 839,
+      "expectedNPVCents": 14059367.348304372,
       "top5": [
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 14059367.348304372
+        },
+        {
+          "filingAge0Months": 746,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 14058723.467962911
+        },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 840,
           "expectedNPVCents": 14055919.112930516
         },
         {
-          "filingAge0Months": 745,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 14055445.387431812
-        },
-        {
           "filingAge0Months": 746,
           "filingAge1Months": 840,
           "expectedNPVCents": 14055275.232589059
-        },
-        {
-          "filingAge0Months": 746,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 14054801.507090371
         },
         {
           "filingAge0Months": 745,
@@ -74845,14 +74845,14 @@
           "expectedNPVCents": 96792281.3013115
         },
         {
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 96787826.18996976
+        },
+        {
           "filingAge0Months": 749,
           "filingAge1Months": 840,
           "expectedNPVCents": 96782738.10416839
-        },
-        {
-          "filingAge0Months": 748,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 96782171.8725427
         }
       ]
     }
@@ -76307,7 +76307,7 @@
         {
           "filingAge0Months": 809,
           "filingAge1Months": 832,
-          "expectedNPVCents": 47777248.17824645
+          "expectedNPVCents": 47777248.178246446
         },
         {
           "filingAge0Months": 809,
@@ -76317,7 +76317,7 @@
         {
           "filingAge0Months": 809,
           "filingAge1Months": 830,
-          "expectedNPVCents": 47777165.96015729
+          "expectedNPVCents": 47777165.96015728
         },
         {
           "filingAge0Months": 809,
@@ -77228,19 +77228,19 @@
           "expectedNPVCents": 39108255.756018974
         },
         {
-          "filingAge0Months": 746,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 39100364.78910132
+          "filingAge0Months": 745,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 39106963.924235396
+        },
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 39104577.195010014
         },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 834,
-          "expectedNPVCents": 39099589.94878409
-        },
-        {
-          "filingAge0Months": 745,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 39099206.20767179
+          "expectedNPVCents": 39102816.19920139
         }
       ]
     }
@@ -77382,22 +77382,22 @@
         {
           "filingAge0Months": 848,
           "filingAge1Months": 839,
-          "expectedNPVCents": 115994085.74952032
+          "expectedNPVCents": 116054900.72964859
         },
         {
           "filingAge0Months": 848,
           "filingAge1Months": 838,
-          "expectedNPVCents": 115969401.5047216
+          "expectedNPVCents": 116021528.63054582
         },
         {
           "filingAge0Months": 848,
           "filingAge1Months": 837,
-          "expectedNPVCents": 115945045.69361594
+          "expectedNPVCents": 115988484.96513611
         },
         {
           "filingAge0Months": 848,
           "filingAge1Months": 835,
-          "expectedNPVCents": 115932176.96166107
+          "expectedNPVCents": 115958240.5245732
         }
       ]
     }
@@ -77670,6 +77670,11 @@
           "expectedNPVCents": 28638432.286247723
         },
         {
+          "filingAge0Months": 838,
+          "filingAge1Months": 747,
+          "expectedNPVCents": 28636199.72223793
+        },
+        {
           "filingAge0Months": 835,
           "filingAge1Months": 747,
           "expectedNPVCents": 28635519.951514244
@@ -77683,11 +77688,6 @@
           "filingAge0Months": 832,
           "filingAge1Months": 747,
           "expectedNPVCents": 28633916.31010773
-        },
-        {
-          "filingAge0Months": 836,
-          "filingAge1Months": 746,
-          "expectedNPVCents": 28632949.558417246
         }
       ]
     }
@@ -78894,32 +78894,32 @@
     "output": {
       "filingAge0Months": 835,
       "filingAge1Months": 869,
-      "expectedNPVCents": 62973657.04136804,
+      "expectedNPVCents": 62989778.3019761,
       "top5": [
         {
           "filingAge0Months": 835,
           "filingAge1Months": 869,
-          "expectedNPVCents": 62973657.04136804
+          "expectedNPVCents": 62989778.3019761
+        },
+        {
+          "filingAge0Months": 836,
+          "filingAge1Months": 869,
+          "expectedNPVCents": 62970122.62753419
+        },
+        {
+          "filingAge0Months": 837,
+          "filingAge1Months": 869,
+          "expectedNPVCents": 62968940.256621055
+        },
+        {
+          "filingAge0Months": 838,
+          "filingAge1Months": 869,
+          "expectedNPVCents": 62968267.013420045
         },
         {
           "filingAge0Months": 840,
           "filingAge1Months": 869,
           "expectedNPVCents": 62950480.66077049
-        },
-        {
-          "filingAge0Months": 836,
-          "filingAge1Months": 869,
-          "expectedNPVCents": 62948889.74770896
-        },
-        {
-          "filingAge0Months": 837,
-          "filingAge1Months": 869,
-          "expectedNPVCents": 62942202.55610035
-        },
-        {
-          "filingAge0Months": 838,
-          "filingAge1Months": 869,
-          "expectedNPVCents": 62936024.49220392
         }
       ]
     }
@@ -79060,7 +79060,7 @@
         {
           "filingAge0Months": 745,
           "filingAge1Months": 831,
-          "expectedNPVCents": 69485295.06539807
+          "expectedNPVCents": 69487949.67163727
         }
       ]
     }
@@ -80842,7 +80842,7 @@
         {
           "filingAge0Months": 803,
           "filingAge1Months": 839,
-          "expectedNPVCents": 103750941.17631413
+          "expectedNPVCents": 103777946.03301705
         },
         {
           "filingAge0Months": 805,
@@ -80852,7 +80852,7 @@
         {
           "filingAge0Months": 804,
           "filingAge1Months": 839,
-          "expectedNPVCents": 103694507.86930268
+          "expectedNPVCents": 103721512.72600546
         }
       ]
     }
@@ -80973,19 +80973,19 @@
           "expectedNPVCents": 74047804.2817584
         },
         {
+          "filingAge0Months": 787,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 74037253.14786676
+        },
+        {
           "filingAge0Months": 789,
           "filingAge1Months": 840,
           "expectedNPVCents": 74011024.9784004
         },
         {
-          "filingAge0Months": 787,
+          "filingAge0Months": 788,
           "filingAge1Months": 839,
-          "expectedNPVCents": 74001803.36554022
-        },
-        {
-          "filingAge0Months": 790,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 73973045.6750424
+          "expectedNPVCents": 74001673.84450878
         }
       ]
     }
@@ -82043,12 +82043,12 @@
     "output": {
       "filingAge0Months": 839,
       "filingAge1Months": 865,
-      "expectedNPVCents": 26168646.213631824,
+      "expectedNPVCents": 26186442.121962313,
       "top5": [
         {
           "filingAge0Months": 839,
           "filingAge1Months": 865,
-          "expectedNPVCents": 26168646.213631824
+          "expectedNPVCents": 26186442.121962313
         },
         {
           "filingAge0Months": 840,
@@ -82058,12 +82058,12 @@
         {
           "filingAge0Months": 838,
           "filingAge1Months": 865,
-          "expectedNPVCents": 26071229.03890088
+          "expectedNPVCents": 26082835.066072933
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 865,
-          "expectedNPVCents": 25985989.011011314
+          "expectedNPVCents": 25992178.89216973
         },
         {
           "filingAge0Months": 836,
@@ -83117,7 +83117,7 @@
         {
           "filingAge0Months": 745,
           "filingAge1Months": 839,
-          "expectedNPVCents": 44735551.95787341
+          "expectedNPVCents": 44742104.79577017
         },
         {
           "filingAge0Months": 747,
@@ -83127,7 +83127,7 @@
         {
           "filingAge0Months": 746,
           "filingAge1Months": 839,
-          "expectedNPVCents": 44723668.880950354
+          "expectedNPVCents": 44730221.71884707
         }
       ]
     }
@@ -83698,27 +83698,27 @@
     "output": {
       "filingAge0Months": 866,
       "filingAge1Months": 832,
-      "expectedNPVCents": 46264121.581712745,
+      "expectedNPVCents": 46267511.69100949,
       "top5": [
         {
           "filingAge0Months": 866,
           "filingAge1Months": 832,
-          "expectedNPVCents": 46264121.581712745
+          "expectedNPVCents": 46267511.69100949
         },
         {
           "filingAge0Months": 866,
           "filingAge1Months": 831,
-          "expectedNPVCents": 46181892.404999085
+          "expectedNPVCents": 46184120.19110836
         },
         {
           "filingAge0Months": 866,
           "filingAge1Months": 833,
-          "expectedNPVCents": 46130436.43975272
+          "expectedNPVCents": 46134892.01197127
         },
         {
           "filingAge0Months": 866,
           "filingAge1Months": 830,
-          "expectedNPVCents": 46106515.65967823
+          "expectedNPVCents": 46107677.98286567
         },
         {
           "filingAge0Months": 866,
@@ -84321,9 +84321,9 @@
           "expectedNPVCents": 46847821.72239531
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 818,
-          "expectedNPVCents": 46842553.54431955
+          "filingAge0Months": 839,
+          "filingAge1Months": 821,
+          "expectedNPVCents": 46843449.40019656
         }
       ]
     }
@@ -84622,7 +84622,7 @@
         {
           "filingAge0Months": 847,
           "filingAge1Months": 839,
-          "expectedNPVCents": 95184164.40353325
+          "expectedNPVCents": 95204342.14029035
         },
         {
           "filingAge0Months": 847,
@@ -86001,32 +86001,32 @@
     "output": {
       "filingAge0Months": 825,
       "filingAge1Months": 836,
-      "expectedNPVCents": 78409786.51767345,
+      "expectedNPVCents": 78442284.44748043,
       "top5": [
         {
           "filingAge0Months": 825,
           "filingAge1Months": 836,
-          "expectedNPVCents": 78409786.51767345
+          "expectedNPVCents": 78442284.44748043
         },
         {
           "filingAge0Months": 824,
           "filingAge1Months": 836,
-          "expectedNPVCents": 78275488.8506444
+          "expectedNPVCents": 78307986.78045134
         },
         {
           "filingAge0Months": 825,
           "filingAge1Months": 837,
-          "expectedNPVCents": 78248563.67758039
+          "expectedNPVCents": 78292217.6131419
         },
         {
           "filingAge0Months": 826,
           "filingAge1Months": 836,
-          "expectedNPVCents": 78178316.97150528
+          "expectedNPVCents": 78210814.90131226
         },
         {
           "filingAge0Months": 825,
           "filingAge1Months": 835,
-          "expectedNPVCents": 78166534.60466044
+          "expectedNPVCents": 78188361.57244116
         }
       ]
     }
@@ -86755,13 +86755,13 @@
         },
         {
           "filingAge0Months": 859,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 85591817.16127227
+          "filingAge1Months": 839,
+          "expectedNPVCents": 85592089.64650051
         },
         {
           "filingAge0Months": 859,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 85577216.32101929
+          "filingAge1Months": 840,
+          "expectedNPVCents": 85591817.16127227
         },
         {
           "filingAge0Months": 859,
@@ -87044,32 +87044,32 @@
     "output": {
       "filingAge0Months": 835,
       "filingAge1Months": 858,
-      "expectedNPVCents": 40092572.88011891,
+      "expectedNPVCents": 40111461.15751325,
       "top5": [
         {
           "filingAge0Months": 835,
           "filingAge1Months": 858,
-          "expectedNPVCents": 40092572.88011891
+          "expectedNPVCents": 40111461.15751325
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 858,
-          "expectedNPVCents": 39949935.54974891
+          "expectedNPVCents": 39962656.22636146
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 858,
-          "expectedNPVCents": 39936224.50277694
-        },
-        {
-          "filingAge0Months": 833,
-          "filingAge1Months": 858,
-          "expectedNPVCents": 39807298.219379
+          "expectedNPVCents": 39961280.38095313
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 858,
-          "expectedNPVCents": 39790089.594577
+          "expectedNPVCents": 39821698.54858395
+        },
+        {
+          "filingAge0Months": 833,
+          "filingAge1Months": 858,
+          "expectedNPVCents": 39813851.29520969
         }
       ]
     }
@@ -87563,32 +87563,32 @@
     "output": {
       "filingAge0Months": 791,
       "filingAge1Months": 839,
-      "expectedNPVCents": 39115770.38042783,
+      "expectedNPVCents": 39142752.758118905,
       "top5": [
         {
           "filingAge0Months": 791,
           "filingAge1Months": 839,
-          "expectedNPVCents": 39115770.38042783
+          "expectedNPVCents": 39142752.758118905
         },
         {
           "filingAge0Months": 792,
           "filingAge1Months": 839,
-          "expectedNPVCents": 39099045.42407231
+          "expectedNPVCents": 39126027.80176339
         },
         {
           "filingAge0Months": 793,
           "filingAge1Months": 839,
-          "expectedNPVCents": 39091928.71114753
+          "expectedNPVCents": 39118911.08883863
         },
         {
           "filingAge0Months": 794,
           "filingAge1Months": 839,
-          "expectedNPVCents": 39073629.46037787
+          "expectedNPVCents": 39100611.838069014
         },
         {
-          "filingAge0Months": 791,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 39065462.28349698
+          "filingAge0Months": 795,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 39081585.854528435
         }
       ]
     }
@@ -88142,33 +88142,33 @@
     },
     "output": {
       "filingAge0Months": 745,
-      "filingAge1Months": 840,
-      "expectedNPVCents": 45324702.42476642,
+      "filingAge1Months": 839,
+      "expectedNPVCents": 45326220.78407272,
       "top5": [
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 45326220.78407272
+        },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 840,
           "expectedNPVCents": 45324702.42476642
         },
         {
-          "filingAge0Months": 746,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 45308480.3156687
+          "filingAge0Months": 745,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 45314269.2602372
         },
         {
           "filingAge0Months": 745,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 45307528.900272466
+          "filingAge1Months": 837,
+          "expectedNPVCents": 45312089.3285349
         },
         {
-          "filingAge0Months": 747,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 45305711.06480545
-        },
-        {
-          "filingAge0Months": 748,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 45302404.18945448
+          "filingAge0Months": 745,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 45310130.16665697
         }
       ]
     }
@@ -89331,32 +89331,32 @@
     "output": {
       "filingAge0Months": 890,
       "filingAge1Months": 832,
-      "expectedNPVCents": 64635270.884866595,
+      "expectedNPVCents": 64640385.68041551,
       "top5": [
         {
           "filingAge0Months": 890,
           "filingAge1Months": 832,
-          "expectedNPVCents": 64635270.884866595
+          "expectedNPVCents": 64640385.68041551
         },
         {
           "filingAge0Months": 890,
           "filingAge1Months": 833,
-          "expectedNPVCents": 64504344.461460285
+          "expectedNPVCents": 64511164.18885888
         },
         {
           "filingAge0Months": 890,
           "filingAge1Months": 831,
-          "expectedNPVCents": 64438473.238337986
+          "expectedNPVCents": 64441883.10203727
         },
         {
           "filingAge0Months": 890,
           "filingAge1Months": 834,
-          "expectedNPVCents": 64386124.705551155
+          "expectedNPVCents": 64394744.08323545
         },
         {
           "filingAge0Months": 890,
           "filingAge1Months": 835,
-          "expectedNPVCents": 64258735.614939116
+          "expectedNPVCents": 64269059.92447308
         }
       ]
     }
@@ -90117,18 +90117,18 @@
         },
         {
           "filingAge0Months": 761,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 60441006.17044961
+        },
+        {
+          "filingAge0Months": 761,
           "filingAge1Months": 837,
           "expectedNPVCents": 60434989.94813948
         },
         {
           "filingAge0Months": 761,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 60420665.28168732
-        },
-        {
-          "filingAge0Months": 761,
           "filingAge1Months": 838,
-          "expectedNPVCents": 60420490.912465654
+          "expectedNPVCents": 60430333.2779958
         },
         {
           "filingAge0Months": 761,
@@ -90467,19 +90467,19 @@
           "expectedNPVCents": 125352850.52511021
         },
         {
+          "filingAge0Months": 814,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 125320224.3998517
+        },
+        {
           "filingAge0Months": 812,
           "filingAge1Months": 840,
           "expectedNPVCents": 125299380.19485742
         },
         {
-          "filingAge0Months": 811,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 125270781.23515204
-        },
-        {
-          "filingAge0Months": 815,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 125265220.4886897
+          "filingAge0Months": 813,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 125292574.21030818
         }
       ]
     }
@@ -91060,14 +91060,14 @@
           "expectedNPVCents": 127605395.63211377
         },
         {
+          "filingAge0Months": 751,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 127570805.9425543
+        },
+        {
           "filingAge0Months": 754,
           "filingAge1Months": 840,
           "expectedNPVCents": 127541313.695618
-        },
-        {
-          "filingAge0Months": 751,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 127506887.93962477
         }
       ]
     }
@@ -94399,13 +94399,13 @@
         },
         {
           "filingAge0Months": 784,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 56492740.753280446
+          "filingAge1Months": 838,
+          "expectedNPVCents": 56494046.613494
         },
         {
           "filingAge0Months": 784,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 56484545.88354747
+          "filingAge1Months": 839,
+          "expectedNPVCents": 56493372.30555001
         }
       ]
     }
@@ -95711,22 +95711,22 @@
     "output": {
       "filingAge0Months": 884,
       "filingAge1Months": 838,
-      "expectedNPVCents": 43977760.39918523,
+      "expectedNPVCents": 44008927.2827523,
       "top5": [
         {
           "filingAge0Months": 884,
           "filingAge1Months": 838,
-          "expectedNPVCents": 43977760.39918523
+          "expectedNPVCents": 44008927.2827523
         },
         {
           "filingAge0Months": 884,
           "filingAge1Months": 839,
-          "expectedNPVCents": 43838612.456085004
+          "expectedNPVCents": 43880168.30084115
         },
         {
           "filingAge0Months": 884,
           "filingAge1Months": 837,
-          "expectedNPVCents": 43795586.28444667
+          "expectedNPVCents": 43816364.206824735
         },
         {
           "filingAge0Months": 884,
@@ -95736,7 +95736,7 @@
         {
           "filingAge0Months": 884,
           "filingAge1Months": 836,
-          "expectedNPVCents": 43613412.16970815
+          "expectedNPVCents": 43623801.13089716
         }
       ]
     }
@@ -96192,22 +96192,22 @@
         {
           "filingAge0Months": 796,
           "filingAge1Months": 830,
-          "expectedNPVCents": 65588787.87642879
+          "expectedNPVCents": 65589933.91638116
         },
         {
           "filingAge0Months": 796,
           "filingAge1Months": 831,
-          "expectedNPVCents": 65585508.371998765
+          "expectedNPVCents": 65587800.45190349
         },
         {
           "filingAge0Months": 796,
           "filingAge1Months": 832,
-          "expectedNPVCents": 65582652.65453982
+          "expectedNPVCents": 65586090.77439695
         },
         {
           "filingAge0Months": 796,
           "filingAge1Months": 833,
-          "expectedNPVCents": 65580219.87509264
+          "expectedNPVCents": 65584804.0349021
         }
       ]
     }
@@ -96519,9 +96519,9 @@
           "expectedNPVCents": 82567134.26521105
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 800,
-          "expectedNPVCents": 82552693.11136225
+          "filingAge0Months": 839,
+          "filingAge1Months": 804,
+          "expectedNPVCents": 82553015.22779547
         }
       ]
     }
@@ -97323,22 +97323,22 @@
         {
           "filingAge0Months": 870,
           "filingAge1Months": 839,
-          "expectedNPVCents": 81495156.24984254
+          "expectedNPVCents": 81539651.99654172
         },
         {
           "filingAge0Months": 870,
           "filingAge1Months": 838,
-          "expectedNPVCents": 81468602.52381624
+          "expectedNPVCents": 81505598.9873632
         },
         {
           "filingAge0Months": 870,
           "filingAge1Months": 837,
-          "expectedNPVCents": 81442052.12040554
+          "expectedNPVCents": 81471549.3008022
         },
         {
           "filingAge0Months": 870,
           "filingAge1Months": 836,
-          "expectedNPVCents": 81415505.03965174
+          "expectedNPVCents": 81437502.93689774
         }
       ]
     }
@@ -97454,32 +97454,32 @@
     "output": {
       "filingAge0Months": 833,
       "filingAge1Months": 835,
-      "expectedNPVCents": 26680913.34804073,
+      "expectedNPVCents": 26693052.636067398,
       "top5": [
         {
           "filingAge0Months": 833,
           "filingAge1Months": 835,
-          "expectedNPVCents": 26680913.34804073
+          "expectedNPVCents": 26693052.636067398
+        },
+        {
+          "filingAge0Months": 833,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 26656209.04557275
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 835,
-          "expectedNPVCents": 26644152.326355513
-        },
-        {
-          "filingAge0Months": 833,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 26641326.49631011
-        },
-        {
-          "filingAge0Months": 832,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 26604565.474624902
+          "expectedNPVCents": 26655118.763086546
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 837,
-          "expectedNPVCents": 26602048.286769927
+          "expectedNPVCents": 26619674.097268518
+        },
+        {
+          "filingAge0Months": 832,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 26618275.172591902
         }
       ]
     }
@@ -97736,32 +97736,32 @@
     "output": {
       "filingAge0Months": 832,
       "filingAge1Months": 891,
-      "expectedNPVCents": 90138597.14128743,
+      "expectedNPVCents": 90146033.82457271,
       "top5": [
         {
           "filingAge0Months": 832,
           "filingAge1Months": 891,
-          "expectedNPVCents": 90138597.14128743
+          "expectedNPVCents": 90146033.82457271
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 891,
-          "expectedNPVCents": 89906007.89183906
+          "expectedNPVCents": 89915859.08268444
         },
         {
           "filingAge0Months": 831,
           "filingAge1Months": 891,
-          "expectedNPVCents": 89778374.7393418
+          "expectedNPVCents": 89783300.3347645
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 891,
-          "expectedNPVCents": 89689284.35181293
+          "expectedNPVCents": 89701646.63052091
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 891,
-          "expectedNPVCents": 89474564.82824618
+          "expectedNPVCents": 89489438.1948166
         }
       ]
     }
@@ -97877,32 +97877,32 @@
     "output": {
       "filingAge0Months": 832,
       "filingAge1Months": 820,
-      "expectedNPVCents": 34075690.972547136,
+      "expectedNPVCents": 34077650.55998303,
       "top5": [
         {
           "filingAge0Months": 832,
           "filingAge1Months": 820,
-          "expectedNPVCents": 34075690.972547136
+          "expectedNPVCents": 34077650.55998303
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 817,
-          "expectedNPVCents": 34068630.59518398
+          "expectedNPVCents": 34070590.182619885
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 821,
-          "expectedNPVCents": 34068001.94931635
+          "expectedNPVCents": 34069961.53675226
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 819,
-          "expectedNPVCents": 34067764.16308639
+          "expectedNPVCents": 34069723.750522286
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 814,
-          "expectedNPVCents": 34064064.87741715
+          "expectedNPVCents": 34066024.46485303
         }
       ]
     }
@@ -98059,23 +98059,23 @@
         },
         {
           "filingAge0Months": 750,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 48925028.54467092
+        },
+        {
+          "filingAge0Months": 750,
           "filingAge1Months": 834,
           "expectedNPVCents": 48921227.24067883
         },
         {
           "filingAge0Months": 750,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 48918491.2979569
-        },
-        {
-          "filingAge0Months": 750,
           "filingAge1Months": 837,
-          "expectedNPVCents": 48906184.28399522
+          "expectedNPVCents": 48919258.77742329
         },
         {
           "filingAge0Months": 750,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 48904181.25976144
+          "filingAge1Months": 838,
+          "expectedNPVCents": 48913846.75333264
         }
       ]
     }
@@ -98231,14 +98231,14 @@
           "expectedNPVCents": 66446948.77665413
         },
         {
+          "filingAge0Months": 835,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 66443507.1270389
+        },
+        {
           "filingAge0Months": 833,
           "filingAge1Months": 745,
           "expectedNPVCents": 66441205.67659266
-        },
-        {
-          "filingAge0Months": 835,
-          "filingAge1Months": 745,
-          "expectedNPVCents": 66435628.873176925
         },
         {
           "filingAge0Months": 834,
@@ -98246,9 +98246,9 @@
           "expectedNPVCents": 66427981.91941493
         },
         {
-          "filingAge0Months": 833,
-          "filingAge1Months": 746,
-          "expectedNPVCents": 66422238.81935343
+          "filingAge0Months": 836,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 66426932.812540404
         }
       ]
     }
@@ -98363,9 +98363,19 @@
     },
     "output": {
       "filingAge0Months": 756,
-      "filingAge1Months": 840,
-      "expectedNPVCents": 44466920.03219032,
+      "filingAge1Months": 839,
+      "expectedNPVCents": 44472226.40995132,
       "top5": [
+        {
+          "filingAge0Months": 756,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 44472226.40995132
+        },
+        {
+          "filingAge0Months": 755,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 44470823.217278175
+        },
         {
           "filingAge0Months": 756,
           "filingAge1Months": 840,
@@ -98377,19 +98387,9 @@
           "expectedNPVCents": 44465516.839517154
         },
         {
-          "filingAge0Months": 758,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 44451380.03928923
-        },
-        {
-          "filingAge0Months": 757,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 44451128.772647224
-        },
-        {
-          "filingAge0Months": 759,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 44451009.522007115
+          "filingAge0Months": 756,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 44461796.33193759
         }
       ]
     }
@@ -98537,24 +98537,24 @@
           "expectedNPVCents": 109162513.32513313
         },
         {
+          "filingAge0Months": 839,
+          "filingAge1Months": 828,
+          "expectedNPVCents": 109138051.824087
+        },
+        {
           "filingAge0Months": 838,
           "filingAge1Months": 828,
-          "expectedNPVCents": 109085592.18077826
+          "expectedNPVCents": 109132423.23207708
+        },
+        {
+          "filingAge0Months": 837,
+          "filingAge1Months": 828,
+          "expectedNPVCents": 109109050.86292583
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 828,
-          "expectedNPVCents": 109081097.52524798
-        },
-        {
-          "filingAge0Months": 839,
-          "filingAge1Months": 828,
-          "expectedNPVCents": 109079798.56515437
-        },
-        {
-          "filingAge0Months": 834,
-          "filingAge1Months": 828,
-          "expectedNPVCents": 109078789.3839188
+          "expectedNPVCents": 109104513.05089729
         }
       ]
     }
@@ -98720,14 +98720,14 @@
           "expectedNPVCents": 83932649.73371126
         },
         {
+          "filingAge0Months": 786,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 83932178.11123976
+        },
+        {
           "filingAge0Months": 788,
           "filingAge1Months": 838,
           "expectedNPVCents": 83932026.48468341
-        },
-        {
-          "filingAge0Months": 787,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 83929708.32808991
         }
       ]
     }
@@ -99165,32 +99165,32 @@
     "output": {
       "filingAge0Months": 792,
       "filingAge1Months": 837,
-      "expectedNPVCents": 28758548.140948478,
+      "expectedNPVCents": 28772286.434343386,
       "top5": [
         {
           "filingAge0Months": 792,
           "filingAge1Months": 837,
-          "expectedNPVCents": 28758548.140948478
+          "expectedNPVCents": 28772286.434343386
         },
         {
           "filingAge0Months": 792,
           "filingAge1Months": 838,
-          "expectedNPVCents": 28720427.78713022
+          "expectedNPVCents": 28738347.300254006
         },
         {
           "filingAge0Months": 793,
           "filingAge1Months": 837,
-          "expectedNPVCents": 28695392.068436727
+          "expectedNPVCents": 28709130.36183162
+        },
+        {
+          "filingAge0Months": 792,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 28704491.586685
         },
         {
           "filingAge0Months": 792,
           "filingAge1Months": 840,
           "expectedNPVCents": 28685818.368832666
-        },
-        {
-          "filingAge0Months": 792,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 28682390.853832357
         }
       ]
     }
@@ -99722,13 +99722,13 @@
         },
         {
           "filingAge0Months": 826,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 19319851.194219705
+          "filingAge1Months": 836,
+          "expectedNPVCents": 19322149.819400627
         },
         {
           "filingAge0Months": 826,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 19319487.22472347
+          "filingAge1Months": 832,
+          "expectedNPVCents": 19319851.194219705
         },
         {
           "filingAge0Months": 826,
@@ -99737,8 +99737,8 @@
         },
         {
           "filingAge0Months": 826,
-          "filingAge1Months": 830,
-          "expectedNPVCents": 19315753.2853423
+          "filingAge1Months": 838,
+          "expectedNPVCents": 19316146.775383122
         }
       ]
     }
@@ -100931,12 +100931,12 @@
         {
           "filingAge0Months": 839,
           "filingAge1Months": 850,
-          "expectedNPVCents": 93039165.35147966
+          "expectedNPVCents": 93069326.29778723
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 850,
-          "expectedNPVCents": 93003934.80989054
+          "expectedNPVCents": 93019015.28304428
         },
         {
           "filingAge0Months": 837,
@@ -101269,22 +101269,22 @@
         {
           "filingAge0Months": 842,
           "filingAge1Months": 839,
-          "expectedNPVCents": 114564658.311864
+          "expectedNPVCents": 114586397.82555452
         },
         {
           "filingAge0Months": 842,
           "filingAge1Months": 838,
-          "expectedNPVCents": 114472591.73010291
+          "expectedNPVCents": 114492157.29242437
         },
         {
           "filingAge0Months": 842,
           "filingAge1Months": 837,
-          "expectedNPVCents": 114381031.34729537
+          "expectedNPVCents": 114398422.9582478
         },
         {
           "filingAge0Months": 842,
           "filingAge1Months": 836,
-          "expectedNPVCents": 114289977.76673128
+          "expectedNPVCents": 114305195.42631467
         }
       ]
     }
@@ -104524,32 +104524,32 @@
     "output": {
       "filingAge0Months": 886,
       "filingAge1Months": 834,
-      "expectedNPVCents": 17658507.53358889,
+      "expectedNPVCents": 17663744.93472271,
       "top5": [
         {
           "filingAge0Months": 886,
           "filingAge1Months": 834,
-          "expectedNPVCents": 17658507.53358889
+          "expectedNPVCents": 17663744.93472271
         },
         {
           "filingAge0Months": 886,
           "filingAge1Months": 835,
-          "expectedNPVCents": 17612688.375658333
+          "expectedNPVCents": 17619671.577170093
         },
         {
           "filingAge0Months": 886,
           "filingAge1Months": 833,
-          "expectedNPVCents": 17595965.510447644
+          "expectedNPVCents": 17599457.11120353
         },
         {
           "filingAge0Months": 886,
           "filingAge1Months": 836,
-          "expectedNPVCents": 17567236.748854134
+          "expectedNPVCents": 17575965.75074384
         },
         {
           "filingAge0Months": 886,
           "filingAge1Months": 832,
-          "expectedNPVCents": 17533423.487306405
+          "expectedNPVCents": 17535169.28768434
         }
       ]
     }
@@ -104797,9 +104797,14 @@
     },
     "output": {
       "filingAge0Months": 806,
-      "filingAge1Months": 840,
-      "expectedNPVCents": 17921574.16763595,
+      "filingAge1Months": 834,
+      "expectedNPVCents": 17922228.535731774,
       "top5": [
+        {
+          "filingAge0Months": 806,
+          "filingAge1Months": 834,
+          "expectedNPVCents": 17922228.535731774
+        },
         {
           "filingAge0Months": 806,
           "filingAge1Months": 840,
@@ -104807,23 +104812,18 @@
         },
         {
           "filingAge0Months": 806,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 17919309.959190987
-        },
-        {
-          "filingAge0Months": 806,
           "filingAge1Months": 833,
-          "expectedNPVCents": 17918847.84888646
-        },
-        {
-          "filingAge0Months": 806,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 17918460.264423244
+          "expectedNPVCents": 17921079.701535292
         },
         {
           "filingAge0Months": 806,
           "filingAge1Months": 839,
-          "expectedNPVCents": 17913684.665507875
+          "expectedNPVCents": 17920036.86150842
+        },
+        {
+          "filingAge0Months": 806,
+          "filingAge1Months": 832,
+          "expectedNPVCents": 17920005.39318013
         }
       ]
     }
@@ -105724,32 +105724,32 @@
     "output": {
       "filingAge0Months": 834,
       "filingAge1Months": 839,
-      "expectedNPVCents": 41512713.673464306,
+      "expectedNPVCents": 41538669.17459975,
       "top5": [
         {
           "filingAge0Months": 834,
           "filingAge1Months": 839,
-          "expectedNPVCents": 41512713.673464306
+          "expectedNPVCents": 41538669.17459975
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 838,
-          "expectedNPVCents": 41483772.48523326
-        },
-        {
-          "filingAge0Months": 834,
-          "filingAge1Months": 837,
-          "expectedNPVCents": 41454831.297002204
+          "expectedNPVCents": 41504996.85018814
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 839,
-          "expectedNPVCents": 41449364.31291032
+          "expectedNPVCents": 41479436.54645358
+        },
+        {
+          "filingAge0Months": 834,
+          "filingAge1Months": 837,
+          "expectedNPVCents": 41471324.52577659
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 840,
-          "expectedNPVCents": 41447782.50716079
+          "expectedNPVCents": 41459544.59975469
         }
       ]
     }
@@ -106022,12 +106022,12 @@
     "output": {
       "filingAge0Months": 832,
       "filingAge1Months": 786,
-      "expectedNPVCents": 39488837.572364874,
+      "expectedNPVCents": 39489127.72209853,
       "top5": [
         {
           "filingAge0Months": 832,
           "filingAge1Months": 786,
-          "expectedNPVCents": 39488837.572364874
+          "expectedNPVCents": 39489127.72209853
         },
         {
           "filingAge0Months": 828,
@@ -106328,24 +106328,24 @@
           "expectedNPVCents": 29533906.293259446
         },
         {
-          "filingAge0Months": 746,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 29523869.06400579
-        },
-        {
           "filingAge0Months": 745,
           "filingAge1Months": 839,
-          "expectedNPVCents": 29514641.256778326
+          "expectedNPVCents": 29530721.18597079
         },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 838,
-          "expectedNPVCents": 29513838.619427178
+          "expectedNPVCents": 29527621.415877856
         },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 837,
-          "expectedNPVCents": 29513692.198354475
+          "expectedNPVCents": 29525177.86206337
+        },
+        {
+          "filingAge0Months": 746,
+          "filingAge1Months": 840,
+          "expectedNPVCents": 29523869.06400579
         }
       ]
     }
@@ -106469,17 +106469,22 @@
     "output": {
       "filingAge0Months": 887,
       "filingAge1Months": 837,
-      "expectedNPVCents": 28031644.225354854,
+      "expectedNPVCents": 28044617.854959827,
       "top5": [
         {
           "filingAge0Months": 887,
           "filingAge1Months": 837,
-          "expectedNPVCents": 28031644.225354854
+          "expectedNPVCents": 28044617.854959827
         },
         {
           "filingAge0Months": 887,
           "filingAge1Months": 838,
-          "expectedNPVCents": 28011415.41063583
+          "expectedNPVCents": 28029106.723733522
+        },
+        {
+          "filingAge0Months": 887,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 27998155.341829713
         },
         {
           "filingAge0Months": 887,
@@ -106488,13 +106493,8 @@
         },
         {
           "filingAge0Months": 887,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 27976336.055675894
-        },
-        {
-          "filingAge0Months": 887,
           "filingAge1Months": 836,
-          "expectedNPVCents": 27925405.22426785
+          "expectedNPVCents": 27934250.880816713
         }
       ]
     }
@@ -106739,27 +106739,27 @@
     "output": {
       "filingAge0Months": 836,
       "filingAge1Months": 861,
-      "expectedNPVCents": 20675634.084227953,
+      "expectedNPVCents": 20683475.914386783,
       "top5": [
         {
           "filingAge0Months": 836,
           "filingAge1Months": 861,
-          "expectedNPVCents": 20675634.084227953
+          "expectedNPVCents": 20683475.914386783
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 861,
-          "expectedNPVCents": 20667857.831982456
+          "expectedNPVCents": 20678640.34845085
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 861,
-          "expectedNPVCents": 20645221.80991012
+          "expectedNPVCents": 20658454.898303166
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 861,
-          "expectedNPVCents": 20622830.586654883
+          "expectedNPVCents": 20638514.246972576
         },
         {
           "filingAge0Months": 840,
@@ -107407,12 +107407,12 @@
     "output": {
       "filingAge0Months": 818,
       "filingAge1Months": 839,
-      "expectedNPVCents": 109011522.61156029,
+      "expectedNPVCents": 109068195.83077376,
       "top5": [
         {
           "filingAge0Months": 818,
           "filingAge1Months": 839,
-          "expectedNPVCents": 109011522.61156029
+          "expectedNPVCents": 109068195.83077376
         },
         {
           "filingAge0Months": 818,
@@ -107422,7 +107422,7 @@
         {
           "filingAge0Months": 819,
           "filingAge1Months": 839,
-          "expectedNPVCents": 108914535.2711842
+          "expectedNPVCents": 108971208.49039756
         },
         {
           "filingAge0Months": 819,
@@ -107432,7 +107432,7 @@
         {
           "filingAge0Months": 820,
           "filingAge1Months": 839,
-          "expectedNPVCents": 108818959.0828729
+          "expectedNPVCents": 108875632.30208647
         }
       ]
     }
@@ -108811,17 +108811,17 @@
         {
           "filingAge0Months": 745,
           "filingAge1Months": 836,
-          "expectedNPVCents": 77333454.3046011
+          "expectedNPVCents": 77343479.18925263
+        },
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 837,
+          "expectedNPVCents": 77329630.28476124
         },
         {
           "filingAge0Months": 746,
           "filingAge1Months": 835,
           "expectedNPVCents": 77329354.50107121
-        },
-        {
-          "filingAge0Months": 745,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 77326028.71569629
         }
       ]
     }
@@ -109110,32 +109110,32 @@
     "output": {
       "filingAge0Months": 842,
       "filingAge1Months": 836,
-      "expectedNPVCents": 49850704.2901583,
+      "expectedNPVCents": 49862246.315279864,
       "top5": [
         {
           "filingAge0Months": 842,
           "filingAge1Months": 836,
-          "expectedNPVCents": 49850704.2901583
+          "expectedNPVCents": 49862246.315279864
         },
         {
           "filingAge0Months": 842,
           "filingAge1Months": 835,
-          "expectedNPVCents": 49791929.57874834
+          "expectedNPVCents": 49799624.26216269
         },
         {
           "filingAge0Months": 842,
           "filingAge1Months": 837,
-          "expectedNPVCents": 49761130.06622302
+          "expectedNPVCents": 49776519.433051765
         },
         {
           "filingAge0Months": 842,
           "filingAge1Months": 834,
-          "expectedNPVCents": 49733154.867338374
+          "expectedNPVCents": 49737002.20904557
         },
         {
           "filingAge0Months": 842,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 49674380.155928366
+          "filingAge1Months": 838,
+          "expectedNPVCents": 49691512.803610586
         }
       ]
     }
@@ -112072,32 +112072,32 @@
     "output": {
       "filingAge0Months": 829,
       "filingAge1Months": 837,
-      "expectedNPVCents": 63103743.99543526,
+      "expectedNPVCents": 63121143.995435275,
       "top5": [
         {
           "filingAge0Months": 829,
           "filingAge1Months": 837,
-          "expectedNPVCents": 63103743.99543526
+          "expectedNPVCents": 63121143.995435275
         },
         {
           "filingAge0Months": 830,
           "filingAge1Months": 837,
-          "expectedNPVCents": 63097889.80081715
+          "expectedNPVCents": 63116678.117210105
         },
         {
           "filingAge0Months": 828,
           "filingAge1Months": 837,
-          "expectedNPVCents": 63094716.04311921
+          "expectedNPVCents": 63112116.04311919
         },
         {
           "filingAge0Months": 831,
           "filingAge1Months": 837,
-          "expectedNPVCents": 63075383.137921415
+          "expectedNPVCents": 63095460.605250716
         },
         {
           "filingAge0Months": 827,
           "filingAge1Months": 837,
-          "expectedNPVCents": 63067845.63704583
+          "expectedNPVCents": 63085245.637045816
         }
       ]
     }
@@ -112253,24 +112253,24 @@
           "expectedNPVCents": 71285187.19292337
         },
         {
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 71244118.277667
+        },
+        {
           "filingAge0Months": 746,
           "filingAge1Months": 840,
           "expectedNPVCents": 71219454.66551857
         },
         {
           "filingAge0Months": 745,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 71216344.53807497
-        },
-        {
-          "filingAge0Months": 745,
           "filingAge1Months": 838,
-          "expectedNPVCents": 71192550.55714104
+          "expectedNPVCents": 71216927.50843762
         },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 837,
-          "expectedNPVCents": 71168960.03957038
+          "expectedNPVCents": 71189940.20257153
         }
       ]
     }
@@ -112428,22 +112428,22 @@
         {
           "filingAge0Months": 839,
           "filingAge1Months": 870,
-          "expectedNPVCents": 71282496.75032564
+          "expectedNPVCents": 71304399.63786028
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 870,
-          "expectedNPVCents": 71261936.62923439
+          "expectedNPVCents": 71281450.11085618
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 870,
-          "expectedNPVCents": 71241481.57400446
+          "expectedNPVCents": 71258605.64971332
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 870,
-          "expectedNPVCents": 71221131.63357466
+          "expectedNPVCents": 71235866.30337068
         }
       ]
     }
@@ -113372,32 +113372,32 @@
     "output": {
       "filingAge0Months": 832,
       "filingAge1Months": 802,
-      "expectedNPVCents": 83303677.32159816,
+      "expectedNPVCents": 83310958.84655239,
       "top5": [
         {
           "filingAge0Months": 832,
           "filingAge1Months": 802,
-          "expectedNPVCents": 83303677.32159816
+          "expectedNPVCents": 83310958.84655239
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 803,
-          "expectedNPVCents": 83293368.12826993
+          "expectedNPVCents": 83300649.65322417
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 804,
-          "expectedNPVCents": 83293368.12826993
+          "expectedNPVCents": 83300649.65322414
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 805,
-          "expectedNPVCents": 83293368.12826993
+          "expectedNPVCents": 83300649.65322414
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 806,
-          "expectedNPVCents": 83293368.12826993
+          "expectedNPVCents": 83300649.65322414
         }
       ]
     }
@@ -113545,32 +113545,32 @@
     "output": {
       "filingAge0Months": 833,
       "filingAge1Months": 846,
-      "expectedNPVCents": 36863603.650646694,
+      "expectedNPVCents": 36871000.67637208,
       "top5": [
         {
           "filingAge0Months": 833,
           "filingAge1Months": 846,
-          "expectedNPVCents": 36863603.650646694
+          "expectedNPVCents": 36871000.67637208
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 846,
-          "expectedNPVCents": 36768682.8532963
+          "expectedNPVCents": 36778545.554263465
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 846,
-          "expectedNPVCents": 36716542.13784424
+          "expectedNPVCents": 36721473.48832783
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 846,
-          "expectedNPVCents": 36675109.56111649
+          "expectedNPVCents": 36687437.93732547
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 846,
-          "expectedNPVCents": 36582876.2703762
+          "expectedNPVCents": 36597670.32182697
         }
       ]
     }
@@ -113861,7 +113861,7 @@
         {
           "filingAge0Months": 833,
           "filingAge1Months": 761,
-          "expectedNPVCents": 83175269.69591558
+          "expectedNPVCents": 83182202.64024991
         },
         {
           "filingAge0Months": 831,
@@ -113869,14 +113869,14 @@
           "expectedNPVCents": 83168426.40049584
         },
         {
+          "filingAge0Months": 834,
+          "filingAge1Months": 761,
+          "expectedNPVCents": 83164891.05536066
+        },
+        {
           "filingAge0Months": 830,
           "filingAge1Months": 761,
           "expectedNPVCents": 83153172.90183638
-        },
-        {
-          "filingAge0Months": 834,
-          "filingAge1Months": 761,
-          "expectedNPVCents": 83151390.05849895
         }
       ]
     }
@@ -114156,9 +114156,14 @@
     },
     "output": {
       "filingAge0Months": 757,
-      "filingAge1Months": 840,
-      "expectedNPVCents": 43319469.55335167,
+      "filingAge1Months": 838,
+      "expectedNPVCents": 43324822.45159587,
       "top5": [
+        {
+          "filingAge0Months": 757,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 43324822.45159587
+        },
         {
           "filingAge0Months": 757,
           "filingAge1Months": 840,
@@ -114171,18 +114176,13 @@
         },
         {
           "filingAge0Months": 757,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 43315051.069195196
-        },
-        {
-          "filingAge0Months": 757,
           "filingAge1Months": 836,
           "expectedNPVCents": 43314743.751959674
         },
         {
-          "filingAge0Months": 758,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 43301717.425690226
+          "filingAge0Months": 757,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 43313215.161002204
         }
       ]
     }
@@ -114298,32 +114298,32 @@
     "output": {
       "filingAge0Months": 838,
       "filingAge1Months": 830,
-      "expectedNPVCents": 39294328.90610923,
+      "expectedNPVCents": 39311787.101943545,
       "top5": [
         {
           "filingAge0Months": 838,
           "filingAge1Months": 830,
-          "expectedNPVCents": 39294328.90610923
+          "expectedNPVCents": 39311787.101943545
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 830,
-          "expectedNPVCents": 39251400.91846058
+          "expectedNPVCents": 39263039.715683445
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 830,
-          "expectedNPVCents": 39208472.93081196
+          "expectedNPVCents": 39214292.32942338
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 831,
-          "expectedNPVCents": 39183528.63411135
+          "expectedNPVCents": 39200986.82994564
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 830,
-          "expectedNPVCents": 39167908.188713156
+          "expectedNPVCents": 39191185.783158876
         }
       ]
     }
@@ -115995,14 +115995,14 @@
           "expectedNPVCents": 38524922.88443894
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 765,
-          "expectedNPVCents": 38523236.063281894
+          "filingAge0Months": 839,
+          "filingAge1Months": 763,
+          "expectedNPVCents": 38523620.74745175
         },
         {
           "filingAge0Months": 840,
-          "filingAge1Months": 771,
-          "expectedNPVCents": 38523214.451515295
+          "filingAge1Months": 765,
+          "expectedNPVCents": 38523236.063281894
         }
       ]
     }
@@ -116306,9 +116306,9 @@
           "expectedNPVCents": 103302505.16545807
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 782,
-          "expectedNPVCents": 103282319.94286636
+          "filingAge0Months": 839,
+          "filingAge1Months": 778,
+          "expectedNPVCents": 103294400.2580868
         }
       ]
     }
@@ -116786,32 +116786,32 @@
     "output": {
       "filingAge0Months": 836,
       "filingAge1Months": 864,
-      "expectedNPVCents": 16232980.851699155,
+      "expectedNPVCents": 16241163.347754624,
       "top5": [
         {
           "filingAge0Months": 836,
           "filingAge1Months": 864,
-          "expectedNPVCents": 16232980.851699155
+          "expectedNPVCents": 16241163.347754624
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 864,
-          "expectedNPVCents": 16175888.588596674
+          "expectedNPVCents": 16181664.468165241
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 864,
-          "expectedNPVCents": 16163016.549625734
+          "expectedNPVCents": 16174086.985465495
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 864,
-          "expectedNPVCents": 16107377.872873707
+          "expectedNPVCents": 16110265.812657986
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 864,
-          "expectedNPVCents": 16093710.022020878
+          "expectedNPVCents": 16107668.397644924
         }
       ]
     }
@@ -116935,32 +116935,32 @@
     "output": {
       "filingAge0Months": 797,
       "filingAge1Months": 839,
-      "expectedNPVCents": 31409551.84250841,
+      "expectedNPVCents": 31437845.136198767,
       "top5": [
         {
           "filingAge0Months": 797,
           "filingAge1Months": 839,
-          "expectedNPVCents": 31409551.84250841
+          "expectedNPVCents": 31437845.136198767
         },
         {
           "filingAge0Months": 798,
           "filingAge1Months": 839,
-          "expectedNPVCents": 31362123.61420884
+          "expectedNPVCents": 31390416.907899212
         },
         {
           "filingAge0Months": 799,
           "filingAge1Months": 839,
-          "expectedNPVCents": 31320398.07992097
+          "expectedNPVCents": 31348691.37361134
+        },
+        {
+          "filingAge0Months": 800,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 31299724.38754498
         },
         {
           "filingAge0Months": 797,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 31293802.760403555
-        },
-        {
-          "filingAge0Months": 798,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 31293802.760403555
+          "filingAge1Months": 838,
+          "expectedNPVCents": 31296289.963854622
         }
       ]
     }
@@ -117959,19 +117959,19 @@
           "expectedNPVCents": 81880682.68756446
         },
         {
+          "filingAge0Months": 831,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 81875156.36348213
+        },
+        {
+          "filingAge0Months": 833,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 81874370.67511277
+        },
+        {
           "filingAge0Months": 830,
           "filingAge1Months": 747,
           "expectedNPVCents": 81873352.84309323
-        },
-        {
-          "filingAge0Months": 831,
-          "filingAge1Months": 745,
-          "expectedNPVCents": 81871138.54048905
-        },
-        {
-          "filingAge0Months": 831,
-          "filingAge1Months": 746,
-          "expectedNPVCents": 81864378.69858918
         }
       ]
     }
@@ -118127,6 +118127,11 @@
           "expectedNPVCents": 32814498.379096147
         },
         {
+          "filingAge0Months": 839,
+          "filingAge1Months": 749,
+          "expectedNPVCents": 32813807.1178206
+        },
+        {
           "filingAge0Months": 840,
           "filingAge1Months": 746,
           "expectedNPVCents": 32812180.891467705
@@ -118137,14 +118142,9 @@
           "expectedNPVCents": 32811858.009269707
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 748,
-          "expectedNPVCents": 32808499.066825043
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 751,
-          "expectedNPVCents": 32807556.21028035
+          "filingAge0Months": 839,
+          "filingAge1Months": 746,
+          "expectedNPVCents": 32811489.630192135
         }
       ]
     }
@@ -118861,19 +118861,19 @@
           "expectedNPVCents": 45717889.369832195
         },
         {
+          "filingAge0Months": 745,
+          "filingAge1Months": 834,
+          "expectedNPVCents": 45715533.25639761
+        },
+        {
           "filingAge0Months": 747,
           "filingAge1Months": 832,
           "expectedNPVCents": 45714222.76002484
         },
         {
-          "filingAge0Months": 745,
-          "filingAge1Months": 831,
-          "expectedNPVCents": 45710423.53861989
-        },
-        {
-          "filingAge0Months": 748,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 45709844.28530121
+          "filingAge0Months": 746,
+          "filingAge1Months": 834,
+          "expectedNPVCents": 45712422.343200475
         }
       ]
     }
@@ -120505,34 +120505,34 @@
       ]
     },
     "output": {
-      "filingAge0Months": 833,
+      "filingAge0Months": 828,
       "filingAge1Months": 839,
-      "expectedNPVCents": 84863615.24288473,
+      "expectedNPVCents": 84926426.63115756,
       "top5": [
-        {
-          "filingAge0Months": 833,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 84863615.24288473
-        },
-        {
-          "filingAge0Months": 830,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 84863615.24288471
-        },
-        {
-          "filingAge0Months": 832,
-          "filingAge1Months": 839,
-          "expectedNPVCents": 84863615.24288471
-        },
         {
           "filingAge0Months": 828,
           "filingAge1Months": 839,
-          "expectedNPVCents": 84863615.2428847
+          "expectedNPVCents": 84926426.63115756
         },
         {
           "filingAge0Months": 829,
           "filingAge1Months": 839,
-          "expectedNPVCents": 84863615.2428847
+          "expectedNPVCents": 84926426.63115755
+        },
+        {
+          "filingAge0Months": 830,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 84926426.63115755
+        },
+        {
+          "filingAge0Months": 831,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 84926426.63115755
+        },
+        {
+          "filingAge0Months": 832,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 84926426.63115755
         }
       ]
     }
@@ -121630,22 +121630,22 @@
     "output": {
       "filingAge0Months": 852,
       "filingAge1Months": 838,
-      "expectedNPVCents": 60957362.74146867,
+      "expectedNPVCents": 60998754.32458204,
       "top5": [
         {
           "filingAge0Months": 852,
           "filingAge1Months": 838,
-          "expectedNPVCents": 60957362.74146867
+          "expectedNPVCents": 60998754.32458204
         },
         {
           "filingAge0Months": 852,
           "filingAge1Months": 839,
-          "expectedNPVCents": 60776631.62605151
+          "expectedNPVCents": 60832272.770564504
         },
         {
           "filingAge0Months": 852,
           "filingAge1Months": 837,
-          "expectedNPVCents": 60731428.367110096
+          "expectedNPVCents": 60759248.93936659
         },
         {
           "filingAge0Months": 852,
@@ -121655,7 +121655,7 @@
         {
           "filingAge0Months": 852,
           "filingAge1Months": 836,
-          "expectedNPVCents": 60494197.27403365
+          "expectedNPVCents": 60507768.28489047
         }
       ]
     }
@@ -121811,24 +121811,24 @@
           "expectedNPVCents": 65396645.82182255
         },
         {
+          "filingAge0Months": 745,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 65387304.18591087
+        },
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 65384366.708897375
+        },
+        {
           "filingAge0Months": 746,
           "filingAge1Months": 840,
           "expectedNPVCents": 65376135.12406661
         },
         {
-          "filingAge0Months": 747,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 65364913.750505276
-        },
-        {
-          "filingAge0Months": 745,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 65356134.47820469
-        },
-        {
           "filingAge0Months": 745,
           "filingAge1Months": 837,
-          "expectedNPVCents": 65349156.591627255
+          "expectedNPVCents": 65374092.3577922
         }
       ]
     }
@@ -122116,9 +122116,14 @@
     },
     "output": {
       "filingAge0Months": 764,
-      "filingAge1Months": 834,
-      "expectedNPVCents": 19719723.515607376,
+      "filingAge1Months": 836,
+      "expectedNPVCents": 19721879.598671455,
       "top5": [
+        {
+          "filingAge0Months": 764,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 19721879.598671455
+        },
         {
           "filingAge0Months": 764,
           "filingAge1Months": 834,
@@ -122126,23 +122131,18 @@
         },
         {
           "filingAge0Months": 764,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 19718052.509389415
-        },
-        {
-          "filingAge0Months": 765,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 19715644.918064293
+          "filingAge1Months": 839,
+          "expectedNPVCents": 19718056.92408687
         },
         {
           "filingAge0Months": 765,
           "filingAge1Months": 836,
-          "expectedNPVCents": 19713973.91184634
+          "expectedNPVCents": 19717801.00112837
         },
         {
           "filingAge0Months": 764,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 19712074.787008647
+          "filingAge1Months": 837,
+          "expectedNPVCents": 19715894.082346495
         }
       ]
     }
@@ -122588,32 +122588,32 @@
     "output": {
       "filingAge0Months": 833,
       "filingAge1Months": 808,
-      "expectedNPVCents": 47026081.453015596,
+      "expectedNPVCents": 47029881.453015596,
       "top5": [
         {
           "filingAge0Months": 833,
           "filingAge1Months": 808,
-          "expectedNPVCents": 47026081.453015596
+          "expectedNPVCents": 47029881.453015596
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 809,
-          "expectedNPVCents": 47020976.78815798
+          "expectedNPVCents": 47024776.78815799
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 810,
-          "expectedNPVCents": 47015872.12330033
+          "expectedNPVCents": 47019672.12330038
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 811,
-          "expectedNPVCents": 47010767.458442755
+          "expectedNPVCents": 47014567.45844278
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 807,
-          "expectedNPVCents": 47008019.12059136
+          "expectedNPVCents": 47011819.12059132
         }
       ]
     }
@@ -123944,9 +123944,14 @@
     },
     "output": {
       "filingAge0Months": 745,
-      "filingAge1Months": 831,
-      "expectedNPVCents": 31389559.722243685,
+      "filingAge1Months": 833,
+      "expectedNPVCents": 31392932.17117528,
       "top5": [
+        {
+          "filingAge0Months": 745,
+          "filingAge1Months": 833,
+          "expectedNPVCents": 31392932.17117528
+        },
         {
           "filingAge0Months": 745,
           "filingAge1Months": 831,
@@ -123954,23 +123959,18 @@
         },
         {
           "filingAge0Months": 745,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 31388331.316655822
-        },
-        {
-          "filingAge0Months": 745,
           "filingAge1Months": 832,
-          "expectedNPVCents": 31386770.587597113
+          "expectedNPVCents": 31388935.695606276
         },
         {
           "filingAge0Months": 746,
-          "filingAge1Months": 831,
-          "expectedNPVCents": 31385559.13368705
+          "filingAge1Months": 833,
+          "expectedNPVCents": 31388931.582618657
         },
         {
-          "filingAge0Months": 745,
-          "filingAge1Months": 830,
-          "expectedNPVCents": 31385503.685240097
+          "filingAge0Months": 750,
+          "filingAge1Months": 833,
+          "expectedNPVCents": 31386089.576885764
         }
       ]
     }
@@ -124431,7 +124431,7 @@
         {
           "filingAge0Months": 745,
           "filingAge1Months": 834,
-          "expectedNPVCents": 96485257.87461364
+          "expectedNPVCents": 96496024.53384224
         },
         {
           "filingAge0Months": 745,
@@ -125305,32 +125305,32 @@
     "output": {
       "filingAge0Months": 832,
       "filingAge1Months": 877,
-      "expectedNPVCents": 81411459.53938285,
+      "expectedNPVCents": 81418708.91976918,
       "top5": [
         {
           "filingAge0Months": 832,
           "filingAge1Months": 877,
-          "expectedNPVCents": 81411459.53938285
+          "expectedNPVCents": 81418708.91976918
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 877,
-          "expectedNPVCents": 81267737.58769785
+          "expectedNPVCents": 81277371.63268499
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 877,
-          "expectedNPVCents": 81126166.08447158
+          "expectedNPVCents": 81138184.79405965
         },
         {
           "filingAge0Months": 831,
           "filingAge1Months": 877,
-          "expectedNPVCents": 81098812.97941418
+          "expectedNPVCents": 81103677.69519982
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 877,
-          "expectedNPVCents": 80999240.75900114
+          "expectedNPVCents": 81013739.51977389
         }
       ]
     }
@@ -125776,32 +125776,32 @@
     "output": {
       "filingAge0Months": 835,
       "filingAge1Months": 896,
-      "expectedNPVCents": 12041862.409323992,
+      "expectedNPVCents": 12047351.247387175,
       "top5": [
         {
           "filingAge0Months": 835,
           "filingAge1Months": 896,
-          "expectedNPVCents": 12041862.409323992
+          "expectedNPVCents": 12047351.247387175
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 896,
-          "expectedNPVCents": 11988134.527003901
+          "expectedNPVCents": 11991663.065758802
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 896,
-          "expectedNPVCents": 11965608.65614296
+          "expectedNPVCents": 11972665.733652763
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 896,
-          "expectedNPVCents": 11934406.644683803
+          "expectedNPVCents": 11935974.884130428
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 896,
-          "expectedNPVCents": 11900381.453623889
+          "expectedNPVCents": 11909398.830441976
         }
       ]
     }
@@ -127206,23 +127206,23 @@
         },
         {
           "filingAge0Months": 746,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 15884460.069732305
+          "filingAge1Months": 839,
+          "expectedNPVCents": 15885453.429621113
         },
         {
           "filingAge0Months": 746,
-          "filingAge1Months": 835,
-          "expectedNPVCents": 15882806.279485034
-        },
-        {
-          "filingAge0Months": 745,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 15882608.075315716
+          "filingAge1Months": 838,
+          "expectedNPVCents": 15885181.98476889
         },
         {
           "filingAge0Months": 746,
-          "filingAge1Months": 831,
-          "expectedNPVCents": 15882051.82048769
+          "filingAge1Months": 837,
+          "expectedNPVCents": 15884946.90073476
+        },
+        {
+          "filingAge0Months": 746,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 15884748.203128828
         }
       ]
     }
@@ -127969,13 +127969,13 @@
         },
         {
           "filingAge0Months": 747,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 13411642.982628496
+          "filingAge1Months": 836,
+          "expectedNPVCents": 13411691.127319898
         },
         {
-          "filingAge0Months": 748,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 13411617.880592503
+          "filingAge0Months": 747,
+          "filingAge1Months": 833,
+          "expectedNPVCents": 13411642.982628496
         }
       ]
     }
@@ -128093,12 +128093,12 @@
         {
           "filingAge0Months": 839,
           "filingAge1Months": 810,
-          "expectedNPVCents": 105894996.03287765
+          "expectedNPVCents": 105930395.69115067
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 810,
-          "expectedNPVCents": 105872952.7422058
+          "expectedNPVCents": 105890652.57134192
         },
         {
           "filingAge0Months": 840,
@@ -129873,17 +129873,17 @@
         {
           "filingAge0Months": 831,
           "filingAge1Months": 815,
-          "expectedNPVCents": 61574200.48374715
+          "expectedNPVCents": 61574381.848551214
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 815,
-          "expectedNPVCents": 61574200.48374715
+          "expectedNPVCents": 61574381.848551214
         },
         {
           "filingAge0Months": 833,
           "filingAge1Months": 815,
-          "expectedNPVCents": 61574200.48374715
+          "expectedNPVCents": 61574381.848551214
         }
       ]
     }
@@ -130766,14 +130766,14 @@
           "expectedNPVCents": 108052827.86626357
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 748,
-          "expectedNPVCents": 108023066.28591034
+          "filingAge0Months": 839,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 108052240.21679665
         },
         {
-          "filingAge0Months": 840,
-          "filingAge1Months": 749,
-          "expectedNPVCents": 108005330.15720242
+          "filingAge0Months": 839,
+          "filingAge1Months": 746,
+          "expectedNPVCents": 108026118.69299859
         }
       ]
     }
@@ -132169,32 +132169,32 @@
     "output": {
       "filingAge0Months": 833,
       "filingAge1Months": 875,
-      "expectedNPVCents": 123548223.99287736,
+      "expectedNPVCents": 123562411.38813433,
       "top5": [
         {
           "filingAge0Months": 833,
           "filingAge1Months": 875,
-          "expectedNPVCents": 123548223.99287736
+          "expectedNPVCents": 123562411.38813433
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 875,
-          "expectedNPVCents": 123498694.26408827
+          "expectedNPVCents": 123517677.39858685
         },
         {
           "filingAge0Months": 835,
           "filingAge1Months": 875,
-          "expectedNPVCents": 123426189.2649873
+          "expectedNPVCents": 123449768.31625932
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 875,
-          "expectedNPVCents": 123376772.128468
+          "expectedNPVCents": 123405146.9189819
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 875,
-          "expectedNPVCents": 123327411.28019133
+          "expectedNPVCents": 123360581.80994667
         }
       ]
     }
@@ -133088,18 +133088,18 @@
         },
         {
           "filingAge0Months": 811,
-          "filingAge1Months": 831,
-          "expectedNPVCents": 69058032.32444455
+          "filingAge1Months": 833,
+          "expectedNPVCents": 69059792.1604436
         },
         {
           "filingAge0Months": 811,
           "filingAge1Months": 832,
-          "expectedNPVCents": 69058032.32444455
+          "expectedNPVCents": 69059205.54844391
         },
         {
           "filingAge0Months": 811,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 69058032.32444455
+          "filingAge1Months": 831,
+          "expectedNPVCents": 69058618.93644424
         },
         {
           "filingAge0Months": 810,
@@ -133254,22 +133254,22 @@
         {
           "filingAge0Months": 773,
           "filingAge1Months": 834,
-          "expectedNPVCents": 19007396.620479807
+          "expectedNPVCents": 19011046.048430346
+        },
+        {
+          "filingAge0Months": 773,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 19008486.261367705
+        },
+        {
+          "filingAge0Months": 773,
+          "filingAge1Months": 833,
+          "expectedNPVCents": 19008007.425954416
         },
         {
           "filingAge0Months": 773,
           "filingAge1Months": 830,
           "expectedNPVCents": 19006020.052996032
-        },
-        {
-          "filingAge0Months": 773,
-          "filingAge1Months": 833,
-          "expectedNPVCents": 19005661.365129076
-        },
-        {
-          "filingAge0Months": 773,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 19004011.624065112
         }
       ]
     }
@@ -135616,32 +135616,32 @@
     "output": {
       "filingAge0Months": 783,
       "filingAge1Months": 837,
-      "expectedNPVCents": 72148949.37855303,
+      "expectedNPVCents": 72169537.33280987,
       "top5": [
         {
           "filingAge0Months": 783,
           "filingAge1Months": 837,
-          "expectedNPVCents": 72148949.37855303
+          "expectedNPVCents": 72169537.33280987
         },
         {
           "filingAge0Months": 784,
           "filingAge1Months": 837,
-          "expectedNPVCents": 72104217.82855608
+          "expectedNPVCents": 72124805.78281288
         },
         {
           "filingAge0Months": 785,
           "filingAge1Months": 837,
-          "expectedNPVCents": 72070832.90286873
+          "expectedNPVCents": 72091420.85712552
         },
         {
           "filingAge0Months": 786,
           "filingAge1Months": 837,
-          "expectedNPVCents": 72065577.73083088
+          "expectedNPVCents": 72086165.68508768
         },
         {
           "filingAge0Months": 783,
           "filingAge1Months": 838,
-          "expectedNPVCents": 72045525.11244498
+          "expectedNPVCents": 72072975.71812071
         }
       ]
     }
@@ -136884,12 +136884,12 @@
     "output": {
       "filingAge0Months": 858,
       "filingAge1Months": 839,
-      "expectedNPVCents": 32705498.80294036,
+      "expectedNPVCents": 32723835.391708095,
       "top5": [
         {
           "filingAge0Months": 858,
           "filingAge1Months": 839,
-          "expectedNPVCents": 32705498.80294036
+          "expectedNPVCents": 32723835.391708095
         },
         {
           "filingAge0Months": 858,
@@ -136899,12 +136899,12 @@
         {
           "filingAge0Months": 858,
           "filingAge1Months": 838,
-          "expectedNPVCents": 32564174.337065544
+          "expectedNPVCents": 32576132.981914047
         },
         {
           "filingAge0Months": 858,
           "filingAge1Months": 837,
-          "expectedNPVCents": 32440515.429425057
+          "expectedNPVCents": 32446893.37334427
         },
         {
           "filingAge0Months": 858,
@@ -137386,9 +137386,9 @@
           "expectedNPVCents": 81119138.91677614
         },
         {
-          "filingAge0Months": 833,
-          "filingAge1Months": 746,
-          "expectedNPVCents": 81116871.81254642
+          "filingAge0Months": 835,
+          "filingAge1Months": 745,
+          "expectedNPVCents": 81117315.08799218
         }
       ]
     }
@@ -137679,12 +137679,12 @@
         {
           "filingAge0Months": 830,
           "filingAge1Months": 802,
-          "expectedNPVCents": 133020247.65201078
+          "expectedNPVCents": 133022609.12512594
         },
         {
           "filingAge0Months": 831,
           "filingAge1Months": 802,
-          "expectedNPVCents": 133003958.06583343
+          "expectedNPVCents": 133008681.01206358
         },
         {
           "filingAge0Months": 828,
@@ -137694,7 +137694,7 @@
         {
           "filingAge0Months": 832,
           "filingAge1Months": 802,
-          "expectedNPVCents": 132987844.67029747
+          "expectedNPVCents": 132994929.08964266
         }
       ]
     }
@@ -137975,32 +137975,32 @@
     "output": {
       "filingAge0Months": 888,
       "filingAge1Months": 834,
-      "expectedNPVCents": 113380902.95119876,
+      "expectedNPVCents": 113404699.9834368,
       "top5": [
         {
           "filingAge0Months": 888,
           "filingAge1Months": 834,
-          "expectedNPVCents": 113380902.95119876
+          "expectedNPVCents": 113404699.9834368
         },
         {
           "filingAge0Months": 888,
           "filingAge1Months": 835,
-          "expectedNPVCents": 113300603.99293289
+          "expectedNPVCents": 113332135.0606484
         },
         {
           "filingAge0Months": 888,
           "filingAge1Months": 836,
-          "expectedNPVCents": 113236520.01560926
+          "expectedNPVCents": 113276082.58170514
         },
         {
           "filingAge0Months": 888,
           "filingAge1Months": 837,
-          "expectedNPVCents": 113157144.76915635
+          "expectedNPVCents": 113204441.37072957
         },
         {
           "filingAge0Months": 888,
           "filingAge1Months": 838,
-          "expectedNPVCents": 113093983.63235511
+          "expectedNPVCents": 113149311.73230879
         }
       ]
     }
@@ -138595,32 +138595,32 @@
     "output": {
       "filingAge0Months": 837,
       "filingAge1Months": 791,
-      "expectedNPVCents": 45487606.43314414,
+      "expectedNPVCents": 45510900.93382206,
       "top5": [
         {
           "filingAge0Months": 837,
           "filingAge1Months": 791,
-          "expectedNPVCents": 45487606.43314414
+          "expectedNPVCents": 45510900.93382206
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 792,
-          "expectedNPVCents": 45431969.992097
+          "expectedNPVCents": 45455264.492774926
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 791,
-          "expectedNPVCents": 45413398.172774576
+          "expectedNPVCents": 45444263.386172816
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 793,
-          "expectedNPVCents": 45384634.78375345
+          "expectedNPVCents": 45407929.28443137
         },
         {
           "filingAge0Months": 838,
           "filingAge1Months": 792,
-          "expectedNPVCents": 45357761.73172741
+          "expectedNPVCents": 45388626.94512565
         }
       ]
     }
@@ -138768,27 +138768,27 @@
     "output": {
       "filingAge0Months": 833,
       "filingAge1Months": 841,
-      "expectedNPVCents": 42622513.26621714,
+      "expectedNPVCents": 42627522.27126285,
       "top5": [
         {
           "filingAge0Months": 833,
           "filingAge1Months": 841,
-          "expectedNPVCents": 42622513.26621714
+          "expectedNPVCents": 42627522.27126285
         },
         {
           "filingAge0Months": 832,
           "filingAge1Months": 841,
-          "expectedNPVCents": 42559491.179563545
+          "expectedNPVCents": 42562766.298247285
         },
         {
           "filingAge0Months": 834,
           "filingAge1Months": 841,
-          "expectedNPVCents": 42525146.14195344
+          "expectedNPVCents": 42531696.37932098
         },
         {
           "filingAge0Months": 831,
           "filingAge1Months": 841,
-          "expectedNPVCents": 42503471.546982564
+          "expectedNPVCents": 42505205.43334455
         },
         {
           "filingAge0Months": 830,
@@ -138931,18 +138931,18 @@
         },
         {
           "filingAge0Months": 745,
+          "filingAge1Months": 832,
+          "expectedNPVCents": 39875024.870274186
+        },
+        {
+          "filingAge0Months": 745,
           "filingAge1Months": 830,
           "expectedNPVCents": 39873754.40167423
         },
         {
-          "filingAge0Months": 745,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 39872157.5721743
-        },
-        {
           "filingAge0Months": 746,
-          "filingAge1Months": 830,
-          "expectedNPVCents": 39869675.32591055
+          "filingAge1Months": 832,
+          "expectedNPVCents": 39870945.7945105
         }
       ]
     }
@@ -139411,17 +139411,17 @@
         {
           "filingAge0Months": 838,
           "filingAge1Months": 791,
-          "expectedNPVCents": 89549980.76242685
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 793,
-          "expectedNPVCents": 89546117.95610666
+          "expectedNPVCents": 89573455.08960138
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 791,
-          "expectedNPVCents": 89545859.68469256
+          "expectedNPVCents": 89572095.69741702
+        },
+        {
+          "filingAge0Months": 838,
+          "filingAge1Months": 792,
+          "expectedNPVCents": 89560051.48014759
         }
       ]
     }
@@ -143502,12 +143502,17 @@
     "output": {
       "filingAge0Months": 843,
       "filingAge1Months": 839,
-      "expectedNPVCents": 96119524.02323374,
+      "expectedNPVCents": 96156774.96665776,
       "top5": [
         {
           "filingAge0Months": 843,
           "filingAge1Months": 839,
-          "expectedNPVCents": 96119524.02323374
+          "expectedNPVCents": 96156774.96665776
+        },
+        {
+          "filingAge0Months": 843,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 96011176.64903444
         },
         {
           "filingAge0Months": 843,
@@ -143516,13 +143521,8 @@
         },
         {
           "filingAge0Months": 843,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 95986606.87783986
-        },
-        {
-          "filingAge0Months": 843,
           "filingAge1Months": 837,
-          "expectedNPVCents": 95853689.73244601
+          "expectedNPVCents": 95865578.33141111
         },
         {
           "filingAge0Months": 843,
@@ -143925,17 +143925,17 @@
     "output": {
       "filingAge0Months": 838,
       "filingAge1Months": 848,
-      "expectedNPVCents": 80480598.24012986,
+      "expectedNPVCents": 80521898.24012984,
       "top5": [
         {
           "filingAge0Months": 838,
           "filingAge1Months": 848,
-          "expectedNPVCents": 80480598.24012986
+          "expectedNPVCents": 80521898.24012984
         },
         {
           "filingAge0Months": 839,
           "filingAge1Months": 848,
-          "expectedNPVCents": 80393358.47432975
+          "expectedNPVCents": 80448658.4743297
         },
         {
           "filingAge0Months": 840,
@@ -143945,12 +143945,12 @@
         {
           "filingAge0Months": 837,
           "filingAge1Months": 848,
-          "expectedNPVCents": 80209221.01763994
+          "expectedNPVCents": 80237221.01764
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 848,
-          "expectedNPVCents": 79923560.78344002
+          "expectedNPVCents": 79937560.7834401
         }
       ]
     }
@@ -144240,23 +144240,23 @@
         },
         {
           "filingAge0Months": 823,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 67215231.84853594
+          "filingAge1Months": 839,
+          "expectedNPVCents": 67244960.6561754
         },
         {
           "filingAge0Months": 823,
-          "filingAge1Months": 835,
-          "expectedNPVCents": 67207023.93603316
-        },
-        {
-          "filingAge0Months": 823,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 67205754.68552154
+          "filingAge1Months": 838,
+          "expectedNPVCents": 67237627.16224931
         },
         {
           "filingAge0Months": 823,
           "filingAge1Months": 837,
-          "expectedNPVCents": 67204485.43500985
+          "expectedNPVCents": 67230293.66832322
+        },
+        {
+          "filingAge0Months": 823,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 67222960.17439707
         }
       ]
     }
@@ -146727,32 +146727,32 @@
     "output": {
       "filingAge0Months": 824,
       "filingAge1Months": 832,
-      "expectedNPVCents": 64486167.03977079,
+      "expectedNPVCents": 64490369.4775834,
       "top5": [
         {
           "filingAge0Months": 824,
           "filingAge1Months": 832,
-          "expectedNPVCents": 64486167.03977079
+          "expectedNPVCents": 64490369.4775834
         },
         {
           "filingAge0Months": 825,
           "filingAge1Months": 832,
-          "expectedNPVCents": 64406901.97974896
+          "expectedNPVCents": 64411104.41756157
         },
         {
           "filingAge0Months": 824,
           "filingAge1Months": 831,
-          "expectedNPVCents": 64360315.55818093
+          "expectedNPVCents": 64363085.34673928
         },
         {
           "filingAge0Months": 826,
           "filingAge1Months": 832,
-          "expectedNPVCents": 64341660.01068252
+          "expectedNPVCents": 64345862.44849519
         },
         {
           "filingAge0Months": 824,
           "filingAge1Months": 833,
-          "expectedNPVCents": 64340061.224073775
+          "expectedNPVCents": 64345600.80119039
         }
       ]
     }
@@ -147205,17 +147205,17 @@
         {
           "filingAge0Months": 745,
           "filingAge1Months": 834,
-          "expectedNPVCents": 32589096.073842347
+          "expectedNPVCents": 32592895.061617058
         },
         {
           "filingAge0Months": 746,
           "filingAge1Months": 834,
-          "expectedNPVCents": 32588661.211608157
+          "expectedNPVCents": 32592460.199382864
         },
         {
           "filingAge0Months": 745,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 32584781.932923906
+          "filingAge1Months": 835,
+          "expectedNPVCents": 32589930.950602286
         }
       ]
     }
@@ -147935,24 +147935,24 @@
           "expectedNPVCents": 127529873.9001675
         },
         {
+          "filingAge0Months": 839,
+          "filingAge1Months": 802,
+          "expectedNPVCents": 127500699.16082032
+        },
+        {
           "filingAge0Months": 840,
           "filingAge1Months": 803,
           "expectedNPVCents": 127463301.08858752
         },
         {
-          "filingAge0Months": 839,
-          "filingAge1Months": 802,
-          "expectedNPVCents": 127440699.16082028
-        },
-        {
-          "filingAge0Months": 840,
-          "filingAge1Months": 804,
-          "expectedNPVCents": 127409029.57169414
-        },
-        {
           "filingAge0Months": 838,
           "filingAge1Months": 802,
-          "expectedNPVCents": 127399958.95769459
+          "expectedNPVCents": 127451158.95769463
+        },
+        {
+          "filingAge0Months": 839,
+          "filingAge1Months": 803,
+          "expectedNPVCents": 127434126.34924027
         }
       ]
     }
@@ -148705,23 +148705,23 @@
         },
         {
           "filingAge0Months": 755,
-          "filingAge1Months": 837,
-          "expectedNPVCents": 87392236.60415699
-        },
-        {
-          "filingAge0Months": 755,
           "filingAge1Months": 839,
-          "expectedNPVCents": 87391022.47890687
+          "expectedNPVCents": 87430918.93779759
         },
         {
           "filingAge0Months": 755,
-          "filingAge1Months": 834,
-          "expectedNPVCents": 87388921.98868318
+          "filingAge1Months": 837,
+          "expectedNPVCents": 87422273.59332183
+        },
+        {
+          "filingAge0Months": 755,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 87419539.21955457
         },
         {
           "filingAge0Months": 755,
           "filingAge1Months": 836,
-          "expectedNPVCents": 87386352.6554806
+          "expectedNPVCents": 87411345.26478566
         }
       ]
     }
@@ -149300,32 +149300,32 @@
     "output": {
       "filingAge0Months": 835,
       "filingAge1Months": 822,
-      "expectedNPVCents": 42929454.64586583,
+      "expectedNPVCents": 42941895.92217737,
       "top5": [
         {
           "filingAge0Months": 835,
           "filingAge1Months": 822,
-          "expectedNPVCents": 42929454.64586583
+          "expectedNPVCents": 42941895.92217737
         },
         {
           "filingAge0Months": 836,
           "filingAge1Months": 822,
-          "expectedNPVCents": 42919255.70046865
+          "expectedNPVCents": 42935973.66551222
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 822,
-          "expectedNPVCents": 42892673.75863736
+          "expectedNPVCents": 42913279.62252834
         },
         {
-          "filingAge0Months": 835,
-          "filingAge1Months": 821,
-          "expectedNPVCents": 42889851.487011865
-        },
-        {
-          "filingAge0Months": 840,
+          "filingAge0Months": 838,
           "filingAge1Months": 822,
-          "expectedNPVCents": 42883999.952153906
+          "expectedNPVCents": 42908675.384727575
+        },
+        {
+          "filingAge0Months": 839,
+          "filingAge1Months": 822,
+          "expectedNPVCents": 42904726.85714533
         }
       ]
     }
@@ -149622,32 +149622,32 @@
     "output": {
       "filingAge0Months": 837,
       "filingAge1Months": 784,
-      "expectedNPVCents": 29618172.52945046,
+      "expectedNPVCents": 29626959.48438264,
       "top5": [
         {
           "filingAge0Months": 837,
           "filingAge1Months": 784,
-          "expectedNPVCents": 29618172.52945046
+          "expectedNPVCents": 29626959.48438264
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 781,
-          "expectedNPVCents": 29612835.096250303
+          "expectedNPVCents": 29621622.051182486
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 786,
-          "expectedNPVCents": 29612698.947501518
+          "expectedNPVCents": 29621485.9024337
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 785,
-          "expectedNPVCents": 29612365.727500606
+          "expectedNPVCents": 29621152.682432782
         },
         {
           "filingAge0Months": 837,
           "filingAge1Months": 782,
-          "expectedNPVCents": 29610588.392046973
+          "expectedNPVCents": 29619375.346979145
         }
       ]
     }
@@ -151338,32 +151338,32 @@
     "output": {
       "filingAge0Months": 802,
       "filingAge1Months": 836,
-      "expectedNPVCents": 84928216.81415765,
+      "expectedNPVCents": 84954124.96124168,
       "top5": [
         {
           "filingAge0Months": 802,
           "filingAge1Months": 836,
-          "expectedNPVCents": 84928216.81415765
+          "expectedNPVCents": 84954124.96124168
+        },
+        {
+          "filingAge0Months": 802,
+          "filingAge1Months": 837,
+          "expectedNPVCents": 84924182.97124381
+        },
+        {
+          "filingAge0Months": 802,
+          "filingAge1Months": 838,
+          "expectedNPVCents": 84912775.03016244
+        },
+        {
+          "filingAge0Months": 802,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 84902293.05064073
         },
         {
           "filingAge0Months": 802,
           "filingAge1Months": 840,
           "expectedNPVCents": 84892734.42107894
-        },
-        {
-          "filingAge0Months": 802,
-          "filingAge1Months": 837,
-          "expectedNPVCents": 84889964.6637743
-        },
-        {
-          "filingAge0Months": 802,
-          "filingAge1Months": 838,
-          "expectedNPVCents": 84869757.72934365
-        },
-        {
-          "filingAge0Months": 803,
-          "filingAge1Months": 836,
-          "expectedNPVCents": 84862951.36766745
         }
       ]
     }
@@ -151651,9 +151651,9 @@
           "expectedNPVCents": 136390725.09330893
         },
         {
-          "filingAge0Months": 749,
-          "filingAge1Months": 840,
-          "expectedNPVCents": 136358984.7649763
+          "filingAge0Months": 745,
+          "filingAge1Months": 839,
+          "expectedNPVCents": 136368437.87313688
         }
       ]
     }
@@ -151791,6 +151791,11 @@
         },
         {
           "filingAge0Months": 745,
+          "filingAge1Months": 836,
+          "expectedNPVCents": 32560571.696505412
+        },
+        {
+          "filingAge0Months": 745,
           "filingAge1Months": 834,
           "expectedNPVCents": 32557650.848965593
         },
@@ -151798,11 +151803,6 @@
           "filingAge0Months": 745,
           "filingAge1Months": 833,
           "expectedNPVCents": 32556784.320538387
-        },
-        {
-          "filingAge0Months": 745,
-          "filingAge1Months": 832,
-          "expectedNPVCents": 32556238.61621345
         }
       ]
     }

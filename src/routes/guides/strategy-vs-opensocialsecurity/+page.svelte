@@ -169,12 +169,12 @@ const faqs: FAQItem[] = [
     SSA has a specific rule about <a href="/guides/delayed-retirement-credits"
       >delayed retirement credits</a
     >: credits earned in a given calendar year do not actually apply to your
-    benefit until January of the following year, except in the month you
-    turn 70, when all accumulated credits apply immediately.
-    ssa.tools/strategy implements this rule. OpenSocialSecurity instead
-    applies all accumulated credits at the filing month, which makes filing
-    late in a year (for example, age 69 and 11 months) look slightly more
-    attractive than it really is in practice.
+    benefit until January of the following year, or the month you turn 70
+    if that is sooner. ssa.tools/strategy implements this rule.
+    OpenSocialSecurity instead applies all accumulated credits at the filing
+    month, which makes filing partway through a year (for example, in July at
+    age 68 and 6 months) look slightly more attractive than it really is in
+    practice.
   </p>
 
   <h3>Rounding and discounting precision</h3>

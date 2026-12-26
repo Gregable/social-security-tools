@@ -1,9 +1,9 @@
 import { benefitOnDateOptimized } from '#lib/benefit-calculator.ts';
+import { fullCreditsDate } from '#lib/delayed-credits.ts';
+import type { Money } from '#lib/money.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
 import { BenefitPeriod, BenefitType } from './benefit-period.js';
-
-const MONTHS_IN_YEAR = 12;
 
 /**
  * Sums the total benefit amount from an array of BenefitPeriod objects.
@@ -43,86 +43,43 @@ export function PersonalBenefitPeriods(
   periods: BenefitPeriod[],
   recipientIndex: number
 ): void {
-  // personal benefit is only one of 3 values at any given date:
+  if (finalDate.lessThan(filingDate)) return;
+
+  // The personal benefit is only one of 3 values at any given date:
   //  1) $0 prior to filing
-  //  2) Benefit for a few months after filing (see
-  //    https://ssa.tools/guides/delayed-january-bump)
+  //  2) Benefit until the last delayed credits arrive (see fullCreditsDate and
+  //     https://ssa.tools/guides/delayed-january-bump)
   //  3) Benefit for the rest of the time.
-  // If we calculate these 3 values and their number of months, we can avoid a
-  // loop which is a significant performance improvement.
-
-  // Total months includes the filing month and the final month (inclusive).
-  const totalMonths = finalDate.subtractDate(filingDate).asMonths() + 1;
-
-  // Compute the number of months that (2) applies in the first year.
-  const monthsRemainingInFilingYear = Math.min(
-    MONTHS_IN_YEAR - filingDate.monthIndex(),
-    totalMonths
-  );
-
-  // Compute the number of months that (3) applies. This is:
-  // Total number of months -minus- months in the first year.
-  const numMonthsAfterInitialYear = totalMonths - monthsRemainingInFilingYear;
-
-  // Compute the first date of the first January after the filing date.
-  const janAfterFilingDate = filingDate.addDuration(
-    new MonthDuration(monthsRemainingInFilingYear)
-  );
-
-  // The first amount is what the recipient would receive in the first year. It
-  // might be less than the eventual amount in the case of delayed filing.
-  const firstAmount = benefitOnDateOptimized(recipient, filingDate, filingDate);
-  const secondAmount = benefitOnDateOptimized(
-    recipient,
-    filingDate,
-    janAfterFilingDate
-  );
-
-  // In the case where the two amounts are the same and we would otherwise
-  // create two periods, we only insert one period:
-  if (
-    firstAmount.equals(secondAmount) &&
-    monthsRemainingInFilingYear > 0 &&
-    numMonthsAfterInitialYear > 0
-  ) {
+  // Working out these values and when they change avoids a loop over months,
+  // which is a significant performance improvement.
+  const addPeriod = (
+    amount: Money,
+    startDate: MonthDate,
+    endDate: MonthDate
+  ) => {
     const period = new BenefitPeriod();
-    period.startDate = filingDate;
-    period.endDate = filingDate.addDuration(
-      new MonthDuration(
-        monthsRemainingInFilingYear + numMonthsAfterInitialYear - 1
-      )
-    );
-    period.amount = firstAmount;
-    period.recipientIndex = recipientIndex;
     period.benefitType = BenefitType.Personal;
+    period.recipientIndex = recipientIndex;
+    period.amount = amount;
+    period.startDate = startDate;
+    period.endDate = endDate;
     periods.push(period);
-  } else {
-    // Don't insert an empty period:
-    if (monthsRemainingInFilingYear > 0) {
-      const initialPeriod = new BenefitPeriod();
-      initialPeriod.startDate = filingDate;
-      // Subtract 1 so that we get inclusive periods:
-      initialPeriod.endDate = filingDate.addDuration(
-        new MonthDuration(monthsRemainingInFilingYear - 1)
-      );
-      initialPeriod.amount = firstAmount;
-      initialPeriod.recipientIndex = recipientIndex;
-      initialPeriod.benefitType = BenefitType.Personal;
-      periods.push(initialPeriod);
-    }
+  };
 
-    if (numMonthsAfterInitialYear > 0) {
-      const finalPeriod = new BenefitPeriod();
-      finalPeriod.amount = secondAmount;
-      finalPeriod.startDate = filingDate.addDuration(
-        new MonthDuration(monthsRemainingInFilingYear)
-      );
-      finalPeriod.endDate = finalPeriod.startDate.addDuration(
-        new MonthDuration(numMonthsAfterInitialYear - 1)
-      );
-      finalPeriod.recipientIndex = recipientIndex;
-      finalPeriod.benefitType = BenefitType.Personal;
-      periods.push(finalPeriod);
-    }
+  // The first amount might be less than the eventual amount in the case of
+  // delayed filing.
+  const firstAmount = benefitOnDateOptimized(recipient, filingDate, filingDate);
+  const creditsDate = fullCreditsDate(recipient, filingDate);
+  const fullAmount = benefitOnDateOptimized(recipient, filingDate, creditsDate);
+  if (creditsDate.greaterThan(finalDate) || fullAmount.equals(firstAmount)) {
+    addPeriod(firstAmount, filingDate, finalDate);
+    return;
   }
+  // Periods include their last month.
+  addPeriod(
+    firstAmount,
+    filingDate,
+    creditsDate.subtractDuration(new MonthDuration(1))
+  );
+  addPeriod(fullAmount, creditsDate, finalDate);
 }

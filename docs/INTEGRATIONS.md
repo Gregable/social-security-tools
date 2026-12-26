@@ -369,7 +369,7 @@ warning.
     - filed before this month: the same, with the rounded claim age lowered to
       the current age if needed.
   - Benefits for a filing date are computed a year after filing, so they
-    include delayed credits that may not be paid until January. When the
+    include delayed credits that may not be paid yet. When the
     amount depends on BridgeToFI's age field, the report says what it should
     be.
   - Current age is counted from the calendar birth month.

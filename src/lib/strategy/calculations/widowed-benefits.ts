@@ -178,9 +178,9 @@ export function ownFilingRange(
  *
  * Each period is labelled by the benefit that pays it: Survivor while the
  * survivor benefit is the larger, Personal while their own is. The own
- * benefit can step up the January after a mid-year claim past full
- * retirement age (see `PersonalBenefitPeriods`), so a switch can happen
- * then rather than at either start date.
+ * benefit can step up after a mid-year claim past full retirement age, when
+ * the last delayed credits arrive (see `PersonalBenefitPeriods`), so a switch
+ * can happen then rather than at either start date.
  */
 export function strategySumPeriodsWidowed(
   survivor: Recipient,

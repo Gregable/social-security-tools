@@ -391,10 +391,10 @@ const faqs: FAQItem[] = [
     If you claim after full retirement age but before 70, the
     <a href="/guides/delayed-retirement-credits">delayed retirement credits</a>
     you earned in the calendar year you claim are not added until the
-    following January. Your first checks are lower than the estimate for
-    your claiming age. In January the check rises to the full amount, but
-    there is no back pay for the months in between. Claiming at exactly 70
-    avoids this. The
+    following January, or the month you turn 70 if that is sooner. Your first
+    checks are lower than the estimate for your claiming age. The check then
+    rises to the full amount, but there is no back pay for the months in
+    between. Claiming at exactly 70 avoids this. The
     <a href="/guides/delayed-january-bump">January bump guide</a> works
     through the timing.
   </p>

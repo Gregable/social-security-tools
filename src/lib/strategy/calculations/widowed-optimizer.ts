@@ -7,12 +7,12 @@
  *
  * Each month pays the larger of the own benefit and the survivor benefit,
  * and both are step functions of time. The survivor benefit is $0 until it
- * starts and constant after. The own benefit is $0, then its filing-year
- * amount, then, from the January after a mid-year claim past full
- * retirement age, its full amount. So every strategy pays at most three
- * constant amounts in turn. The NPV of a constant amount over a run of
- * months is a difference of two entries in a prefix table of per-month
- * weights, which makes each strategy O(1) to value.
+ * starts and constant after. The own benefit is $0, then, for a mid-year
+ * claim past full retirement age, an amount without that year's delayed
+ * credits, then its full amount (see `fullCreditsDate`). So every strategy
+ * pays at most three constant amounts in turn. The NPV of a constant amount
+ * over a run of months is a difference of two entries in a prefix table of
+ * per-month weights, which makes each strategy O(1) to value.
  *
  * The amounts are precomputed per start age with the same functions the
  * benefit periods use (`widowedSurvivorBenefit`, `benefitOnDateOptimized`),
@@ -41,6 +41,8 @@
  */
 
 import { benefitOnDateOptimized } from '#lib/benefit-calculator.ts';
+import { MAX_BENEFIT_AGE_MONTHS } from '#lib/benefit-rounding.ts';
+import { fullCreditsDate, fullCreditsEpoch } from '#lib/delayed-credits.ts';
 import type { DeathProbability } from '#lib/life-tables.ts';
 import { Money } from '#lib/money.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
@@ -102,13 +104,14 @@ export interface WidowedContext {
 interface WidowedTables {
   readonly currentEpoch: number;
   readonly ssaBirthEpoch: number;
+  readonly age70Epoch: number;
   readonly survivorStartAgeMonths: number;
   readonly ownStartAgeMonths: number;
   /** Survivor benefit, per survivor start age from the youngest. */
   readonly survivorCents: Float64Array;
-  /** Own benefit until the January after the claim, per own start age. */
+  /** Own benefit until its last credits arrive, per own start age. */
   readonly ownFilingYearCents: Float64Array;
-  /** Own benefit from that January on, per own start age. */
+  /** Own benefit from then on, per own start age. */
   readonly ownCents: Float64Array;
   /** v^k for k months after now, where v = 1 / (1 + monthly rate). */
   readonly discount: Float64Array;
@@ -194,9 +197,6 @@ export function createWidowedContext(
     const filingDate = survivor.birthdate.dateAtSsaAge(
       new MonthDuration(ownStartAgeMonths + i)
     );
-    const janAfter = filingDate.addDuration(
-      new MonthDuration(12 - filingDate.monthIndex())
-    );
     ownFilingYearCents[i] = benefitOnDateOptimized(
       survivor,
       filingDate,
@@ -205,7 +205,7 @@ export function createWidowedContext(
     ownCents[i] = benefitOnDateOptimized(
       survivor,
       filingDate,
-      janAfter
+      fullCreditsDate(survivor, filingDate)
     ).cents();
   }
 
@@ -244,6 +244,9 @@ export function createWidowedContext(
       ssaBirthEpoch: survivor.birthdate
         .dateAtSsaAge(new MonthDuration(0))
         .monthsSinceEpoch(),
+      age70Epoch: survivor.birthdate
+        .dateAtSsaAge(new MonthDuration(MAX_BENEFIT_AGE_MONTHS))
+        .monthsSinceEpoch(),
       survivorStartAgeMonths,
       ownStartAgeMonths,
       survivorCents,
@@ -257,8 +260,8 @@ export function createWidowedContext(
 
 /**
  * The months, from the first payment on, at which the payment can change:
- * the two start months and the January after the own claim, in order and
- * without duplicates. Writes them into `out` and returns how many.
+ * the two start months and the month the last delayed credits arrive, in
+ * order and without duplicates. Writes them into `out` and returns how many.
  */
 function changeMonths(
   t: WidowedTables,
@@ -269,25 +272,25 @@ function changeMonths(
   const survivorEpoch =
     t.ssaBirthEpoch + t.survivorStartAgeMonths + survivorIndex;
   const ownEpoch = t.ssaBirthEpoch + t.ownStartAgeMonths + ownIndex;
-  const janEpoch = ownEpoch + 12 - (ownEpoch % 12);
+  const creditsEpoch = fullCreditsEpoch(ownEpoch, t.age70Epoch);
   if (survivorEpoch <= ownEpoch) {
     out[0] = survivorEpoch;
     if (survivorEpoch === ownEpoch) {
-      out[1] = janEpoch;
+      out[1] = creditsEpoch;
       return 2;
     }
     out[1] = ownEpoch;
-    out[2] = janEpoch;
+    out[2] = creditsEpoch;
     return 3;
   }
   out[0] = ownEpoch;
-  if (survivorEpoch < janEpoch) {
+  if (survivorEpoch < creditsEpoch) {
     out[1] = survivorEpoch;
-    out[2] = janEpoch;
+    out[2] = creditsEpoch;
     return 3;
   }
-  out[1] = janEpoch;
-  if (survivorEpoch === janEpoch) return 2;
+  out[1] = creditsEpoch;
+  if (survivorEpoch === creditsEpoch) return 2;
   out[2] = survivorEpoch;
   return 3;
 }
@@ -304,8 +307,8 @@ function survivorPaymentAt(
 }
 
 /**
- * The own benefit payable in `epoch`: $0 until it starts, then its
- * filing-year amount until the January after the claim.
+ * The own benefit payable in `epoch`: $0 until it starts, then its first
+ * amount until the last delayed credits arrive.
  */
 function ownPaymentAt(
   t: WidowedTables,
@@ -314,8 +317,8 @@ function ownPaymentAt(
 ): number {
   const ownEpoch = t.ssaBirthEpoch + t.ownStartAgeMonths + ownIndex;
   if (epoch < ownEpoch) return 0;
-  const janEpoch = ownEpoch + 12 - (ownEpoch % 12);
-  return epoch < janEpoch
+  const creditsEpoch = fullCreditsEpoch(ownEpoch, t.age70Epoch);
+  return epoch < creditsEpoch
     ? t.ownFilingYearCents[ownIndex]
     : t.ownCents[ownIndex];
 }

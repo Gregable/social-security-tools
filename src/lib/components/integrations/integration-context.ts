@@ -262,9 +262,10 @@ export class IntegrationContext {
    *
    * The amount is the one payable a year after the start, matching the
    * personal benefit methods above. When the lower earner files for their
-   * own benefit after full retirement age, some delayed credits apply only
-   * the next January; the spousal benefit is reduced by those credits, so
-   * its first months are slightly higher than the amount that continues.
+   * own benefit after full retirement age, some delayed credits are added
+   * only later (see fullCreditsDate); the spousal benefit is reduced by those
+   * credits, so its first months are slightly higher than the amount that
+   * continues.
    */
   spousalBenefitFor(
     higherFilingDate: MonthDate,

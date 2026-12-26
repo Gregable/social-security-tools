@@ -45,6 +45,7 @@ import {
   benefitDimesAtAge,
   floorToDollarCents,
 } from '#lib/benefit-rounding.ts';
+import { fullCreditsEpoch } from '#lib/delayed-credits.ts';
 import type { DeathProbability } from '#lib/life-tables.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
@@ -423,15 +424,19 @@ export function expectedNPVCoupleOptimized(
       const fdAge = dStart + fdI;
       const depFileEpoch = dSsaBirth + fdAge;
       const depFilingYearCents = dFY[fdI];
-      const depPostJanCents = dPJ[fdI];
-      const depJanEpoch = depFileEpoch + (12 - (depFileEpoch % 12));
+      const depFullCents = dPJ[fdI];
+      const depCreditsEpoch = fullCreditsEpoch(
+        depFileEpoch,
+        dependentFacts.age70Epoch
+      );
       const tableBase = fdI * nDD;
       const suffixBase = fdI * (nDD + 1);
       for (let di = 0; di < nDD; di++) {
         const dDeath = ddE[di];
         let npv = 0;
         if (dDeath >= depFileEpoch) {
-          const dp1End = depJanEpoch - 1 < dDeath ? depJanEpoch - 1 : dDeath;
+          const dp1End =
+            depCreditsEpoch - 1 < dDeath ? depCreditsEpoch - 1 : dDeath;
           if (depFilingYearCents !== 0) {
             const fp = depFileEpoch + 1;
             const lp = dp1End + 1;
@@ -439,12 +444,12 @@ export function expectedNPVCoupleOptimized(
             if (es <= lp)
               npv += depFilingYearCents * pvF[lp - es + 1] * dkF[es - curEpoch];
           }
-          if (dDeath >= depJanEpoch && depPostJanCents !== 0) {
-            const fp = depJanEpoch + 1;
+          if (dDeath >= depCreditsEpoch && depFullCents !== 0) {
+            const fp = depCreditsEpoch + 1;
             const lp = dDeath + 1;
             const es = curP1 > fp ? curP1 : fp;
             if (es <= lp)
-              npv += depPostJanCents * pvF[lp - es + 1] * dkF[es - curEpoch];
+              npv += depFullCents * pvF[lp - es + 1] * dkF[es - curEpoch];
           }
         }
         depNPVTable[tableBase + di] = npv;
@@ -518,14 +523,14 @@ export function expectedNPVCoupleOptimized(
     ownFilingYear: number,
     ownFinal: number,
     dFile: number,
-    dPostJanDimes: number
+    dFullDimes: number
   ): number {
     // No survivor benefit is larger than this, whenever the dep dies.
-    const most = floorToDollarCents(Math.max(dPiaCents, dPostJanDimes));
+    const most = floorToDollarCents(Math.max(dPiaCents, dFullDimes));
     if (most <= ownFinal) return 0;
 
-    const eJan = eFile + (12 - (eFile % 12));
-    const jJan = firstDeathFrom(edE, eJan);
+    const eCredits = fullCreditsEpoch(eFile, earnerFacts.age70Epoch);
+    const jCredits = firstDeathFrom(edE, eCredits);
     let gain = 0;
     for (let di = 0; di < nDD; di++) {
       if (ddP[di] === 0) continue;
@@ -540,17 +545,17 @@ export function expectedNPVCoupleOptimized(
         start
       );
       if (amount <= ownFinal) continue;
-      // Their own benefit would have risen in January, if they filed this
-      // late in the year with delayed credits.
-      const ownAtStart = start < eJan ? ownFilingYear : ownFinal;
+      // Their own benefit would have risen when their last delayed credits
+      // arrived, if that is still to come.
+      const ownAtStart = start < eCredits ? ownFilingYear : ownFinal;
       gain +=
         ddP[di] *
         (sumUntilDeath(eDeaths, amount - ownAtStart, start, j, nED) -
           sumUntilDeath(
             eDeaths,
             ownFinal - ownAtStart,
-            eJan,
-            j > jJan ? j : jJan,
+            eCredits,
+            j > jCredits ? j : jCredits,
             nED
           ));
     }
@@ -599,22 +604,22 @@ export function expectedNPVCoupleOptimized(
       const eFile = eSsaBirth + fe;
       const efy = eFY[feI];
       const epj = ePJ[feI];
-      const eJan = eFile + (12 - (eFile % 12));
+      const eCredits = fullCreditsEpoch(eFile, earnerFacts.age70Epoch);
 
       let dFile = dSsaBirth + fd;
       if (depZeroPia && dFile < eFile) dFile = eFile;
 
       const dfy = depZeroPia ? 0 : dFY[fdI];
       const dpj = depZeroPia ? 0 : dPJ[fdI];
-      const dJan = dFile + (12 - (dFile % 12));
+      const dCredits = fullCreditsEpoch(dFile, dependentFacts.age70Epoch);
 
-      // The spousal amount, and how much it falls in January, when delayed
-      // credits raise the dep's own benefit. Paying `spAmt` throughout and
-      // `spFall` less from January on leaves two sums of the same kind.
+      // The spousal amount, and how much it falls when the dep's last delayed
+      // credits arrive and raise their own benefit. Paying `spAmt` throughout
+      // and `spFall` less from then on leaves two sums of the same kind.
       let spAmt = 0;
       let spFall = 0;
       const spStart = eFile > dFile ? eFile : dFile;
-      const spLater = spStart > dJan ? spStart : dJan;
+      const spLater = spStart > dCredits ? spStart : dCredits;
       if (spEligible) {
         const spousalCents = (ownDimes: number): number =>
           spousalCentsForPair(
@@ -647,15 +652,15 @@ export function expectedNPVCoupleOptimized(
         // Earner personal NPV -- independent of dep death, factor out
         let eNPV = 0;
         if (eDeath >= eFile) {
-          const p1End = eJan - 1 < eDeath ? eJan - 1 : eDeath;
+          const p1End = eCredits - 1 < eDeath ? eCredits - 1 : eDeath;
           if (efy !== 0) {
             const fp = eFile + 1;
             const lp = p1End + 1;
             const es = curP1 > fp ? curP1 : fp;
             if (es <= lp) eNPV += efy * pvF[lp - es + 1] * dkF[es - curEpoch];
           }
-          if (eDeath >= eJan && epj !== 0) {
-            const fp = eJan + 1;
+          if (eDeath >= eCredits && epj !== 0) {
+            const fp = eCredits + 1;
             const lp = eDeath + 1;
             const es = curP1 > fp ? curP1 : fp;
             if (es <= lp) eNPV += epj * pvF[lp - es + 1] * dkF[es - curEpoch];
@@ -689,7 +694,7 @@ export function expectedNPVCoupleOptimized(
           let fixedDepNPV = 0;
           const fixedEnd = svStart - 1;
           if (fixedEnd >= dFile) {
-            const dp1End = dJan - 1 < fixedEnd ? dJan - 1 : fixedEnd;
+            const dp1End = dCredits - 1 < fixedEnd ? dCredits - 1 : fixedEnd;
             if (dfy !== 0) {
               const fp = dFile + 1;
               const lp = dp1End + 1;
@@ -697,8 +702,8 @@ export function expectedNPVCoupleOptimized(
               if (es <= lp)
                 fixedDepNPV += dfy * pvF[lp - es + 1] * dkF[es - curEpoch];
             }
-            if (fixedEnd >= dJan && dpj !== 0) {
-              const fp = dJan + 1;
+            if (fixedEnd >= dCredits && dpj !== 0) {
+              const fp = dCredits + 1;
               const lp = fixedEnd + 1;
               const es = curP1 > fp ? curP1 : fp;
               if (es <= lp)

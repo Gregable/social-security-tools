@@ -245,9 +245,9 @@ fraTable.push({
   </div>
 
   <p>
-    One quirk: if you're already receiving benefits and delay past NRA, your
-    delayed credits are <a href="https://www.ssa.gov/benefits/retirement/planner/delayret.html">applied in January of the following year</a>,
-    not immediately. See our guide on the
+    One quirk: if you start benefits after NRA but before 70, the delayed
+    credits you earned that year are <a href="https://www.ssa.gov/benefits/retirement/planner/delayret.html">added in January of the following year</a>,
+    or the month you turn 70 if that is sooner. See our guide on the
     <a href="/guides/delayed-january-bump">delayed January bump</a> for more
     details.
   </p>
