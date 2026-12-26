@@ -155,10 +155,10 @@ interface DeathSums {
 }
 
 /**
- * end[i] is epochs[i], but never before last month. The first modelled death
- * is six months into the age reached this calendar year, which late in the
- * year can be months ago. Nothing is payable from now on in that case, just as
- * for a death last month, whose period here has a length of zero.
+ * end[i] is epochs[i], but never before last month. The life tables give no
+ * death before this month, but a distribution made another way can. Nothing is
+ * payable from now on in that case, just as for a death last month, whose
+ * period here has a length of zero.
  */
 function deathSums(
   epochs: Int32Array,

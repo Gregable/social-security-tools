@@ -105,7 +105,7 @@ function monthlyDeaths(r: Recipient, now: MonthDate, step = 1): MonthlyDeath[] {
   return out;
 }
 
-/** Months of the calculation, and months of birth, a quarter apart. */
+/** Months of the calculation, and months of birth, across the year. */
 const NOWS = [month(2026, 1), month(2026, 6), month(2026, 12), month(2027, 1)];
 const BIRTH_MONTHS = [1, 4, 7, 10, 12];
 
@@ -227,7 +227,7 @@ describe('the expected value from a person’s real age', () => {
     expect(january / december - 1).toBeLessThan(0.005);
   });
 
-  it('never models a death in the past', async () => {
+  it('has no modeled death in the past', async () => {
     for (const now of NOWS) {
       for (let birthMonth = 1; birthMonth <= 12; birthMonth++) {
         const r = person('male', 2000, 1957, birthMonth);
@@ -239,6 +239,55 @@ describe('the expected value from a person’s real age', () => {
         }
       }
     }
+  });
+});
+
+describe('a death in the rest of the current year of age', () => {
+  // Nine months past 69 in October 2026, so halfway to 70 is November.
+  const now = month(2026, 10);
+  const soon: DeathProbability = {
+    age: 69,
+    probability: 0.5,
+    monthsElapsed: 9,
+  };
+  const later: DeathProbability = { age: 80, probability: 0.5 };
+  const deathMonths = [month(2026, 11), month(2037, 7)];
+
+  it('is modeled in that month for one person', () => {
+    const r = person('male', 2000, 1957, 1);
+    const results = expectedNPVSingle(r, now, RATE, [soon, later]);
+    expect(results.length).toBeGreaterThan(1);
+    for (const { filingAge, expectedNPVCents } of results) {
+      const filed = r.birthdate.dateAtSsaAge(filingAge);
+      const expected = deathMonths
+        .filter((date) => !date.lessThan(filed))
+        .reduce(
+          (sum, date) =>
+            sum + 0.5 * strategySumCentsSingle(r, date, now, RATE, filingAge),
+          0
+        );
+      expect(expectedNPVCents).toBeCloseTo(expected, 4);
+    }
+  });
+
+  it('is modeled in that month for a widow(er)', () => {
+    const context = createWidowedContext(
+      person('female', 1800, 1957, 1),
+      {
+        recipient: person('male', 2400, 1955, 3),
+        deathDate: month(2025, 2),
+        claim: { kind: 'none' },
+      },
+      now,
+      RATE,
+      NOT_FILED_WIDOWED
+    );
+    const { strategy, npvCents } = expectedNPVWidowed(context, [soon, later]);
+    const expected = deathMonths.reduce(
+      (sum, date) => sum + 0.5 * widowedNPVCents(context, strategy, date),
+      0
+    );
+    expect(npvCents).toBeCloseTo(expected, 4);
   });
 });
 

@@ -243,6 +243,15 @@ describe('/strategy', () => {
     flushSync();
   }
 
+  it('uses life tables from the current month', async () => {
+    openForm(COUPLE);
+    await continueToResults();
+    const months = vi
+      .mocked(getDeathProbabilityDistribution)
+      .mock.calls.map(([, now]) => now.toString());
+    expect(new Set(months)).toEqual(new Set(['Dec 2026']));
+  });
+
   describe('the discount rate', () => {
     it('starts at the Treasury rate', async () => {
       openForm(SINGLE);

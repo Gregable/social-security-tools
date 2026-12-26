@@ -133,7 +133,7 @@ interface WeightedPrefix {
 
 /**
  * An age past any death a distribution can reach: life tables stop at 120,
- * and a death age is modelled at mid-year.
+ * and a death is modelled within its year of age.
  */
 const MAX_MODELED_AGE_YEARS = 122;
 

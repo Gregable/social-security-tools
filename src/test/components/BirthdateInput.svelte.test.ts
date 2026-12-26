@@ -59,6 +59,22 @@ describe('BirthdateInput', () => {
     expect(question.canContinue()).toBe(true);
   });
 
+  it('does not take a date later this year', () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2027, 0, 15) });
+    try {
+      const question = render(null);
+      question.type('month', '03');
+      question.type('day', '01');
+      question.type('year', '2027');
+      expect(question.canContinue()).toBe(false);
+      expect(document.body.textContent).toContain(
+        'Date cannot be in the future'
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it.each([
     ['given', JUNE_15_1957],
     ['typed', null],
