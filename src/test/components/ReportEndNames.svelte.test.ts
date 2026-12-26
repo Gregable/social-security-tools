@@ -1,7 +1,7 @@
 /**
- * What the FI Calc and FIREProof report sections call each entry. A single
- * filer's name is usually replaced by "you" or "your" in the report, so these
- * headings and suggested names have to say something in its place.
+ * Whose figures the FI Calc, FIREProof and Owl report sections say they are. A
+ * single filer's name is usually replaced by "you" or "your" in the report, so
+ * these labels have to say something in its place.
  */
 
 import type { Component } from 'svelte';
@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Birthdate } from '#lib/birthday.ts';
 import FiCalc from '#lib/components/integrations/ficalc.app/ReportEnd.svelte';
 import FireProof from '#lib/components/integrations/fireproofme.com/ReportEnd.svelte';
+import Owl from '#lib/components/integrations/owlplanner.streamlit.app/ReportEnd.svelte';
 import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDate } from '#lib/month-time.ts';
@@ -59,7 +60,7 @@ function linkNames(target: HTMLElement): string[] {
   return incomes.map((income) => income.name);
 }
 
-describe('entry names in the FI Calc and FIREProof sections', () => {
+describe('names in the FI Calc, FIREProof and Owl sections', () => {
   let cleanup: (() => void) | null = null;
 
   beforeEach(() => {
@@ -131,5 +132,14 @@ describe('entry names in the FI Calc and FIREProof sections', () => {
       'Chris – Spousal benefit',
     ]);
     expect(linkNames(target)).toEqual(suggestedNames(target));
+  });
+
+  // Owl plans for one person, so nobody who pastes a record is asked for names.
+  it.each([
+    ['', 'Your PIA:'],
+    ['Alex', "Alex's PIA:"],
+  ])('labels the PIA for Owl of someone named %j as "%s"', (name, label) => {
+    const target = render(Owl, person(name, 3000, 1964));
+    expect(texts(target, '.pia-label')).toEqual([label]);
   });
 });
