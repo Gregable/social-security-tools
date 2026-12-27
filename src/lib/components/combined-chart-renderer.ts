@@ -117,7 +117,11 @@ function renderGapIndicator(
 }
 
 /**
- * Render vertical year grid lines with gap-aware skipping and must-show years.
+ * Render vertical year grid lines, from the first January on the axis. Earlier
+ * ones would run through the dollar labels to the left of the axis.
+ *
+ * Years inside a compressed age gap are left out, except the year the younger
+ * person turns 62.
  */
 export function renderYearVerticalLines(
   ctx: CanvasRenderingContext2D,
@@ -131,17 +135,6 @@ export function renderYearVerticalLines(
 
   let [startDate, endDate] = dateRange(recipient, spouse);
   const gap = getGapInfo(recipient, spouse);
-
-  // Collect years that must be shown: the year each recipient turns 62
-  const mustShowYears = new Set<number>();
-  const recipientAge62 = recipient.birthdate.dateAtSsaAge(
-    MonthDuration.initFromYearsMonths({ years: 62, months: 0 })
-  );
-  const spouseAge62 = spouse.birthdate.dateAtSsaAge(
-    MonthDuration.initFromYearsMonths({ years: 62, months: 0 })
-  );
-  mustShowYears.add(recipientAge62.year());
-  mustShowYears.add(spouseAge62.year());
 
   const renderYearLine = (year: number) => {
     const date = MonthDate.initFromYearsMonths({ years: year, months: 0 });
@@ -163,8 +156,6 @@ export function renderYearVerticalLines(
     ctx.restore();
   };
 
-  const renderedYears = new Set<number>();
-
   if (startDate.monthIndex() !== 0)
     startDate = MonthDate.initFromYearsMonths({
       years: startDate.year() + 1,
@@ -180,24 +171,17 @@ export function renderYearVerticalLines(
   ) {
     const year = date.year();
 
-    // Skip years inside the gap (unless they're must-show years)
+    // Skip years inside the gap, which ends when the younger person turns 62.
     if (
       gap.hasGap &&
       date.greaterThan(gap.gapStartDate) &&
       date.lessThan(gap.gapEndDate) &&
-      !mustShowYears.has(year)
+      year !== gap.gapEndDate.year()
     ) {
       continue;
     }
 
     renderYearLine(year);
-    renderedYears.add(year);
-  }
-
-  for (const year of mustShowYears) {
-    if (!renderedYears.has(year)) {
-      renderYearLine(year);
-    }
   }
 
   if (gap.hasGap) {
