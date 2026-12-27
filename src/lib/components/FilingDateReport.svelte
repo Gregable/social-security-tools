@@ -5,6 +5,7 @@ import { Recipient } from '#lib/recipient.ts';
 import Expando from './Expando.svelte';
 import FilingDateChart from './FilingDateChart.svelte';
 import RName from './RecipientName.svelte';
+import WorkAfterFilingNote from './WorkAfterFilingNote.svelte';
 
 export let recipient: Recipient = new Recipient();
 let r: Recipient = recipient;
@@ -218,6 +219,7 @@ function twoSignificantDigits(n: number) {
       </div>
       <FilingDateChart {recipient} />
     </div>
+    <WorkAfterFilingNote {recipient} />
   {/if}
 </div>
 

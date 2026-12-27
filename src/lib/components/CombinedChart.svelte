@@ -7,6 +7,7 @@
   import { onMount } from "svelte";
   import RecipientName from "./RecipientName.svelte";
   import Slider from "./Slider.svelte";
+  import WorkAfterFilingNote from "./WorkAfterFilingNote.svelte";
   import {
     RecipientContext,
     minCapSlider,
@@ -448,6 +449,8 @@
         to see the benefit
       {/if}
     </div>
+    <WorkAfterFilingNote {recipient} couple />
+    <WorkAfterFilingNote recipient={spouse} couple />
   </div>
 
 </div>
