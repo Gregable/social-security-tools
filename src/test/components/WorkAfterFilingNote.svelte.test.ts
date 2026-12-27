@@ -1,6 +1,8 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Birthdate } from '#lib/birthday.ts';
+import CombinedChart from '#lib/components/CombinedChart.svelte';
+import FilingDateReport from '#lib/components/FilingDateReport.svelte';
 import WorkAfterFilingNote from '#lib/components/WorkAfterFilingNote.svelte';
 import { CURRENT_YEAR } from '#lib/constants.ts';
 import { recipientFilingDate, spouseFilingDate } from '#lib/context.ts';
@@ -8,6 +10,11 @@ import { EarningRecord } from '#lib/earning-record.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDuration } from '#lib/month-time.ts';
 import { Recipient } from '#lib/recipient.ts';
+import { workAfterFiling } from '#lib/work-after-filing.ts';
+import { installInertCanvas } from '../helpers/inert-canvas';
+
+// The charts draw as soon as they mount.
+installInertCanvas();
 
 describe('WorkAfterFilingNote', () => {
   let cleanup: (() => void) | null = null;
@@ -68,11 +75,16 @@ describe('WorkAfterFilingNote', () => {
     recipientFilingDate.set(age(recipient, 62));
     const text = render(recipient)();
     expect(text).toContain('You have earnings after filing.');
-    expect(text).toMatch(
-      /would withhold about \d+ of the 60 monthly payments before/
+    const effects = workAfterFiling(recipient, age(recipient, 62));
+    expect(text).toContain(
+      `would withhold about ${effects?.withheldMonths} of the 60 monthly ` +
+        `payments before normal retirement age (July ${CURRENT_YEAR + 6})`
     );
-    expect(text).toContain(`normal retirement age (July ${CURRENT_YEAR + 6})`);
-    expect(text).toMatch(/would be about \$[\d,]+ at first, not \$[\d,]+/);
+    expect(text).toContain(
+      'Before any withholding, the monthly benefit would be about ' +
+        `${effects?.startingBenefit?.wholeDollars()} at first, ` +
+        `not ${effects?.shownBenefit.wholeDollars()}`
+    );
     expect(text).toContain(`earnings from ${CURRENT_YEAR + 1} on`);
   });
 
@@ -91,7 +103,7 @@ describe('WorkAfterFilingNote', () => {
     const recipient = worker(20000);
     recipientFilingDate.set(age(recipient, 62));
     const text = render(recipient)();
-    expect(text).toContain('at first, not');
+    expect(text).toContain('The monthly benefit would be about');
     expect(text).not.toContain('earnings test');
   });
 
@@ -132,5 +144,54 @@ describe('WorkAfterFilingNote', () => {
     expect(text()).toBe('');
     spouseFilingDate.set(age(spouse, 62));
     expect(text()).toContain('Chris has earnings after filing.');
+  });
+
+  /** The notes on a mounted component, once both people file at 62. */
+  function notesAt62(target: HTMLElement, people: Recipient[]): string[] {
+    flushSync();
+    for (const person of people) {
+      const store = person.first ? recipientFilingDate : spouseFilingDate;
+      store.set(age(person, 62));
+    }
+    flushSync();
+    return [...target.querySelectorAll('[role=note]')].map((note) =>
+      (note.textContent ?? '').replace(/\s+/g, ' ').trim()
+    );
+  }
+
+  it('is under the filing date chart, with its estimates', () => {
+    const recipient = worker(150000);
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const component = mount(FilingDateReport, { target, props: { recipient } });
+    cleanup = () => {
+      unmount(component);
+      target.remove();
+    };
+    const notes = notesAt62(target, [recipient]);
+    expect(notes).toHaveLength(1);
+    expect(notes[0]).toContain('would withhold');
+  });
+
+  it('is under the couple chart for each person, without estimates', () => {
+    const recipient = worker(150000);
+    recipient.markFirst();
+    const spouse = worker(20000);
+    spouse.name = 'Chris';
+    spouse.markSecond();
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const component = mount(CombinedChart, {
+      target,
+      props: { recipient, spouse },
+    });
+    cleanup = () => {
+      unmount(component);
+      target.remove();
+    };
+    const notes = notesAt62(target, [recipient, spouse]);
+    expect(notes).toHaveLength(2);
+    expect(notes[0]).toContain("under Alex's own filing date chart");
+    expect(notes[1]).toContain("under Chris's own filing date chart");
   });
 });

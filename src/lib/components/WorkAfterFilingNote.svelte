@@ -63,7 +63,8 @@ $: effects = filingDate ? workAfterFiling($recipient, filingDate) : null;
           {/if}
           {#if effects.startingBenefit.lessThan(effects.shownBenefit)}
             <li>
-              The monthly benefit would be about
+              {#if effects.withheldMonths > 0}Before any withholding, the{:else}The{/if}
+              monthly benefit would be about
               {effects.startingBenefit.wholeDollars()} at first, not
               {effects.shownBenefit.wholeDollars()}, because earnings from
               {filingDate.year()} on would not be counted yet. It would rise as

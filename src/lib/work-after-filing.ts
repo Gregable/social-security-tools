@@ -118,9 +118,11 @@ function withEarningsBefore(recipient: Recipient, year: number): Recipient {
 /**
  * The payments the earnings test would withhold before normal retirement age.
  *
- * An estimate: it assumes even pay through each year and an unchanged monthly
- * benefit, and uses the nearest published limits for other years. With even
- * pay, the monthly test of the first year gives the same result.
+ * An estimate: it assumes even pay through each year, for which the monthly
+ * test of the first year gives the same result, and an unchanged monthly
+ * benefit. Later years use the latest published limits, in today's dollars.
+ * Years before the limits on record use the earliest of those, which is too
+ * high for them, but it is too late to choose a filing date that far back.
  */
 function countWithheldMonths(
   recipient: Recipient,

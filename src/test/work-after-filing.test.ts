@@ -21,16 +21,23 @@ const LIMIT = EARNINGS_TEST_LIMITS[MAX_EARNINGS_TEST_YEAR].underFra.value();
 interface Career {
   /** Years worked before the current year. */
   pastYears?: number;
+  /** Pay in each of those years. */
+  pastPay?: number;
   /** Pay from the filing year on, by year. */
   payAfter: number;
   lastYear: number;
 }
 
-function worker({ pastYears = 25, payAfter, lastYear }: Career): Recipient {
+function worker({
+  pastYears = 25,
+  pastPay = 40000,
+  payAfter,
+  lastYear,
+}: Career): Recipient {
   const recipient = new Recipient();
   recipient.birthdate = Birthdate.FromYMD(FILING_YEAR - 63, 6, 2);
   recipient.earningsRecords = Array.from({ length: pastYears }, (_, i) => {
-    const wage = Money.from(40000);
+    const wage = Money.from(pastPay);
     return new EarningRecord({
       year: CURRENT_YEAR - pastYears + i,
       taxedEarnings: wage,
@@ -145,8 +152,56 @@ describe('workAfterFiling', () => {
     expect(effects?.withheldMonths).toBe(0);
   });
 
+  it('withholds nothing when filing later in the year of that age', () => {
+    const recipient = worker({ payAfter: 100000, lastYear: FILING_YEAR + 9 });
+    const filing = atAge(recipient, 67).addDuration(new MonthDuration(3));
+    const effects = workAfterFiling(recipient, filing);
+    expect(effects?.withheldMonths).toBe(0);
+    expect(effects?.monthsBeforeNra).toBe(0);
+  });
+
+  describe('with 36 earlier years of higher pay', () => {
+    const career = { pastYears: 36, pastPay: 90000, lastYear: FILING_YEAR + 5 };
+
+    it('is null when the later pay changes nothing', () => {
+      const recipient = worker({ ...career, payAfter: 5000 });
+      expect(workAfterFiling(recipient, atAge(recipient, 63))).toBeNull();
+    });
+
+    it('still withholds payments when the benefit is unchanged', () => {
+      const recipient = worker({ ...career, payAfter: 40000 });
+      const effects = workAfterFiling(recipient, atAge(recipient, 63));
+      expect(effects?.withheldMonths).toBeGreaterThan(0);
+      expect(effects?.startingBenefit?.value()).toBe(
+        effects?.shownBenefit.value()
+      );
+    });
+  });
+
+  it('estimates filing dates before the first limits on record', () => {
+    const recipient = worker({ payAfter: 0, lastYear: CURRENT_YEAR });
+    recipient.birthdate = Birthdate.FromYMD(1958, 6, 2);
+    const effects = workAfterFiling(recipient, atAge(recipient, 62));
+    expect(effects?.withheldMonths).toBeGreaterThan(0);
+  });
+
+  it('is null for someone who never has enough credits', () => {
+    const recipient = worker({
+      pastYears: 2,
+      payAfter: 40000,
+      lastYear: FILING_YEAR + 1,
+    });
+    expect(recipient.isEligible()).toBe(false);
+    expect(workAfterFiling(recipient, atAge(recipient, 63))).toBeNull();
+  });
+
   it('leaves the recipient as it was', () => {
-    const recipient = worker({ payAfter: 100000, lastYear: FILING_YEAR + 5 });
+    // More than 35 years, so that which of them count depends on the rest.
+    const recipient = worker({
+      pastYears: 36,
+      payAfter: 100000,
+      lastYear: FILING_YEAR + 5,
+    });
     const snapshot = () => ({
       pia: recipient.pia().primaryInsuranceAmount().cents(),
       records: [
