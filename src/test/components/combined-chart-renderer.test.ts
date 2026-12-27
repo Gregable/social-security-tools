@@ -52,6 +52,13 @@ describe('renderYearVerticalLines', () => {
     const ctx = render(recipientBorn(1965, 9), recipientBorn(1967, 4));
     expect(ctx.fillTexts[0]).toBe('2028');
     expect(ctx.fillTexts).not.toContain('2027');
+    expect(ctx.fillTexts.at(-1)).toBe('2038');
+  });
+
+  it('draws a line where the axis starts if that is a January', () => {
+    const ctx = render(recipientBorn(1965, 1), recipientBorn(1967, 4));
+    expect(ctx.fillTexts[0]).toBe('2027');
+    expect(ctx.moveTos[0][0]).toBe(layout.reservedLeft);
   });
 
   it('marks the year the younger person turns 62 inside a compressed gap', () => {
