@@ -28,6 +28,12 @@ const SESSION_STORAGE_KEY = 'activeIntegrationId';
 export const activeIntegration = writable<IntegrationConfig | null>(null);
 
 /**
+ * The integrations reported as activated. `initializeIntegration` runs several
+ * times per page load, and each integration should count once.
+ */
+const reportedIntegrationIds = new Set<string>();
+
+/**
  * Save integration ID to session storage.
  */
 function saveIntegrationToSession(integrationId: string | null): void {
@@ -72,6 +78,25 @@ export function parseIntegrationFromHash(): IntegrationConfig | null {
   }
 
   return config;
+}
+
+/**
+ * The ID of the registered integration that `url` names, in its hash or by a
+ * legacy `?ref=` alias, or null. Unlike `initializeIntegration` this changes
+ * nothing, so it can run before the page is set up.
+ *
+ * The result goes to analytics, so it must never be text taken from the URL. A
+ * link whose separators were encoded, `integration=x%26pia1=2000`, would
+ * otherwise pass the visitor's data off as an integration.
+ */
+export function integrationIdInUrl(
+  url: Pick<URL, 'hash' | 'search'>
+): string | null {
+  const id = new URLSearchParams(url.hash.slice(1)).get('integration');
+  const ref = new URLSearchParams(url.search).get('ref');
+  const config =
+    (id && getIntegration(id)) || (ref && getIntegrationByRefAlias(ref));
+  return config ? config.id : null;
 }
 
 /**
@@ -159,7 +184,8 @@ export function initializeIntegration(): void {
     captureRcpHandoff(config);
 
     // Track integration activation (only when first detected from URL)
-    if (fromUrl && browser) {
+    if (fromUrl && browser && !reportedIntegrationIds.has(config.id)) {
+      reportedIntegrationIds.add(config.id);
       const urlParams = new UrlParams();
       const hasPreloadedData =
         urlParams.hasValidRecipientParams() ||
@@ -183,4 +209,5 @@ export function initializeIntegration(): void {
 export function clearIntegration(): void {
   activeIntegration.set(null);
   saveIntegrationToSession(null);
+  reportedIntegrationIds.clear();
 }
