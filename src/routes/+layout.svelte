@@ -1,15 +1,29 @@
 <script lang="ts">
 import posthog from 'posthog-js';
 import { onMount } from 'svelte';
-import { afterNavigate } from '$app/navigation';
+import { afterNavigate, onNavigate } from '$app/navigation';
 import { browser } from '$app/env';
-import { initializeIntegration, activeIntegration } from '#lib/integrations/context.ts';
+import {
+  activeIntegration,
+  initializeIntegration,
+  integrationIdInUrl,
+} from '#lib/integrations/context.ts';
 import { isShallowGoto } from '#lib/shallow-navigation.ts';
 import '../app.css';
 
 onMount(() => {
   // Initialize integration to preserve session state across all pages
   initializeIntegration();
+});
+
+// A link within the site can name an integration too, as those on
+// /guides/integrations do. This runs before the next page mounts, and so
+// before it sends events. `load` in +layout.ts covers the first page.
+onNavigate(({ to }) => {
+  const integrationId = to ? integrationIdInUrl(to.url) : null;
+  if (integrationId) {
+    posthog.register({ integration_id: integrationId });
+  }
 });
 
 // Track page views on navigation. A shallow goto only adds or changes a

@@ -7,9 +7,13 @@
 import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isDemo, recipient, spouse } from '#lib/context.ts';
-import { clearIntegration } from '#lib/integrations/context.ts';
+import {
+  clearIntegration,
+  initializeIntegration,
+} from '#lib/integrations/context.ts';
 import firstPaste from '#lib/pastes/averagepaste.txt?raw';
 import spousePaste from '#lib/pastes/averagepaste-spouse.txt?raw';
+import type { OnNavigate } from '$app/navigation';
 import { installInertCanvas } from '../helpers/inert-canvas';
 
 type Properties = Record<string, unknown>;
@@ -34,10 +38,17 @@ vi.mock('posthog-js', () => ({
   },
 }));
 vi.mock('$app/state', () => import('../helpers/router-page.svelte'));
-// The router does not run in a component test.
+// The router does not run in a component test. The layout's onNavigate callback
+// is kept, to run where SvelteKit does: before the next page mounts.
+const router = vi.hoisted(() => ({
+  onNavigate: null as ((navigation: OnNavigate) => void) | null,
+}));
 vi.mock('$app/navigation', async (importOriginal) => ({
   ...(await importOriginal<typeof import('$app/navigation')>()),
   afterNavigate: () => {},
+  onNavigate: (callback: (navigation: OnNavigate) => void) => {
+    router.onNavigate = callback;
+  },
   goto: vi.fn(async () => {}),
 }));
 vi.mock('svelte/transition', async (importOriginal) => ({
@@ -211,6 +222,47 @@ describe('the events of a visit to the calculator', () => {
     await open('#integration=ficalc.app&pia1=2000&dob1=1965-06-15');
     expect(properties('Hash Pasted').integration_id).toBe('ficalc.app');
     expect(properties('Integration: Activated').has_preloaded_data).toBe(true);
+  });
+
+  it('names the partner of a link followed from another page of the site', async () => {
+    // Another page: the layout is up, and stays up, and `load` does not rerun.
+    history.replaceState({}, '', '/guides/integrations');
+    await load();
+    page = document.createElement('div');
+    document.body.appendChild(page);
+    const layout = mount(RootLayout, { target: page });
+    flushSync();
+
+    history.replaceState({}, '', '/calculator#integration=ficalc.app');
+    router.onNavigate?.({
+      to: { url: new URL(window.location.href) },
+    } as OnNavigate);
+    const calculator = mount(CalculatorPage, { target: page });
+    cleanups.push(
+      () => unmount(calculator),
+      () => unmount(layout),
+      () => page.remove()
+    );
+    await settle();
+
+    expect(properties('Paste Flow: Started').integration_id).toBe('ficalc.app');
+    expect(count('Integration: Activated')).toBe(1);
+  });
+
+  it('sends nothing from a link whose separators were encoded', async () => {
+    // Read as one long partner name, this holds an amount and a birthdate.
+    await open('#integration=ficalc.app%26pia1=2000%26dob1=1965-06-15');
+    expect(names()).toContain('Paste Flow: Started');
+    expect(JSON.stringify(analytics)).not.toMatch(/2000|1965|pia1|dob1/);
+  });
+
+  it('counts each partner once when moving between their links', async () => {
+    await open('#integration=ficalc.app');
+    for (const id of ['projectionlab.com', 'ficalc.app']) {
+      history.replaceState({}, '', `/calculator#integration=${id}`);
+      initializeIntegration();
+    }
+    expect(count('Integration: Activated')).toBe(2);
   });
 
   it('names no partner for anyone else', async () => {

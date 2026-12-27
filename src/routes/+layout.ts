@@ -33,8 +33,9 @@ export const load = async () => {
       opt_out_capturing_by_default: isInternalTraffic(),
     });
     // Added to every event from here on. It has to happen before anything
-    // mounts: a page's onMount runs before the layout's, and sends events.
-    const integrationId = integrationIdInUrl();
+    // mounts: a page's onMount runs before the layout's, and sends events. The
+    // layout does the same for links followed within the site.
+    const integrationId = integrationIdInUrl(window.location);
     if (integrationId) {
       posthog.register({ integration_id: integrationId });
     }
