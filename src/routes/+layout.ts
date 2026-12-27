@@ -1,5 +1,6 @@
 import posthog from 'posthog-js';
 import { POSTHOG_CONFIG, POSTHOG_KEY } from '#lib/analytics/posthog-config.ts';
+import { integrationIdInUrl } from '#lib/integrations/context.ts';
 import { browser } from '$app/env';
 
 export const prerender = true;
@@ -31,6 +32,12 @@ export const load = async () => {
       ui_host: 'https://app.posthog.com',
       opt_out_capturing_by_default: isInternalTraffic(),
     });
+    // Added to every event from here on. It has to happen before anything
+    // mounts: a page's onMount runs before the layout's, and sends events.
+    const integrationId = integrationIdInUrl();
+    if (integrationId) {
+      posthog.register({ integration_id: integrationId });
+    }
   }
   return;
 };

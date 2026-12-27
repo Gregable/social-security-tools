@@ -10,15 +10,6 @@ import '../app.css';
 onMount(() => {
   // Initialize integration to preserve session state across all pages
   initializeIntegration();
-
-  // Register integration_id as a super property if present in URL hash
-  if (browser) {
-    const hashParams = new URLSearchParams(window.location.hash.slice(1));
-    const integrationId = hashParams.get('integration');
-    if (integrationId) {
-      posthog.register({ integration_id: integrationId });
-    }
-  }
 });
 
 // Track page views on navigation. A shallow goto only adds or changes a

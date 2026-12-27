@@ -365,6 +365,7 @@ function handleAgeSubmit(detail: { birthdate: Birthdate }) {
     });
     // Let the app know we're done.
     ondone?.();
+    return;
   }
 
   browser && posthog.capture('Paste Flow: Spouse Question Shown');

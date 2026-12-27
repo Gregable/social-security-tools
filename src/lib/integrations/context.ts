@@ -28,6 +28,12 @@ const SESSION_STORAGE_KEY = 'activeIntegrationId';
 export const activeIntegration = writable<IntegrationConfig | null>(null);
 
 /**
+ * The integration last reported as activated. `initializeIntegration` runs
+ * several times per page load, and only the first should count.
+ */
+let reportedIntegrationId: string | null = null;
+
+/**
  * Save integration ID to session storage.
  */
 function saveIntegrationToSession(integrationId: string | null): void {
@@ -72,6 +78,20 @@ export function parseIntegrationFromHash(): IntegrationConfig | null {
   }
 
   return config;
+}
+
+/**
+ * The integration ID the URL names, in its hash or by a legacy `?ref=` alias,
+ * or null. Only looks: unlike `initializeIntegration` it changes nothing, so
+ * it can run before the page is set up. The ID in a hash is as given, and may
+ * not be a registered one.
+ */
+export function integrationIdInUrl(): string | null {
+  const { hash, search } = window.location;
+  const id = new URLSearchParams(hash.slice(1)).get('integration');
+  if (id) return id;
+  const ref = new URLSearchParams(search).get('ref');
+  return ref ? (getIntegrationByRefAlias(ref)?.id ?? null) : null;
 }
 
 /**
@@ -159,7 +179,8 @@ export function initializeIntegration(): void {
     captureRcpHandoff(config);
 
     // Track integration activation (only when first detected from URL)
-    if (fromUrl && browser) {
+    if (fromUrl && browser && config.id !== reportedIntegrationId) {
+      reportedIntegrationId = config.id;
       const urlParams = new UrlParams();
       const hasPreloadedData =
         urlParams.hasValidRecipientParams() ||
@@ -183,4 +204,5 @@ export function initializeIntegration(): void {
 export function clearIntegration(): void {
   activeIntegration.set(null);
   saveIntegrationToSession(null);
+  reportedIntegrationId = null;
 }

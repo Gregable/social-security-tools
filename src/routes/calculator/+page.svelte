@@ -165,8 +165,8 @@ let showIntroBanner: boolean = true;
 let integrationFavicon: string = '';
 let integrationComponentsLoaded: boolean = false;
 
-// Initialize integration early to ensure it's set before PasteFlow runs
-// This is critical because PasteFlow's onMount may change the hash
+// Look for an integration as this page mounts, rather than wait for the
+// layout around it, which mounts after it.
 onMount(() => {
   initializeIntegration();
 });
