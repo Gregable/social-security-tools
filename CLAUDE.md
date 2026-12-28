@@ -15,6 +15,7 @@ npm run test         # Run Vitest tests
 npm run quality      # Run Biome linting + svelte-check (run before finalizing changes)
 npm run storybook    # Start Storybook for UI component development
 npm run fix          # Auto-fix linting issues with Biome
+npm run visual       # Show which stories look different from main
 ```
 
 To run a single test file:
@@ -70,6 +71,10 @@ Standard SvelteKit file-based routing in `src/routes/`:
 
 - Unit tests in `src/test/` using Vitest
 - Storybook stories in `src/stories/` for UI components
+- Visual review (`scripts/visual/`): every PR is compared with main, story by story. When a story looks different, the `Visual review` run waits for the maintainer to approve it on GitHub
+  - Never approve or reject that review yourself, in the browser or through `gh`
+  - Before handing over a PR, run `npm run visual` and explain every change it lists
+  - To picture a story at several window widths, list them in its `visual: { widths: [...] }` parameter
 - Coverage thresholds: 70% lines/functions/statements, 60% branches
 
 ### Data Files
