@@ -73,7 +73,7 @@ Standard SvelteKit file-based routing in `src/routes/`:
 - Storybook stories in `src/stories/` for UI components
 - Visual review (`scripts/visual/`): every PR is compared with main, story by story. When a story looks different, the `Visual review` run waits for the maintainer to approve it on GitHub
   - Never approve or reject that review yourself, in the browser or through `gh`
-  - Before handing over a PR, run `npm run visual` and explain every change it lists
+  - Before handing over a PR, run `npm run visual` and explain every change it lists. It needs `npx playwright install --only-shell chromium` once, and again after a Playwright update
   - To picture a story at several window widths, list them in its `visual: { widths: [...] }` parameter
 - Coverage thresholds: 70% lines/functions/statements, 60% branches
 

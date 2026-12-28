@@ -12,6 +12,7 @@
 import { execFileSync } from 'node:child_process';
 import {
   appendFileSync,
+  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -22,10 +23,12 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { readApproval, splitByApproval, writeApproval } from './approval.js';
+import { splitByApproval, writeApproval } from './approval.js';
 import { captureStories } from './capture.js';
-import { comparePictures, countChanges } from './compare.js';
+import { changedNames, comparePictures, pictureFile } from './compare.js';
 import { packReport, summarize, writeReport } from './report.js';
+
+/** @typedef {import('./capture.js').Failure} Failure */
 
 const OUTPUT = path.resolve('visual-output');
 /**
@@ -80,50 +83,53 @@ function buildStorybook(source, storybook) {
 }
 
 /**
- * Takes the pictures of both sides.
+ * Pictures the base. A story that is broken there must not hold up the change
+ * that mends it, so this only reports it.
  *
- * @param {string[]} [only]
+ * @returns {Promise<Failure[]>} stories without a picture
  */
-async function captureBoth(only) {
-  const before = await captureStories({
-    storybook: at('before-storybook'),
-    output: at('before'),
-    only,
-  });
-  // A story that is broken on the base shows up as new.
-  for (const { name, reason } of before) {
-    console.warn(`Could not picture ${name} on the base: ${reason}`);
-  }
-  const after = await captureStories({
-    storybook: at('after-storybook'),
-    output: at('after'),
-    only,
-  });
-  if (after.length > 0) {
-    const list = after.map(({ name, reason }) => `  ${name}: ${reason}`);
-    throw new Error(`Stories that do not render:\n${list.join('\n')}`);
-  }
+async function captureBefore() {
+  const options = { storybook: at('before-storybook'), output: at('before') };
+  const failures = await captureStories(options);
+  if (failures.length === 0) return [];
+  const only = failures.map(({ name }) => name);
+  return captureStories({ ...options, only });
 }
 
-const compare = () =>
-  comparePictures({
-    before: at('before'),
-    after: at('after'),
-    diff: at('diff'),
+/**
+ * Pictures the working tree, where every story has to render.
+ */
+async function captureAfter() {
+  const failures = await captureStories({
+    storybook: at('after-storybook'),
+    output: at('after'),
   });
+  failWith('Stories that do not render', failures);
+}
+
+/**
+ * @param {string} problem
+ * @param {Failure[]} failures
+ */
+function failWith(problem, failures) {
+  if (failures.length === 0) return;
+  const list = failures.map(({ name, reason }) => `  ${name}: ${reason}`);
+  throw new Error(`${problem}:\n${list.join('\n')}`);
+}
 
 /**
  * @param {import('./report.js').Group[]} groups
  * @returns {'none' | 'page' | 'directory'} the form the report has
  */
 function buildReport(groups) {
-  if (groups.every(({ changes }) => countChanges(changes) === 0)) return 'none';
+  if (groups.every(({ changes }) => changedNames(changes).length === 0)) {
+    return 'none';
+  }
   const directory = at('report');
   writeReport({
     groups,
     before: at('before'),
     after: at('after'),
-    diff: at('diff'),
     output: directory,
   });
   if (sizeOf(directory) > MAX_PACKED_BYTES) {
@@ -163,24 +169,22 @@ async function main() {
   rmSync(OUTPUT, { recursive: true, force: true });
   buildStorybook(checkOut(base), at('before-storybook'));
   buildStorybook('.', at('after-storybook'));
-  await captureBoth();
-  let changes = compare();
-  if (changes.changed.length > 0) {
-    // Large scaled photos come out differently now and then, so a story counts
-    // as changed only when a second pair of pictures differs too.
-    await captureBoth(changes.changed);
-    changes = compare();
-  }
-
-  const { toReview, alreadyApproved } = splitByApproval(
-    changes,
-    readApproval({
-      changes,
-      after: at('after'),
-      approval: path.resolve(values.approved),
-      scratch: at('since-approval'),
-    })
+  const brokenBefore = await captureBefore();
+  await captureAfter();
+  // Without a picture on either side, nobody would see that it is gone.
+  failWith(
+    'Deleted stories that do not render on the base either',
+    brokenBefore.filter(
+      ({ name }) => !existsSync(pictureFile(at('after'), name))
+    )
   );
+
+  const changes = comparePictures(at('before'), at('after'));
+  const { toReview, alreadyApproved } = splitByApproval({
+    changes,
+    pictures: OUTPUT,
+    approval: path.resolve(values.approved),
+  });
   // The report lists stories by name, so the numbers put new ones first.
   const groups = [
     { title: 'To review', directory: '1-to-review', changes: toReview },
@@ -190,18 +194,16 @@ async function main() {
       changes: alreadyApproved,
     },
   ];
-  const summary = summarize(groups);
+  const summary = summarize(groups, brokenBefore);
   writeFileSync(at('summary.md'), summary);
   console.log(summary);
 
-  if (countChanges(changes) > 0) {
-    writeApproval({ changes, after: at('after'), output: at('approval') });
-  }
+  writeApproval({ changes, pictures: OUTPUT, approval: at('approval') });
   const report = buildReport(groups);
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(
       process.env.GITHUB_OUTPUT,
-      `to-review=${countChanges(toReview)}\nreport=${report}\n`
+      `to-review=${changedNames(toReview).length}\nreport=${report}\n`
     );
   }
 }

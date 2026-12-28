@@ -1,10 +1,12 @@
 /**
- * Compares two directories of pictures with reg-cli.
+ * Decides which pictures differ. A picture counts as unchanged only when it is
+ * shown to be: reg-cli, which draws the report, passes pictures that grew by
+ * white space, and small changes to edges such as a rounder corner.
  */
 
-import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { PNG } from 'pngjs';
 
 /**
  * @typedef {object} Changes names of pictures, without their extension
@@ -13,57 +15,71 @@ import path from 'node:path';
  * @property {string[]} removed
  */
 
-/**
- * How different two colors must be to count, from 0 to 1. This reports a gray
- * that moves by 2 of 255 levels, and ignores 1. At 0.02, #f8f9fa and #f5f5f5
- * counted as the same color.
- */
-const COLOR_THRESHOLD = '0.005';
+/** Of 255, per color channel. Nobody can see a difference of one. */
+const TOLERANCE = 1;
 
 /**
- * @param {string[]} args
- * @param {string} [cwd]
+ * @param {string} directory
+ * @param {string} name
+ * @returns {string}
  */
-export function regCli(args, cwd) {
-  execFileSync(path.resolve('node_modules/.bin/reg-cli'), args, {
-    cwd,
-    stdio: ['ignore', 'ignore', 'inherit'],
-  });
+export function pictureFile(directory, name) {
+  return path.join(directory, `${name}.png`);
 }
 
 /**
- * @param {object} options
- * @param {string} options.before directory of pictures
- * @param {string} options.after directory of pictures
- * @param {string} options.diff directory to write pictures of the differences to
+ * @param {string} before directory of pictures
+ * @param {string} after directory of pictures
  * @returns {Changes}
  */
-export function comparePictures({ before, after, diff }) {
-  const result = `${diff}.json`;
-  const options = ['--matchingThreshold', COLOR_THRESHOLD, '--ignoreChange'];
-  regCli([after, before, diff, '--json', result, ...options]);
-  const { failedItems, newItems, deletedItems } = JSON.parse(
-    readFileSync(result, 'utf8')
-  );
+export function comparePictures(before, after) {
+  const old = pictureNames(before);
+  const current = pictureNames(after);
   return {
-    changed: failedItems.map(pictureName),
-    added: newItems.map(pictureName),
-    removed: deletedItems.map(pictureName),
+    changed: current.filter(
+      (name) =>
+        old.includes(name) &&
+        !samePicture(pictureFile(before, name), pictureFile(after, name))
+    ),
+    added: current.filter((name) => !old.includes(name)),
+    removed: old.filter((name) => !current.includes(name)),
   };
 }
 
 /**
- * @param {Changes} changes
- * @returns {number}
+ * @param {string} one path of a picture, which may be missing
+ * @param {string} other path of a picture, which may be missing
+ * @returns {boolean} whether both look the same, or both are missing
  */
-export function countChanges({ changed, added, removed }) {
-  return changed.length + added.length + removed.length;
+export function samePicture(one, other) {
+  if (!existsSync(one) || !existsSync(other)) {
+    return existsSync(one) === existsSync(other);
+  }
+  const [oneFile, otherFile] = [readFileSync(one), readFileSync(other)];
+  if (oneFile.equals(otherFile)) return true;
+  const [a, b] = [PNG.sync.read(oneFile), PNG.sync.read(otherFile)];
+  return (
+    a.width === b.width &&
+    a.height === b.height &&
+    a.data.every((level, i) => Math.abs(level - b.data[i]) <= TOLERANCE)
+  );
 }
 
 /**
- * @param {string} file
- * @returns {string}
+ * @param {Changes} changes
+ * @returns {string[]}
  */
-function pictureName(file) {
-  return path.basename(file, '.png');
+export function changedNames({ changed, added, removed }) {
+  return [...changed, ...added, ...removed];
+}
+
+/**
+ * @param {string} directory
+ * @returns {string[]}
+ */
+function pictureNames(directory) {
+  return readdirSync(directory)
+    .filter((file) => path.extname(file) === '.png')
+    .map((file) => path.basename(file, '.png'))
+    .sort();
 }

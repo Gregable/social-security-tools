@@ -9,7 +9,10 @@ import {
 } from '../../../scripts/visual/report.js';
 import { temporaryDirectory, writePictures } from './pictures';
 
+const CHANGES = { changed: ['a', 'wider'], added: ['b'], removed: ['c'] };
 const NOTHING = { changed: [], added: [], removed: [] };
+const TO_REVIEW = { title: 'To review', directory: '1-to-review' };
+const APPROVED = { title: 'Already approved', directory: '2-already-approved' };
 
 let root: string;
 beforeEach(() => {
@@ -21,31 +24,30 @@ describe('the report', () => {
   it('holds every picture it shows, under its group', () => {
     const output = path.join(root, 'report');
     writeReport({
-      groups: [
-        {
-          title: 'To review',
-          directory: 'to-review',
-          changes: { changed: ['a'], added: ['b'], removed: ['c'] },
-        },
-      ],
+      groups: [{ ...TO_REVIEW, changes: CHANGES }],
       before: writePictures(path.join(root, 'before'), {
-        a: '#f5f5f5',
-        c: '#f5f5f5',
+        a: { gray: 250 },
+        wider: { gray: 255 },
+        c: { gray: 250 },
       }),
       after: writePictures(path.join(root, 'after'), {
-        a: '#f8f9fa',
-        b: '#f5f5f5',
+        a: { gray: 50 },
+        // reg-cli sees no change here, and draws no difference.
+        wider: { gray: 255, width: 12 },
+        b: { gray: 250 },
       }),
-      diff: writePictures(path.join(root, 'diff'), { a: '#f6f6f6' }),
       output,
     });
     const page = packReport(output);
     for (const picture of [
-      'before/to-review/a.png',
-      'after/to-review/a.png',
-      'diff/to-review/a.png',
-      'after/to-review/b.png',
-      'before/to-review/c.png',
+      'before/1-to-review/a.png',
+      'after/1-to-review/a.png',
+      'diff/1-to-review/a.png',
+      'before/1-to-review/wider.png',
+      'after/1-to-review/wider.png',
+      'diff/1-to-review/wider.png',
+      'after/1-to-review/b.png',
+      'before/1-to-review/c.png',
     ]) {
       expect(page).toContain(`"${picture}":"data:image/png;base64,`);
     }
@@ -65,26 +67,32 @@ describe('the report', () => {
 
 describe('summarize', () => {
   it('lists each group that has changes', () => {
-    const summary = summarize([
-      {
-        title: 'To review',
-        directory: 'to-review',
-        changes: { changed: ['a'], added: ['b'], removed: ['c'] },
-      },
-      {
-        title: 'Already approved',
-        directory: 'already-approved',
-        changes: NOTHING,
-      },
-    ]);
-    expect(summary).toContain('### To review: 3');
+    const summary = summarize(
+      [
+        { ...TO_REVIEW, changes: CHANGES },
+        { ...APPROVED, changes: NOTHING },
+      ],
+      []
+    );
+    expect(summary).toContain('### To review: 4');
     expect(summary).toContain('| a | changed |');
     expect(summary).toContain('| b | new |');
     expect(summary).toContain('| c | deleted |');
     expect(summary).not.toContain('Already approved');
+    expect(summary).not.toContain('do not render');
+  });
+
+  it('says which stories only look new because the base is broken', () => {
+    const summary = summarize(
+      [{ ...TO_REVIEW, changes: CHANGES }],
+      [{ name: 'b', reason: 'Timeout\nCall log: ...' }]
+    );
+    expect(summary).toContain('do not render on the base');
+    expect(summary).toContain('- b: Timeout\n');
+    expect(summary).not.toContain('Call log');
   });
 
   it('says so when nothing changed', () => {
-    expect(summarize([])).toBe('No story changed.\n');
+    expect(summarize([], [])).toBe('No story changed.\n');
   });
 });

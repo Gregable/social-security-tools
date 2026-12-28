@@ -2,16 +2,19 @@
  * Builds the page that shows the changed stories, using reg-cli's viewer.
  */
 
+import { execFileSync } from 'node:child_process';
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { countChanges, regCli } from './compare.js';
+import { changedNames, pictureFile } from './compare.js';
 
+/** @typedef {import('./capture.js').Failure} Failure */
 /** @typedef {import('./compare.js').Changes} Changes */
 
 /**
@@ -48,34 +51,40 @@ const SERVE_STORED_PICTURES = `(() => {
  * @param {Group[]} options.groups in the order to list them
  * @param {string} options.before directory of pictures
  * @param {string} options.after directory of pictures
- * @param {string} options.diff directory of pictures
  * @param {string} options.output directory to write to
  */
-export function writeReport({ groups, before, after, diff, output }) {
+export function writeReport({ groups, before, after, output }) {
+  const at = (/** @type {string} */ side) => path.join(output, side);
   /**
    * @param {keyof Changes} kind
-   * @param {Record<string, string>} sources directories to copy from, by the
-   *   name of the directory in the report
-   * @returns {string[]} the pictures' paths in those directories
+   * @param {Record<string, string>} sources directories to copy from, by side
+   * @returns {string[]} the pictures' paths below each side
    */
   const addPictures = (kind, sources) =>
-    groups.flatMap(({ directory: group, changes }) =>
+    groups.flatMap(({ directory, changes }) =>
       changes[kind].map((name) => {
-        const file = `${group}/${name}.png`;
-        for (const [directory, source] of Object.entries(sources)) {
-          cpSync(
-            path.join(source, `${name}.png`),
-            path.join(output, directory, file)
-          );
+        for (const [side, source] of Object.entries(sources)) {
+          const copy = pictureFile(path.join(at(side), directory), name);
+          cpSync(pictureFile(source, name), copy);
         }
-        return file;
+        return `${directory}/${name}.png`;
       })
     );
 
-  mkdirSync(output, { recursive: true });
-  const failedItems = addPictures('changed', { before, after, diff });
+  for (const side of ['before', 'after'])
+    mkdirSync(at(side), { recursive: true });
+  const failedItems = addPictures('changed', { before, after });
   const newItems = addPictures('added', { after });
   const deletedItems = addPictures('removed', { before });
+
+  // With absolute paths, reg-cli does not find its files for `--from`.
+  regCli(['after', 'before', 'diff', '--ignoreChange'], output);
+  for (const file of failedItems) {
+    // reg-cli draws nothing for a change it does not see. See compare.js.
+    if (!existsSync(path.join(at('diff'), file))) {
+      cpSync(path.join(at('after'), file), path.join(at('diff'), file));
+    }
+  }
   writeFileSync(
     path.join(output, 'reg.json'),
     JSON.stringify({
@@ -91,8 +100,18 @@ export function writeReport({ groups, before, after, diff, output }) {
       diffDir: 'diff',
     })
   );
-  // With absolute paths, reg-cli fails to find its files here.
   regCli(['--from', 'reg.json', '--report', 'index.html'], output);
+}
+
+/**
+ * @param {string[]} args
+ * @param {string} cwd
+ */
+function regCli(args, cwd) {
+  execFileSync(path.resolve('node_modules/.bin/reg-cli'), args, {
+    cwd,
+    stdio: ['ignore', 'ignore', 'inherit'],
+  });
 }
 
 /**
@@ -136,12 +155,12 @@ export function embedPictures(page, pictures) {
 
 /**
  * @param {Group[]} groups
+ * @param {Failure[]} brokenBefore stories that have no picture before
  * @returns {string} Markdown for the page of the workflow run
  */
-export function summarize(groups) {
-  const shown = groups.filter(({ changes }) => countChanges(changes) > 0);
-  if (shown.length === 0) return 'No story changed.\n';
-  return shown
+export function summarize(groups, brokenBefore) {
+  const tables = groups
+    .filter(({ changes }) => changedNames(changes).length > 0)
     .map(({ title, changes }) => {
       const rows = [
         ...changes.changed.map((name) => `| ${name} | changed |`),
@@ -156,6 +175,12 @@ export function summarize(groups) {
         ...rows,
         '',
       ].join('\n');
-    })
-    .join('\n');
+    });
+  if (tables.length === 0) return 'No story changed.\n';
+  if (brokenBefore.length === 0) return tables.join('\n');
+  const broken = brokenBefore.map(
+    ({ name, reason }) => `- ${name}: ${reason.split('\n', 1)[0]}`
+  );
+  const heading = '### Listed as new because they do not render on the base';
+  return [...tables, [heading, '', ...broken, ''].join('\n')].join('\n');
 }

@@ -2,13 +2,18 @@ import { rmSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
-  readApproval,
   splitByApproval,
   writeApproval,
 } from '../../../scripts/visual/approval.js';
-import { type Color, temporaryDirectory, writePictures } from './pictures';
+import { comparePictures } from '../../../scripts/visual/compare.js';
+import { type Picture, temporaryDirectory, writePictures } from './pictures';
 
 const NOTHING = { changed: [], added: [], removed: [] };
+const LIGHT = { gray: 250 };
+const MIDDLE = { gray: 150 };
+const DARK = { gray: 50 };
+
+type Pictures = Record<string, Picture>;
 
 let root: string;
 beforeEach(() => {
@@ -16,69 +21,71 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(root, { recursive: true }));
 
-function approve(
-  changes: Parameters<typeof writeApproval>[0]['changes'],
-  pictures: Record<string, Color>
-) {
-  const after = writePictures(path.join(root, 'approved-after'), pictures);
-  writeApproval({ changes, after, output: path.join(root, 'approval') });
-}
-
-function review(
-  changes: Parameters<typeof splitByApproval>[0],
-  pictures: Record<string, Color>
-) {
-  const approved = readApproval({
-    changes,
-    after: writePictures(path.join(root, 'after'), pictures),
-    approval: path.join(root, 'approval'),
-    scratch: path.join(root, 'scratch'),
-  });
-  return splitByApproval(changes, approved);
+function push(name: string, before: Pictures, after: Pictures) {
+  const pictures = path.join(root, name);
+  const changes = comparePictures(
+    writePictures(path.join(pictures, 'before'), before),
+    writePictures(path.join(pictures, 'after'), after)
+  );
+  return { changes, pictures, approval: path.join(root, 'approval') };
 }
 
 describe('approval', () => {
   it('asks about everything when nothing was approved', () => {
-    const changes = { changed: ['a'], added: ['b'], removed: ['c'] };
-    expect(review(changes, { a: '#f5f5f5', b: '#f5f5f5' })).toEqual({
-      toReview: changes,
-      alreadyApproved: NOTHING,
-    });
+    const { toReview, alreadyApproved } = splitByApproval(
+      push('first', { a: LIGHT, c: LIGHT }, { a: DARK, b: DARK })
+    );
+    expect(toReview).toEqual({ changed: ['a'], added: ['b'], removed: ['c'] });
+    expect(alreadyApproved).toEqual(NOTHING);
   });
 
-  it('asks again about nothing that still looks as approved', () => {
-    const changes = { changed: ['a'], added: ['b'], removed: ['c'] };
-    approve(changes, { a: '#f5f5f5', b: '#f5f5f5' });
-    expect(review(changes, { a: '#f5f5f5', b: '#f5f5f5' })).toEqual({
-      toReview: NOTHING,
-      alreadyApproved: changes,
+  it('does not ask again about what looks as approved', () => {
+    const before = { a: LIGHT, c: LIGHT };
+    const after = { a: DARK, b: DARK };
+    writeApproval(push('first', before, after));
+    const { toReview, alreadyApproved } = splitByApproval(
+      push('second', before, after)
+    );
+    expect(toReview).toEqual(NOTHING);
+    expect(alreadyApproved).toEqual({
+      changed: ['a'],
+      added: ['b'],
+      removed: ['c'],
     });
   });
 
   it('asks about what changed, appeared or went away since', () => {
-    approve(
-      { changed: ['a', 'b'], added: [], removed: ['c'] },
-      { a: '#f5f5f5', b: '#f5f5f5' }
+    const before = { a: LIGHT, b: LIGHT, c: LIGHT, e: LIGHT };
+    writeApproval(push('first', before, { a: DARK, b: DARK, e: LIGHT }));
+    const { toReview, alreadyApproved } = splitByApproval(
+      push('second', before, { a: DARK, b: MIDDLE, d: DARK })
     );
-    expect(
-      review(
-        { changed: ['a', 'b'], added: ['d'], removed: ['c', 'e'] },
-        { a: '#f5f5f5', b: '#f8f9fa', d: '#f5f5f5' }
-      )
-    ).toEqual({
-      toReview: { changed: ['b'], added: ['d'], removed: ['e'] },
-      alreadyApproved: { changed: ['a'], added: [], removed: ['c'] },
+    expect(toReview).toEqual({
+      changed: ['b'],
+      added: ['d'],
+      removed: ['e'],
+    });
+    expect(alreadyApproved).toEqual({
+      changed: ['a'],
+      added: [],
+      removed: ['c'],
     });
   });
 
-  it('remembers an approval of deletions alone', () => {
-    const changes = { changed: [], added: [], removed: ['c'] };
-    approve(changes, {});
-    // An upload does not keep empty directories.
-    rmSync(path.join(root, 'approval', 'pictures'), { recursive: true });
-    expect(review(changes, {}).toReview).toEqual(NOTHING);
-    expect(
-      review({ ...changes, added: ['d'] }, { d: '#f5f5f5' }).toReview
-    ).toEqual({ ...NOTHING, added: ['d'] });
+  it('asks again when the story has changed on the base', () => {
+    writeApproval(push('first', { a: LIGHT }, { a: DARK }));
+    // Another pull request made it MIDDLE. Merging this one would undo that.
+    const { toReview } = splitByApproval(
+      push('second', { a: MIDDLE }, { a: DARK })
+    );
+    expect(toReview.changed).toEqual(['a']);
+  });
+
+  it('asks again when a story approved as new turns out to be changed', () => {
+    writeApproval(push('first', {}, { a: DARK }));
+    const { toReview } = splitByApproval(
+      push('second', { a: LIGHT }, { a: DARK })
+    );
+    expect(toReview.changed).toEqual(['a']);
   });
 });

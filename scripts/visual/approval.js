@@ -1,98 +1,67 @@
 /**
- * Remembers which changes were approved, so that a later push asks only about
- * what is new. An approval is a directory: `pictures/` holds the approved
- * picture of each changed or new story, `removed.json` the deleted stories.
+ * Remembers what was approved, so that a later push asks only about what is
+ * new. An approval is a directory with the `before` and `after` pictures that
+ * the reviewer saw; a new story has no picture before, a deleted one none
+ * after.
  */
 
-import {
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  writeFileSync,
-} from 'node:fs';
+import { cpSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { comparePictures } from './compare.js';
+import { changedNames, pictureFile, samePicture } from './compare.js';
 
 /** @typedef {import('./compare.js').Changes} Changes */
 
-/**
- * @typedef {object} Approved
- * @property {string[]} pictures changed or new stories that still look as
- *   they did when they were approved
- * @property {string[]} removed deleted stories whose deletion was approved
- */
+const SIDES = ['before', 'after'];
 
 /**
  * @param {object} options
  * @param {Changes} options.changes
- * @param {string} options.after directory of pictures
- * @param {string} options.output directory to write to
+ * @param {string} options.pictures directory with all pictures, by side
+ * @param {string} options.approval directory to write to
  */
-export function writeApproval({ changes, after, output }) {
-  copyPictures([...changes.changed, ...changes.added], after, output);
-  writeFileSync(
-    path.join(output, 'removed.json'),
-    JSON.stringify(changes.removed)
-  );
+export function writeApproval({ changes, pictures, approval }) {
+  for (const side of SIDES) {
+    for (const name of changedNames(changes)) {
+      const picture = pictureFile(path.join(pictures, side), name);
+      if (existsSync(picture)) {
+        cpSync(picture, pictureFile(path.join(approval, side), name));
+      }
+    }
+  }
 }
 
 /**
+ * A change is approved only while both sides look as they did then. When only
+ * `after` was compared, a story that another change had altered on main could
+ * go back to its approved look unseen.
+ *
  * @param {object} options
  * @param {Changes} options.changes
- * @param {string} options.after directory of pictures
+ * @param {string} options.pictures directory with all pictures, by side
  * @param {string} options.approval written by {@link writeApproval}; may be
  *   missing
- * @param {string} options.scratch directory to use for the comparison
- * @returns {Approved}
- */
-export function readApproval({ changes, after, approval, scratch }) {
-  const removedFile = path.join(approval, 'removed.json');
-  if (!existsSync(removedFile)) return { pictures: [], removed: [] };
-  const removed = JSON.parse(readFileSync(removedFile, 'utf8'));
-
-  const names = [...changes.changed, ...changes.added];
-  const approved = path.join(approval, 'pictures');
-  // An approval of deletions alone has no pictures, and loses the directory.
-  if (names.length === 0 || !existsSync(approved)) {
-    return { pictures: [], removed };
-  }
-  copyPictures(names, after, scratch);
-  const since = comparePictures({
-    before: approved,
-    after: path.join(scratch, 'pictures'),
-    diff: path.join(scratch, 'diff'),
-  });
-  const different = new Set([...since.changed, ...since.added]);
-  return { pictures: names.filter((name) => !different.has(name)), removed };
-}
-
-/**
- * @param {Changes} changes
- * @param {Approved} approved
  * @returns {{ toReview: Changes, alreadyApproved: Changes }}
  */
-export function splitByApproval(changes, approved) {
-  const pictures = new Set(approved.pictures);
-  const removed = new Set(approved.removed);
+export function splitByApproval({ changes, pictures, approval }) {
+  const approved = new Set(
+    changedNames(changes).filter((name) =>
+      SIDES.every((side) =>
+        samePicture(
+          pictureFile(path.join(pictures, side), name),
+          pictureFile(path.join(approval, side), name)
+        )
+      )
+    )
+  );
   /** @param {boolean} wanted */
-  const select = (wanted) => ({
-    changed: changes.changed.filter((name) => pictures.has(name) === wanted),
-    added: changes.added.filter((name) => pictures.has(name) === wanted),
-    removed: changes.removed.filter((name) => removed.has(name) === wanted),
-  });
+  const select = (wanted) => {
+    const isWanted = (/** @type {string} */ name) =>
+      approved.has(name) === wanted;
+    return {
+      changed: changes.changed.filter(isWanted),
+      added: changes.added.filter(isWanted),
+      removed: changes.removed.filter(isWanted),
+    };
+  };
   return { toReview: select(false), alreadyApproved: select(true) };
-}
-
-/**
- * @param {string[]} names
- * @param {string} source
- * @param {string} output
- */
-function copyPictures(names, source, output) {
-  mkdirSync(path.join(output, 'pictures'), { recursive: true });
-  for (const name of names) {
-    const file = `${name}.png`;
-    cpSync(path.join(source, file), path.join(output, 'pictures', file));
-  }
 }

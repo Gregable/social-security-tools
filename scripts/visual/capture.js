@@ -1,3 +1,5 @@
+/// <reference path="./storybook-window.d.ts" />
+
 /**
  * Takes a picture of every story in a built Storybook.
  */
@@ -98,18 +100,21 @@ async function listTargets(browser, origin) {
   const page = await context.newPage();
   await page.goto(`${origin}/iframe.html?viewMode=story`);
   await page.waitForFunction(() => window.__STORYBOOK_PREVIEW__?.extract);
-  const stories = await page.evaluate(async () =>
-    Object.values(await window.__STORYBOOK_PREVIEW__.extract()).map(
+  const stories = await page.evaluate(async () => {
+    const storybook = window.__STORYBOOK_PREVIEW__;
+    // Until Storybook has loaded its index, `extract` throws.
+    await storybook.ready();
+    return Object.values(await storybook.extract()).map(
       ({ id, storyGlobals, parameters }) => ({
         id,
         storyGlobals,
         parameters: {
-          visual: parameters.visual,
-          viewport: { options: parameters.viewport?.options },
+          visual: parameters?.visual,
+          viewport: { options: parameters?.viewport?.options },
         },
       })
-    )
-  );
+    );
+  });
   await context.close();
   if (stories.length === 0) throw new Error('The Storybook has no stories.');
   return storyTargets(stories);

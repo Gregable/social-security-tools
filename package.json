@@ -36,6 +36,7 @@
     "chromatic": "^19.0.3",
     "happy-dom": "^21.0.4",
     "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
     "posthog-js": "^1.77.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
