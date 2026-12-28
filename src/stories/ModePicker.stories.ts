@@ -13,6 +13,7 @@ const meta: Meta<typeof ModePicker> = {
           'The first step of the strategy page: who the plan is for. The three choices sit in a row and stack at phone widths.',
       },
     },
+    visual: { widths: [1280, 390] },
     chromatic: {
       modes: {
         desktop: { viewport: 1280 },

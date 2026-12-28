@@ -1,0 +1,141 @@
+name: Visual review
+
+# Shows what a pull request changes on screen, and holds the merge until
+# someone has looked. See scripts/visual/run.js.
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: visual-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  compare:
+    name: Compare stories
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      to-review: ${{ steps.visual.outputs.to-review }}
+    steps:
+      # Without a reviewer in the environment's settings, GitHub would run the
+      # review job, and pass, without asking anyone.
+      - name: Check that the review job asks someone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          reviewers=$(gh api "repos/$GITHUB_REPOSITORY/environments/visual-review" \
+            --jq '[.protection_rules[] | select(.type == "required_reviewers")] | length')
+          if [ "$reviewers" != 1 ]; then
+            echo "::error::The visual-review environment has no required reviewer."
+            exit 1
+          fi
+
+      # The pull request merged into main, and that merge's parents.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: "npm"
+
+      - run: npm ci
+
+      - name: Install the browser
+        run: npx playwright install --with-deps --only-shell chromium
+
+      # The newest approval in this pull request. GitHub keeps a cache made in
+      # a pull request from every other one.
+      - name: Get what was approved before
+        uses: actions/cache/restore@v6
+        with:
+          path: visual-approved
+          key: visual-approved-${{ github.event.pull_request.number }}-
+          restore-keys: visual-approved-${{ github.event.pull_request.number }}-
+
+      - name: Compare with main
+        id: visual
+        run: npm run visual -- --base HEAD^1
+
+      # Not zipped, so that it opens in the browser.
+      - name: Upload the report
+        id: page
+        if: steps.visual.outputs.report == 'page'
+        uses: actions/upload-artifact@v7
+        with:
+          path: visual-output/visual-report.html
+          archive: false
+          retention-days: 7
+
+      - name: Upload the report as a zip file
+        id: directory
+        if: steps.visual.outputs.report == 'directory'
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: visual-output/report
+          retention-days: 7
+
+      - name: Upload what approving would remember
+        if: steps.visual.outputs.to-review != '0'
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-approval
+          path: visual-output/approval
+          retention-days: 7
+
+      - name: Summarize
+        env:
+          REPORT: ${{ steps.page.outputs.artifact-url || steps.directory.outputs.artifact-url }}
+        run: |
+          {
+            if [ -n "$REPORT" ]; then printf '**[Open the report](%s)**\n\n' "$REPORT"; fi
+            cat visual-output/summary.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  review:
+    name: Review changed stories
+    needs: compare
+    if: needs.compare.outputs.to-review != '0'
+    runs-on: ubuntu-latest
+    # Its required reviewer is what makes GitHub wait before this job.
+    environment:
+      name: visual-review
+      deployment: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: visual-approval
+          path: visual-approved
+
+      - name: Remember the approval
+        # Without it, the next push only asks for a full review again.
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: visual-approved
+          key: visual-approved-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  gate:
+    name: Visual review gate
+    needs: [compare, review]
+    # The required check. GitHub counts a skipped job as passed, so this has to
+    # run always, also when a run is cancelled or `compare` fails.
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          COMPARE: ${{ needs.compare.result }}
+          TO_REVIEW: ${{ needs.compare.outputs.to-review }}
+          REVIEW: ${{ needs.review.result }}
+        run: |
+          echo "compare: $COMPARE, to review: $TO_REVIEW, review: $REVIEW"
+          [ "$COMPARE" = success ]
+          [ "$TO_REVIEW" = 0 ] || [ "$REVIEW" = success ]

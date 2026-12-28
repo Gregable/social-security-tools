@@ -41,6 +41,10 @@ dist-ssr
 # Test coverage reports
 /coverage
 
+# Pictures and report from `npm run visual`
+/visual-output
+/visual-approved
+
 # Local developer files
 /local
 /.superpowers/
