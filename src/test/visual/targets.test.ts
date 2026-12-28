@@ -38,6 +38,11 @@ describe('storyTargets', () => {
     ]);
   });
 
+  it('rejects an empty list of widths', () => {
+    const story = { id: 'a--b', parameters: { visual: { widths: [] } } };
+    expect(() => storyTargets([story])).toThrow(/a--b lists no widths/);
+  });
+
   it('rejects a viewport that is not defined', () => {
     expect(() => storyTargets([storyAt('phnoe')])).toThrow(/"phnoe"/);
   });

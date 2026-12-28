@@ -33,6 +33,10 @@ export function storyTargets(stories) {
     if (widths === undefined) {
       return [{ name: story.id, storyId: story.id, ...viewportSize(story) }];
     }
+    // Without a picture, no change to the story would ever show.
+    if (widths.length === 0) {
+      throw new Error(`Story ${story.id} lists no widths to picture it at.`);
+    }
     return widths.map((width) => ({
       name: `${story.id}-${width}px`,
       storyId: story.id,
