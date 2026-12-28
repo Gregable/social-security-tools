@@ -1,17 +1,16 @@
 /**
  * Mounts every Storybook story and runs its play function, so that a story
- * which throws fails the test suite. The only other check that renders
- * stories is Chromatic, and it does not cover every pull request:
- * .github/workflows/visual-regression.yml skips drafts, Dependabot and forks.
- * Building Storybook in CI would not help, because `storybook build` succeeds
- * even when a story cannot render.
+ * which throws fails the test suite. Visual review (scripts/visual/) fails on
+ * such a story too, but it needs two Storybook builds and a browser; this runs
+ * with `npm test`. Building Storybook alone would not help, because
+ * `storybook build` succeeds even when a story cannot render.
  *
  * Each story file is loaded the way a fresh Storybook page loads it: with
  * newly evaluated site modules, Storybook's own stand-ins for SvelteKit's
  * `$app` modules, and the project's preview (fixed clock, fixed Treasury
  * rates). Files under static/ are served as Storybook serves them. This runs
  * in happy-dom, so it finds stories that crash, not stories that look wrong;
- * Chromatic covers appearance.
+ * visual review covers appearance.
  */
 
 import { readFile } from 'node:fs/promises';

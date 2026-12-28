@@ -3,8 +3,8 @@
 import "./fixed-clock";
 import type { Preview } from "@storybook/sveltekit";
 
-// Mock Treasury API responses to prevent visual churn in Chromatic
-// The real API returns varying rates over time, so we fix it at 2.50% for consistent snapshots
+// Mock Treasury API responses, so that every story shows the same rate
+// The real API returns varying rates over time, so we fix it at 2.50%
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = typeof input === "string" ? input : input.toString();

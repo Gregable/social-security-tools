@@ -13,16 +13,15 @@ const meta: Meta<typeof StrategyIntro> = {
           'The explanation under the mode picker on the strategy page, shown until a mode is picked. Its band runs the width of the window.',
       },
     },
-    visual: { widths: [1280, 900, 390] },
-    chromatic: {
-      modes: {
+    visual: {
+      widths: [
         // Three result columns and two method columns.
-        desktop: { viewport: 1280 },
+        1280,
         // The narrowest width that still has columns.
-        narrow: { viewport: 900 },
+        900,
         // One column.
-        phone: { viewport: 390 },
-      },
+        390,
+      ],
     },
   },
   tags: ['autodocs'],

@@ -14,12 +14,6 @@ const meta: Meta<typeof ModePicker> = {
       },
     },
     visual: { widths: [1280, 390] },
-    chromatic: {
-      modes: {
-        desktop: { viewport: 1280 },
-        phone: { viewport: 390 },
-      },
-    },
   },
   tags: ['autodocs'],
 };

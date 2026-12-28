@@ -30,8 +30,8 @@ SpouseMode.args = {
   isSpouse: true,
 };
 
-// Copy instructions are chosen by the primary pointer in CSS, and Chromatic's
-// browsers have a mouse, so force each variant to snapshot both.
+// Copy instructions are chosen by the primary pointer in CSS, and visual
+// review's browser has a mouse, so force each variant to picture both.
 export const TouchInstructions = Template.bind({});
 TouchInstructions.args = {
   copyInstructions: 'touch',
