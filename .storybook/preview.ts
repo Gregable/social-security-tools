@@ -3,7 +3,7 @@
 import "./fixed-clock";
 import type { Preview } from "@storybook/sveltekit";
 
-// Mock Treasury API responses to prevent visual churn in Chromatic
+// Mock Treasury API responses to prevent visual churn in visual review
 // The real API returns varying rates over time, so we fix it at 2.50% for consistent snapshots
 const originalFetch = globalThis.fetch;
 globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {

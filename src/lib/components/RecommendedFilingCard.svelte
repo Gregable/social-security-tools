@@ -127,8 +127,8 @@
       debounceTimer = null;
     }
     // Compute the first result immediately so the card appears as soon as the
-    // distributions load (also makes it deterministic for Chromatic, which
-    // would otherwise snapshot before the debounce fires). Debounce only
+    // distributions load (also makes it deterministic for visual review,
+    // which would otherwise picture it before the debounce fires). Debounce only
     // subsequent recomputes so rapid PIA edits don't thrash the optimizer.
     if (result === null) {
       compute(d1, d2);
