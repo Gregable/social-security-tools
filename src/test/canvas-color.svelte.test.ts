@@ -43,3 +43,14 @@ it('looks a named color up again after the colors change', () => {
   change('print');
   expect(drawn).toHaveLength(2);
 });
+
+it('looks a named color up again after nobody was listening', () => {
+  stubMedia();
+  document.documentElement.style.setProperty('--test', '#112233');
+  const stop = onColorsChange(() => {});
+  expect(canvasColor('var(--test)')).toBe('#112233');
+
+  stop();
+  document.documentElement.style.setProperty('--test', '#ddeeff');
+  expect(canvasColor('var(--test)')).toBe('#ddeeff');
+});

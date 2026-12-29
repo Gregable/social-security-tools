@@ -95,10 +95,18 @@
   --color-scale-lower: light-dark(rgb(255, 165, 0), #a05a00);
   --color-scale-poor: light-dark(rgb(220, 20, 60), #a11230);
 
+  /* Frames the strategy that was picked. Gold and white show on every step of
+     the scale, so they are the same in light and dark. */
+  --color-picked: #ffd700;
+  --color-picked-glow: rgb(255 215 0 / 0.6);
+
   --color-page-veil: light-dark(rgb(255 255 255 / 0.8), rgb(23 23 23 / 0.8));
   --color-slider-active: light-dark(#0db9f0, #1f9cc9);
   --color-slider-rest: light-dark(#d8e0f3, #3a4254);
   --color-slider-pressed: light-dark(#451aff, #9c8cff);
+
+  /* The arrow of a dropdown. A picture, so it cannot be a light-dark() pair. */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
 
   /* Shadows */
   --color-shadow: light-dark(#ababab, #000000);
@@ -108,6 +116,7 @@
 @media screen and (prefers-color-scheme: dark) {
   :root:not(:has(.light-only)) {
     color-scheme: dark;
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4d4d4' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
   }
 
   /* Pictures are made for light pages. */
@@ -115,9 +124,17 @@
     filter: brightness(0.9);
   }
 
-  /* Except those that come in a dark version, */
-  :root:not(:has(.light-only)) picture:has(source[media*='dark']) img {
+  /* Except those that come in a dark version, like the videos on top of such
+     a picture (DemoVideo.svelte), */
+  :root:not(:has(.light-only)) picture:has(source[media*='dark']) img,
+  :root:not(:has(.light-only)) picture:has(source[media*='dark']) + video {
     filter: none;
+  }
+
+  /* screenshots of the site and drawings on white, whose white becomes the
+     color of the page while their other colors keep their hue, */
+  :root:not(:has(.light-only)) img.screenshot {
+    filter: invert(0.91) hue-rotate(180deg);
   }
 
   /* and black line drawings, which would not show at all. */

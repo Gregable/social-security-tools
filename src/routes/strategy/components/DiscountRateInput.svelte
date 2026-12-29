@@ -178,7 +178,7 @@ $: validateDiscountRate(discountRatePercent);
   .rate-input-wrap input:focus {
     outline: none;
     border-color: var(--color-navy-line);
-    box-shadow: 0 0 0 3px light-dark(rgba(8, 29, 136, 0.15), rgb(0 0 0 / 0.39));
+    box-shadow: 0 0 0 3px light-dark(rgba(8, 29, 136, 0.15), rgb(100 136 225 / 0.35));
   }
 
   .rate-input-wrap input.invalid {

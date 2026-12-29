@@ -105,7 +105,9 @@ async function capture(side) {
     if (broken.length > 0) {
       // Once more, in case the machine was only slow.
       const only = broken.map(({ file }) => file);
-      console.warn(`Trying again (${side}): ${only.join(', ')}`);
+      for (const { file, reason } of broken) {
+        console.warn(`Trying ${file} again (${side}): ${reason}`);
+      }
       broken = await take({ directory, output, only });
     }
     failures.push(...broken);

@@ -73,6 +73,10 @@ async function captureAll({ directory, output, only }, list, show) {
     const origin = new URL(server.resolvedUrls.local[0]).origin;
     const all = await list(browser, origin);
     if (all.length === 0) throw new Error(`Nothing to picture: ${directory}`);
+    // The later of two would hide the earlier one.
+    if (new Set(all.map(({ file }) => file)).size < all.length) {
+      throw new Error(`Two pictures have the same name: ${directory}`);
+    }
     const queue = only ? all.filter(({ file }) => only.includes(file)) : all;
     /** @type {Failure[]} */
     const failures = [];

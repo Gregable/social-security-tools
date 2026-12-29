@@ -188,7 +188,7 @@
   .month-select {
     flex: 1 1 auto;
     min-width: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+    background-image: var(--select-arrow);
     background-repeat: no-repeat;
     background-position: right 12px center;
     padding-right: 32px;
@@ -201,7 +201,7 @@
   .year-input:focus {
     outline: none;
     border-color: var(--color-navy-line);
-    box-shadow: 0 0 0 3px light-dark(rgba(8, 29, 136, 0.15), rgb(0 0 0 / 0.39));
+    box-shadow: 0 0 0 3px light-dark(rgba(8, 29, 136, 0.15), rgb(100 136 225 / 0.35));
   }
   .month-select.invalid,
   .year-input.invalid {

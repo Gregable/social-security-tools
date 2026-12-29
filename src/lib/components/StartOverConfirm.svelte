@@ -88,7 +88,9 @@ function handleClick(event: MouseEvent) {
   }
 
   dialog::backdrop {
-    background: light-dark(rgba(0, 0, 0, 0.4), rgb(0 0 0 / 0.6));
+    /* One value for light and dark: in older browsers, a backdrop does not
+       see the custom properties that a pair becomes. */
+    background: rgba(0, 0, 0, 0.5);
   }
 
   /* Padding is on the content, not the dialog, so that a click anywhere

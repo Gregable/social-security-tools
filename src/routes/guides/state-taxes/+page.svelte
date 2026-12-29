@@ -70,7 +70,7 @@ const sponsorCopy: SponsorCopy = {
   <GuideByline {publishDate} {updateDate} />
 
   <figure class="hero-map">
-    <img
+    <img class="screenshot"
       src={HeroImage}
       width="1024"
       height="787"

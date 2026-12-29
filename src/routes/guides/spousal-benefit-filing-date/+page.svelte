@@ -93,7 +93,7 @@ import GuideByline from "../GuideByline.svelte";
   </div>
 
   <figure class="hero-image">
-    <img
+    <img class="screenshot"
       src={HeroImage}
       width="628"
       height="579"
@@ -135,7 +135,7 @@ import GuideByline from "../GuideByline.svelte";
   <h2>How Filing Age Affects Spousal Benefits</h2>
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={EarlyFileImage}
       width="636"
       height="575"
@@ -180,7 +180,7 @@ import GuideByline from "../GuideByline.svelte";
   <br class="clear" />
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={LateFileImage}
       width="625"
       height="581"
@@ -213,7 +213,7 @@ import GuideByline from "../GuideByline.svelte";
   <h2>When Both Spouses Have Earnings</h2>
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={HeroImage}
       width="628"
       height="579"
@@ -258,7 +258,7 @@ import GuideByline from "../GuideByline.svelte";
   <h3>When Chris Files Early</h3>
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={EarlyFile100Image}
       width="621"
       height="565"
@@ -291,7 +291,7 @@ import GuideByline from "../GuideByline.svelte";
   <h3>When Chris Files Late</h3>
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={LateFile100Image}
       width="620"
       height="566"

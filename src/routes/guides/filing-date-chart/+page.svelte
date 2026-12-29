@@ -44,7 +44,7 @@ schema.tags = [
   <h1>{title}</h1>
 
   <figure class="hero-image">
-    <img
+    <img class="screenshot"
       src={HeroImage}
       width="623"
       height="564"
@@ -89,7 +89,7 @@ schema.tags = [
   </p>
 
   <figure>
-    <img
+    <img class="screenshot"
       src={SliderImage}
       width="716"
       height="164"
@@ -118,7 +118,7 @@ schema.tags = [
   </p>
 
   <figure>
-    <img
+    <img class="screenshot"
       src={MoneyAxisSingleImage}
       width="618"
       height="369"
@@ -147,7 +147,7 @@ schema.tags = [
   </p>
 
   <figure>
-    <img
+    <img class="screenshot"
       src={DateSelectBoxImage}
       width="733"
       height="608"
@@ -174,7 +174,7 @@ schema.tags = [
   </p>
 
   <figure>
-    <img
+    <img class="screenshot"
       src={MultiUserImage}
       width="626"
       height="680"

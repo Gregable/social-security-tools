@@ -329,6 +329,9 @@ $: if (mainColumn && observer) {
     background-color: var(--color-blue-panel);
   }
   .integration-icon {
+    /* Some icons are dark and see-through. */
+    background: light-dark(transparent, #e9ecef);
+    border-radius: 2px;
     width: 14px;
     height: 14px;
     vertical-align: middle;

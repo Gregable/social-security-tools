@@ -125,7 +125,7 @@ function decline() {
     background: var(--color-green-solid-strong);
   }
   button.secondary:hover {
-    background: light-dark(#666, #404040);
+    background: light-dark(#666, #525252);
   }
   button > ico {
     font-weight: bold;

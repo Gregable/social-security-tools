@@ -42,5 +42,7 @@ export function onColorsChange(callback: () => void): () => void {
   for (const query of queries) query.addEventListener('change', update);
   return () => {
     for (const query of queries) query.removeEventListener('change', update);
+    // The colors may change while nobody is listening.
+    known.clear();
   };
 }

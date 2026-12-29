@@ -192,7 +192,8 @@
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
   }
   .preview::backdrop {
-    background: light-dark(rgba(0, 0, 0, 0.45), rgb(0 0 0 / 0.68));
+    /* Not a pair, for older browsers: see StartOverConfirm.svelte. */
+    background: rgba(0, 0, 0, 0.5);
   }
 
   .panel {

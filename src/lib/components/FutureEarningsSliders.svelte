@@ -442,7 +442,7 @@ onDestroy(() => {
     position: relative;
     width: 32px;
     height: 18px;
-    background: light-dark(#d0d4d8, #2c2c2c);
+    background: light-dark(#d0d4d8, #6c6c6c);
     border-radius: 9px;
     transition: background 0.2s ease;
   }
@@ -453,7 +453,7 @@ onDestroy(() => {
     left: 2px;
     width: 14px;
     height: 14px;
-    background: var(--color-page);
+    background: var(--color-on-solid);
     border-radius: 50%;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     transition: transform 0.2s ease;
@@ -515,6 +515,6 @@ onDestroy(() => {
     color: var(--color-text-soft);
   }
   .revert-btn.cancel:hover {
-    background: light-dark(#dee2e6, #2c2c2c);
+    background: light-dark(#dee2e6, #404040);
   }
 </style>

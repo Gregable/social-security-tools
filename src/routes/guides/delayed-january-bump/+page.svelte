@@ -49,7 +49,7 @@ schema.tags = [
     benefit is $2,258 / mo but in the following January it jumps to $2,392 / mo:
   </p>
 
-  <img
+  <img class="screenshot"
     src={HeroImage}
     width="285"
     height="503"

@@ -210,8 +210,8 @@
   }
 
   .strategy-box.optimal {
-    border: 2px solid light-dark(#ffd700, #484021);
-    box-shadow: 0 0 6px light-dark(rgba(255, 215, 0, 0.6), rgb(152 126 0 / 0.96));
+    border: 2px solid var(--color-picked);
+    box-shadow: 0 0 6px var(--color-picked-glow);
   }
 
   .strategy-box.placeholder {

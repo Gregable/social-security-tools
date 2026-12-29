@@ -58,22 +58,53 @@ function without(name: string, value: string): string {
   return value.slice(0, start) + without(name, value.slice(end));
 }
 
-/** A hex color, a color function or one of the names people use. */
-const COLOR =
-  /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\([^()]*\)|(?<![\w-])(?:white|black|red|green|blue|orange|yellow|gr[ae]y|navy|\w+(?:blue|gr[ae]y|green|red))(?![\w-])/gi;
+/** The CSS color names. */
+const NAMED =
+  'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen';
 
-/** Black shadows and see-through white shines, which suit light and dark. */
+/** A hex color, also inside a data URL, a color function or a color name. */
+const COLOR = new RegExp(
+  `(?:#|%23)[0-9a-f]{3,8}\\b|\\b(?:rgba?|hsla?|oklch|oklab)\\([^()]*\\)|(?<![\\w-])(?:${NAMED.replaceAll(' ', '|')})(?![\\w-])`,
+  'gi'
+);
+
+/** Black shadows and faint white shines, which suit light and dark. */
 function worksOnBoth(property: string, color: string): boolean {
   if (property === 'filter' && color === '#000') return true;
-  const parts = color.match(/[\d.]+/g) ?? [];
-  const [red, green, blue, alpha] = parts.map(Number);
-  const isGray = red === green && green === blue;
-  return isGray && (red === 0 || red === 255) && alpha < 1;
+  const [red, green, blue, alpha] = (color.match(/[\d.]+/g) ?? []).map(Number);
+  if (red !== green || green !== blue) return false;
+  if (red === 0) return alpha < 1 && /shadow|^background/.test(property);
+  return red === 255 && alpha <= 0.85;
+}
+
+/** Each `style:property="..."` and `style="..."` with a fixed value. */
+function inlineStylesIn(file: string): Declaration[] {
+  const { fragment } = parse(readFileSync(file, 'utf8'), { modern: true });
+  const found: Declaration[] = [];
+  JSON.stringify(fragment, (_key, node) => {
+    const isStyle =
+      node?.type === 'StyleDirective' ||
+      (node?.type === 'Attribute' && node.name === 'style');
+    if (isStyle && Array.isArray(node.value)) {
+      for (const { type, data } of node.value) {
+        if (type === 'Text') {
+          found.push({ file, property: node.name, value: data });
+        }
+      }
+    }
+    return node;
+  });
+  return found;
 }
 
 describe('colors', () => {
   it('are named in colors.css or come as a light-dark() pair', () => {
-    const single = declarations
+    const inline = files
+      .filter((file) => file.endsWith('.svelte'))
+      .flatMap(inlineStylesIn);
+    // In colors.css, a color with one value is there on purpose.
+    const single = [...declarations, ...inline]
+      .filter(({ file }) => file !== COLORS_FILE)
       .filter(
         ({ property }) => !/^(animation|transition|grid|font)/.test(property)
       )
@@ -81,8 +112,7 @@ describe('colors', () => {
         (without('light-dark', value).match(COLOR) ?? [])
           .filter((color) => !worksOnBoth(property, color))
           .map((color) => `${file}: ${property}: ${color}`)
-      )
-      .filter((use) => use !== `${COLORS_FILE}: --color-on-solid: #ffffff`);
+      );
     expect(single).toEqual([]);
   });
 

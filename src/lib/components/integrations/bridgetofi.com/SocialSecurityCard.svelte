@@ -202,7 +202,7 @@ function ageField(p: BtfPerson): string {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: var(--color-page);
+    background: var(--color-on-solid);
   }
 
   .person.partner {
@@ -254,7 +254,7 @@ function ageField(p: BtfPerson): string {
     width: 4px;
     height: 8px;
     margin-top: -2px;
-    border: solid light-dark(#fff, #424242);
+    border: solid var(--color-on-solid);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
   }

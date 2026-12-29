@@ -139,7 +139,7 @@
     left: 50%;
     transform: translateX(-50%);
     border: 5px solid transparent;
-    border-top-color: light-dark(#0b1130, #7e8bb3);
+    border-top-color: light-dark(#0b1130, #414f84);
   }
   .info-bubble :global(a) {
     color: light-dark(#a5b4fc, #aab9ff);

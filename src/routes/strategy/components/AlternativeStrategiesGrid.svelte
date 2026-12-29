@@ -597,7 +597,7 @@
 
   .info-panel.is-pinned {
     border-color: light-dark(#c7a008, #ac8700);
-    box-shadow: 0 0 0 1px light-dark(rgba(255, 215, 0, 0.4), rgb(152 126 0 / 0.64));
+    box-shadow: 0 0 0 1px var(--color-picked-glow);
   }
 
   .info-panel-header {
@@ -777,7 +777,7 @@
   }
 
   .data-cell.hovered {
-    border: 3px solid light-dark(#ffffff, #424242) !important;
+    border: 3px solid var(--color-on-solid) !important;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
     z-index: 10;
     position: relative;
@@ -785,8 +785,8 @@
   }
 
   .data-cell.pinned {
-    border: 3px solid light-dark(#ffd700, #484021) !important;
-    box-shadow: 0 0 12px light-dark(rgba(255, 215, 0, 0.6), rgb(152 126 0 / 0.96));
+    border: 3px solid var(--color-picked) !important;
+    box-shadow: 0 0 12px var(--color-picked-glow);
     z-index: 15;
     position: relative;
     transform: scale(1.15);

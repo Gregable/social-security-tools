@@ -105,7 +105,7 @@ function confirmIncomplete() {
   }
 
   button.accurate:hover {
-    background: light-dark(#5a6268, #404040);
+    background: light-dark(#5a6268, #525252);
   }
 
   button.incomplete:hover {
