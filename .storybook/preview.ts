@@ -1,6 +1,8 @@
 // Must run before any story module loads, so module-level reads of the date
 // (e.g. CURRENT_YEAR in constants.ts) also see the fixed date.
 import "./fixed-clock";
+// The site's colors and global styles, which src/routes/+layout.svelte loads.
+import "../src/app.css";
 import type { Preview } from "@storybook/sveltekit";
 
 // Mock Treasury API responses, so that every story shows the same rate

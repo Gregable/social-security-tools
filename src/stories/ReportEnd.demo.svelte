@@ -179,17 +179,17 @@ $: hasSpouse = spouseData !== null;
   .demo-header {
     margin-bottom: 1.5em;
     padding-bottom: 1em;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .demo-header h2 {
     margin: 0 0 0.5em 0;
-    color: #212529;
+    color: var(--color-text-strong);
   }
 
   .demo-header p {
     margin: 0;
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 
   .report-list {
@@ -199,7 +199,7 @@ $: hasSpouse = spouseData !== null;
   }
 
   .report-item {
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -207,15 +207,15 @@ $: hasSpouse = spouseData !== null;
   .report-item > h3 {
     margin: 0;
     padding: 0.75em 1em;
-    background: #f8f9fa;
+    background: var(--color-panel);
     font-size: 0.95em;
-    color: #495057;
-    border-bottom: 1px solid #e9ecef;
+    color: var(--color-text-soft);
+    border-bottom: 1px solid var(--color-line);
   }
 
   .loading {
     padding: 2em;
     text-align: center;
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 </style>

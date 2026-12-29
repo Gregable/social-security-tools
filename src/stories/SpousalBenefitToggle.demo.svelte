@@ -88,14 +88,14 @@ let spouseAnnualBenefit: Money;
   .demo-output {
     margin-top: 1.5em;
     padding: 1em;
-    background: #f0f4f8;
+    background: var(--color-blue-panel);
     border-radius: 8px;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--color-line);
   }
 
   .demo-output h4 {
     margin: 0 0 0.5em 0;
-    color: #495057;
+    color: var(--color-text-soft);
   }
 
   .demo-output p {
@@ -104,12 +104,12 @@ let spouseAnnualBenefit: Money;
   }
 
   .demo-output strong {
-    color: #1976d2;
+    color: var(--color-blue-text);
   }
 
   .loading {
     padding: 2em;
     text-align: center;
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 </style>

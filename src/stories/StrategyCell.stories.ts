@@ -51,7 +51,7 @@ Default.args = {
   isSelected: false,
   cellWidth: 80,
   cellHeight: 60,
-  cellStyle: 'background-color: #90EE90;',
+  cellStyle: '--cell-light: #90EE90; --cell-dark: #1c5a1c;',
 };
 
 // Display as age
@@ -67,7 +67,7 @@ DisplayAsAge.args = {
   isSelected: false,
   cellWidth: 80,
   cellHeight: 60,
-  cellStyle: 'background-color: #90EE90;',
+  cellStyle: '--cell-light: #90EE90; --cell-dark: #1c5a1c;',
 };
 
 // Hovered cell (directly hovered)
@@ -83,7 +83,7 @@ Hovered.args = {
   isSelected: false,
   cellWidth: 80,
   cellHeight: 60,
-  cellStyle: 'background-color: #90EE90;',
+  cellStyle: '--cell-light: #90EE90; --cell-dark: #1c5a1c;',
 };
 Hovered.parameters = {
   docs: {
@@ -106,7 +106,7 @@ HighlightedRow.args = {
   isSelected: false,
   cellWidth: 80,
   cellHeight: 60,
-  cellStyle: 'background-color: #90EE90;',
+  cellStyle: '--cell-light: #90EE90; --cell-dark: #1c5a1c;',
 };
 HighlightedRow.parameters = {
   docs: {
@@ -129,7 +129,7 @@ HighlightedColumn.args = {
   isSelected: false,
   cellWidth: 80,
   cellHeight: 60,
-  cellStyle: 'background-color: #90EE90;',
+  cellStyle: '--cell-light: #90EE90; --cell-dark: #1c5a1c;',
 };
 HighlightedColumn.parameters = {
   docs: {
@@ -153,7 +153,7 @@ Selected.args = {
   isSelected: true,
   cellWidth: 80,
   cellHeight: 60,
-  cellStyle: 'background-color: #90EE90;',
+  cellStyle: '--cell-light: #90EE90; --cell-dark: #1c5a1c;',
 };
 Selected.parameters = {
   docs: {
@@ -176,7 +176,7 @@ SmallCell.args = {
   isSelected: false,
   cellWidth: 35,
   cellHeight: 25,
-  cellStyle: 'background-color: #90EE90;',
+  cellStyle: '--cell-light: #90EE90; --cell-dark: #1c5a1c;',
 };
 SmallCell.parameters = {
   docs: {
@@ -199,7 +199,7 @@ LargeCell.args = {
   isSelected: false,
   cellWidth: 150,
   cellHeight: 100,
-  cellStyle: 'background-color: #90EE90;',
+  cellStyle: '--cell-light: #90EE90; --cell-dark: #1c5a1c;',
 };
 LargeCell.parameters = {
   docs: {
@@ -225,7 +225,7 @@ EarlyFiling.args = {
   isSelected: false,
   cellWidth: 80,
   cellHeight: 60,
-  cellStyle: 'background-color: #FFD700;', // Yellow for early
+  cellStyle: '--cell-light: #FFD700; --cell-dark: #5c4d00;', // Yellow for early
 };
 EarlyFiling.parameters = {
   docs: {
