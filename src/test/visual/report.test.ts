@@ -9,7 +9,11 @@ import {
 } from '../../../scripts/visual/report.js';
 import { temporaryDirectory, writePictures } from './pictures';
 
-const CHANGES = { changed: ['a', 'wider'], added: ['b'], removed: ['c'] };
+const CHANGES = {
+  changed: ['a.png', 'wider.png'],
+  added: ['b.png'],
+  removed: ['c.png'],
+};
 const NOTHING = { changed: [], added: [], removed: [] };
 const TO_REVIEW = { title: 'To review', directory: '1-to-review' };
 const APPROVED = { title: 'Already approved', directory: '2-already-approved' };
@@ -42,14 +46,14 @@ describe('the report', () => {
     for (const picture of [
       'before/1-to-review/a.png',
       'after/1-to-review/a.png',
-      'diff/1-to-review/a.png',
+      'diff/1-to-review/a.webp',
       'before/1-to-review/wider.png',
       'after/1-to-review/wider.png',
-      'diff/1-to-review/wider.png',
+      'diff/1-to-review/wider.webp',
       'after/1-to-review/b.png',
       'before/1-to-review/c.png',
     ]) {
-      expect(page).toContain(`"${picture}":"data:image/png;base64,`);
+      expect(page).toContain(`"${picture}":"data:image/`);
     }
   });
 
@@ -75,9 +79,9 @@ describe('summarize', () => {
       []
     );
     expect(summary).toContain('### To review: 4');
-    expect(summary).toContain('| a | changed |');
-    expect(summary).toContain('| b | new |');
-    expect(summary).toContain('| c | deleted |');
+    expect(summary).toContain('| a.png | changed |');
+    expect(summary).toContain('| b.png | new |');
+    expect(summary).toContain('| c.png | deleted |');
     expect(summary).not.toContain('Already approved');
     expect(summary).not.toContain('do not render');
   });
@@ -85,14 +89,14 @@ describe('summarize', () => {
   it('says which stories only look new because the base is broken', () => {
     const summary = summarize(
       [{ ...TO_REVIEW, changes: CHANGES }],
-      [{ name: 'b', reason: 'Timeout\nCall log: ...' }]
+      [{ file: 'b.png', reason: 'Timeout\nCall log: ...' }]
     );
     expect(summary).toContain('do not render on the base');
-    expect(summary).toContain('- b: Timeout\n');
+    expect(summary).toContain('- b.png: Timeout\n');
     expect(summary).not.toContain('Call log');
   });
 
   it('says so when nothing changed', () => {
-    expect(summarize([], [])).toBe('No story changed.\n');
+    expect(summarize([], [])).toBe('Nothing changed.\n');
   });
 });

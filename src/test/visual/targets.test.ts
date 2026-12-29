@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { storyTargets } from '../../../scripts/visual/targets.js';
+import { pageTargets, storyTargets } from '../../../scripts/visual/targets.js';
 
 const options = {
   phone: { styles: { width: '390px', height: '844px' } },
@@ -14,27 +14,39 @@ function storyAt(viewport: string) {
   };
 }
 
+const url = '/iframe.html?id=a--b&viewMode=story';
+
 describe('storyTargets', () => {
-  it('pictures a story once, at desktop width', () => {
+  it('pictures a story at desktop width, in light and dark', () => {
     expect(storyTargets([{ id: 'a--b' }])).toEqual([
-      { name: 'a--b', storyId: 'a--b', width: 1200, height: 900 },
+      { file: 'a--b.png', colorScheme: 'light', url, width: 1200, height: 900 },
+      {
+        file: 'a--b.dark.png',
+        colorScheme: 'dark',
+        url,
+        width: 1200,
+        height: 900,
+      },
     ]);
   });
 
   it('uses the size of the viewport a story sets', () => {
-    expect(storyTargets([storyAt('phone')])).toEqual([
-      { name: 'a--b', storyId: 'a--b', width: 390, height: 844 },
-    ]);
+    const [light, dark] = storyTargets([storyAt('phone')]);
+    expect(light).toMatchObject({ width: 390, height: 844 });
+    expect(dark).toMatchObject({ width: 390, height: 844 });
   });
 
-  it('takes one picture per width a story lists', () => {
+  it('takes pictures at each width a story lists', () => {
     const story = {
       id: 'a--b',
       parameters: { visual: { widths: [1280, 390] } },
     };
-    expect(storyTargets([story])).toEqual([
-      { name: 'a--b-1280px', storyId: 'a--b', width: 1280, height: 900 },
-      { name: 'a--b-390px', storyId: 'a--b', width: 390, height: 900 },
+    const targets = storyTargets([story]);
+    expect(targets.map(({ file, width }) => [file, width])).toEqual([
+      ['a--b-1280px.png', 1280],
+      ['a--b-1280px.dark.png', 1280],
+      ['a--b-390px.png', 390],
+      ['a--b-390px.dark.png', 390],
     ]);
   });
 
@@ -49,5 +61,22 @@ describe('storyTargets', () => {
 
   it('rejects a viewport without a size in px', () => {
     expect(() => storyTargets([storyAt('percent')])).toThrow(/"100%"/);
+  });
+});
+
+describe('pageTargets', () => {
+  it('pictures every page except the embeds and the 404 page', () => {
+    const targets = pageTargets([
+      'index.html',
+      '404.html',
+      'embed/bend-points.html',
+      'guides/pia.html',
+    ]);
+    expect(targets.map(({ file, url }) => [file, url])).toEqual([
+      ['page-index.jpg', '/'],
+      ['page-index.dark.jpg', '/'],
+      ['page-guides-pia.jpg', '/guides/pia'],
+      ['page-guides-pia.dark.jpg', '/guides/pia'],
+    ]);
   });
 });

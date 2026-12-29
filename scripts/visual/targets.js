@@ -1,5 +1,5 @@
 /**
- * Which pictures to take of which story.
+ * Which pictures to take of which story, and of which page.
  *
  * @typedef {object} Story the parts of Storybook's extracted story this uses
  * @property {string} id
@@ -12,8 +12,9 @@
  * @typedef {{ width: string, height: string }} ViewportStyles CSS lengths
  *
  * @typedef {object} Target one picture
- * @property {string} name file name of the picture, without its extension
- * @property {string} storyId
+ * @property {string} file name of the picture
+ * @property {string} url path below the server's root
+ * @property {'light' | 'dark'} colorScheme
  * @property {number} width window size in CSS pixels
  * @property {number} height
  */
@@ -22,28 +23,66 @@ export const DEFAULT_SIZE = Object.freeze({ width: 1200, height: 900 });
 
 /**
  * One picture per story, at the size of the viewport the story sets, or one
- * per width in the story's `visual.widths` parameter.
+ * per width in the story's `visual.widths` parameter. Each in light and dark.
  *
  * @param {Story[]} stories
  * @returns {Target[]}
  */
 export function storyTargets(stories) {
   return stories.flatMap((story) => {
+    const url = `/iframe.html?id=${story.id}&viewMode=story`;
     const widths = story.parameters?.visual?.widths;
     if (widths === undefined) {
-      return [{ name: story.id, storyId: story.id, ...viewportSize(story) }];
+      return lightAndDark(story.id, 'png', { url, ...viewportSize(story) });
     }
     // Without a picture, no change to the story would ever show.
     if (widths.length === 0) {
       throw new Error(`Story ${story.id} lists no widths to picture it at.`);
     }
-    return widths.map((width) => ({
-      name: `${story.id}-${width}px`,
-      storyId: story.id,
-      width,
-      height: DEFAULT_SIZE.height,
-    }));
+    return widths.flatMap((width) =>
+      lightAndDark(`${story.id}-${width}px`, 'png', {
+        url,
+        width,
+        height: DEFAULT_SIZE.height,
+      })
+    );
   });
+}
+
+/**
+ * One picture per page of the built site, in light and dark. As JPEG, because
+ * many pages have photos.
+ *
+ * Leaves out the embeds, which show nothing without data in their URL (they
+ * have stories), and the page for unknown URLs.
+ *
+ * @param {string[]} files paths of the site's HTML files
+ * @returns {Target[]}
+ */
+export function pageTargets(files) {
+  return files
+    .map((file) => file.replaceAll('\\', '/'))
+    .filter((file) => file !== '404.html' && !file.startsWith('embed/'))
+    .flatMap((file) => {
+      const page = file.slice(0, -'.html'.length);
+      return lightAndDark(`page-${page.replaceAll('/', '-')}`, 'jpg', {
+        url: page === 'index' ? '/' : `/${page}`,
+        ...DEFAULT_SIZE,
+      });
+    });
+}
+
+/**
+ * @param {string} name
+ * @param {'png' | 'jpg'} extension
+ * @param {{ url: string, width: number, height: number }} target
+ * @returns {Target[]}
+ */
+function lightAndDark(name, extension, target) {
+  return [
+    { file: `${name}.${extension}`, colorScheme: 'light', ...target },
+    { file: `${name}.dark.${extension}`, colorScheme: 'dark', ...target },
+  ];
 }
 
 /**

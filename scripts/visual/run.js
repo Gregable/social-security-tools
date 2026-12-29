@@ -3,7 +3,7 @@
  *
  *   npm run visual                    # against where this branch left main
  *   npm run visual -- --base HEAD^1   # against any commit
- *   npm run visual -- --approved dir  # and set aside what was approved
+ *   npm run visual -- --approved file # and set aside what was approved
  *
  * Both sides are built and pictured in one run on one machine, so no pictures
  * are kept between runs. Writes everything to OUTPUT.
@@ -12,6 +12,7 @@
 import { execFileSync } from 'node:child_process';
 import {
   appendFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -24,11 +25,12 @@ import {
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { splitByApproval, writeApproval } from './approval.js';
-import { captureStories } from './capture.js';
-import { changedNames, comparePictures, pictureFile } from './compare.js';
+import { capturePages, captureStories } from './capture.js';
+import { changedFiles, comparePictures } from './compare.js';
 import { packReport, summarize, writeReport } from './report.js';
 
 /** @typedef {import('./capture.js').Failure} Failure */
+/** @typedef {'before' | 'after'} Side */
 
 const OUTPUT = path.resolve('visual-output');
 /**
@@ -75,36 +77,40 @@ function checkOut(commit) {
 }
 
 /**
- * @param {string} source
- * @param {string} storybook directory to build to
- */
-function buildStorybook(source, storybook) {
-  run('npx', ['storybook', 'build', '--quiet', '-o', storybook], source);
-}
-
-/**
- * Pictures the base. A story that is broken there must not hold up the change
- * that mends it, so this only reports it.
+ * Builds the Storybook and the site.
  *
- * @returns {Promise<Failure[]>} stories without a picture
+ * @param {string} source
+ * @param {Side} side
  */
-async function captureBefore() {
-  const options = { storybook: at('before-storybook'), output: at('before') };
-  const failures = await captureStories(options);
-  if (failures.length === 0) return [];
-  const only = failures.map(({ name }) => name);
-  return captureStories({ ...options, only });
+function build(source, side) {
+  const storybook = at(`${side}-storybook`);
+  run('npx', ['storybook', 'build', '--quiet', '-o', storybook], source);
+  run('npx', ['vite', 'build', '--logLevel', 'warn'], source);
+  cpSync(path.join(source, 'build'), at(`${side}-site`), { recursive: true });
 }
 
 /**
- * Pictures the working tree, where every story has to render.
+ * @param {Side} side
+ * @returns {Promise<Failure[]>} stories and pages without a picture
  */
-async function captureAfter() {
-  const failures = await captureStories({
-    storybook: at('after-storybook'),
-    output: at('after'),
-  });
-  failWith('Stories that do not render', failures);
+async function capture(side) {
+  const output = at(side);
+  const parts = [
+    { take: captureStories, directory: at(`${side}-storybook`) },
+    { take: capturePages, directory: at(`${side}-site`) },
+  ];
+  const failures = [];
+  for (const { take, directory } of parts) {
+    let broken = await take({ directory, output });
+    if (broken.length > 0) {
+      // Once more, in case the machine was only slow.
+      const only = broken.map(({ file }) => file);
+      console.warn(`Trying again (${side}): ${only.join(', ')}`);
+      broken = await take({ directory, output, only });
+    }
+    failures.push(...broken);
+  }
+  return failures;
 }
 
 /**
@@ -113,7 +119,7 @@ async function captureAfter() {
  */
 function failWith(problem, failures) {
   if (failures.length === 0) return;
-  const list = failures.map(({ name, reason }) => `  ${name}: ${reason}`);
+  const list = failures.map(({ file, reason }) => `  ${file}: ${reason}`);
   throw new Error(`${problem}:\n${list.join('\n')}`);
 }
 
@@ -122,7 +128,7 @@ function failWith(problem, failures) {
  * @returns {'none' | 'page' | 'directory'} the form the report has
  */
 function buildReport(groups) {
-  if (groups.every(({ changes }) => changedNames(changes).length === 0)) {
+  if (groups.every(({ changes }) => changedFiles(changes).length === 0)) {
     return 'none';
   }
   const directory = at('report');
@@ -157,7 +163,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       base: { type: 'string' },
-      approved: { type: 'string', default: 'visual-approved' },
+      approved: { type: 'string', default: 'visual-approved/approval.json' },
     },
   });
   const base =
@@ -167,16 +173,16 @@ async function main() {
     }).trim();
 
   rmSync(OUTPUT, { recursive: true, force: true });
-  buildStorybook(checkOut(base), at('before-storybook'));
-  buildStorybook('.', at('after-storybook'));
-  const brokenBefore = await captureBefore();
-  await captureAfter();
+  build(checkOut(base), 'before');
+  build('.', 'after');
+  // What is broken on the base must not hold up the change that mends it, so
+  // that is only reported. Everything has to render after the change.
+  const brokenBefore = await capture('before');
+  failWith('What does not render', await capture('after'));
   // Without a picture on either side, nobody would see that it is gone.
   failWith(
-    'Deleted stories that do not render on the base either',
-    brokenBefore.filter(
-      ({ name }) => !existsSync(pictureFile(at('after'), name))
-    )
+    'Deleted, and does not render on the base either',
+    brokenBefore.filter(({ file }) => !existsSync(at('after', file)))
   );
 
   const changes = comparePictures(at('before'), at('after'));
@@ -185,7 +191,7 @@ async function main() {
     pictures: OUTPUT,
     approval: path.resolve(values.approved),
   });
-  // The report lists stories by name, so the numbers put new ones first.
+  // The report lists pictures by name, so the numbers put new ones first.
   const groups = [
     { title: 'To review', directory: '1-to-review', changes: toReview },
     {
@@ -198,12 +204,12 @@ async function main() {
   writeFileSync(at('summary.md'), summary);
   console.log(summary);
 
-  writeApproval({ changes, pictures: OUTPUT, approval: at('approval') });
+  writeApproval({ changes, pictures: OUTPUT, approval: at('approval.json') });
   const report = buildReport(groups);
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(
       process.env.GITHUB_OUTPUT,
-      `to-review=${changedNames(toReview).length}\nreport=${report}\n`
+      `to-review=${changedFiles(toReview).length}\nreport=${report}\n`
     );
   }
 }

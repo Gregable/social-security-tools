@@ -1,22 +1,33 @@
 /// <reference path="./storybook-window.d.ts" />
 
 /**
- * Takes a picture of every story in a built Storybook.
+ * Takes the pictures of a built Storybook and of the built site.
  */
 
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { storyTargets } from './targets.js';
+import { pageTargets, storyTargets } from './targets.js';
 
+/** @typedef {import('playwright').Browser} Browser */
+/** @typedef {import('playwright').Page} Page */
 /** @typedef {import('./targets.js').Target} Target */
-/** @typedef {{ name: string, reason: string }} Failure */
+/** @typedef {{ file: string, reason: string }} Failure */
+
+/**
+ * @typedef {object} Options
+ * @property {string} directory what to serve: a built Storybook, or the site
+ * @property {string} output directory to write pictures to
+ * @property {string[]} [only] files of the pictures to take; all if left out
+ */
 
 /** Pages open at once, at most, to limit memory use. */
 const MAX_PAGES = 12;
 const TIMEOUT_MS = 20_000;
+/** The date in the pages, the same as .storybook/fixed-clock.ts has. */
+const NOW = new Date(2026, 6, 15, 12, 0, 0);
 /**
  * Draws every part of the page afresh. By default, Chromium redraws only what
  * changed on top of what was there, so the edges of a border could come out
@@ -25,18 +36,33 @@ const TIMEOUT_MS = 20_000;
 const REPEATABLE_DRAWING = ['--disable-partial-raster'];
 
 /**
- * @param {object} options
- * @param {string} options.storybook directory of the built Storybook
- * @param {string} options.output directory to write `<name>.png` files to
- * @param {string[]} [options.only] names of the pictures to take; all if left
- *   out. Names this Storybook does not have are ignored.
+ * @param {Options} options
  * @returns {Promise<Failure[]>} stories that could not be pictured
  */
-export async function captureStories({ storybook, output, only }) {
+export function captureStories(options) {
+  return captureAll(options, listStories, showStory);
+}
+
+/**
+ * @param {Options} options
+ * @returns {Promise<Failure[]>} pages that could not be pictured
+ */
+export function capturePages(options) {
+  return captureAll(options, () => listPages(options.directory), showPage);
+}
+
+/**
+ * @param {Options} options
+ * @param {(browser: Browser, origin: string) => Target[] | Promise<Target[]>} list
+ * @param {(page: Page, url: string) => Promise<void>} show loads the URL, and
+ *   resolves once the page is ready for its picture
+ * @returns {Promise<Failure[]>}
+ */
+async function captureAll({ directory, output, only }, list, show) {
   mkdirSync(output, { recursive: true });
   const server = await preview({
     configFile: false,
-    root: storybook,
+    root: directory,
     appType: 'mpa',
     logLevel: 'silent',
     build: { outDir: '.' },
@@ -45,24 +71,25 @@ export async function captureStories({ storybook, output, only }) {
   const browser = await chromium.launch({ args: REPEATABLE_DRAWING });
   try {
     const origin = new URL(server.resolvedUrls.local[0]).origin;
-    const all = await listTargets(browser, origin);
-    const queue = only ? all.filter(({ name }) => only.includes(name)) : all;
+    const all = await list(browser, origin);
+    if (all.length === 0) throw new Error(`Nothing to picture: ${directory}`);
+    const queue = only ? all.filter(({ file }) => only.includes(file)) : all;
     /** @type {Failure[]} */
     const failures = [];
     const work = async () => {
-      const context = await isolatedContext(browser, origin);
       for (let target = queue.shift(); target; target = queue.shift()) {
-        const page = await context.newPage();
+        const page = await isolatedPage(browser, origin, target);
         try {
-          await capture(page, origin, target, output);
+          await show(page, `${origin}${target.url}`);
+          await takePicture(page, path.join(output, target.file));
         } catch (error) {
-          failures.push({ name: target.name, reason: error.message });
+          failures.push({ file: target.file, reason: error.message });
         }
-        await page.close();
+        await page.context().close();
       }
-      await context.close();
     };
-    const pages = Math.min(MAX_PAGES, availableParallelism());
+    // Twice the cores, because a page spends half its time waiting.
+    const pages = Math.min(MAX_PAGES, 2 * availableParallelism());
     await Promise.all(Array.from({ length: pages }, work));
     return failures;
   } finally {
@@ -72,32 +99,37 @@ export async function captureStories({ storybook, output, only }) {
 }
 
 /**
- * A browser context that cannot reach anything but the Storybook, so no
- * picture depends on another site.
+ * A page that cannot reach anything but the server, so no picture depends on
+ * another site. Videos do not load either: they show their poster.
  *
- * @param {import('playwright').Browser} browser
+ * @param {Browser} browser
  * @param {string} origin
+ * @param {Partial<Target>} [target]
+ * @returns {Promise<Page>}
  */
-async function isolatedContext(browser, origin) {
+async function isolatedPage(browser, origin, target = {}) {
   const context = await browser.newContext({
     reducedMotion: 'reduce',
     timezoneId: 'America/Los_Angeles',
+    colorScheme: target.colorScheme,
+    viewport: target.width && { width: target.width, height: target.height },
   });
   await context.route(
-    (url) => url.protocol.startsWith('http') && url.origin !== origin,
+    (url) =>
+      url.protocol.startsWith('http') &&
+      (url.origin !== origin || url.pathname.endsWith('.mp4')),
     (route) => route.abort()
   );
-  return context;
+  return context.newPage();
 }
 
 /**
- * @param {import('playwright').Browser} browser
+ * @param {Browser} browser
  * @param {string} origin
  * @returns {Promise<Target[]>}
  */
-async function listTargets(browser, origin) {
-  const context = await isolatedContext(browser, origin);
-  const page = await context.newPage();
+async function listStories(browser, origin) {
+  const page = await isolatedPage(browser, origin);
   await page.goto(`${origin}/iframe.html?viewMode=story`);
   await page.waitForFunction(() => window.__STORYBOOK_PREVIEW__?.extract);
   const stories = await page.evaluate(async () => {
@@ -115,23 +147,28 @@ async function listTargets(browser, origin) {
       })
     );
   });
-  await context.close();
-  if (stories.length === 0) throw new Error('The Storybook has no stories.');
+  await page.context().close();
   return storyTargets(stories);
 }
 
 /**
- * @param {import('playwright').Page} page
- * @param {string} origin
- * @param {Target} target
- * @param {string} output
+ * @param {string} site
+ * @returns {Target[]}
  */
-async function capture(page, origin, target, output) {
-  await page.setViewportSize({ width: target.width, height: target.height });
-  await page.goto(`${origin}/iframe.html?id=${target.storyId}&viewMode=story`, {
-    waitUntil: 'networkidle',
-    timeout: TIMEOUT_MS,
-  });
+function listPages(site) {
+  return pageTargets(
+    readdirSync(site, { recursive: true, encoding: 'utf8' }).filter(
+      (file) => path.extname(file) === '.html'
+    )
+  );
+}
+
+/**
+ * @param {Page} page
+ * @param {string} url
+ */
+async function showStory(page, url) {
+  await page.goto(url, { waitUntil: 'networkidle', timeout: TIMEOUT_MS });
   await page.waitForFunction(
     () =>
       window.__STORYBOOK_PREVIEW__?.currentRender?.phase === 'finished' ||
@@ -152,11 +189,46 @@ async function capture(page, origin, target, output) {
     return isShown ? null : 'The story did not render.';
   });
   if (failure !== null) throw new Error(failure);
+}
+
+/**
+ * @param {Page} page
+ * @param {string} url
+ */
+async function showPage(page, url) {
+  /** @type {Error[]} */
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error));
+  await page.clock.setFixedTime(NOW);
+  const response = await page.goto(url, {
+    waitUntil: 'networkidle',
+    timeout: TIMEOUT_MS,
+  });
+  if (!response?.ok()) throw new Error(`HTTP status ${response?.status()}`);
+  // Pictures further down the page load only when they are scrolled to.
+  await page.evaluate(() =>
+    Promise.all(
+      [...document.images].map((image) => {
+        image.loading = 'eager';
+        return image.decode().catch(() => {});
+      })
+    )
+  );
+  if (errors.length > 0) throw errors[0];
+}
+
+/**
+ * @param {Page} page
+ * @param {string} file
+ */
+async function takePicture(page, file) {
   await page.evaluate(() => document.fonts.ready);
   // Lets canvases and charts that size themselves after layout settle.
   await page.waitForTimeout(250);
+  const isPhoto = path.extname(file) === '.jpg';
   await page.screenshot({
-    path: path.join(output, `${target.name}.png`),
+    path: file,
+    ...(isPhoto ? { type: 'jpeg', quality: 60 } : { type: 'png' }),
     fullPage: true,
     animations: 'disabled',
     caret: 'hide',

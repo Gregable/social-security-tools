@@ -34,9 +34,9 @@ describe('comparePictures', () => {
       fresh: { gray: 245 },
     });
     expect(comparePictures(before, after)).toEqual({
-      changed: ['other'],
-      added: ['fresh'],
-      removed: ['gone'],
+      changed: ['other.png'],
+      added: ['fresh.png'],
+      removed: ['gone.png'],
     });
   });
 });
