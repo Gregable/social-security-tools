@@ -153,7 +153,7 @@ const mainNav = [
   }
 
   .flow-arrow {
-    color: light-dark(#bbb, #959595);
+    color: var(--color-text-faint);
     flex-shrink: 0;
     margin: 0 1px;
   }

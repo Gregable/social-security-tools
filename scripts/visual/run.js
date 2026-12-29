@@ -91,24 +91,26 @@ function build(source, side) {
 
 /**
  * @param {Side} side
- * @returns {Promise<Failure[]>} stories and pages without a picture
+ * @returns {Promise<Failure[]>} stories and pages that are broken
  */
 async function capture(side) {
   const output = at(side);
+  // Only what the change leaves behind has to be readable.
+  const checkText = side === 'after';
   const parts = [
     { take: captureStories, directory: at(`${side}-storybook`) },
     { take: capturePages, directory: at(`${side}-site`) },
   ];
   const failures = [];
   for (const { take, directory } of parts) {
-    let broken = await take({ directory, output });
+    let broken = await take({ directory, output, checkText });
     if (broken.length > 0) {
       // Once more, in case the machine was only slow.
       const only = broken.map(({ file }) => file);
       for (const { file, reason } of broken) {
         console.warn(`Trying ${file} again (${side}): ${reason}`);
       }
-      broken = await take({ directory, output, only });
+      broken = await take({ directory, output, checkText, only });
     }
     failures.push(...broken);
   }
@@ -178,9 +180,10 @@ async function main() {
   build(checkOut(base), 'before');
   build('.', 'after');
   // What is broken on the base must not hold up the change that mends it, so
-  // that is only reported. Everything has to render after the change.
+  // that is only reported. After the change, everything has to render, and its
+  // text has to be readable.
   const brokenBefore = await capture('before');
-  failWith('What does not render', await capture('after'));
+  failWith('Broken stories and pages', await capture('after'));
   // Without a picture on either side, nobody would see that it is gone.
   failWith(
     'Deleted, and does not render on the base either',

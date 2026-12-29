@@ -1,11 +1,15 @@
 /**
- * Keeps dark mode whole: every color in the styles has a light and a dark
- * value, and text stays readable on the dark backgrounds.
+ * Keeps the site readable in light and dark: every color in the styles has a
+ * value for both, and text has a contrast of 4.5:1 (WCAG AA) on what it is on.
  */
 
 import { globSync, readFileSync } from 'node:fs';
 import { parse, parseCss } from 'svelte/compiler';
 import { describe, expect, it } from 'vitest';
+import {
+  getStrategyColor,
+  isPaleStrategyColor,
+} from '#lib/strategy/calculations/alternative-strategies.ts';
 import { getMonthYearColor } from '#lib/strategy/ui/index.ts';
 
 const COLORS_FILE = 'src/colors.css';
@@ -16,17 +20,22 @@ interface Declaration {
   value: string;
 }
 
-function declarationsIn(file: string): Declaration[] {
+/** Calls `visit` with each node of the file's styles. */
+function visitStyles(file: string, visit: (node: any, source: string) => void) {
   const source = readFileSync(file, 'utf8');
   const sheet = file.endsWith('.css')
     ? parseCss(source)
     : parse(source, { modern: true }).css;
-  const found: Declaration[] = [];
   JSON.stringify(sheet, (_key, node) => {
-    if (node?.type === 'Declaration') {
-      found.push({ file, property: node.property, value: node.value });
-    }
+    if (node?.type) visit(node, source);
     return node;
+  });
+}
+
+function declarationsIn(file: string): Declaration[] {
+  const found: Declaration[] = [];
+  visitStyles(file, ({ type, property, value }) => {
+    if (type === 'Declaration') found.push({ file, property, value });
   });
   return found;
 }
@@ -151,62 +160,169 @@ function contrast(one: number[], other: number[]): number {
   return (light + 0.05) / (dark + 0.05);
 }
 
-function hexLevels(hex: string): number[] {
-  return [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+type Mode = 'light' | 'dark';
+
+/** The opaque hex colors in a CSS value: one, or each stop of a gradient. */
+function colorsIn(value: string, mode: Mode): number[][] {
+  const pairs = value.replaceAll(
+    /var\((--color-[a-z-]+)\)/g,
+    (_, name) => named.get(name) ?? ''
+  );
+  const picked = without('rgba', without('rgb', pairs)).replaceAll(
+    /light-dark\(([^,()]*),([^()]*)\)/g,
+    (_, light, dark) => (mode === 'light' ? light : dark)
+  );
+  const colors = picked.match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi) ?? [];
+  return colors.map(hexLevels);
 }
 
-/** The dark value of a named color. */
-function dark(name: string): number[] {
-  return hexLevels(
-    (named.get(`--color-${name}`) ?? '').match(/#[0-9a-f]{6}/g)?.at(-1) ?? ''
-  );
+function hexLevels(hex: string): number[] {
+  const digits = hex.length === 4 ? hex.replaceAll(/[0-9a-f]/gi, '$&$&') : hex;
+  return [1, 3, 5].map((i) => Number.parseInt(digits.slice(i, i + 2), 16));
 }
 
 const names = [...named.keys()].map((name) => name.slice('--color-'.length));
+const texts = names.filter(
+  (name) =>
+    /(^|-)(text|ink|heading|link|person)(-|$)/.test(name) &&
+    !/-(solid|line)$|-chart-|^chart-/.test(name)
+);
+const chartTexts = names.filter((name) => /chart-(.*-)?text$/.test(name));
+const panels = [
+  'page',
+  'panel',
+  'panel-strong',
+  'blue-panel',
+  'green-panel',
+  'amber-panel',
+];
+const solids = names.filter(
+  (name) => name.includes('-solid') && name !== 'on-solid'
+);
 
-describe('on a dark page', () => {
-  const texts = names.filter(
-    (name) =>
-      /(^|-)(text|ink|heading|link|person)(-|$)/.test(name) &&
-      !/-(solid|line)$|-chart-/.test(name)
-  );
-  const panels = [
-    'page',
-    'panel',
-    'panel-strong',
-    'blue-panel',
-    'green-panel',
-    'amber-panel',
-  ];
+interface Rule {
+  file: string;
+  selector: string;
+  color?: string;
+  background?: string;
+}
+
+function rulesIn(file: string): Rule[] {
+  const found: Rule[] = [];
+  visitStyles(file, ({ type, prelude, block }, source) => {
+    if (type !== 'Rule') return;
+    const lastValue = (property: RegExp): string | undefined =>
+      block.children.findLast((child: { property?: string }) =>
+        property.test(child.property ?? '')
+      )?.value;
+    found.push({
+      file,
+      selector: source.slice(prelude.start, prelude.end),
+      color: lastValue(/^color$/),
+      background: lastValue(/^background(-color)?$/),
+    });
+  });
+  return found;
+}
+
+/**
+ * Rules with a background and a text color, their own or, for one that only
+ * applies on hover, the color the same element has without it. Finds faint text
+ * in states that no picture of the visual review shows.
+ */
+const rulesWithBoth = files.flatMap(rulesIn).flatMap((rule, _i, rules) => {
+  const resting = rule.selector.replaceAll(':hover', '');
+  const color =
+    rule.color ??
+    rules.find(
+      ({ file, selector, color }) =>
+        file === rule.file && selector === resting && color !== undefined
+    )?.color;
+  const { background } = rule;
+  return color && background ? [{ ...rule, color, background }] : [];
+});
+
+it('finds the colors to check', () => {
+  expect(texts).not.toEqual([]);
+  expect(chartTexts).not.toEqual([]);
+  expect(solids).not.toEqual([]);
+  expect(rulesWithBoth).not.toEqual([]);
+});
+
+describe.each(['light', 'dark'] as const)('on a %s page', (mode) => {
+  const levels = (name: string) => colorsIn(`var(--color-${name})`, mode)[0];
+  const contrastOf = (text: string, background: string) =>
+    contrast(levels(text), levels(background));
 
   it.each(texts)('%s is readable on every panel', (text) => {
     for (const panel of panels) {
-      expect(contrast(dark(text), dark(panel)), panel).toBeGreaterThanOrEqual(
-        4.5
-      );
+      expect(contrastOf(text, panel), panel).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it.each(
-    names.filter((name) => name.includes('-solid') && name !== 'on-solid')
-  )('white is readable on %s', (solid) => {
-    expect(contrast([255, 255, 255], dark(solid))).toBeGreaterThanOrEqual(4.5);
+  it.each(solids)('white is readable on %s', (solid) => {
+    expect(contrastOf('on-solid', solid)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each([
+    ...chartTexts.map((name) => [name, 'page']),
+    // Lines with text in the same color.
+    ['chart-own', 'page'],
+    ['chart-survivor', 'page'],
+    ['chart-mortality', 'page'],
+    // Each person's name on their area.
+    ['first-chart-text', 'first-chart-fill'],
+    ['second-chart-text', 'second-chart-fill'],
+    // The amounts at the edges of the bend point chart.
+    ['page', 'chart-earnings'],
+    ['page', 'link'],
+  ])('%s is readable on %s in a chart', (text, background) => {
+    expect(contrastOf(text, background)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('text is readable on every color for how good a strategy is', () => {
+    const strategies = [
+      { percent: 100, isOptimal: true },
+      ...[99, 98.9, 95, 90, 85, 80, 79.9].map((percent) => ({
+        percent,
+        isOptimal: false,
+      })),
+    ];
+    for (const { percent, isOptimal } of strategies) {
+      const color = getStrategyColor(percent, isOptimal);
+      const text = isPaleStrategyColor(percent, isOptimal)
+        ? 'on-pale-scale'
+        : 'on-solid';
+      expect(
+        contrast(levels(text), colorsIn(color, mode)[0]),
+        color
+      ).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   it('text is readable on every color of the strategy grid', () => {
     for (let months = 62 * 12; months <= 70 * 12; months++) {
-      const { dark: cell } = getMonthYearColor(months, 62 * 12, 70 * 12);
+      const cell = getMonthYearColor(months, 62 * 12, 70 * 12)[mode];
       const [hue, saturation, lightness] = (cell.match(/[\d.]+/g) ?? []).map(
         Number
       );
       expect(
         contrast(
-          dark('text'),
+          levels('text'),
           hslLevels(hue, saturation / 100, lightness / 100)
         ),
         cell
       ).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it('text is readable on the background its own rule gives it', () => {
+    const faint = rulesWithBoth.filter(({ color, background }) => {
+      const [text] = colorsIn(color, mode);
+      const backgrounds = colorsIn(background, mode);
+      return text && backgrounds.some((back) => contrast(text, back) < 4.5);
+    });
+    expect(faint).toEqual([]);
   });
 });
 

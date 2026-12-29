@@ -503,7 +503,7 @@ const faqs: FAQItem[] = [
   .earnings-table .symbol-x,
   .earnings-table .symbol-eq {
     text-align: center;
-    color: light-dark(#6b6bbf, #b1b5ff);
+    color: light-dark(#6160b3, #b1b5ff);
     font-weight: 600;
     padding: 8px 10px;
   }

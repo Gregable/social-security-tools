@@ -718,7 +718,7 @@
   }
 
   .column-header-cell.highlighted {
-    background: light-dark(#558855, #497b49);
+    background: light-dark(#437544, #497b49);
     color: var(--color-on-solid);
     font-weight: bold;
   }
@@ -736,7 +736,7 @@
   }
 
   .row-header-cell.highlighted {
-    background: light-dark(#dd6600, #b64400);
+    background: light-dark(#b74600, #b64400);
     color: var(--color-on-solid);
     font-weight: bold;
   }

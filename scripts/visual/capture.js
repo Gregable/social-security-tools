@@ -9,6 +9,7 @@ import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { findFaintText } from './contrast.js';
 import { pageTargets, storyTargets } from './targets.js';
 
 /** @typedef {import('playwright').Browser} Browser */
@@ -21,6 +22,7 @@ import { pageTargets, storyTargets } from './targets.js';
  * @property {string} directory what to serve: a built Storybook, or the site
  * @property {string} output directory to write pictures to
  * @property {string[]} [only] files of the pictures to take; all if left out
+ * @property {boolean} [checkText] whether text that is hard to read is a failure
  */
 
 /** Pages open at once, at most, to limit memory use. */
@@ -37,7 +39,7 @@ const REPEATABLE_DRAWING = ['--disable-partial-raster'];
 
 /**
  * @param {Options} options
- * @returns {Promise<Failure[]>} stories that could not be pictured
+ * @returns {Promise<Failure[]>} stories that do not render, or fail the check
  */
 export function captureStories(options) {
   return captureAll(options, listStories, showStory);
@@ -45,7 +47,7 @@ export function captureStories(options) {
 
 /**
  * @param {Options} options
- * @returns {Promise<Failure[]>} pages that could not be pictured
+ * @returns {Promise<Failure[]>} pages that do not render, or fail the check
  */
 export function capturePages(options) {
   return captureAll(options, () => listPages(options.directory), showPage);
@@ -58,7 +60,8 @@ export function capturePages(options) {
  *   resolves once the page is ready for its picture
  * @returns {Promise<Failure[]>}
  */
-async function captureAll({ directory, output, only }, list, show) {
+async function captureAll(options, list, show) {
+  const { directory, output, only, checkText = false } = options;
   mkdirSync(output, { recursive: true });
   const server = await preview({
     configFile: false,
@@ -86,6 +89,7 @@ async function captureAll({ directory, output, only }, list, show) {
         try {
           await show(page, `${origin}${target.url}`);
           await takePicture(page, path.join(output, target.file));
+          if (checkText) await expectReadableText(page);
         } catch (error) {
           failures.push({ file: target.file, reason: error.message });
         }
@@ -219,6 +223,16 @@ async function showPage(page, url) {
     )
   );
   if (errors.length > 0) throw errors[0];
+}
+
+/** @param {Page} page */
+async function expectReadableText(page) {
+  const faint = await findFaintText(page);
+  if (faint.length > 0) {
+    throw new Error(
+      `Text with too little contrast:\n    ${faint.join('\n    ')}`
+    );
+  }
 }
 
 /**

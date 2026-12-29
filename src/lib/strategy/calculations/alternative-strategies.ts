@@ -34,6 +34,17 @@ export function getStrategyColor(
 }
 
 /**
+ * Returns whether the color of a strategy box is one of the pale ones in the
+ * middle of the scale, which need dark text on a light page.
+ */
+export function isPaleStrategyColor(
+  percentOfOptimal: number,
+  isOptimal: boolean
+): boolean {
+  return !isOptimal && percentOfOptimal >= 80 && percentOfOptimal < 99;
+}
+
+/**
  * Formats a filing age for display.
  * @param filingAge The filing age as a MonthDuration
  * @param displayAsAges If true, shows as "62y 3m", otherwise shows as date

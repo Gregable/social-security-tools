@@ -7,6 +7,7 @@
     calculateAlternativeStrategies,
     formatFilingAgeDisplay,
     getStrategyColor,
+    isPaleStrategyColor,
     type YearGroup,
   } from "#lib/strategy/calculations/alternative-strategies.ts";
   import { NEVER_FILES_DETAIL, NEVER_FILES_LABEL } from "#lib/strategy/ui/index.ts";
@@ -85,6 +86,10 @@
               <div
                 class="strategy-box"
                 class:optimal={result.isOptimal}
+                class:pale={isPaleStrategyColor(
+                  result.percentOfOptimal,
+                  result.isOptimal
+                )}
                 class:never-files={neverFiles(result.filingAge)}
                 style="background-color: {getColor(
                   result.percentOfOptimal,
@@ -204,6 +209,11 @@
     cursor: default;
   }
 
+  .strategy-box.pale {
+    color: var(--color-on-pale-scale);
+    text-shadow: 0 1px 2px light-dark(transparent, rgba(0, 0, 0, 0.3));
+  }
+
   .strategy-box:hover {
     transform: scale(1.1);
     z-index: 1;
@@ -216,7 +226,7 @@
 
   .strategy-box.placeholder {
     background: light-dark(#e0e0e0, #2c2c2c);
-    color: light-dark(#999, #959595);
+    color: light-dark(#636363, #959595);
     text-shadow: none;
     cursor: help;
   }
@@ -263,7 +273,6 @@
 
   .percent-value {
     font-size: 0.62rem;
-    opacity: 0.92;
   }
 
   .legend {

@@ -128,7 +128,7 @@ function trackChatClick(placement: string): void {
   }
 
   .choice-label {
-    color: light-dark(#a8a8a8, #959595);
+    color: var(--color-text-faint);
     letter-spacing: 0.2rem;
     text-transform: uppercase;
     font-size: max(0.75rem, 1.2vw);
@@ -202,9 +202,9 @@ function trackChatClick(placement: string): void {
     border-color: var(--color-green-line);
     background: linear-gradient(135deg, light-dark(#f0faf0, #1e2820) 0%, var(--color-green-panel) 100%);
     --accent: var(--color-green-text-bright);
-    --accent-dark: light-dark(#3a8a3a, #90d18d);
-    --accent-solid: light-dark(#449d44, #2d7f2e);
-    --accent-solid-strong: light-dark(#3a8a3a, #246b25);
+    --accent-dark: light-dark(#146a19, #90d18d);
+    --accent-solid: light-dark(#27872b, #2d7f2e);
+    --accent-solid-strong: light-dark(#1c6f20, #246b25);
   }
 
   .pro {
@@ -305,7 +305,7 @@ function trackChatClick(placement: string): void {
   }
 
   .secondary-link:hover {
-    color: light-dark(#2d6e2d, #90d18d);
+    color: light-dark(#0f5614, #90d18d);
   }
 
   .secondary-link:focus-visible {

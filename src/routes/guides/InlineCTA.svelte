@@ -271,7 +271,7 @@ onMount(() => {
   }
 
   .inline-cta.calculator:hover .calc-title {
-    color: light-dark(#3a8a3a, #90d18d);
+    color: light-dark(#146a19, #90d18d);
     text-decoration-color: light-dark(rgba(58, 138, 58, 0.8), rgb(144 209 141 / 0.8));
     transform: translateX(2px);
   }
@@ -323,7 +323,7 @@ onMount(() => {
   }
 
   .inline-cta.calculator:hover .calc-inline-link {
-    color: light-dark(#3a8a3a, #90d18d);
+    color: light-dark(#146a19, #90d18d);
     text-decoration-color: light-dark(rgba(58, 138, 58, 0.8), rgb(144 209 141 / 0.8));
   }
 
@@ -366,7 +366,7 @@ onMount(() => {
   .inline-cta.calculator:hover .calc-cta-button {
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    background: linear-gradient(135deg, var(--color-green-solid-strong) 0%, light-dark(#3a8a3a, #308131) 100%);
+    background: linear-gradient(135deg, var(--color-green-solid-strong) 0%, light-dark(#1f7524, #308131) 100%);
   }
 
   .inline-cta.calculator:hover .calc-cta-button::before {

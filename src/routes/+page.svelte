@@ -296,7 +296,7 @@ onMount(() => {
   }
 
   .section-label {
-    color: light-dark(#a8a8a8, #959595);
+    color: var(--color-text-faint);
     letter-spacing: 0.2rem;
     text-transform: uppercase;
     padding: 0px;
@@ -338,6 +338,7 @@ onMount(() => {
   }
 
   #footer a {
+    color: light-dark(#83c0ff, #83c0ff);
     text-decoration: underline;
   }
 
@@ -350,7 +351,7 @@ onMount(() => {
   }
 
   #footer .section-label {
-    color: var(--color-text-faint);
+    color: light-dark(#959595, #959595);
   }
 
   #footer p {

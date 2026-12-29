@@ -24,9 +24,9 @@
   --color-blue-solid-strong: light-dark(#1565c0, #0b56a9);
   --color-link-solid: light-dark(#337ab7, #1f6cb0);
   --color-steel-solid: light-dark(#23527c, #245682);
-  --color-teal-solid: light-dark(#4a90a4, #1e6e82);
-  --color-green-solid: light-dark(#4ac15a, #1a812f);
-  --color-green-solid-strong: light-dark(#2aa13a, #006f19);
+  --color-teal-solid: light-dark(#387e92, #1e6e82);
+  --color-green-solid: light-dark(#27872b, #1a812f);
+  --color-green-solid-strong: light-dark(#1c6f20, #006f19);
 
   /* Text */
   --color-ink: light-dark(#060606, #f2f2f2);
@@ -34,23 +34,23 @@
   --color-text-strong: light-dark(#1f2937, #f2f2f2);
   --color-text: light-dark(#333333, #d4d4d4);
   --color-text-soft: light-dark(#4b5563, #d4d4d4);
-  --color-text-muted: light-dark(#6b7280, #ababab);
-  --color-text-faint: light-dark(#888888, #959595);
+  --color-text-muted: light-dark(#646a78, #ababab);
+  --color-text-faint: light-dark(#6a6a6a, #959595);
   --color-on-solid: #ffffff;
   --color-navy-text: light-dark(#081d88, #9ebcff);
-  --color-blue-text: light-dark(#1976d2, #86c3ff);
+  --color-blue-text: light-dark(#016ac5, #86c3ff);
   --color-blue-text-strong: light-dark(#0056b3, #8bc1ff);
   --color-steel-text: light-dark(#2c5282, #a0c8f7);
-  --color-link: light-dark(#337ab7, #83c0ff);
-  --color-guide-link: light-dark(#3498db, #79c3fc);
-  --color-first-person: light-dark(#dd6600, #f89e6d);
-  --color-second-person: light-dark(#558855, #96cf95);
+  --color-link: light-dark(#256eaa, #83c0ff);
+  --color-guide-link: light-dark(#1a6fab, #79c3fc);
+  --color-first-person: light-dark(#b74600, #f89e6d);
+  --color-second-person: light-dark(#437544, #96cf95);
   --color-teal-text: light-dark(#2c5f72, #91cfe5);
-  --color-teal-text-bright: light-dark(#4a90a4, #80cae1);
-  --color-red-text: light-dark(#d4351c, #f89b8b);
-  --color-orange-text: light-dark(#e65100, #fca67f);
-  --color-green-text-bright: light-dark(#449d44, #8ad385);
-  --color-green-text: light-dark(#2e7d32, #8ed28f);
+  --color-teal-text-bright: light-dark(#2a7285, #80cae1);
+  --color-red-text: light-dark(#cb2a10, #f89b8b);
+  --color-orange-text: light-dark(#bb4000, #fca67f);
+  --color-green-text-bright: light-dark(#1c7a20, #8ad385);
+  --color-green-text: light-dark(#2a792e, #8ed28f);
   --color-purple-text: light-dark(#443378, #beb3fa);
 
   /* Borders and lines */
@@ -67,7 +67,7 @@
   --color-teal-line: light-dark(#4a90a4, #4892a7);
 
   /* Charts. `first` and `second` are the two people. */
-  --color-first-chart-text: light-dark(#8d6100, #f2bd58);
+  --color-first-chart-text: light-dark(#855b00, #f2bd58);
   --color-first-chart-line: light-dark(#e69f00, #cf9010);
   --color-first-chart-fill: light-dark(#f6dfad, #4d3a14);
   --color-second-chart-text: light-dark(#004400, #98cf98);
@@ -76,24 +76,25 @@
   --color-chart-grid: light-dark(#bbbbbb, #424242);
   --color-chart-axis-line: light-dark(#666666, #6c6c6c);
   --color-chart-zero-line: light-dark(#999999, #6c6c6c);
-  --color-chart-year-text: light-dark(#999999, #ababab);
-  --color-chart-dollar-text: light-dark(#aaaaaa, #ababab);
-  --color-chart-bend-text: light-dark(#7788bb, #9db1e8);
-  --color-chart-earnings: light-dark(#5cb85c, #8ed28f);
+  --color-chart-axis-text: light-dark(#727272, #ababab);
+  --color-chart-bend-text: light-dark(#6070a2, #9db1e8);
+  --color-chart-earnings: light-dark(#27872b, #8ed28f);
   --color-chart-own: light-dark(#005ea5, #6cb4ee);
-  --color-chart-survivor: light-dark(#0f8a63, #54c79a);
+  --color-chart-survivor: light-dark(#0d8760, #54c79a);
   --color-chart-mortality: light-dark(#dc3545, #ff7f88);
   --color-chart-mark: light-dark(#d4a000, #d9ae3a);
   --color-chart-mark-fill: light-dark(#fff8dc, #3a3113);
-  /* How close a strategy comes to the best one. White text on the dark ones. */
-  --color-scale-best: light-dark(rgb(0, 100, 0), #00701c);
-  --color-scale-close: light-dark(rgb(34, 139, 34), #1f7a1f);
-  --color-scale-good: light-dark(rgb(100, 170, 50), #4a7726);
-  --color-scale-fair: light-dark(rgb(190, 210, 50), #6b7420);
-  --color-scale-fair-green: light-dark(rgb(154, 205, 50), #5a7821);
-  --color-scale-low: light-dark(rgb(255, 215, 0), #8a6a00);
-  --color-scale-lower: light-dark(rgb(255, 165, 0), #a05a00);
-  --color-scale-poor: light-dark(rgb(220, 20, 60), #a11230);
+  /* How close a strategy comes to the best one. Text on them is white, or
+     `on-pale-scale` on the steps in the middle, which are pale in light mode. */
+  --color-scale-best: light-dark(#006400, #00701c);
+  --color-scale-close: light-dark(#1d881e, #1f7a1f);
+  --color-scale-good: light-dark(#64aa32, #4a7726);
+  --color-scale-fair: light-dark(#bed232, #6b7420);
+  --color-scale-fair-green: light-dark(#9acd32, #5a7821);
+  --color-scale-low: light-dark(#ffd700, #8a6a00);
+  --color-scale-lower: light-dark(#ffa500, #a05a00);
+  --color-scale-poor: light-dark(#dc143c, #a11230);
+  --color-on-pale-scale: light-dark(#060606, #ffffff);
 
   /* Frames the strategy that was picked. Gold and white show on every step of
      the scale, so they are the same in light and dark. */

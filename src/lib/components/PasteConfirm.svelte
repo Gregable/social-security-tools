@@ -116,7 +116,7 @@ function decline() {
     background: var(--color-green-solid);
   }
   button.secondary {
-    background: light-dark(#888, #404040);
+    background: light-dark(#757575, #404040);
     font-size: 14px;
     padding: 6px 18px;
     min-width: 90px;

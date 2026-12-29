@@ -309,7 +309,7 @@ $: if (mainColumn && observer) {
     margin-top: 0;
     position: relative;
     display: block;
-    color: light-dark(#0088cc, #76c7ff);
+    color: light-dark(#0374af, #76c7ff);
     text-decoration: none;
     text-shadow: 0 1px 0 light-dark(rgba(255, 255, 255, 0.5), rgb(0 0 0 / 0.75));
     border: 1px solid var(--color-line);
@@ -321,9 +321,9 @@ $: if (mainColumn && observer) {
   }
   li.active,
   li.active.sponsor {
-    background-color: light-dark(#0088cc, #0074b7);
+    background-color: light-dark(#0374af, #0074b7);
     color: var(--color-on-solid);
-    border-color: light-dark(#0088cc, #2295d9);
+    border-color: light-dark(#0374af, #2295d9);
   }
   li.sponsor {
     background-color: var(--color-blue-panel);

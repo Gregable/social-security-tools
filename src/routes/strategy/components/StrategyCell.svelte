@@ -276,7 +276,7 @@ function getCellContentReactive(
 
   /* Highlighting classes */
   .highlighted-cell {
-    background-color: light-dark(#007bff, #1d6acd) !important;
+    background-color: light-dark(#0071ec, #1d6acd) !important;
     color: var(--color-on-solid);
   }
 

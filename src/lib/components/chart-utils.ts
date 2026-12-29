@@ -63,7 +63,7 @@ export function renderHorizontalLine(
   const text = dollarY.wholeDollars();
 
   ctx.save();
-  ctx.fillStyle = canvasColor('var(--color-chart-dollar-text)');
+  ctx.fillStyle = canvasColor('var(--color-chart-axis-text)');
   renderTextInBox(ctx, text, 6, y + 5);
   ctx.restore();
 }

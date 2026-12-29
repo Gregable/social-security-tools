@@ -168,7 +168,7 @@ const steps = [
   }
 
   .step.completed .step-label {
-    color: light-dark(#4ac15a, #8cd290);
+    color: light-dark(#1c7a20, #8cd290);
   }
 
   .connector {
@@ -203,10 +203,6 @@ const steps = [
 
   .person-label.spouse {
     color: var(--color-second-person);
-  }
-
-  .completed-row {
-    opacity: 0.7;
   }
 
   .completed-row .connector {

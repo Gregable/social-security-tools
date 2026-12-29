@@ -504,11 +504,11 @@ onDestroy(() => {
     border: none;
   }
   .revert-btn.confirm {
-    background: light-dark(#4a90d9, #2870b6);
+    background: light-dark(#3178bf, #2870b6);
     color: var(--color-on-solid);
   }
   .revert-btn.confirm:hover {
-    background: var(--color-link-solid);
+    background: light-dark(#23527c, #1f6cb0);
   }
   .revert-btn.cancel {
     background: var(--color-panel-strong);

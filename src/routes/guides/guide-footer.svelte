@@ -258,7 +258,7 @@ onMount(() => {
   }
 
   .feature-icon {
-    color: light-dark(#5cb85c, #90d18e);
+    color: light-dark(#1c7a20, #90d18e);
     font-weight: bold;
     font-size: 1.1em;
   }
@@ -268,7 +268,7 @@ onMount(() => {
   }
 
   .cta-button {
-    background: linear-gradient(135deg, var(--color-green-solid) 0%, light-dark(#4cae4c, #19841f) 100%);
+    background: linear-gradient(135deg, var(--color-green-solid) 0%, light-dark(#1f7524, #19841f) 100%);
     color: var(--color-on-solid);
     padding: 16px 32px;
     border-radius: 50px;
@@ -309,7 +309,7 @@ onMount(() => {
     box-shadow:
       0 6px 20px light-dark(rgba(92, 184, 92, 0.4), rgb(74 148 74 / 0.64)),
       0 4px 8px rgba(0, 0, 0, 0.15);
-    background: linear-gradient(135deg, light-dark(#4cae4c, #19841f) 0%, var(--color-green-solid-strong) 100%);
+    background: linear-gradient(135deg, light-dark(#1f7524, #19841f) 0%, var(--color-green-solid-strong) 100%);
   }
 
   .cta-button:hover::before {
@@ -334,7 +334,8 @@ onMount(() => {
 
   .trust-item {
     font-size: 0.85em;
-    color: var(--color-text-muted);
+    /* Readable through the opacity of the row. */
+    color: light-dark(#474d5b, #ababab);
     font-weight: 500;
   }
 
@@ -406,7 +407,7 @@ onMount(() => {
   .sponsor-badge {
     display: inline-block;
     font-size: 0.7em;
-    color: light-dark(#999, #959595);
+    color: var(--color-text-faint);
     border: 1px solid var(--color-line-strong);
     border-radius: 3px;
     padding: 1px 6px;

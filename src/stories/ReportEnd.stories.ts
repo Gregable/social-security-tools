@@ -114,3 +114,17 @@ DelayedFiling.parameters = {
     },
   },
 };
+
+// Nobody else in the calculator
+export const Single = Template.bind({});
+Single.args = {
+  recipientData: recipient,
+  recipientFilingDateValue: recipientFilingAt67,
+};
+Single.parameters = {
+  docs: {
+    description: {
+      story: 'One person, without a spouse, who files at 67.',
+    },
+  },
+};

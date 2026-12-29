@@ -896,10 +896,10 @@ $: {
     left: -9999px;
   }
   .toggle input:checked + label {
-    background-color: light-dark(#4b9dea, #1670ba);
+    background-color: light-dark(#2279c3, #1670ba);
     color: var(--color-on-solid);
     box-shadow: 0 0 10px light-dark(rgba(102, 179, 251, 0.5), rgb(55 133 201 / 0.8));
-    border-color: light-dark(#4b9dea, #3e91dd);
+    border-color: light-dark(#2279c3, #3e91dd);
     z-index: 1;
   }
   .toggle input + label:first-of-type {
