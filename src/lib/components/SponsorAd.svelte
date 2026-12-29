@@ -15,7 +15,7 @@ export interface SponsorAdLinks {
 </script>
 
 <script lang="ts">
-import SponsorLogo from '#lib/images/social-security-advisors.png';
+import SponsorLogo from '#lib/images/social-security-advisors-star.svg';
 import { DEFAULT_SPONSOR_COPY, SPONSOR, type SponsorCopy } from '#lib/sponsor.ts';
 
 export let animated = false;
@@ -37,8 +37,8 @@ export let links: SponsorAdLinks | null = null;
     <div class="left-bottom-region">
       <img
         src={SponsorLogo}
-        width="313"
-        height="163"
+        width="174"
+        height="162"
         class="sponsor-image image-fit"
         alt=""
       />
@@ -419,9 +419,8 @@ export let links: SponsorAdLinks | null = null;
     /* Override guide-page image chrome so the logo sits flat on the card */
     border: none;
     border-radius: 0;
-    /* The logo has dark letters, so a dark page needs a light plate for it. */
-    background: light-dark(transparent, #e9ecef);
-    box-shadow: 0 0 0 10px light-dark(transparent, #e9ecef);
+    box-shadow: none;
+    background: transparent;
     transition:
       transform 0.3s ease,
       filter 0.3s ease;
