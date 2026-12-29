@@ -438,8 +438,8 @@ const faqs = [
 
 <style>
   .requirements-box {
-    background-color: #fff3e0;
-    border: 1px solid #ff9800;
+    background-color: var(--color-amber-panel);
+    border: 1px solid var(--color-orange-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -447,7 +447,7 @@ const faqs = [
 
   .requirements-box h3 {
     margin-top: 0;
-    color: #e65100;
+    color: var(--color-orange-text);
   }
 
   .requirements-box ol {
@@ -473,7 +473,7 @@ const faqs = [
   .benefit-table td {
     padding: 10px 25px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .benefit-table th:first-child,
@@ -482,24 +482,24 @@ const faqs = [
   }
 
   .benefit-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: 600;
   }
 
   .benefit-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .table-note {
     font-size: 0.9em;
-    color: #666;
+    color: var(--color-text-muted);
     font-style: italic;
     margin-top: -10px;
     text-align: center;
   }
 
   .faq h3 {
-    color: #2c3e50;
+    color: var(--color-heading);
     margin-top: 1.5em;
     margin-bottom: 0.5em;
   }

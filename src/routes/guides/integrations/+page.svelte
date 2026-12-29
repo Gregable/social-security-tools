@@ -243,23 +243,23 @@
   .integration-table th,
   .integration-table td {
     padding: 12px 15px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-line);
     text-align: left;
     vertical-align: top;
   }
 
   .integration-table th {
-    background-color: #f4f4f4;
+    background-color: var(--color-panel);
     font-weight: bold;
-    color: #333;
+    color: var(--color-text);
   }
 
   .integration-table tr:nth-child(even) {
-    background-color: #f9f9f9;
+    background-color: var(--color-panel);
   }
 
   .integration-table tr:hover {
-    background-color: #f1f1f1;
+    background-color: var(--color-panel-strong);
   }
 
   .integration-table a {
@@ -267,7 +267,7 @@
   }
 
   pre {
-    background: #f4f4f4;
+    background: var(--color-panel);
     padding: 10px;
     border-radius: 4px;
     overflow-x: auto;

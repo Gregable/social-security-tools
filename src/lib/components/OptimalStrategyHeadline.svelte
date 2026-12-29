@@ -394,10 +394,10 @@
   .headline {
     margin: 1.5rem auto 1.75rem;
     padding: 1.5rem 2rem 1.75rem;
-    color: #060606;
+    color: var(--color-ink);
     max-width: 720px;
     text-align: center;
-    background: #f7f8fd;
+    background: var(--color-panel);
     border-radius: 14px;
     container-type: inline-size;
   }
@@ -410,7 +410,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    color: #081d88;
+    color: var(--color-navy-text);
     font-size: 0.92rem;
     font-weight: 800;
     letter-spacing: 0.16rem;
@@ -422,7 +422,7 @@
     display: block;
     width: 16px;
     height: 16px;
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .result {
@@ -434,7 +434,7 @@
 
   .prefix {
     font-size: 0.95rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-weight: 500;
   }
 
@@ -443,13 +443,13 @@
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -0.02em;
-    color: #060606;
+    color: var(--color-ink);
     margin: 0.15rem 0 0.35rem;
   }
 
   .age-sub {
     font-size: 1rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
     font-weight: 500;
   }
 
@@ -458,7 +458,7 @@
     padding: 0;
     border: none;
     background: none;
-    color: #3b4a9f;
+    color: light-dark(#3b4a9f, #a4b9ff);
     font: inherit;
     font-size: 0.85rem;
     text-decoration: underline;
@@ -485,7 +485,7 @@
   .divider {
     width: 1px;
     height: 70%;
-    background: #e5e7eb;
+    background: var(--color-panel-strong);
   }
 
   .person-name {
@@ -497,7 +497,7 @@
   .footer {
     margin-top: 1.4rem;
     padding-top: 1rem;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--color-line);
   }
 
   .npv-line {
@@ -507,21 +507,21 @@
     justify-content: center;
     gap: 0.4rem;
     font-size: 0.95rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
   }
 
   .npv-label {
-    color: #4b5563;
+    color: var(--color-text-soft);
   }
 
   .npv-value {
-    color: #060606;
+    color: var(--color-ink);
     font-weight: 700;
   }
 
   .explanation {
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     margin: 0.5rem auto 0;
     line-height: 1.45;
     max-width: 52ch;

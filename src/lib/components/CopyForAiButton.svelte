@@ -162,8 +162,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background: #081d88;
-    color: #fff;
+    background: var(--color-navy-solid);
+    color: var(--color-on-solid);
     border: none;
     padding: 0.55rem 1rem;
     border-radius: 5px;
@@ -175,11 +175,11 @@
   }
   .trigger-btn:hover,
   .trigger-btn:focus-visible {
-    background: #0a23a8;
+    background: light-dark(#0a23a8, #2447ae);
     outline: none;
   }
   .trigger-btn:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 3px;
   }
 
@@ -192,7 +192,7 @@
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
   }
   .preview::backdrop {
-    background: rgba(0, 0, 0, 0.45);
+    background: light-dark(rgba(0, 0, 0, 0.45), rgb(0 0 0 / 0.68));
   }
 
   .panel {
@@ -212,14 +212,14 @@
   .panel-header h2 {
     margin: 0;
     font-size: 1.15rem;
-    color: #0b0c0c;
+    color: var(--color-ink);
   }
 
   .close-btn {
     flex: 0 0 auto;
     background: transparent;
     border: none;
-    color: #6b7280;
+    color: var(--color-text-muted);
     padding: 0.25rem;
     border-radius: 4px;
     cursor: pointer;
@@ -228,25 +228,25 @@
   }
   .close-btn:hover,
   .close-btn:focus-visible {
-    color: #081d88;
+    color: var(--color-navy-text);
     outline: none;
   }
   .close-btn:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 
   .intro {
     margin: 0 0 0.6rem;
     font-size: 0.9rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
     line-height: 1.5;
   }
 
   .disclosure {
     margin: 0 0 0.8rem;
     font-size: 0.82rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     line-height: 1.45;
   }
 
@@ -255,14 +255,14 @@
     overflow: auto;
     margin: 0 0 0.9rem;
     padding: 0.8rem;
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.78rem;
     line-height: 1.45;
     white-space: pre;
-    color: #0b0c0c;
+    color: var(--color-ink);
   }
 
   .actions {
@@ -273,9 +273,9 @@
   }
 
   .copy-btn {
-    background: #081d88;
-    border: 1px solid #081d88;
-    color: #fff;
+    background: var(--color-navy-solid);
+    border: 1px solid var(--color-navy-line);
+    color: var(--color-on-solid);
     padding: 0.4rem 0.85rem;
     border-radius: 4px;
     font-family: inherit;
@@ -289,18 +289,18 @@
   }
   .copy-btn:hover,
   .copy-btn:focus-visible {
-    background: #0a25ad;
+    background: light-dark(#0a25ad, #2347ae);
     outline: none;
   }
   .copy-btn:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 
   .dismiss-btn {
     background: transparent;
-    border: 1px solid #d1d5db;
-    color: #4b5563;
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-text-soft);
     padding: 0.4rem 0.85rem;
     border-radius: 4px;
     font-family: inherit;
@@ -311,15 +311,15 @@
   }
   .dismiss-btn:hover,
   .dismiss-btn:focus-visible {
-    color: #081d88;
-    border-color: #081d88;
+    color: var(--color-navy-text);
+    border-color: var(--color-navy-line);
     outline: none;
   }
 
   .copy-error {
     margin: 0;
     font-size: 0.8rem;
-    color: #d4351c;
+    color: var(--color-red-text);
     line-height: 1.4;
   }
 

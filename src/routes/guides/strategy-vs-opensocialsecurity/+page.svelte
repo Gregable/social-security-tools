@@ -260,7 +260,7 @@ const faqs: FAQItem[] = [
   }
 
   .grid-figure figcaption {
-    color: #666;
+    color: var(--color-text-muted);
     font-size: 0.9em;
     font-style: italic;
     margin-top: 0.5rem;

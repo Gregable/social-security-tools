@@ -18,11 +18,12 @@
     type PlotSeries,
   } from "#lib/strategy/ui/plot-range.ts";
   import { onMount } from "svelte";
+  import { canvasColor, onColorsChange } from "#lib/canvas-color.ts";
 
   /** The single mode line: the optimal filing age. */
   const OWN_FILING_SERIES: PlotSeries = {
     label: "Optimal filing",
-    color: "#005ea5",
+    color: "var(--color-chart-own)",
     filingAgeOf: (result) => result.filingAge1,
   };
 
@@ -217,7 +218,7 @@
     const yTicks = [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]
       .map((y) => y * 12)
       .filter((m) => m >= minFilingAge);
-    ctx.strokeStyle = "#e0e0e0";
+    ctx.strokeStyle = canvasColor("var(--color-line)");
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
 
@@ -228,7 +229,7 @@
       ctx.lineTo(width - padding.right, y);
       ctx.stroke();
 
-      ctx.fillStyle = "#005ea5";
+      ctx.fillStyle = canvasColor("var(--color-chart-own)");
       ctx.textAlign = "right";
       ctx.fillText(
         displayAsAges ? formatAge(tick) : formatDate(tick),
@@ -249,7 +250,7 @@
       }
     }
 
-    ctx.strokeStyle = "black";
+    ctx.strokeStyle = canvasColor("var(--color-ink)");
     ctx.setLineDash([]);
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -262,14 +263,14 @@
     ctx.lineTo(padding.left, height - padding.bottom);
     ctx.stroke();
 
-    ctx.fillStyle = "#666";
+    ctx.fillStyle = canvasColor("var(--color-text-muted)");
     ctx.textAlign = "center";
     xTicks.forEach((tick) => {
       const x = xScale(tick);
       ctx.fillText(tick.toString(), x, height - padding.bottom + 20);
     });
 
-    ctx.fillStyle = "black";
+    ctx.fillStyle = canvasColor("var(--color-ink)");
     ctx.font = "bold 12px sans-serif";
     ctx.fillText("Death Age", width / 2, height - 10);
 
@@ -285,7 +286,7 @@
 
     // Right Y Axis (Cumulative Probability)
     const rightYTicks = [0, 0.2, 0.4, 0.6, 0.8, 1.0];
-    ctx.strokeStyle = "black";
+    ctx.strokeStyle = canvasColor("var(--color-ink)");
     ctx.setLineDash([]);
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -293,7 +294,7 @@
     ctx.lineTo(width - padding.right, height - padding.bottom);
     ctx.stroke();
 
-    ctx.fillStyle = "#dc3545";
+    ctx.fillStyle = canvasColor("var(--color-chart-mortality)");
     ctx.textAlign = "left";
     rightYTicks.forEach((tick) => {
       const y = yScaleRight(tick);
@@ -307,7 +308,7 @@
     ctx.save();
     ctx.translate(width - 15, height / 2);
     ctx.rotate(Math.PI / 2);
-    ctx.fillStyle = "black";
+    ctx.fillStyle = canvasColor("var(--color-ink)");
     ctx.font = "bold 12px sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("Cumulative Death Probability", 0, 0);
@@ -326,7 +327,7 @@
 
     // Plot Cumulative Probability Line
     if (mortalityPoints.length > 0) {
-      ctx.strokeStyle = "#dc3545"; // Red color
+      ctx.strokeStyle = canvasColor("var(--color-chart-mortality)");
       ctx.lineWidth = 2;
       ctx.setLineDash([]);
       ctx.beginPath();
@@ -348,7 +349,7 @@
 
     // One line per series, broken wherever the series has no point.
     seriesPoints.forEach((points, s) => {
-      ctx.strokeStyle = series[s].color;
+      ctx.strokeStyle = canvasColor(series[s].color);
       ctx.lineWidth = 3;
       ctx.setLineDash([]);
       ctx.beginPath();
@@ -387,7 +388,7 @@
       }
 
       // Draw persistent crosshairs for selected point
-      ctx.strokeStyle = "#d4a000";
+      ctx.strokeStyle = canvasColor("var(--color-chart-mark)");
       ctx.lineWidth = 2;
       ctx.setLineDash([]);
 
@@ -413,8 +414,8 @@
         ctx.stroke();
 
         // Draw point on mortality line
-        ctx.fillStyle = "#fff8dc";
-        ctx.strokeStyle = "#d4a000";
+        ctx.fillStyle = canvasColor("var(--color-chart-mark-fill)");
+        ctx.strokeStyle = canvasColor("var(--color-chart-mark)");
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(sx, probY, 6, 0, Math.PI * 2);
@@ -422,7 +423,7 @@
         ctx.stroke();
 
         // Inner circle for mortality point
-        ctx.fillStyle = "#dc3545";
+        ctx.fillStyle = canvasColor("var(--color-chart-mortality)");
         ctx.beginPath();
         ctx.arc(sx, probY, 3, 0, Math.PI * 2);
         ctx.fill();
@@ -430,8 +431,8 @@
 
       // Draw selected point circles with golden glow
       for (const mark of marks) {
-        ctx.fillStyle = "#fff8dc";
-        ctx.strokeStyle = "#d4a000";
+        ctx.fillStyle = canvasColor("var(--color-chart-mark-fill)");
+        ctx.strokeStyle = canvasColor("var(--color-chart-mark)");
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(sx, mark.y, 8, 0, Math.PI * 2);
@@ -439,7 +440,7 @@
         ctx.stroke();
 
         // Inner circle
-        ctx.fillStyle = mark.color;
+        ctx.fillStyle = canvasColor(mark.color);
         ctx.beginPath();
         ctx.arc(sx, mark.y, 4, 0, Math.PI * 2);
         ctx.fill();
@@ -462,7 +463,7 @@
         topY = Math.min(topY, probY);
       }
 
-      ctx.strokeStyle = "#333";
+      ctx.strokeStyle = canvasColor("var(--color-text)");
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
 
@@ -481,8 +482,8 @@
       }
 
       for (const mark of marks) {
-        ctx.fillStyle = "white";
-        ctx.strokeStyle = mark.color;
+        ctx.fillStyle = canvasColor("var(--color-page)");
+        ctx.strokeStyle = canvasColor(mark.color);
         ctx.lineWidth = 2;
         ctx.setLineDash([]);
         ctx.beginPath();
@@ -491,10 +492,10 @@
         ctx.stroke();
       }
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+      ctx.fillStyle = canvasColor("var(--color-page-veil)");
       ctx.fillRect(x - 25, height - padding.bottom + 10, 50, 20);
 
-      ctx.fillStyle = "#000";
+      ctx.fillStyle = canvasColor("var(--color-ink)");
       ctx.font = "bold 12px sans-serif";
       ctx.textAlign = "center";
 
@@ -512,7 +513,7 @@
         const textWidth = ctx.measureText(yLabel).width;
 
         // Background
-        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.fillStyle = canvasColor("var(--color-page-veil)");
         ctx.fillRect(
           padding.left - textWidth - 15,
           mark.y - 10,
@@ -521,13 +522,13 @@
         );
 
         // Text; the colored marker on the line carries which one it is.
-        ctx.fillStyle = "#000";
+        ctx.fillStyle = canvasColor("var(--color-ink)");
         ctx.fillText(yLabel, padding.left - 10, mark.y);
       }
 
       // Cumulative Probability Crosshair
       if (interpolatedProb !== null && hoveredRow.deathAge <= 100) {
-        ctx.strokeStyle = "#333";
+        ctx.strokeStyle = canvasColor("var(--color-text)");
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
 
@@ -536,8 +537,8 @@
         ctx.lineTo(width - padding.right, probY);
         ctx.stroke();
 
-        ctx.fillStyle = "white";
-        ctx.strokeStyle = "#dc3545";
+        ctx.fillStyle = canvasColor("var(--color-page)");
+        ctx.strokeStyle = canvasColor("var(--color-chart-mortality)");
         ctx.lineWidth = 2;
         ctx.setLineDash([]);
         ctx.beginPath();
@@ -550,7 +551,7 @@
         ctx.textAlign = "left";
         const probTextWidth = ctx.measureText(probLabel).width;
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+        ctx.fillStyle = canvasColor("var(--color-page-veil)");
         ctx.fillRect(
           width - padding.right + 5,
           probY - 10,
@@ -558,7 +559,7 @@
           20
         );
 
-        ctx.fillStyle = "#000";
+        ctx.fillStyle = canvasColor("var(--color-ink)");
         ctx.fillText(probLabel, width - padding.right + 10, probY);
       }
     }
@@ -622,6 +623,7 @@
   onMount(() => {
     ctx = canvas.getContext("2d");
     draw();
+    return onColorsChange(draw);
   });
 </script>
 
@@ -778,7 +780,7 @@
   .section-header {
     padding-bottom: 0.5rem;
     margin-bottom: 0.6rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .section-kicker {
@@ -787,25 +789,25 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--color-text-muted);
   }
 
   .lede {
     margin: 0.6rem 0 0;
     font-size: 0.95rem;
-    color: #1f2937;
+    color: var(--color-text-strong);
     line-height: 1.5;
   }
 
   .caption {
     margin: 0.35rem 0 0;
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     line-height: 1.5;
   }
 
   .caption .hint {
-    color: #081d88;
+    color: var(--color-navy-text);
     font-weight: 600;
   }
 
@@ -820,7 +822,7 @@
     flex-wrap: wrap;
     gap: 0.65rem;
     padding: 0.5rem 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .legend {
@@ -831,7 +833,7 @@
     padding: 0;
     list-style: none;
     font-size: 0.85rem;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .legend li {
@@ -849,14 +851,14 @@
 
   .toolbar-label {
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-weight: 500;
   }
 
   .segmented {
     display: inline-flex;
-    background: #eef1f5;
-    border: 1px solid #e5e7eb;
+    background: var(--color-blue-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 3px;
     flex-shrink: 0;
@@ -866,7 +868,7 @@
     font: inherit;
     border: none;
     background: transparent;
-    color: #4b5563;
+    color: var(--color-text-soft);
     padding: 0.35rem 0.9rem;
     font-size: 0.88rem;
     font-weight: 500;
@@ -879,18 +881,18 @@
   }
 
   .seg:hover:not(.active) {
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .seg.active {
-    background: #ffffff;
-    color: #081d88;
+    background: var(--color-page);
+    color: var(--color-navy-text);
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(11, 17, 48, 0.08);
+    box-shadow: 0 1px 2px light-dark(rgba(11, 17, 48, 0.08), rgb(0 0 0 / 0.21));
   }
 
   .seg:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 

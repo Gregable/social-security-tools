@@ -50,13 +50,13 @@ export function widowedResultsByDeathAge(
 export const WIDOWED_PLOT_SERIES: readonly PlotSeries[] = [
   {
     label: 'Survivor benefit',
-    color: '#0f8a63',
+    color: 'var(--color-chart-survivor)',
     filingAgeOf: (r) =>
       r.widowed?.use.survivor ? r.widowed.strategy.survivorStart : null,
   },
   {
     label: 'Your retirement benefit',
-    color: '#005ea5',
+    color: 'var(--color-chart-own)',
     filingAgeOf: (r) =>
       r.widowed?.use.own ? r.widowed.strategy.ownStart : null,
   },

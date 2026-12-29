@@ -133,21 +133,21 @@ const steps = [
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ddd;
-    color: #666;
+    background: var(--color-panel-strong);
+    color: var(--color-text-muted);
     font-size: 14px;
     font-weight: 500;
     transition: all 0.2s;
   }
 
   .step.active .step-indicator {
-    background: #4a90a4;
-    color: #fff;
+    background: var(--color-teal-solid);
+    color: var(--color-on-solid);
   }
 
   .step.completed .step-indicator {
-    background: #4ac15a;
-    color: #fff;
+    background: var(--color-green-solid);
+    color: var(--color-on-solid);
   }
 
   .checkmark {
@@ -158,30 +158,30 @@ const steps = [
   .step-label {
     margin-top: 6px;
     font-size: 12px;
-    color: #888;
+    color: var(--color-text-faint);
     white-space: nowrap;
   }
 
   .step.active .step-label {
-    color: #4a90a4;
+    color: var(--color-teal-text-bright);
     font-weight: 500;
   }
 
   .step.completed .step-label {
-    color: #4ac15a;
+    color: light-dark(#4ac15a, #8cd290);
   }
 
   .connector {
     width: 40px;
     height: 2px;
-    background: #ddd;
+    background: var(--color-panel-strong);
     margin: 0 8px;
     margin-bottom: 22px;
     transition: background 0.2s;
   }
 
   .connector.completed {
-    background: #4ac15a;
+    background: var(--color-green-solid);
   }
 
   /* Two-row mode styles */
@@ -198,11 +198,11 @@ const steps = [
   }
 
   .person-label.recipient {
-    color: #dd6600;
+    color: var(--color-first-person);
   }
 
   .person-label.spouse {
-    color: #558855;
+    color: var(--color-second-person);
   }
 
   .completed-row {

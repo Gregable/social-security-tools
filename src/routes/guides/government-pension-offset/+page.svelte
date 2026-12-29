@@ -668,13 +668,13 @@ const faqs: FAQItem[] = [
 
   .rule-table th,
   .rule-table td {
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-line-strong);
     padding: 8px 16px;
     text-align: left;
     vertical-align: top;
   }
 
   .rule-table th {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 </style>

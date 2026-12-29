@@ -63,8 +63,8 @@
 
 <style>
   .intro-banner {
-    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-    border-left: 4px solid #1976d2;
+    background: linear-gradient(135deg, var(--color-blue-panel) 0%, light-dark(#bbdefb, #20313f) 100%);
+    border-left: 4px solid var(--color-blue-line-strong);
     margin: 1.5em auto 0;
     padding: 0.75em 1em;
     max-width: 1080px;
@@ -76,7 +76,7 @@
   }
 
   .banner-content {
-    color: #0d47a1;
+    color: light-dark(#0d47a1, #92bfff);
     font-size: 0.95em;
     line-height: 1.5;
     display: flex;
@@ -85,6 +85,8 @@
   }
 
   .logo {
+    /* Some logos are dark and see-through. */
+    background: light-dark(transparent, #e9ecef);
     width: 24px;
     height: 24px;
     flex-shrink: 0;
@@ -99,7 +101,7 @@
     position: sticky;
     top: 0;
     z-index: 6;
-    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    background: linear-gradient(135deg, var(--color-blue-panel) 0%, light-dark(#bbdefb, #20313f) 100%);
     display: flex;
     justify-content: center;
     padding: 0.75em 1em;
@@ -109,8 +111,8 @@
   }
 
   .cta-button {
-    background-color: #1976d2;
-    color: white;
+    background-color: var(--color-blue-solid);
+    color: var(--color-on-solid);
     border: none;
     border-radius: 4px;
     padding: 0.5em 1em;
@@ -132,15 +134,15 @@
   }
 
   .cta-button:hover {
-    background-color: #1565c0;
+    background-color: var(--color-blue-solid-strong);
   }
 
   .cta-button:active {
-    background-color: #0d47a1;
+    background-color: light-dark(#0d47a1, #144da7);
   }
 
   .cta-button:focus-visible {
-    outline: 2px solid #0d47a1;
+    outline: 2px solid light-dark(#0d47a1, #578be0);
     outline-offset: 2px;
   }
 
@@ -149,7 +151,7 @@
   }
 
   .cta-button.static-badge:hover {
-    background-color: #1976d2;
+    background-color: var(--color-blue-solid);
   }
 
   @media print {

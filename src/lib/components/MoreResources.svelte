@@ -33,7 +33,7 @@ import { trackOutboundClick, outboundImpression } from '#lib/analytics/outbound.
       </li>
       <li>
         <a href="https://github.com/Gregable/social-security-tools">
-          <img src={GithubImg} alt="GitHub Icon" />
+          <img class="line-drawing" src={GithubImg} alt="GitHub Icon" />
           social-security-tools
         </a>
       </li>

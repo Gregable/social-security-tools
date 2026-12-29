@@ -117,7 +117,7 @@
   .section-header {
     padding-bottom: 0.5rem;
     margin-bottom: 0.6rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .section-kicker {
@@ -126,7 +126,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--color-text-muted);
   }
 
   .value-short {
@@ -164,8 +164,8 @@
     min-width: 0;
     padding: 0.35rem 0.6rem;
     gap: 0.6rem;
-    background: white;
-    border: 1px solid #ddd;
+    background: var(--color-page);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
   }
 
@@ -198,8 +198,8 @@
   .tunable-wrapper.is-compact .discount-row {
     padding: 0.35rem 0.6rem;
     flex: 0 1 auto;
-    background: white;
-    border: 1px solid #ddd;
+    background: var(--color-page);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
   }
   .health-cards {
@@ -208,7 +208,7 @@
     gap: 0.4rem 2rem;
     padding-bottom: 0.85rem;
     margin-bottom: 0.85rem;
-    border-bottom: 1px solid #f3f4f6;
+    border-bottom: 1px solid light-dark(#f3f4f6, #424242);
   }
   .health-cards.single {
     grid-template-columns: 1fr;
@@ -223,17 +223,17 @@
     align-items: baseline;
     font-size: 0.95rem;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
   .value {
-    color: #005ea5;
+    color: var(--color-blue-text-strong);
     font-weight: 700;
   }
   .endlabels {
     display: flex;
     justify-content: space-between;
     font-size: 0.7rem;
-    color: #888;
+    color: var(--color-text-faint);
     margin-top: 4px;
   }
   .health-card input[type="range"] {

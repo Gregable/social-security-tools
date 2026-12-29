@@ -95,7 +95,7 @@
     gap: 0.5rem;
     font-weight: 600;
     font-size: 0.95rem;
-    color: #1f2937;
+    color: var(--color-text-strong);
     cursor: pointer;
   }
   .receiving-check input {
@@ -110,7 +110,7 @@
      shared, so it starts level with the middle of their legend. */
   .receiving-when :global(.month-year) {
     padding-left: 0.75rem;
-    border-left: 2px solid #d8dbe6;
+    border-left: 2px solid var(--color-line);
   }
 
   /* Draws the eye whenever the control appears: when it first becomes

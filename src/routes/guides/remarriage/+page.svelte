@@ -649,19 +649,19 @@ const faqs: FAQItem[] = [
 
   .rule-table th,
   .rule-table td {
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-line-strong);
     padding: 8px 16px;
     text-align: left;
     vertical-align: top;
   }
 
   .rule-table th {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .callout {
-    background-color: #e8f4fd;
-    border: 1px solid #4a90d9;
+    background-color: var(--color-blue-panel);
+    border: 1px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -669,7 +669,7 @@ const faqs: FAQItem[] = [
 
   .callout h3 {
     margin-top: 0;
-    color: #2a6db0;
+    color: light-dark(#2a6db0, #85c3ff);
   }
 
   .callout p {

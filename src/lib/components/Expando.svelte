@@ -33,13 +33,6 @@ export let expandedText = 'Collapse';
  */
 export let ontoggle: ((expanded: boolean) => void) | undefined = undefined;
 
-export let collapsed_background_color: string = '#eee';
-export let collapsed_hover_color: string = '#f5f5f5';
-export let collapsed_tab_color: string = '#ddd';
-export let collapsed_border_color: string = '#888';
-export let expanded_tab_color: string = '#a6a6f5';
-export let expanded_border_color: string = '#c6c6f5';
-export let expanded_background_color: string = '#e9e9ff';
 
 // Print events can change the height of the expando's contents, while toggled
 // We need to trigger a remeasure of the height so that the expando doesn't
@@ -98,13 +91,6 @@ function handleKeydown(event: KeyboardEvent) {
 <section
   class="expando variant-{variant}"
   class:expanded
-  style:--collapsed-background-color={collapsed_background_color}
-  style:--collapsed-hover-color={collapsed_hover_color}
-  style:--collapsed-tab-color={collapsed_tab_color}
-  style:--collapsed-border-color={collapsed_border_color}
-  style:--expanded-tab-color={expanded_tab_color}
-  style:--expanded-border-color={expanded_border_color}
-  style:--expanded-background-color={expanded_background_color}
 >
   <div
     class="label noprint"
@@ -139,17 +125,17 @@ function handleKeydown(event: KeyboardEvent) {
     padding: 10px 14px;
     padding-right: 36px;
     font-weight: 600;
-    background: linear-gradient(to bottom, #f8f9fa, #f1f3f4);
-    border: 1px solid #d0d4d8;
+    background: linear-gradient(to bottom, var(--color-panel), var(--color-blue-panel));
+    border: 1px solid var(--color-line-strong);
     border-radius: 6px;
-    color: #495057;
+    color: var(--color-text-soft);
     cursor: pointer;
     transition: all 0.2s ease;
     max-width: max-content;
   }
   .variant-default .label:hover {
-    background: linear-gradient(to bottom, #fff, #f8f9fa);
-    border-color: #b8bdc2;
+    background: linear-gradient(to bottom, var(--color-page), var(--color-panel));
+    border-color: light-dark(#b8bdc2, #424242);
   }
   .variant-default .label::selection {
     background: none;
@@ -161,20 +147,20 @@ function handleKeydown(event: KeyboardEvent) {
     top: 50%;
     margin-top: -5px;
     border: 5px solid transparent;
-    border-left-color: #6c757d;
+    border-left-color: light-dark(#6c757d, #6c6c6c);
     border-left-width: 6px;
   }
   .variant-default.expanded .label {
-    background: linear-gradient(to bottom, #e8f0fe, #dbe6f6);
-    border-color: #a8c7f5;
+    background: linear-gradient(to bottom, var(--color-blue-panel), var(--color-panel-strong));
+    border-color: light-dark(#a8c7f5, #718eb9);
     border-bottom-color: transparent;
-    color: #1a4d8c;
+    color: var(--color-steel-text);
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
   .variant-default.expanded .label::before {
     border: 5px solid transparent;
-    border-top-color: #1a4d8c;
+    border-top-color: light-dark(#1a4d8c, #5a8ed2);
     border-top-width: 6px;
     margin-top: -3px;
     right: 14px;
@@ -183,7 +169,7 @@ function handleKeydown(event: KeyboardEvent) {
     overflow: hidden;
     margin: 0;
     padding: 0;
-    background: #f8fafc;
+    background: var(--color-panel);
     border-radius: 0 0 6px 6px;
     box-shadow: inset 0 0 0 1px transparent;
     transition: max-height 0.25s ease-in-out, box-shadow 0.15s ease;
@@ -191,10 +177,10 @@ function handleKeydown(event: KeyboardEvent) {
   }
   .variant-default.expanded .expandContents {
     box-shadow:
-      inset 1px 0 0 #a8c7f5,
-      inset -1px 0 0 #a8c7f5,
-      inset 0 -1px 0 #a8c7f5,
-      inset 0 1px 0 #a8c7f5;
+      inset 1px 0 0 light-dark(#a8c7f5, #6582ac),
+      inset -1px 0 0 light-dark(#a8c7f5, #6582ac),
+      inset 0 -1px 0 light-dark(#a8c7f5, #6582ac),
+      inset 0 1px 0 light-dark(#a8c7f5, #6582ac);
   }
 
   /* ========================================
@@ -212,14 +198,14 @@ function handleKeydown(event: KeyboardEvent) {
     padding-left: 1em;
     font-weight: normal;
     font-size: inherit;
-    color: #4a90a4;
+    color: var(--color-teal-text-bright);
     text-decoration: underline;
     cursor: pointer;
     position: relative;
   }
   .variant-inline .label:hover {
     background: transparent;
-    color: #2c5f72;
+    color: var(--color-teal-text);
   }
   .variant-inline .label::selection {
     background: none;
@@ -232,18 +218,18 @@ function handleKeydown(event: KeyboardEvent) {
     top: 50%;
     transform: translateY(-50%);
     border: none;
-    color: #4a90a4;
+    color: var(--color-teal-text-bright);
     transition: transform 0.2s ease;
   }
   .variant-inline.expanded .label {
     background: transparent;
     border: none;
-    color: #2c5f72;
+    color: var(--color-teal-text);
   }
   .variant-inline.expanded .label::before {
     transform: translateY(-50%) rotate(90deg);
     border: none;
-    color: #2c5f72;
+    color: var(--color-teal-text);
   }
   .variant-inline .expandContents {
     overflow: hidden;
@@ -269,17 +255,17 @@ function handleKeydown(event: KeyboardEvent) {
     padding: 12px 40px 12px 16px;
     font-size: 15px;
     font-weight: 600;
-    background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
-    border: 1px solid #ced4da;
+    background: linear-gradient(to bottom, var(--color-panel), var(--color-panel-strong));
+    border: 1px solid var(--color-line-strong);
     border-radius: 4px;
-    color: #495057;
+    color: var(--color-text-soft);
     cursor: pointer;
     transition: all 0.2s ease;
     text-align: left;
   }
   .variant-section .label:hover {
-    background: linear-gradient(to bottom, #ffffff, #f8f9fa);
-    border-color: #adb5bd;
+    background: linear-gradient(to bottom, var(--color-page), var(--color-panel));
+    border-color: light-dark(#adb5bd, #424242);
   }
   .variant-section .label::selection {
     background: none;
@@ -291,20 +277,20 @@ function handleKeydown(event: KeyboardEvent) {
     top: 50%;
     margin-top: -5px;
     border: 5px solid transparent;
-    border-left-color: #6c757d;
+    border-left-color: light-dark(#6c757d, #6c6c6c);
     border-left-width: 6px;
   }
   .variant-section.expanded .label {
-    background: linear-gradient(to bottom, #e7f1ff, #d6e6ff);
-    border-color: #a6c8ff;
+    background: linear-gradient(to bottom, var(--color-blue-panel), light-dark(#d6e6ff, #252f40));
+    border-color: light-dark(#a6c8ff, #6d8dc1);
     border-bottom-color: transparent;
-    color: #2c5282;
+    color: var(--color-steel-text);
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
   .variant-section.expanded .label::before {
     border: 5px solid transparent;
-    border-top-color: #2c5282;
+    border-top-color: light-dark(#2c5282, #668fc3);
     border-top-width: 6px;
     margin-top: -3px;
     right: 18px;
@@ -312,7 +298,7 @@ function handleKeydown(event: KeyboardEvent) {
   .variant-section .expandContents {
     overflow: hidden;
     border-radius: 0 0 4px 4px;
-    background: #fafbfc;
+    background: var(--color-panel);
     margin: 0;
     box-shadow: inset 0 0 0 1px transparent;
     transition: max-height 0.25s ease-in-out, box-shadow 0.15s ease;
@@ -320,9 +306,9 @@ function handleKeydown(event: KeyboardEvent) {
   }
   .variant-section.expanded .expandContents {
     box-shadow:
-      inset 1px 0 0 #a6c8ff,
-      inset -1px 0 0 #a6c8ff,
-      inset 0 -1px 0 #a6c8ff,
-      inset 0 1px 0 #a6c8ff;
+      inset 1px 0 0 light-dark(#a6c8ff, #6281b4),
+      inset -1px 0 0 light-dark(#a6c8ff, #6281b4),
+      inset 0 -1px 0 light-dark(#a6c8ff, #6281b4),
+      inset 0 1px 0 light-dark(#a6c8ff, #6281b4);
   }
 </style>

@@ -254,7 +254,7 @@ $: spouseYearlySS =
   }
 
   .text a {
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
     font-weight: 500;
     display: inline-flex;
@@ -273,8 +273,8 @@ $: spouseYearlySS =
   }
 
   .info-note {
-    background: #e3f2fd;
-    border-left: 4px solid #1976d2;
+    background: var(--color-blue-panel);
+    border-left: 4px solid var(--color-blue-line-strong);
     padding: 0.75em 1em;
     margin: 1em 0;
     border-radius: 4px;
@@ -283,8 +283,8 @@ $: spouseYearlySS =
 
   /* Inflation input section */
   .inflation-input-section {
-    background: #f5f5f5;
-    border: 1px solid var(--card-border, #dee2e6);
+    background: var(--color-panel);
+    border: 1px solid var(--card-border, var(--color-line));
     border-radius: 6px;
     padding: 0.75em 1em;
     margin: 1em 0;
@@ -299,7 +299,7 @@ $: spouseYearlySS =
 
   .inflation-input-row label {
     font-size: 0.9em;
-    color: #555;
+    color: var(--color-text-soft);
     flex: 1;
     min-width: 200px;
   }
@@ -314,29 +314,29 @@ $: spouseYearlySS =
     width: 5em;
     padding: 0.4em 1.75em 0.4em 0.6em;
     font-size: 0.95rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--color-line);
     border-radius: 4px;
-    background: white;
+    background: var(--color-page);
   }
 
   .input-with-suffix input[type='number']:focus {
     outline: none;
-    border-color: #1976d2;
-    box-shadow: 0 0 0 0.15rem rgba(25, 118, 210, 0.25);
+    border-color: var(--color-blue-line-strong);
+    box-shadow: 0 0 0 0.15rem light-dark(rgba(25, 118, 210, 0.25), rgb(66 130 203 / 0.4));
   }
 
   .input-with-suffix .suffix {
     position: absolute;
     right: 0.6em;
-    color: #666;
+    color: var(--color-text-muted);
     font-size: 0.9em;
     pointer-events: none;
   }
 
   /* Linopt card styling */
   .linopt-card {
-    background: var(--card-bg, #fff);
-    border: 1px solid var(--card-border, #dee2e6);
+    background: var(--card-bg, var(--color-page));
+    border: 1px solid var(--card-border, var(--color-line));
     border-radius: 8px;
     margin: 1.5em 0;
     box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
@@ -345,13 +345,13 @@ $: spouseYearlySS =
   .card-header {
     background: linear-gradient(
       to right,
-      var(--card-header-gradient-start, #d3e3f3),
+      var(--card-header-gradient-start, light-dark(#d3e3f3, #1d262e)),
       transparent
     );
-    border-bottom: 1px solid var(--card-border, #dee2e6);
+    border-bottom: 1px solid var(--card-border, var(--color-line));
     padding: 0.75rem 1rem;
     font-weight: 600;
-    color: var(--card-header-color, #212529);
+    color: var(--card-header-color, var(--color-text-strong));
     border-radius: 8px 8px 0 0;
   }
 
@@ -386,8 +386,8 @@ $: spouseYearlySS =
   }
 
   .caveats {
-    background: #f8f9fa;
-    border-left: 4px solid #1976d2;
+    background: var(--color-panel);
+    border-left: 4px solid var(--color-blue-line-strong);
     padding: 1em;
     margin: 1.5em 0;
     border-radius: 4px;
@@ -396,7 +396,7 @@ $: spouseYearlySS =
   .caveats h3 {
     margin: 0 0 0.5em 0;
     font-size: 1em;
-    color: #1976d2;
+    color: var(--color-blue-text);
   }
 
   .caveats ul {
@@ -412,7 +412,7 @@ $: spouseYearlySS =
     display: block;
     margin-bottom: 0.5rem;
     font-weight: 500;
-    color: var(--label-color, #212529);
+    color: var(--label-color, var(--color-text-strong));
     font-size: 0.95rem;
   }
 
@@ -423,10 +423,10 @@ $: spouseYearlySS =
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
-    color: var(--input-color, #212529);
-    background-color: var(--input-bg, #fff);
+    color: var(--input-color, var(--color-text-strong));
+    background-color: var(--input-bg, var(--color-page));
     background-clip: padding-box;
-    border: 1px solid var(--input-border, #dee2e6);
+    border: 1px solid var(--input-border, var(--color-line));
     border-radius: 0.375rem;
     transition:
       border-color 0.15s ease-in-out,
@@ -434,16 +434,16 @@ $: spouseYearlySS =
   }
 
   .readonly-field {
-    background-color: var(--readonly-bg, #e9ecef);
+    background-color: var(--readonly-bg, var(--color-panel-strong));
     cursor: default;
     font-family: 'Courier New', monospace;
     font-weight: 600;
-    color: var(--readonly-color, #495057);
+    color: var(--readonly-color, var(--color-text-soft));
   }
 
   .disabled-field {
     opacity: 0.5;
-    color: var(--disabled-color, #6c757d);
+    color: var(--disabled-color, var(--color-text-muted));
   }
 
   .spouse-field.disabled {
@@ -453,7 +453,7 @@ $: spouseYearlySS =
   @media print {
     .linopt-card {
       box-shadow: none;
-      border: 1px solid #000;
+      border: 1px solid light-dark(#000, #6c6c6c);
     }
   }
 </style>

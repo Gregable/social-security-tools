@@ -96,10 +96,10 @@ function checkEnter(event) {
     }
   }
   button {
-    background: #4ac15a;
+    background: var(--color-green-solid);
     border: 0 none;
     border-radius: 36px;
-    color: #fff;
+    color: var(--color-on-solid);
     font-size: 18px;
     padding: 8px 26px;
     margin: 20px 0px;
@@ -108,11 +108,11 @@ function checkEnter(event) {
   }
   button:disabled,
   button:disabled:hover {
-    background: #ccc;
+    background: light-dark(#ccc, #404040);
     cursor: not-allowed;
   }
   button:hover {
-    background: #2aa13a;
+    background: var(--color-green-solid-strong);
   }
   button ico {
     font-weight: bold;
@@ -122,6 +122,6 @@ function checkEnter(event) {
   .hint {
     margin: -5px 0 15px 0;
     font-weight: 400;
-    color: #505a5f;
+    color: var(--color-text-soft);
   }
 </style>

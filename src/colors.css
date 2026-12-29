@@ -1,0 +1,127 @@
+/**
+ * The site's colors, each with its light and its dark value. Name a color by
+ * what it is for. A color that only one component needs can be written there
+ * as `light-dark(#light, #dark)`.
+ *
+ * `color-scheme` decides which value applies. Paper is always light, and so is
+ * a page that has an element with the class `light-only` (the embeds). Browsers
+ * without `light-dark()` get what the build translates it to: see
+ * `build.cssTarget` in vite.config.js.
+ */
+:root {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --color-page: light-dark(#ffffff, #171717);
+  --color-panel: light-dark(#f8f9fa, #222222);
+  --color-panel-strong: light-dark(#e9ecef, #2c2c2c);
+  --color-blue-panel: light-dark(#e8f4fd, #1d262e);
+  --color-green-panel: light-dark(#e2f5e2, #202f24);
+  --color-amber-panel: light-dark(#fff3e0, #2b231a);
+  --color-navy-solid: light-dark(#081d88, #2647ae);
+  --color-navy-solid-strong: light-dark(#05126b, #1a3696);
+  --color-blue-solid: light-dark(#1976d2, #1469bc);
+  --color-blue-solid-strong: light-dark(#1565c0, #0b56a9);
+  --color-link-solid: light-dark(#337ab7, #1f6cb0);
+  --color-steel-solid: light-dark(#23527c, #245682);
+  --color-teal-solid: light-dark(#4a90a4, #1e6e82);
+  --color-green-solid: light-dark(#4ac15a, #1a812f);
+  --color-green-solid-strong: light-dark(#2aa13a, #006f19);
+
+  /* Text */
+  --color-ink: light-dark(#060606, #f2f2f2);
+  --color-heading: light-dark(#2c3e50, #f2f2f2);
+  --color-text-strong: light-dark(#1f2937, #f2f2f2);
+  --color-text: light-dark(#333333, #d4d4d4);
+  --color-text-soft: light-dark(#4b5563, #d4d4d4);
+  --color-text-muted: light-dark(#6b7280, #ababab);
+  --color-text-faint: light-dark(#888888, #959595);
+  --color-on-solid: #ffffff;
+  --color-navy-text: light-dark(#081d88, #9ebcff);
+  --color-blue-text: light-dark(#1976d2, #86c3ff);
+  --color-blue-text-strong: light-dark(#0056b3, #8bc1ff);
+  --color-steel-text: light-dark(#2c5282, #a0c8f7);
+  --color-link: light-dark(#337ab7, #83c0ff);
+  --color-guide-link: light-dark(#3498db, #79c3fc);
+  --color-first-person: light-dark(#dd6600, #f89e6d);
+  --color-second-person: light-dark(#558855, #96cf95);
+  --color-teal-text: light-dark(#2c5f72, #91cfe5);
+  --color-teal-text-bright: light-dark(#4a90a4, #80cae1);
+  --color-red-text: light-dark(#d4351c, #f89b8b);
+  --color-orange-text: light-dark(#e65100, #fca67f);
+  --color-green-text-bright: light-dark(#449d44, #8ad385);
+  --color-green-text: light-dark(#2e7d32, #8ed28f);
+  --color-purple-text: light-dark(#443378, #beb3fa);
+
+  /* Borders and lines */
+  --color-line: light-dark(#dee2e6, #424242);
+  --color-line-strong: light-dark(#cccccc, #525252);
+  --color-navy-line: light-dark(#081d88, #6488e1);
+  --color-blue-line: light-dark(#4a90e2, #4a88d2);
+  --color-blue-line-strong: light-dark(#1976d2, #478fde);
+  --color-orange-line: light-dark(#ff9800, #c27926);
+  --color-red-line: light-dark(#d4351c, #d36854);
+  --color-link-line: light-dark(#337ab7, #488acb);
+  --color-amber-line: light-dark(#ffc107, #ca9d33);
+  --color-green-line: light-dark(#5cb85c, #509a51);
+  --color-teal-line: light-dark(#4a90a4, #4892a7);
+
+  /* Charts. `first` and `second` are the two people. */
+  --color-first-chart-text: light-dark(#8d6100, #f2bd58);
+  --color-first-chart-line: light-dark(#e69f00, #cf9010);
+  --color-first-chart-fill: light-dark(#f6dfad, #4d3a14);
+  --color-second-chart-text: light-dark(#004400, #98cf98);
+  --color-second-chart-line: light-dark(#558855, #619a61);
+  --color-second-chart-fill: light-dark(#d9ebd9, #21402a);
+  --color-chart-grid: light-dark(#bbbbbb, #424242);
+  --color-chart-axis-line: light-dark(#666666, #6c6c6c);
+  --color-chart-zero-line: light-dark(#999999, #6c6c6c);
+  --color-chart-year-text: light-dark(#999999, #ababab);
+  --color-chart-dollar-text: light-dark(#aaaaaa, #ababab);
+  --color-chart-bend-text: light-dark(#7788bb, #9db1e8);
+  --color-chart-earnings: light-dark(#5cb85c, #8ed28f);
+  --color-chart-own: light-dark(#005ea5, #6cb4ee);
+  --color-chart-survivor: light-dark(#0f8a63, #54c79a);
+  --color-chart-mortality: light-dark(#dc3545, #ff7f88);
+  --color-chart-mark: light-dark(#d4a000, #d9ae3a);
+  --color-chart-mark-fill: light-dark(#fff8dc, #3a3113);
+  /* How close a strategy comes to the best one. White text on the dark ones. */
+  --color-scale-best: light-dark(rgb(0, 100, 0), #00701c);
+  --color-scale-close: light-dark(rgb(34, 139, 34), #1f7a1f);
+  --color-scale-good: light-dark(rgb(100, 170, 50), #4a7726);
+  --color-scale-fair: light-dark(rgb(190, 210, 50), #6b7420);
+  --color-scale-fair-green: light-dark(rgb(154, 205, 50), #5a7821);
+  --color-scale-low: light-dark(rgb(255, 215, 0), #8a6a00);
+  --color-scale-lower: light-dark(rgb(255, 165, 0), #a05a00);
+  --color-scale-poor: light-dark(rgb(220, 20, 60), #a11230);
+
+  --color-page-veil: light-dark(rgb(255 255 255 / 0.8), rgb(23 23 23 / 0.8));
+  --color-slider-active: light-dark(#0db9f0, #1f9cc9);
+  --color-slider-rest: light-dark(#d8e0f3, #3a4254);
+  --color-slider-pressed: light-dark(#451aff, #9c8cff);
+
+  /* Shadows */
+  --color-shadow: light-dark(#ababab, #000000);
+  --color-shadow-soft: light-dark(#dddddd, #000000);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not(:has(.light-only)) {
+    color-scheme: dark;
+  }
+
+  /* Pictures are made for light pages. */
+  :root:not(:has(.light-only)) :where(img, video) {
+    filter: brightness(0.9);
+  }
+
+  /* Except those that come in a dark version, */
+  :root:not(:has(.light-only)) picture:has(source[media*='dark']) img {
+    filter: none;
+  }
+
+  /* and black line drawings, which would not show at all. */
+  :root:not(:has(.light-only)) img.line-drawing {
+    filter: invert(1);
+  }
+}

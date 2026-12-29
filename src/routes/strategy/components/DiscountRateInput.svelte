@@ -145,7 +145,7 @@ $: validateDiscountRate(discountRatePercent);
   .discount-rate-row label {
     font-weight: 600;
     font-size: 0.95rem;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .rate-input-wrap {
@@ -158,10 +158,10 @@ $: validateDiscountRate(discountRatePercent);
     font-size: 1rem;
     line-height: 1.4;
     padding: 0.6rem 1.75rem 0.6rem 0.75rem;
-    border: 1.5px solid #d1d5db;
+    border: 1.5px solid var(--color-line-strong);
     border-radius: 6px;
-    background-color: white;
-    color: #0b0c0c;
+    background-color: var(--color-page);
+    color: var(--color-ink);
     font-family: inherit;
     appearance: none;
     transition:
@@ -177,17 +177,17 @@ $: validateDiscountRate(discountRatePercent);
 
   .rate-input-wrap input:focus {
     outline: none;
-    border-color: #081d88;
-    box-shadow: 0 0 0 3px rgba(8, 29, 136, 0.15);
+    border-color: var(--color-navy-line);
+    box-shadow: 0 0 0 3px light-dark(rgba(8, 29, 136, 0.15), rgb(0 0 0 / 0.39));
   }
 
   .rate-input-wrap input.invalid {
-    border-color: #d4351c;
-    background-color: #fef5f5;
+    border-color: var(--color-red-line);
+    background-color: light-dark(#fef5f5, #2e2121);
   }
 
   .rate-input-wrap input.invalid:focus {
-    box-shadow: 0 0 0 3px rgba(212, 53, 28, 0.15);
+    box-shadow: 0 0 0 3px light-dark(rgba(212, 53, 28, 0.15), rgb(193 95 77 / 0.24));
   }
 
   .rate-suffix {
@@ -195,24 +195,24 @@ $: validateDiscountRate(discountRatePercent);
     right: 0.75rem;
     top: 50%;
     transform: translateY(-50%);
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-weight: 500;
     pointer-events: none;
     user-select: none;
   }
 
   .error-message {
-    color: #d4351c;
+    color: var(--color-red-text);
     font-size: 0.85rem;
   }
 
   .preset-button {
     padding: 0.35rem 0.7rem;
     font-size: 0.82rem;
-    background-color: white;
-    border: 1px solid #d1d5db;
+    background-color: var(--color-page);
+    border: 1px solid var(--color-line-strong);
     border-radius: 6px;
-    color: #4b5563;
+    color: var(--color-text-soft);
     cursor: pointer;
     font-family: inherit;
     transition:
@@ -222,19 +222,19 @@ $: validateDiscountRate(discountRatePercent);
   }
 
   .preset-button:hover {
-    border-color: #081d88;
-    color: #081d88;
-    background-color: #f7f8fd;
+    border-color: var(--color-navy-line);
+    color: var(--color-navy-text);
+    background-color: var(--color-panel);
   }
 
   .preset-button.active {
-    background-color: #081d88;
-    color: #fff;
-    border-color: #081d88;
+    background-color: var(--color-navy-solid);
+    color: var(--color-on-solid);
+    border-color: var(--color-navy-line);
   }
 
   .preset-button:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 

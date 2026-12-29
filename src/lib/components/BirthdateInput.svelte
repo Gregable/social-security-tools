@@ -248,16 +248,16 @@ function autoFocusAction(el) {
     margin-bottom: 0.3rem;
     font-weight: 500;
     font-size: 0.85rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
   }
   .input {
     font-size: 1rem;
     line-height: 1.4;
     padding: 0.65rem 0.75rem;
-    border: 1.5px solid #d1d5db;
+    border: 1.5px solid var(--color-line-strong);
     border-radius: 6px;
-    background-color: white;
-    color: #0b0c0c;
+    background-color: var(--color-page);
+    color: var(--color-ink);
     font-family: inherit;
     appearance: none;
     transition:
@@ -266,8 +266,8 @@ function autoFocusAction(el) {
   }
   .input:focus {
     outline: none;
-    border-color: #081d88;
-    box-shadow: 0 0 0 3px rgba(8, 29, 136, 0.15);
+    border-color: var(--color-navy-line);
+    box-shadow: 0 0 0 3px light-dark(rgba(8, 29, 136, 0.15), rgb(0 0 0 / 0.39));
   }
   .input-width-2 {
     max-width: 3.75rem;
@@ -277,11 +277,11 @@ function autoFocusAction(el) {
   }
 
   .input.invalid {
-    border-color: #d4351c;
-    background-color: #fef5f5;
+    border-color: var(--color-red-line);
+    background-color: light-dark(#fef5f5, #2e2121);
   }
   .input.invalid:focus {
-    box-shadow: 0 0 0 3px rgba(212, 53, 28, 0.15);
+    box-shadow: 0 0 0 3px light-dark(rgba(212, 53, 28, 0.15), rgb(193 95 77 / 0.24));
   }
 
   .error-messages {
@@ -290,7 +290,7 @@ function autoFocusAction(el) {
 
   .error-message {
     display: block;
-    color: #d4351c;
+    color: var(--color-red-text);
     font-size: 0.85rem;
     margin-bottom: 0.2rem;
   }

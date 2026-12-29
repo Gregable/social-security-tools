@@ -34,10 +34,10 @@ function reset() {
     font-size: 18px;
   }
   button {
-    background: #4ac15a;
+    background: var(--color-green-solid);
     border: 0 none;
     border-radius: 36px;
-    color: #fff;
+    color: var(--color-on-solid);
     font-size: 18px;
     padding: 8px 26px;
     margin: 0 10px;
@@ -45,7 +45,7 @@ function reset() {
     cursor: pointer;
   }
   button:hover {
-    background: #2aa13a;
+    background: var(--color-green-solid-strong);
   }
   button ico {
     font-weight: bold;

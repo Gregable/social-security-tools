@@ -145,10 +145,10 @@ function ageField(p: BtfPerson): string {
   .ss-card {
     max-width: 26em;
     padding: 12px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--color-line);
     border-radius: 10px;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: var(--color-blue-panel);
+    color: var(--color-text-strong);
   }
 
   .heading {
@@ -158,7 +158,7 @@ function ageField(p: BtfPerson): string {
     gap: 8px;
     margin-bottom: 12px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--color-line);
   }
 
   h4 {
@@ -177,12 +177,12 @@ function ageField(p: BtfPerson): string {
   }
 
   .id-card {
-    fill: #8c470e;
+    fill: light-dark(#8c470e, #f7a977);
   }
 
   .id-card circle,
   .id-card path {
-    fill: #f1f5f9;
+    fill: var(--color-on-solid);
   }
 
   .switch {
@@ -191,7 +191,7 @@ function ageField(p: BtfPerson): string {
     width: 48px;
     height: 26px;
     border-radius: 26px;
-    background: #3b82f6;
+    background: light-dark(#3b82f6, #2a68ce);
   }
 
   .switch::after {
@@ -202,13 +202,13 @@ function ageField(p: BtfPerson): string {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--color-page);
   }
 
   .person.partner {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--color-line);
   }
 
   .partner .heading {
@@ -218,13 +218,13 @@ function ageField(p: BtfPerson): string {
   }
 
   .partner h4 {
-    color: #475569;
+    color: var(--color-text-soft);
     font-size: 0.8rem;
     font-weight: 600;
   }
 
   .people {
-    fill: #475569;
+    fill: var(--color-text-soft);
   }
 
   .who {
@@ -246,7 +246,7 @@ function ageField(p: BtfPerson): string {
     width: 16px;
     height: 16px;
     border-radius: 4px;
-    background: #3b82f6;
+    background: light-dark(#3b82f6, #2a68ce);
   }
 
   .checkbox::after {
@@ -254,13 +254,13 @@ function ageField(p: BtfPerson): string {
     width: 4px;
     height: 8px;
     margin-top: -2px;
-    border: solid #fff;
+    border: solid light-dark(#fff, #424242);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
   }
 
   .note {
-    color: #566579;
+    color: light-dark(#566579, #aebfd6);
     font-size: 0.85rem;
     margin: 8px 0 0;
   }

@@ -385,8 +385,8 @@ import GuideByline from "../GuideByline.svelte";
 
 <style>
   .example-box {
-    background-color: #f5f5f5;
-    border: 1px solid #ddd;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -394,7 +394,7 @@ import GuideByline from "../GuideByline.svelte";
 
   .example-box h4 {
     margin-top: 0;
-    color: #333;
+    color: var(--color-text);
   }
 
   .benefit-table {
@@ -408,7 +408,7 @@ import GuideByline from "../GuideByline.svelte";
   .benefit-table td {
     padding: 10px 25px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .benefit-table th:first-child,
@@ -417,16 +417,16 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .benefit-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: 600;
   }
 
   .benefit-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .faq h3 {
-    color: #2c3e50;
+    color: var(--color-heading);
     margin-top: 1.5em;
     margin-bottom: 0.5em;
   }

@@ -135,11 +135,11 @@ $: priorYear = constants.CURRENT_YEAR - 1;
     font-size: calc(min(3.8vw, 20px));
     font-weight: 700;
     letter-spacing: 0.04rem;
-    color: #443378;
+    color: var(--color-purple-text);
   }
   .incomplete-notice {
-    background-color: #e7f3fe;
-    border-left: 4px solid #2196f3;
+    background-color: var(--color-blue-panel);
+    border-left: 4px solid var(--color-blue-line);
     padding: 12px 16px;
     margin: 1em 0;
     border-radius: 0 4px 4px 0;
@@ -147,7 +147,7 @@ $: priorYear = constants.CURRENT_YEAR - 1;
   .cap-note {
     text-align: center;
     font-size: 13px;
-    color: #6c757d;
+    color: var(--color-text-muted);
     margin: 8px 0 0 0;
   }
 </style>

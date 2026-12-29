@@ -1,7 +1,8 @@
 import { benefitOnDateNominal } from '#lib/benefit-calculator.ts';
+import { canvasColor } from '#lib/canvas-color.ts';
 import {
   type ChartLayout,
-  renderTextInWhiteBox,
+  renderTextInBox,
 } from '#lib/components/chart-utils.ts';
 import type { MonthDate } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
@@ -153,7 +154,7 @@ export function renderFilingDateLine(
   if (toY <= fromY) return;
 
   ctx.save();
-  ctx.strokeStyle = recipient.colors().medium;
+  ctx.strokeStyle = canvasColor(recipient.colors().medium);
   ctx.lineWidth = 2;
   ctx.lineCap = 'butt';
   ctx.setLineDash(LINE_DASH);
@@ -175,10 +176,10 @@ export function renderFilingDateLabel(
   placed: PlacedText
 ): void {
   ctx.save();
-  ctx.fillStyle = recipient.colors().dark;
+  ctx.fillStyle = canvasColor(recipient.colors().dark);
   ctx.font = LINE_LABEL_FONT;
   ctx.translate(placed.label.anchorX, placed.label.anchorY);
   ctx.rotate((-90 * Math.PI) / 180);
-  renderTextInWhiteBox(ctx, placed.text, 0, 0);
+  renderTextInBox(ctx, placed.text, 0, 0);
   ctx.restore();
 }

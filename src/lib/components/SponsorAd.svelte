@@ -186,10 +186,10 @@ export let links: SponsorAdLinks | null = null;
 
   /* Base sponsor styles (always visible when not animated) */
   .sponsor {
-    background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+    background: linear-gradient(135deg, var(--color-panel) 0%, var(--color-blue-panel) 100%);
     padding-left: 20px;
     cursor: pointer;
-    border: 2px solid #337ab7;
+    border: 2px solid var(--color-link-line);
     border-radius: 8px;
     position: relative;
     /* Reset inherited styles so the ad looks identical in all contexts */
@@ -253,29 +253,29 @@ export let links: SponsorAdLinks | null = null;
   }
 
   .sponsor:hover {
-    border-color: #23527c;
-    background: linear-gradient(135deg, #e8f4ff 0%, #d4ebff 100%);
-    box-shadow: 0 6px 20px rgba(51, 122, 183, 0.15);
+    border-color: light-dark(#23527c, #6191bf);
+    background: linear-gradient(135deg, var(--color-blue-panel) 0%, light-dark(#d4ebff, #20313f) 100%);
+    box-shadow: 0 6px 20px light-dark(rgba(51, 122, 183, 0.15), rgb(63 133 195 / 0.24));
   }
 
   .project-title {
-    color: #337ab7;
+    color: var(--color-link);
     text-decoration: underline;
-    text-decoration-color: rgba(51, 122, 183, 0.5);
+    text-decoration-color: light-dark(rgba(51, 122, 183, 0.5), rgb(127 196 255 / 0.5));
     text-underline-offset: 3px;
     margin: 0.5em 0;
     transition: all 0.3s ease;
   }
 
   .sponsor:hover .project-title {
-    color: #23527c;
-    text-decoration-color: rgba(35, 82, 124, 0.8);
+    color: var(--color-steel-text);
+    text-decoration-color: light-dark(rgba(35, 82, 124, 0.8), rgb(145 195 243 / 0.8));
     transform: translateX(2px);
   }
 
   .sponsor-badge {
-    background: #337ab7;
-    color: white;
+    background: var(--color-link-solid);
+    color: var(--color-on-solid);
     padding: 4px 8px;
     border-radius: 4px;
     font-size: 0.9em;
@@ -284,17 +284,17 @@ export let links: SponsorAdLinks | null = null;
   }
 
   .inline-link {
-    color: #337ab7;
+    color: var(--color-link);
     text-decoration: underline;
-    text-decoration-color: rgba(51, 122, 183, 0.5);
+    text-decoration-color: light-dark(rgba(51, 122, 183, 0.5), rgb(127 196 255 / 0.5));
     text-underline-offset: 2px;
     font-weight: 500;
     transition: all 0.3s ease;
   }
 
   .sponsor:hover .inline-link {
-    color: #23527c;
-    text-decoration-color: rgba(35, 82, 124, 0.8);
+    color: var(--color-steel-text);
+    text-decoration-color: light-dark(rgba(35, 82, 124, 0.8), rgb(145 195 243 / 0.8));
     transform: translateX(1px);
   }
 
@@ -304,8 +304,8 @@ export let links: SponsorAdLinks | null = null;
   }
 
   .cta-button {
-    background: linear-gradient(135deg, #337ab7 0%, #23527c 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--color-link-solid) 0%, var(--color-steel-solid) 100%);
+    color: var(--color-on-solid);
     padding: 12px 24px;
     border-radius: 6px;
     font-weight: bold;
@@ -337,7 +337,7 @@ export let links: SponsorAdLinks | null = null;
   .cta-button:hover {
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    background: linear-gradient(135deg, #23527c 0%, #1a3d5c 100%);
+    background: linear-gradient(135deg, var(--color-steel-solid) 0%, light-dark(#1a3d5c, #245681) 100%);
   }
 
   .cta-button:hover::before {
@@ -381,7 +381,7 @@ export let links: SponsorAdLinks | null = null;
   .cta-link:hover .cta-button {
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    background: linear-gradient(135deg, #23527c 0%, #1a3d5c 100%);
+    background: linear-gradient(135deg, var(--color-steel-solid) 0%, light-dark(#1a3d5c, #245681) 100%);
   }
 
   .cta-link:hover .cta-button::before {
@@ -389,23 +389,23 @@ export let links: SponsorAdLinks | null = null;
   }
 
   .cta-link:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 3px;
   }
 
   .mobile-title {
     display: none; /* Hidden by default, shown only on mobile */
-    color: #337ab7;
+    color: var(--color-link);
     font-size: 1.4em;
     font-weight: bold;
     text-decoration: underline;
-    text-decoration-color: rgba(51, 122, 183, 0.5);
+    text-decoration-color: light-dark(rgba(51, 122, 183, 0.5), rgb(127 196 255 / 0.5));
     text-underline-offset: 2px;
   }
 
   .mobile-sponsor-badge {
-    background: #337ab7;
-    color: white;
+    background: var(--color-link-solid);
+    color: var(--color-on-solid);
     padding: 2px 6px;
     border-radius: 3px;
     font-size: 0.7em;
@@ -419,8 +419,9 @@ export let links: SponsorAdLinks | null = null;
     /* Override guide-page image chrome so the logo sits flat on the card */
     border: none;
     border-radius: 0;
-    box-shadow: none;
-    background: transparent;
+    /* The logo has dark letters, so a dark page needs a light plate for it. */
+    background: light-dark(transparent, #e9ecef);
+    box-shadow: 0 0 0 10px light-dark(transparent, #e9ecef);
     transition:
       transform 0.3s ease,
       filter 0.3s ease;

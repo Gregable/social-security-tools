@@ -157,6 +157,9 @@ const config = {
   build: {
     sourcemap: true,
     target: 'es2022',
+    // Browsers older than these do not know `light-dark()`, which src/colors.css
+    // is built on, so it is translated to custom properties for them.
+    cssTarget: ['chrome107', 'edge107', 'firefox104', 'safari15'],
   },
 };
 

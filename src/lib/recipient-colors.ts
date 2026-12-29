@@ -5,15 +5,24 @@ export interface RecipientColors {
 }
 
 /**
- * Returns a dark, medium, and light color for the recipient.
+ * Returns a dark, medium, and light color for the recipient, named for how
+ * they look on a light page. A canvas needs them passed through `canvasColor`.
  * First and only recipients are orange, while second recipients are green.
  */
 export function recipientColors(recipient: {
   first: boolean;
 }): RecipientColors {
   if (recipient.first) {
-    return { dark: '#8d6100', medium: '#e69f00', light: '#f6dfad' };
+    return chartColors('first');
   } else {
-    return { dark: '#004400', medium: '#558855', light: '#d9ebd9' };
+    return chartColors('second');
   }
+}
+
+function chartColors(person: 'first' | 'second'): RecipientColors {
+  return {
+    dark: `var(--color-${person}-chart-text)`,
+    medium: `var(--color-${person}-chart-line)`,
+    light: `var(--color-${person}-chart-fill)`,
+  };
 }

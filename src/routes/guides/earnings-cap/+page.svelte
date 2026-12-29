@@ -199,8 +199,8 @@ schema.tags = [
 
 <style>
   .key-takeaways {
-    background-color: #e8f4fd;
-    border: 2px solid #4a90e2;
+    background-color: var(--color-blue-panel);
+    border: 2px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -208,7 +208,7 @@ schema.tags = [
 
   .key-takeaways h3 {
     margin-top: 0;
-    color: #2c5282;
+    color: var(--color-steel-text);
     font-size: 1.2em;
   }
 
@@ -223,8 +223,8 @@ schema.tags = [
   }
 
   .example-box {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 15px 20px;
     margin: 20px 0;
@@ -232,7 +232,7 @@ schema.tags = [
 
   .example-box h4 {
     margin-top: 0;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .example-box p {
@@ -240,8 +240,8 @@ schema.tags = [
   }
 
   .formula-box {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -262,7 +262,7 @@ schema.tags = [
   }
 
   .numerator {
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid light-dark(#333, #6c6c6c);
     padding-bottom: 2px;
   }
 
@@ -274,7 +274,7 @@ schema.tags = [
     margin-top: 12px;
     margin-bottom: 0;
     font-size: 0.9em;
-    color: #666;
+    color: var(--color-text-muted);
   }
 
   .earnings-container {
@@ -283,7 +283,7 @@ schema.tags = [
     gap: 8px;
     margin: 20px 0;
     padding: 15px;
-    background-color: #f8f9fa;
+    background-color: var(--color-panel);
     border-radius: 8px;
   }
 
@@ -295,12 +295,12 @@ schema.tags = [
   }
 
   .earnings-year.current-year {
-    background-color: #d4edda;
+    background-color: var(--color-green-panel);
     font-weight: bold;
   }
 
   .year {
-    color: #666;
+    color: var(--color-text-muted);
   }
 
   .earnings {

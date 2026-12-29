@@ -256,9 +256,10 @@ function getCellContentReactive(
 
 <style>
   .strategy-cell {
-    border: 1px solid #333;
+    border: 1px solid light-dark(#333, #6c6c6c);
     text-align: center;
     cursor: pointer;
+    background-color: light-dark(var(--cell-light), var(--cell-dark));
     transition: background-color 0.2s;
     display: flex;
     align-items: center;
@@ -275,16 +276,16 @@ function getCellContentReactive(
 
   /* Highlighting classes */
   .highlighted-cell {
-    background-color: #007bff !important;
-    color: white;
+    background-color: light-dark(#007bff, #1d6acd) !important;
+    color: var(--color-on-solid);
   }
 
   .highlighted-row {
-    background-color: #e6f3ff !important;
+    background-color: var(--color-blue-panel) !important;
   }
 
   .highlighted-column {
-    background-color: #e6f3ff !important;
+    background-color: var(--color-blue-panel) !important;
   }
 
   .filing-dates {
@@ -298,8 +299,8 @@ function getCellContentReactive(
 
   .strategy-cell.selected-cell {
     font-weight: bolder;
-    background-color: #d6e3ff !important;
-    color: #0056b3;
+    background-color: light-dark(#d6e3ff, #272f40) !important;
+    color: var(--color-blue-text-strong);
   }
 
   @media (max-width: 768px) {
@@ -316,8 +317,8 @@ function getCellContentReactive(
   .cell-hover-overlay {
     position: fixed;
     z-index: 1000;
-    background: white;
-    border: 1px solid #ccc;
+    background: var(--color-page);
+    border: 1px solid var(--color-line-strong);
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     padding: 0;
@@ -328,12 +329,12 @@ function getCellContentReactive(
   }
 
   .overlay-header {
-    background: #f8f9fa;
+    background: var(--color-panel);
     padding: 0.75rem;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
     border-radius: 7px 7px 0 0;
     font-weight: bold;
-    color: #0056b3;
+    color: var(--color-blue-text-strong);
     font-size: 0.95rem;
     text-align: center;
   }
@@ -353,9 +354,9 @@ function getCellContentReactive(
 
   .overlay-footer {
     padding-top: 0.5rem;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--color-line);
     font-style: italic;
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-size: 0.85rem;
     text-align: center;
     margin-top: 0.5rem;

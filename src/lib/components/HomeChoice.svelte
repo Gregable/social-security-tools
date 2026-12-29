@@ -128,7 +128,7 @@ function trackChatClick(placement: string): void {
   }
 
   .choice-label {
-    color: #a8a8a8;
+    color: light-dark(#a8a8a8, #959595);
     letter-spacing: 0.2rem;
     text-transform: uppercase;
     font-size: max(0.75rem, 1.2vw);
@@ -173,7 +173,7 @@ function trackChatClick(placement: string): void {
   }
 
   .card:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 4px;
   }
 
@@ -194,22 +194,25 @@ function trackChatClick(placement: string): void {
   }
 
   .stretched-link:focus-visible::after {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 4px;
   }
 
   .diy {
-    border-color: #5cb85c;
-    background: linear-gradient(135deg, #f0faf0 0%, #e2f5e2 100%);
-    --accent: #449d44;
-    --accent-dark: #3a8a3a;
+    border-color: var(--color-green-line);
+    background: linear-gradient(135deg, light-dark(#f0faf0, #1e2820) 0%, var(--color-green-panel) 100%);
+    --accent: var(--color-green-text-bright);
+    --accent-dark: light-dark(#3a8a3a, #90d18d);
+    --accent-solid: light-dark(#449d44, #2d7f2e);
+    --accent-solid-strong: light-dark(#3a8a3a, #246b25);
   }
 
   .pro {
-    border-color: #337ab7;
-    background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
-    --accent: #337ab7;
-    --accent-dark: #23527c;
+    border-color: var(--color-link-line);
+    background: linear-gradient(135deg, var(--color-panel) 0%, var(--color-blue-panel) 100%);
+    --accent: var(--color-link);
+    --accent-dark: var(--color-steel-text);
+    --accent-solid: var(--color-link-solid);
   }
 
   .kicker {
@@ -225,15 +228,15 @@ function trackChatClick(placement: string): void {
     margin-left: 0.5rem;
     padding: 2px 6px;
     border-radius: 3px;
-    background: var(--accent);
-    color: #fff;
+    background: var(--accent-solid);
+    color: var(--color-on-solid);
     font-size: 0.8em;
     letter-spacing: 0.04em;
   }
 
   .card-title {
     margin: 0 0 0.75rem;
-    color: #060606;
+    color: var(--color-ink);
     font-size: clamp(1.4rem, 2vw, 2.4rem);
     font-weight: 700;
     line-height: 1.2;
@@ -241,7 +244,7 @@ function trackChatClick(placement: string): void {
 
   .card-body {
     margin: 0 0 1.25rem;
-    color: #4b4b4b;
+    color: var(--color-text-soft);
     font-size: clamp(1.1rem, 1.35vw, 1.6rem);
     line-height: 1.5;
   }
@@ -251,15 +254,15 @@ function trackChatClick(placement: string): void {
     align-self: end;
     padding: 0.65em 1.3em;
     border-radius: 6px;
-    background: var(--accent);
-    color: #fff;
+    background: var(--accent-solid);
+    color: var(--color-on-solid);
     font-weight: 700;
     font-size: clamp(1.05rem, 1.2vw, 1.4rem);
     transition: background 0.2s ease;
   }
 
   .card:hover .card-button {
-    background: var(--accent-dark);
+    background: var(--accent-solid-strong);
   }
 
   .pro .card-title {
@@ -280,13 +283,13 @@ function trackChatClick(placement: string): void {
   }
 
   .pro:hover .card-button {
-    background: var(--accent);
-    color: #fff;
+    background: var(--accent-solid);
+    color: var(--color-on-solid);
   }
 
   .card-footnote {
     margin: 0.9rem 0 0;
-    color: #555;
+    color: var(--color-text-soft);
     font-size: clamp(0.9rem, 1vw, 1.15rem);
     line-height: 1.4;
   }
@@ -302,11 +305,11 @@ function trackChatClick(placement: string): void {
   }
 
   .secondary-link:hover {
-    color: #2d6e2d;
+    color: light-dark(#2d6e2d, #90d18d);
   }
 
   .secondary-link:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 
@@ -321,13 +324,14 @@ function trackChatClick(placement: string): void {
   .pro-line {
     display: none;
     margin: 1rem 0 0;
-    color: #555;
+    color: var(--color-text-soft);
     font-size: 1rem;
     line-height: 1.5;
     /* Card padding plus its 2px border, so the text lines up with the
        calculator card's content above it. */
     padding: 0 calc(clamp(1.25rem, 2vw, 2.25rem) + 2px);
-    --accent: #337ab7;
+    --accent: var(--color-link);
+    --accent-solid: var(--color-link-solid);
   }
 
   /* Read by screen readers but not shown: the Sponsor label sits outside
@@ -351,7 +355,7 @@ function trackChatClick(placement: string): void {
   }
 
   .pro-line a {
-    color: #23527c;
+    color: var(--color-steel-text);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -363,7 +367,7 @@ function trackChatClick(placement: string): void {
   }
 
   .pro-line a:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 

@@ -35,7 +35,7 @@
     font-size: 1.4rem;
   }
   .hint {
-    color: #555;
+    color: var(--color-text-soft);
     margin: 0 0 1.25rem;
   }
   .choices {
@@ -48,8 +48,8 @@
     flex: 1 1 200px;
     min-height: 160px;
     padding: 1.5rem 1rem 1.25rem;
-    background: white;
-    border: 2px solid #ddd;
+    background: var(--color-page);
+    border: 2px solid var(--color-line);
     border-radius: 8px;
     cursor: pointer;
     font-family: inherit;
@@ -58,7 +58,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
-    color: #081d88;
+    color: var(--color-navy-text);
     transition:
       border-color 0.15s ease,
       background-color 0.15s ease,
@@ -67,9 +67,9 @@
   }
   .choice:hover,
   .choice:focus {
-    border-color: #005ea5;
-    background: #f0f7fc;
-    color: #05126b;
+    border-color: light-dark(#005ea5, #4490db);
+    background: var(--color-panel);
+    color: var(--color-navy-text);
     outline: none;
     transform: translateY(-1px);
   }
@@ -80,11 +80,11 @@
   .title {
     font-weight: bold;
     font-size: 1.1rem;
-    color: #0b0c0c;
+    color: var(--color-ink);
   }
   .sub {
     font-size: 0.85rem;
-    color: #555;
+    color: var(--color-text-soft);
   }
   @media (max-width: 500px) {
     .choices {

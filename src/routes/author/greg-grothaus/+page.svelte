@@ -103,7 +103,7 @@
   }
   .role {
     margin-top: 0.3em;
-    color: #666;
+    color: var(--color-text-muted);
     font-style: italic;
   }
   h2 {
@@ -113,7 +113,7 @@
   li {
     font-size: 1.2em;
     line-height: 1.6;
-    color: #333;
+    color: var(--color-text);
   }
 
   @media (max-width: 768px) {

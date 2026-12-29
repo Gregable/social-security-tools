@@ -209,7 +209,7 @@ function hasEarlierFra(p: RsPerson): boolean {
   }
 
   .link-hint {
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-size: 0.9em;
   }
 
@@ -217,7 +217,7 @@ function hasEarlierFra(p: RsPerson): boolean {
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
   }
 
@@ -241,8 +241,8 @@ function hasEarlierFra(p: RsPerson): boolean {
 
   .steps {
     margin: 0;
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
     padding: 0.75em 1em;
   }
@@ -255,12 +255,12 @@ function hasEarlierFra(p: RsPerson): boolean {
   }
 
   .step + .step {
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--color-line);
   }
 
   .step dt {
     font-weight: 600;
-    color: #495057;
+    color: var(--color-text-soft);
   }
 
   .step dd {
@@ -273,11 +273,11 @@ function hasEarlierFra(p: RsPerson): boolean {
 
   .value {
     font-weight: 600;
-    color: #1d3557;
+    color: var(--color-heading);
   }
 
   .text .note {
-    color: #495057;
+    color: var(--color-text-soft);
     font-size: 0.95em;
     margin: 0.5em 0;
   }

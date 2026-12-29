@@ -174,8 +174,8 @@ function getFilingAgeForPreview(
 <style>
   /* Spousal toggle section */
   .spousal-toggle-section {
-    background: #f5f5f5;
-    border: 1px solid var(--card-border, #dee2e6);
+    background: var(--color-panel);
+    border: 1px solid var(--card-border, var(--color-line));
     border-radius: 8px;
     padding: 1.5em;
     margin: 1.5em 0;
@@ -184,7 +184,7 @@ function getFilingAgeForPreview(
   .spousal-toggle-section h3 {
     margin: 0 0 0.5em 0;
     font-size: 1.1em;
-    color: #1976d2;
+    color: var(--color-blue-text);
   }
 
   .spousal-toggle-section > p {
@@ -203,16 +203,16 @@ function getFilingAgeForPreview(
     align-items: flex-start;
     gap: 0.75em;
     padding: 1em;
-    background: white;
-    border: 2px solid #dee2e6;
+    background: var(--color-page);
+    border: 2px solid var(--color-line);
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .toggle-option:hover {
-    border-color: #1976d2;
-    background: #f8fbff;
+    border-color: var(--color-blue-line-strong);
+    background: var(--color-panel);
   }
 
   .toggle-option input[type="radio"] {
@@ -222,7 +222,7 @@ function getFilingAgeForPreview(
   }
 
   .toggle-option input[type="radio"]:checked {
-    accent-color: #1976d2;
+    accent-color: var(--color-blue-line-strong);
   }
 
   .option-content {
@@ -231,24 +231,24 @@ function getFilingAgeForPreview(
 
   .option-content strong {
     margin-bottom: 0.25em;
-    color: #212529;
+    color: var(--color-text-strong);
   }
 
   .option-description {
     margin: 0;
     font-size: 0.9em;
-    color: #666;
+    color: var(--color-text-muted);
     line-height: 1.4;
   }
 
   .option-preview {
     margin: 0.75em 0 0 0;
     padding: 0.5em 0.75em;
-    background: #e8f4f8;
-    border-left: 3px solid #1976d2;
+    background: var(--color-blue-panel);
+    border-left: 3px solid var(--color-blue-line-strong);
     border-radius: 4px;
     font-size: 0.9em;
-    color: #1976d2;
+    color: var(--color-blue-text);
     overflow-x: auto;
   }
 
@@ -257,7 +257,7 @@ function getFilingAgeForPreview(
   }
 
   .option-preview strong {
-    color: #0d47a1;
+    color: light-dark(#0d47a1, #92bfff);
     font-weight: 600;
   }
 </style>

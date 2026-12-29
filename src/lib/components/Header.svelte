@@ -95,30 +95,30 @@ const mainNav = [
        in HomeChoice.svelte) and the strategy intro's (.inner in
        routes/strategy/components/StrategyIntro.svelte). Update together. */
     padding: 0 7.5vw;
-    border-bottom: 1px solid #c5c5c5;
+    border-bottom: 1px solid var(--color-line-strong);
     margin-bottom: 1.5em;
     font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   h3 {
     margin: 0;
-    color: #333;
+    color: light-dark(#333333, #f2f2f2);
     font-weight: 700;
     font-size: 28px;
     white-space: nowrap;
   }
   h3 a {
-    color: #333;
+    color: light-dark(#333333, #f2f2f2);
     text-decoration: none;
   }
   .wordmark-tools {
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .printurl {
     margin: 0 1em;
     line-height: 40px;
-    color: rgb(50, 50, 50);
+    color: var(--color-text);
     font-weight: 900;
     font-size: 20px;
     display: none;
@@ -149,11 +149,11 @@ const mainNav = [
     gap: 4px;
     margin-left: 10px;
     padding-left: 10px;
-    border-left: 1px solid #e0e0e0;
+    border-left: 1px solid var(--color-line);
   }
 
   .flow-arrow {
-    color: #bbb;
+    color: light-dark(#bbb, #959595);
     flex-shrink: 0;
     margin: 0 1px;
   }
@@ -170,11 +170,11 @@ const mainNav = [
     color: inherit;
   }
   .pill a:hover {
-    background-color: #f0f0f0;
+    background-color: var(--color-panel-strong);
   }
   .pill.active a {
-    color: #fff;
-    background-color: #337ab7;
+    color: var(--color-on-solid);
+    background-color: var(--color-link-solid);
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
   }
 

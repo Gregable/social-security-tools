@@ -87,10 +87,10 @@ $: showSlot = r.only && (!alwaysShowName || !r.name);
     color: inherit;
   }
   .name.first:not(.noColor) {
-    color: #dd6600;
+    color: var(--color-first-person);
   }
   .name:not(.noColor) {
     font-weight: 900;
-    color: #558855;
+    color: var(--color-second-person);
   }
 </style>

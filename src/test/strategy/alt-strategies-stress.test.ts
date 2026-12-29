@@ -445,36 +445,36 @@ describe('Optimal from alternatives matches optimalStrategySingle', () => {
 // ---------------------------------------------------------------------------
 describe('Color coding thresholds', () => {
   it('returns dark green for optimal (isOptimal=true)', () => {
-    expect(getStrategyColor(100, true)).toBe('rgb(0, 100, 0)');
+    expect(getStrategyColor(100, true)).toBe('var(--color-scale-best)');
     // isOptimal flag should take precedence regardless of percentage.
-    expect(getStrategyColor(70, true)).toBe('rgb(0, 100, 0)');
+    expect(getStrategyColor(70, true)).toBe('var(--color-scale-best)');
   });
 
   it('returns forest green for 99%+ (not flagged optimal)', () => {
-    expect(getStrategyColor(99, false)).toBe('rgb(34, 139, 34)');
-    expect(getStrategyColor(99.5, false)).toBe('rgb(34, 139, 34)');
+    expect(getStrategyColor(99, false)).toBe('var(--color-scale-close)');
+    expect(getStrategyColor(99.5, false)).toBe('var(--color-scale-close)');
     // 100% but not flagged as optimal uses the 99%+ bucket.
-    expect(getStrategyColor(100, false)).toBe('rgb(34, 139, 34)');
+    expect(getStrategyColor(100, false)).toBe('var(--color-scale-close)');
   });
 
   it('returns lime green at exactly 95% and yellow-green at exactly 90%', () => {
-    expect(getStrategyColor(95, false)).toBe('rgb(100, 170, 50)');
-    expect(getStrategyColor(98.9, false)).toBe('rgb(100, 170, 50)');
-    expect(getStrategyColor(90, false)).toBe('rgb(190, 210, 50)');
-    expect(getStrategyColor(94.9, false)).toBe('rgb(190, 210, 50)');
+    expect(getStrategyColor(95, false)).toBe('var(--color-scale-good)');
+    expect(getStrategyColor(98.9, false)).toBe('var(--color-scale-good)');
+    expect(getStrategyColor(90, false)).toBe('var(--color-scale-fair)');
+    expect(getStrategyColor(94.9, false)).toBe('var(--color-scale-fair)');
   });
 
   it('returns correct colors at 85% and 80% boundaries', () => {
     // 85%+ -> gold
-    expect(getStrategyColor(85, false)).toBe('rgb(255, 215, 0)');
-    expect(getStrategyColor(89.9, false)).toBe('rgb(255, 215, 0)');
+    expect(getStrategyColor(85, false)).toBe('var(--color-scale-low)');
+    expect(getStrategyColor(89.9, false)).toBe('var(--color-scale-low)');
     // 80%+ -> orange
-    expect(getStrategyColor(80, false)).toBe('rgb(255, 165, 0)');
-    expect(getStrategyColor(84.9, false)).toBe('rgb(255, 165, 0)');
+    expect(getStrategyColor(80, false)).toBe('var(--color-scale-lower)');
+    expect(getStrategyColor(84.9, false)).toBe('var(--color-scale-lower)');
     // Below 80% -> red
-    expect(getStrategyColor(79.9, false)).toBe('rgb(220, 20, 60)');
-    expect(getStrategyColor(50, false)).toBe('rgb(220, 20, 60)');
-    expect(getStrategyColor(0, false)).toBe('rgb(220, 20, 60)');
+    expect(getStrategyColor(79.9, false)).toBe('var(--color-scale-poor)');
+    expect(getStrategyColor(50, false)).toBe('var(--color-scale-poor)');
+    expect(getStrategyColor(0, false)).toBe('var(--color-scale-poor)');
   });
 });
 

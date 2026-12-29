@@ -66,13 +66,13 @@
     margin: 0.75rem 0.5rem 0.4rem;
     font-size: 1rem;
     font-weight: 600;
-    color: #0b0c0c;
+    color: var(--color-ink);
   }
 
   .promo-intro {
     margin: 0 0.5rem 1rem;
     line-height: 1.5;
-    color: #4b5563;
+    color: var(--color-text-soft);
     font-size: 0.95rem;
   }
 
@@ -81,8 +81,8 @@
     align-items: center;
     gap: 0.4rem;
     margin: 0 0.5rem;
-    background: #081d88;
-    color: #fff;
+    background: var(--color-navy-solid);
+    color: var(--color-on-solid);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
@@ -93,12 +93,12 @@
 
   .cta-btn:hover,
   .cta-btn:focus-visible {
-    background: #0a23a8;
+    background: light-dark(#0a23a8, #2447ae);
     outline: none;
   }
 
   .cta-btn:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 3px;
   }
 

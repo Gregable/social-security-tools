@@ -460,11 +460,11 @@ function handleSpouseQuestion(detail: {
 <style>
   .results-ready {
     text-align: center;
-    color: #2d6a2d;
+    color: light-dark(#2d6a2d, #91d18e);
     font-size: 14px;
     margin: -0.5em 0 1em 0;
     padding: 8px 16px;
-    background: #e8f4e8;
+    background: var(--color-green-panel);
     border-radius: 6px;
     max-width: 400px;
     margin-left: auto;

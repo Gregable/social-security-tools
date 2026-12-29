@@ -92,21 +92,21 @@ const STATUS_TEXT: Record<CopyStatus, string> = {
     min-width: 2em;
     height: 1.75em;
     padding: 0 0.35em;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--color-line-strong);
     border-radius: 4px;
-    background: white;
-    color: #495057;
+    background: var(--color-page);
+    color: var(--color-text-soft);
     cursor: pointer;
     vertical-align: middle;
   }
 
   .copy-btn:hover {
-    background: #f1f3f5;
+    background: var(--color-blue-panel);
   }
 
   .copy-btn.failed {
-    border-color: #c92a2a;
-    color: #c92a2a;
+    border-color: var(--color-red-line);
+    color: var(--color-red-text);
   }
 
   .copy-btn svg {

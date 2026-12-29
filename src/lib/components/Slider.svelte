@@ -28,35 +28,35 @@ export let step: number = 1;
 /**
  * Color of the ticks to the left of the slider handle.
  */
-export let tickLeftColor: string = '#0db9f0';
+export let tickLeftColor: string = 'var(--color-slider-active)';
 /**
  * Color of the ticks to the right of the slider handle.
  */
-export let tickRightColor: string = '#d8e0f3';
+export let tickRightColor: string = 'var(--color-slider-rest)';
 /**
  * Color of the bar to the left of the slider handle.
  */
-export let barLeftColor: string = '#0db9f0';
+export let barLeftColor: string = 'var(--color-slider-active)';
 /**
  * Color of the bar to the right of the slider handle.
  */
-export let barRightColor: string = '#d8e0f3';
+export let barRightColor: string = 'var(--color-slider-rest)';
 /**
  * Color of the slider handle.
  */
-export let handleColor: string = '#0db9f0';
+export let handleColor: string = 'var(--color-slider-active)';
 /**
  * Color of the slider handle inner dot when selected.
  */
-export let handleSelectedColor: string = '#451aff';
+export let handleSelectedColor: string = 'var(--color-slider-pressed)';
 /**
  * Text color of the tick labels, as well as the slider handle label.
  */
-export let tickLabelColor: string = '#000';
+export let tickLabelColor: string = 'var(--color-ink)';
 /**
  * Text color of the tick legends.
  */
-export let tickLegendColor: string = '#000';
+export let tickLegendColor: string = 'var(--color-ink)';
 
 /**
  * Shows the ticks along the slider bar.
@@ -470,7 +470,7 @@ $: ticks =
     /* 32px (height) / 2 - 8px (handle inner height) / 2 */
     top: 12px;
     left: 12px;
-    background-color: #fff;
+    background-color: var(--color-page);
     border-radius: 4px;
   }
   .handle::before {
@@ -509,10 +509,10 @@ $: ticks =
     bottom: 16px;
     padding: 1px 8px;
     cursor: default;
-    background-color: #fff;
+    background-color: var(--color-page);
     z-index: 2;
     white-space: nowrap;
-    color: var(--tick-label-color, #000);
+    color: var(--tick-label-color, var(--color-ink));
   }
   ul.ticks {
     position: absolute;
@@ -526,7 +526,7 @@ $: ticks =
     height: 0;
   }
   li.tick {
-    background-color: var(--tick-left-color, #000);
+    background-color: var(--tick-left-color, light-dark(#000, #060606));
     position: absolute;
     width: 10px;
     height: 10px;
@@ -540,23 +540,23 @@ $: ticks =
     border-radius: 50%;
   }
   li.tick.right {
-    background-color: var(--tick-right-color, #000);
+    background-color: var(--tick-right-color, light-dark(#000, #060606));
   }
   .tickLabel {
     top: -28px;
     position: absolute;
     transform: translate(-50%, 0);
     white-space: nowrap;
-    color: var(--tick-label-color, #000);
-    background-color: #fff;
+    color: var(--tick-label-color, var(--color-ink));
+    background-color: var(--color-page);
   }
   .tickLegend {
     top: 22px;
     position: absolute;
     transform: translate(-50%, 0);
     white-space: nowrap;
-    color: var(--tick-legend-color, #000);
-    background-color: #fff;
+    color: var(--tick-legend-color, var(--color-ink));
+    background-color: var(--color-page);
     padding: 0 3px;
   }
 </style>

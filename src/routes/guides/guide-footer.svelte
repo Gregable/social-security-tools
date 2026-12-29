@@ -200,8 +200,8 @@ onMount(() => {
   }
 
   .footer {
-    background: linear-gradient(135deg, #f8fafe 0%, #e8f4f8 100%);
-    border: 1px solid #e0e6ed;
+    background: linear-gradient(135deg, var(--color-panel) 0%, var(--color-blue-panel) 100%);
+    border: 1px solid var(--color-line);
     border-radius: 12px;
     margin: 4em auto 2em auto;
     padding: 0;
@@ -221,7 +221,7 @@ onMount(() => {
   }
 
   .footer h2 {
-    color: #2c3e50;
+    color: var(--color-heading);
     font-size: 1.8em;
     font-weight: 600;
     margin: 0 0 0.5em 0;
@@ -229,7 +229,7 @@ onMount(() => {
   }
 
   .footer p {
-    color: #5a6c7d;
+    color: var(--color-text-muted);
     font-size: 1.1em;
     line-height: 1.4;
     margin: 0 0 1.5em 0;
@@ -254,11 +254,11 @@ onMount(() => {
     align-items: center;
     gap: 0.5em;
     font-size: 0.95em;
-    color: #4a5568;
+    color: var(--color-text-soft);
   }
 
   .feature-icon {
-    color: #5cb85c;
+    color: light-dark(#5cb85c, #90d18e);
     font-weight: bold;
     font-size: 1.1em;
   }
@@ -268,8 +268,8 @@ onMount(() => {
   }
 
   .cta-button {
-    background: linear-gradient(135deg, #5cb85c 0%, #4cae4c 100%);
-    color: #fff;
+    background: linear-gradient(135deg, var(--color-green-solid) 0%, light-dark(#4cae4c, #19841f) 100%);
+    color: var(--color-on-solid);
     padding: 16px 32px;
     border-radius: 50px;
     font-size: 1.1em;
@@ -279,7 +279,7 @@ onMount(() => {
     align-items: center;
     justify-content: center;
     box-shadow:
-      0 4px 12px rgba(92, 184, 92, 0.3),
+      0 4px 12px light-dark(rgba(92, 184, 92, 0.3), rgb(74 148 74 / 0.48)),
       0 2px 4px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     border: none;
@@ -307,9 +307,9 @@ onMount(() => {
   .cta-button:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 6px 20px rgba(92, 184, 92, 0.4),
+      0 6px 20px light-dark(rgba(92, 184, 92, 0.4), rgb(74 148 74 / 0.64)),
       0 4px 8px rgba(0, 0, 0, 0.15);
-    background: linear-gradient(135deg, #4cae4c 0%, #449d44 100%);
+    background: linear-gradient(135deg, light-dark(#4cae4c, #19841f) 0%, var(--color-green-solid-strong) 100%);
   }
 
   .cta-button:hover::before {
@@ -321,7 +321,7 @@ onMount(() => {
   }
 
   .cta-text {
-    color: #fff;
+    color: var(--color-on-solid);
   }
 
   .trust-indicators {
@@ -334,7 +334,7 @@ onMount(() => {
 
   .trust-item {
     font-size: 0.85em;
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-weight: 500;
   }
 
@@ -343,8 +343,8 @@ onMount(() => {
     display: block;
     text-decoration: none;
     color: inherit;
-    background: linear-gradient(135deg, #f0f6ff 0%, #e4effc 100%);
-    border: 1px solid #d0dff0;
+    background: linear-gradient(135deg, var(--color-blue-panel) 0%, var(--color-blue-panel) 100%);
+    border: 1px solid var(--color-line);
     border-radius: 10px;
     margin: 0 auto 2em auto;
     max-width: 600px;
@@ -389,13 +389,13 @@ onMount(() => {
   }
 
   .sponsor-cta:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 
   .sponsor-recommendation:hover {
-    border-color: #337ab7;
-    box-shadow: 0 2px 8px rgba(51, 122, 183, 0.15);
+    border-color: var(--color-link-line);
+    box-shadow: 0 2px 8px light-dark(rgba(51, 122, 183, 0.15), rgb(63 133 195 / 0.24));
   }
 
   .sponsor-content {
@@ -406,8 +406,8 @@ onMount(() => {
   .sponsor-badge {
     display: inline-block;
     font-size: 0.7em;
-    color: #999;
-    border: 1px solid #ccc;
+    color: light-dark(#999, #959595);
+    border: 1px solid var(--color-line-strong);
     border-radius: 3px;
     padding: 1px 6px;
     margin-bottom: 0.8em;
@@ -417,14 +417,14 @@ onMount(() => {
 
   .sponsor-text {
     font-size: 1em;
-    color: #555;
+    color: var(--color-text-soft);
     line-height: 1.5;
     margin-bottom: 0.8em;
   }
 
   .sponsor-cta {
     font-weight: 600;
-    color: #337ab7;
+    color: var(--color-link);
     font-size: 1em;
   }
 
@@ -434,7 +434,7 @@ onMount(() => {
 
   .sponsor-note {
     font-size: 0.85em;
-    color: #777;
+    color: var(--color-text-muted);
     margin-top: 0.4em;
   }
 

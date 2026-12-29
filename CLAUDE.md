@@ -15,7 +15,7 @@ npm run test         # Run Vitest tests
 npm run quality      # Run Biome linting + svelte-check (run before finalizing changes)
 npm run storybook    # Start Storybook for UI component development
 npm run fix          # Auto-fix linting issues with Biome
-npm run visual       # Show which stories look different from main
+npm run visual       # Show which stories and pages look different from main
 ```
 
 To run a single test file:
@@ -71,7 +71,7 @@ Standard SvelteKit file-based routing in `src/routes/`:
 
 - Unit tests in `src/test/` using Vitest
 - Storybook stories in `src/stories/` for UI components
-- Visual review (`scripts/visual/`): every PR is compared with main, story by story. When a story looks different, the `Visual review` run waits for the maintainer to approve it on GitHub
+- Visual review (`scripts/visual/`): every PR is compared with main: every story and every page, in light and dark. When something looks different, the `Visual review` run waits for the maintainer to approve it on GitHub
   - Never approve or reject that review yourself, in the browser or through `gh`
   - Before handing over a PR, run `npm run visual` and explain every change it lists. It needs `npx playwright install --only-shell chromium` once, and again after a Playwright update
   - To picture a story at several window widths, list them in its `visual: { widths: [...] }` parameter
@@ -88,6 +88,7 @@ Standard SvelteKit file-based routing in `src/routes/`:
 - Use `Money.from()` for dollars, `Money.fromCents()` for cents
 - Use `MonthDate.initFromYearsMonths()` or `MonthDuration.initFromYearsMonths()` for dates
 - Use `<RecipientName r={recipient} />` component to display names consistently
+- Colors: the site follows the visitor's light or dark setting. Use a named color from `src/colors.css`, or `light-dark(#light, #dark)` in a component's styles for a one-off; `src/test/quality/colors.test.ts` fails on a color without a dark value. In TypeScript and on a canvas use named colors only, through `canvasColor()` for a canvas. Printouts and the embeds stay light
 - When updating SSA constants annually, update all related values in `constants.ts`
 
 ## Guide Writing

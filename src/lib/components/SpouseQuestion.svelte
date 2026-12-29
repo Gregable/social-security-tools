@@ -122,8 +122,8 @@
     margin: 1em auto;
   }
   .info-card {
-    background: linear-gradient(135deg, #f0f7ff 0%, #e8f4f8 100%);
-    border: 1px solid #cde4f0;
+    background: linear-gradient(135deg, var(--color-blue-panel) 0%, var(--color-blue-panel) 100%);
+    border: 1px solid var(--color-line);
     border-radius: 12px;
     padding: 1.25em 1.5em;
     margin: 1em 0 1.5em 0;
@@ -131,7 +131,7 @@
   }
   .info-card .intro {
     font-size: 1.1em;
-    color: #2c5282;
+    color: var(--color-steel-text);
     margin: 0 0 0.75em 0;
     font-weight: 500;
     text-align: center;
@@ -144,29 +144,29 @@
   .benefits-list li {
     margin-bottom: 0.6em;
     line-height: 1.4;
-    color: #4a5568;
+    color: var(--color-text-soft);
   }
   .benefits-list li:last-child {
     margin-bottom: 0;
   }
   .question {
     font-weight: 500;
-    color: #2d3748;
+    color: var(--color-heading);
     margin: 1.25em 0;
   }
   button {
     border: 0 none;
     border-radius: 36px;
-    color: #fff;
+    color: var(--color-on-solid);
     font-size: 18px;
     padding: 8px 26px;
     margin: 0 10px;
     min-width: 110px;
     cursor: pointer;
-    background: #4ac15a;
+    background: var(--color-green-solid);
   }
   button:hover {
-    background: #2aa13a;
+    background: var(--color-green-solid-strong);
   }
   button > ico {
     font-weight: bold;
@@ -192,10 +192,10 @@
   }
   .self {
     font-weight: 900;
-    color: #dd6600;
+    color: var(--color-first-person);
   }
   .spouse {
     font-weight: 900;
-    color: #558855;
+    color: var(--color-second-person);
   }
 </style>

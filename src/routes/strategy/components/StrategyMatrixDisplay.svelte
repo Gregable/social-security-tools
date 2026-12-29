@@ -214,11 +214,11 @@ function handleHoverCell(detail: CellPosition | null) {
   .no-choice-note {
     margin: 0 0 1rem;
     padding: 0.75rem 1rem;
-    background: #f7f8fd;
+    background: var(--color-panel);
     border-radius: 8px;
     font-size: 0.92rem;
     line-height: 1.55;
-    color: #333;
+    color: var(--color-text);
   }
 
   /* The section heading, prose, and toolbar stay in the same 1200px column
@@ -233,7 +233,7 @@ function handleHoverCell(detail: CellPosition | null) {
   .section-header {
     padding-bottom: 0.5rem;
     margin-bottom: 0.6rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .section-kicker {
@@ -242,14 +242,14 @@ function handleHoverCell(detail: CellPosition | null) {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--color-text-muted);
   }
 
   .lede {
     max-width: 72ch;
     margin: 0.6rem 0 0;
     font-size: 0.95rem;
-    color: #1f2937;
+    color: var(--color-text-strong);
     line-height: 1.5;
   }
 
@@ -257,7 +257,7 @@ function handleHoverCell(detail: CellPosition | null) {
     max-width: 72ch;
     margin: 0.35rem 0 0;
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     line-height: 1.5;
   }
 
@@ -268,30 +268,30 @@ function handleHoverCell(detail: CellPosition | null) {
     gap: 0.65rem;
     margin-top: 1.5rem;
     padding: 0.5rem 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .toolbar-label {
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-weight: 500;
   }
 
   .caption em {
     font-style: normal;
-    color: #4b5563;
+    color: var(--color-text-soft);
     font-weight: 500;
   }
 
   .caption .hint {
-    color: #081d88;
+    color: var(--color-navy-text);
     font-weight: 600;
   }
 
   .segmented {
     display: inline-flex;
-    background: #eef1f5;
-    border: 1px solid #e5e7eb;
+    background: var(--color-blue-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 3px;
     flex-shrink: 0;
@@ -301,7 +301,7 @@ function handleHoverCell(detail: CellPosition | null) {
     font: inherit;
     border: none;
     background: transparent;
-    color: #4b5563;
+    color: var(--color-text-soft);
     padding: 0.35rem 0.9rem;
     font-size: 0.88rem;
     font-weight: 500;
@@ -314,18 +314,18 @@ function handleHoverCell(detail: CellPosition | null) {
   }
 
   .seg:hover:not(.active) {
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .seg.active {
-    background: #ffffff;
-    color: #081d88;
+    background: var(--color-page);
+    color: var(--color-navy-text);
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(11, 17, 48, 0.08);
+    box-shadow: 0 1px 2px light-dark(rgba(11, 17, 48, 0.08), rgb(0 0 0 / 0.21));
   }
 
   .seg:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 

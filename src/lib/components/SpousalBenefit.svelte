@@ -168,7 +168,7 @@ $: spousalBenefitFraction = spousalBenefitFractionCalc(
                 ></div>
               </div>
               <img
-                class="horiz-curly"
+                class="horiz-curly line-drawing"
                 src={HorizCurlyImg}
                 alt="Horizontal curly brace indicating to sum the personal and
               spousal benefit amounts."
@@ -318,7 +318,7 @@ $: spousalBenefitFraction = spousalBenefitFractionCalc(
     font-size: 20px;
     font-weight: 700;
     letter-spacing: 0.04rem;
-    color: #443378;
+    color: var(--color-purple-text);
   }
   .expando {
     margin: 1em 0 1em 1em;
@@ -333,17 +333,17 @@ $: spousalBenefitFraction = spousalBenefitFractionCalc(
   }
   .fullCurlyBar {
     height: 20px;
-    border: 1px solid #666;
+    border: 1px solid light-dark(#666, #6c6c6c);
   }
   .leftCurlyBar {
     height: 100%;
-    border-right: 1px solid #666;
+    border-right: 1px solid light-dark(#666, #6c6c6c);
   }
   .curlyvisualization .firstRecipient {
-    background-color: #669966;
+    background-color: light-dark(#669966, #497b4a);
   }
   .curlyvisualization .secondRecipient {
-    background-color: #ee8800;
+    background-color: light-dark(#ee8800, #af4e00);
   }
   img.horiz-curly {
     width: 100%;

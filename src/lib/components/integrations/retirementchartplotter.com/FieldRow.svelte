@@ -39,7 +39,7 @@ export let owner: string | null = null;
   .rcp-label {
     display: block;
     margin-bottom: 0.35em;
-    color: #000;
+    color: var(--color-ink);
   }
 
   .rcp-control {
@@ -55,15 +55,15 @@ export let owner: string | null = null;
     min-height: 44px;
     box-sizing: border-box;
     padding: 8px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--color-line-strong);
     border-radius: 8px;
-    background: #fff;
+    background: var(--color-page);
   }
 
   .rcp-box.select {
     padding: 10px 12px;
-    border-color: #ccc;
-    color: #1f2937;
+    border-color: var(--color-line-strong);
+    color: var(--color-text-strong);
     font-size: 0.9em;
   }
 
@@ -71,7 +71,7 @@ export let owner: string | null = null;
     content: '\25BE';
     margin-left: auto;
     padding-left: 0.5em;
-    color: #4b5563;
+    color: var(--color-text-soft);
   }
 
   .value {

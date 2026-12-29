@@ -111,38 +111,42 @@
   });
 </script>
 
-{#if valid}
-  <slot />
-{:else}
-  <div class="embed-error">
-    <p>
-      This ssa.tools embed needs URL parameters:
-      <code>{missingDescription}</code>.
-    </p>
-    <p>
-      See
-      <a
-        href="https://ssa.tools/guides/url-parameters"
-        target="_blank"
-        rel="noopener">URL parameters guide</a>.
-    </p>
-  </div>
-{/if}
+<!-- `light-only`: partners show embeds on their own, light pages. See
+     src/colors.css. -->
+<div class="light-only" style:display="contents">
+  {#if valid}
+    <slot />
+  {:else}
+    <div class="embed-error">
+      <p>
+        This ssa.tools embed needs URL parameters:
+        <code>{missingDescription}</code>.
+      </p>
+      <p>
+        See
+        <a
+          href="https://ssa.tools/guides/url-parameters"
+          target="_blank"
+          rel="noopener">URL parameters guide</a>.
+      </p>
+    </div>
+  {/if}
+</div>
 
 <style>
   .embed-error {
     padding: 20px;
     font-family: system-ui, sans-serif;
-    color: #4b5563;
+    color: var(--color-text-soft);
     font-size: 14px;
   }
   .embed-error code {
-    background: #f3f4f6;
+    background: var(--color-panel);
     padding: 1px 4px;
     border-radius: 3px;
     font-size: 13px;
   }
   .embed-error a {
-    color: #2563eb;
+    color: light-dark(#2563eb, #96bdff);
   }
 </style>

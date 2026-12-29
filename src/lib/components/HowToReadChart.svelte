@@ -63,7 +63,7 @@
   .toggle {
     background: transparent;
     border: none;
-    color: #4b5563;
+    color: var(--color-text-soft);
     font-family: inherit;
     font-size: 0.85rem;
     font-weight: 500;
@@ -76,7 +76,7 @@
   }
   .toggle:hover,
   .toggle:focus-visible {
-    color: #081d88;
+    color: var(--color-navy-text);
     outline: none;
   }
   .help-icon {
@@ -94,11 +94,11 @@
   .content {
     margin-top: 0.45rem;
     padding: 0.85rem 1rem;
-    background: #f7f8fd;
-    border: 1px solid #dcdef5;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     font-size: 0.88rem;
-    color: #374151;
+    color: var(--color-heading);
     line-height: 1.55;
   }
   .content :global(ul) {
@@ -118,7 +118,7 @@
     margin-top: 0;
   }
   .content :global(strong) {
-    color: #081d88;
+    color: var(--color-navy-text);
     font-weight: 700;
   }
 </style>

@@ -54,7 +54,7 @@ export let owner: string | null = null;
   .label {
     display: block;
     margin-bottom: 4px;
-    color: #475569;
+    color: var(--color-text-soft);
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -69,8 +69,8 @@ export let owner: string | null = null;
     align-items: center;
     height: 34px;
     box-sizing: border-box;
-    border: 1px solid #7b8aa0;
-    background: #fff;
+    border: 1px solid light-dark(#7b8aa0, #7e8da3);
+    background: var(--color-page);
     font-size: 0.875rem;
   }
 
@@ -78,8 +78,8 @@ export let owner: string | null = null;
     padding: 0 8px;
     border-right: 0;
     border-radius: 10px 0 0 10px;
-    background: #f1f5f9;
-    color: #566579;
+    background: var(--color-blue-panel);
+    color: light-dark(#566579, #aebfd6);
   }
 
   .box {
@@ -110,13 +110,13 @@ export let owner: string | null = null;
     width: 6px;
     height: 6px;
     margin: -4px 4px 0 8px;
-    border: solid #334155;
+    border: solid light-dark(#334155, #7d8da4);
     border-width: 0 1.5px 1.5px 0;
     transform: rotate(45deg);
   }
 
   .value {
-    color: #1e293b;
+    color: var(--color-text-strong);
   }
 
   @media (max-width: 360px) {

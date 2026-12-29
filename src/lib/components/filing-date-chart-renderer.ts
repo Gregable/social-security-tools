@@ -1,9 +1,10 @@
 import { benefitOnDateNominal } from '#lib/benefit-calculator.ts';
+import { canvasColor } from '#lib/canvas-color.ts';
 import {
   type ChartLayout,
   dollarLineIncrement,
   renderHorizontalLine,
-  renderTextInWhiteBox,
+  renderTextInBox,
 } from '#lib/components/chart-utils.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDate, MonthDuration } from '#lib/month-time.ts';
@@ -34,7 +35,7 @@ export function renderHorizontalLines(
   const maxY = maxRenderedYDollars(recipient);
 
   ctx.save();
-  ctx.strokeStyle = '#BBB';
+  ctx.strokeStyle = canvasColor('var(--color-chart-grid)');
   ctx.lineWidth = 1;
   ctx.setLineDash([2, 2]);
 
@@ -75,7 +76,7 @@ export function renderYearVerticalLines(
   const birthdate = recipient.birthdate;
 
   ctx.save();
-  ctx.strokeStyle = '#666';
+  ctx.strokeStyle = canvasColor('var(--color-chart-axis-line)');
   ctx.setLineDash([2, 2]);
 
   let startDate = birthdate.dateAtSsaAge(
@@ -123,8 +124,8 @@ export function renderYearVerticalLines(
     ctx.save();
     ctx.translate(x + 5, ypos);
     ctx.rotate((-90 * Math.PI) / 180);
-    ctx.fillStyle = '#999';
-    renderTextInWhiteBox(ctx, text, 0, 0);
+    ctx.fillStyle = canvasColor('var(--color-chart-year-text)');
+    renderTextInBox(ctx, text, 0, 0);
     ctx.restore();
   }
   ctx.restore();
@@ -185,7 +186,7 @@ export function renderFilingDateBenefitBoxes(
   const maxY = maxRenderedYDollars(recipient);
 
   ctx.save();
-  ctx.strokeStyle = recipient.colors().medium;
+  ctx.strokeStyle = canvasColor(recipient.colors().medium);
   ctx.lineWidth = 2;
   ctx.beginPath();
 
@@ -207,7 +208,7 @@ export function renderFilingDateBenefitBoxes(
   // Draw all of the way to the right edge of the chart.
   ctx.lineTo(layout.canvasWidth, boxes[boxes.length - 1][1]);
 
-  ctx.fillStyle = recipient.colors().light;
+  ctx.fillStyle = canvasColor(recipient.colors().light);
   ctx.fill();
   ctx.stroke();
   ctx.restore();
@@ -232,7 +233,7 @@ export function renderBenefitLabels(
   const maxY = maxRenderedYDollars(recipient);
 
   ctx.save();
-  ctx.fillStyle = recipient.colors().dark;
+  ctx.fillStyle = canvasColor(recipient.colors().dark);
   ctx.font = '14px Helvetica';
   const fontHeight = 12;
 
@@ -248,7 +249,7 @@ export function renderBenefitLabels(
     let text = `${benefit.wholeDollars()} / mo`;
     let textBox = ctx.measureText(text);
     if (textBox.width + 10 < horizSpace && fontHeight + 10 < vertSpace) {
-      renderTextInWhiteBox(ctx, text, boxX + 5, boxY - 5);
+      renderTextInBox(ctx, text, boxX + 5, boxY - 5);
       continue;
     }
 
@@ -256,7 +257,7 @@ export function renderBenefitLabels(
     text = benefit.wholeDollars();
     textBox = ctx.measureText(text);
     if (textBox.width + 10 < horizSpace && fontHeight + 10 < vertSpace) {
-      renderTextInWhiteBox(ctx, text, boxX + 5, boxY - 5);
+      renderTextInBox(ctx, text, boxX + 5, boxY - 5);
       continue;
     }
 
@@ -270,7 +271,7 @@ export function renderBenefitLabels(
     text = `${benefit.wholeDollars()} / mo`;
     textBox = ctx.measureText(text);
     if (textBox.width + 15 < horizSpace && fontHeight + 15 < vertSpace) {
-      renderTextInWhiteBox(
+      renderTextInBox(
         ctx,
         text,
         boxX - 8 - textBox.width,
@@ -283,7 +284,7 @@ export function renderBenefitLabels(
     text = benefit.wholeDollars();
     textBox = ctx.measureText(text);
     if (textBox.width + 15 < horizSpace && fontHeight + 15 < vertSpace) {
-      renderTextInWhiteBox(
+      renderTextInBox(
         ctx,
         text,
         boxX - 8 - textBox.width,
@@ -308,7 +309,7 @@ export function renderTrendline(
   const birthdate = recipient.birthdate;
 
   ctx.save();
-  ctx.strokeStyle = recipient.colors().medium;
+  ctx.strokeStyle = canvasColor(recipient.colors().medium);
   ctx.lineWidth = 2;
   ctx.globalAlpha = 0.4;
   ctx.beginPath();
@@ -362,7 +363,7 @@ export function renderSelectedDateVerticalLine(
   const label = lineLabel(x, textWidth, layout);
 
   // blueish dashed line:
-  ctx.strokeStyle = '#337ab7';
+  ctx.strokeStyle = canvasColor('var(--color-link)');
   ctx.setLineDash(LINE_DASH);
   ctx.lineCap = 'butt';
   ctx.lineWidth = 2;
@@ -376,8 +377,8 @@ export function renderSelectedDateVerticalLine(
   ctx.save();
   ctx.translate(label.anchorX, label.anchorY);
   ctx.rotate((-90 * Math.PI) / 180);
-  ctx.fillStyle = '#337ab7';
-  renderTextInWhiteBox(ctx, text, 0, 0);
+  ctx.fillStyle = canvasColor('var(--color-link)');
+  renderTextInBox(ctx, text, 0, 0);
   ctx.restore();
 
   ctx.restore();

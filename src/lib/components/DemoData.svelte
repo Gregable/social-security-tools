@@ -81,8 +81,8 @@ function loadDemoData() {
   .demoCard {
     margin: 1.5em auto 2em auto;
     max-width: min(480px, 90%);
-    background: #f0f7fa;
-    border: 2px solid #4a90a4;
+    background: var(--color-panel);
+    border: 2px solid var(--color-teal-line);
     border-radius: 12px;
     padding: 1.5em;
   }
@@ -93,30 +93,30 @@ function loadDemoData() {
 
   .demoContent h3 {
     margin: 0 0 0.5em 0;
-    color: #2c5f72;
+    color: var(--color-teal-text);
     font-size: 1.25em;
   }
 
   .demoDescription {
     margin: 0 0 1em 0;
-    color: #444;
+    color: var(--color-heading);
     line-height: 1.4;
   }
 
   button {
     border: 0 none;
     border-radius: 36px;
-    color: #fff;
+    color: var(--color-on-solid);
     padding: 12px 32px;
     cursor: pointer;
-    background: #4a90a4;
+    background: var(--color-teal-solid);
     font-size: 18px;
     font-weight: 500;
     transition: background 0.2s;
   }
 
   button:hover {
-    background: #3a7a8e;
+    background: light-dark(#3a7a8e, #1c7992);
   }
 
   /** Desktop **/

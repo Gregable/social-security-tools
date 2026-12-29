@@ -41,9 +41,9 @@ let { onstartover }: { onstartover: () => void } = $props();
     align-items: center;
     justify-content: center;
     gap: 1em;
-    background: #f0f7fa;
-    border-bottom: 2px solid #4a90a4;
-    color: #1f4e5c;
+    background: var(--color-panel);
+    border-bottom: 2px solid var(--color-teal-line);
+    color: light-dark(#1f4e5c, #96c7d7);
     white-space: nowrap;
   }
 
@@ -57,8 +57,8 @@ let { onstartover }: { onstartover: () => void } = $props();
   }
 
   button {
-    background-color: #2f6f82;
-    color: #fff;
+    background-color: light-dark(#2f6f82, #0c7189);
+    color: var(--color-on-solid);
     border: none;
     border-radius: 4px;
     padding: 0.5em 1em;
@@ -69,11 +69,11 @@ let { onstartover }: { onstartover: () => void } = $props();
   }
 
   button:hover {
-    background-color: #25596a;
+    background-color: light-dark(#25596a, #005d76);
   }
 
   button:focus-visible {
-    outline: 2px solid #1f4e5c;
+    outline: 2px solid light-dark(#1f4e5c, #6594a4);
     outline-offset: 2px;
   }
 

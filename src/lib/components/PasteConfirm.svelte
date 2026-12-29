@@ -96,16 +96,16 @@ function decline() {
   }
   .confirmation h3 {
     margin-bottom: 0.25em;
-    color: #2c5f72;
+    color: var(--color-teal-text);
   }
   .summary {
     margin: 0 0 1em 0;
-    color: #666;
+    color: var(--color-text-muted);
   }
   button {
     border: 0 none;
     border-radius: 36px;
-    color: #fff;
+    color: var(--color-on-solid);
     font-size: 18px;
     padding: 8px 26px;
     margin: 0 10px;
@@ -113,19 +113,19 @@ function decline() {
     cursor: pointer;
   }
   button.success {
-    background: #4ac15a;
+    background: var(--color-green-solid);
   }
   button.secondary {
-    background: #888;
+    background: light-dark(#888, #404040);
     font-size: 14px;
     padding: 6px 18px;
     min-width: 90px;
   }
   button.success:hover {
-    background: #2aa13a;
+    background: var(--color-green-solid-strong);
   }
   button.secondary:hover {
-    background: #666;
+    background: light-dark(#666, #404040);
   }
   button > ico {
     font-weight: bold;
@@ -141,29 +141,29 @@ function decline() {
   table {
     margin: 50px auto;
     max-width: calc(min(600px, 100% - 20px));
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-line);
     border-collapse: collapse;
     font-family: Arimo, sans-serif;
     font-size: 16px;
     line-height: 24px;
-    color: #222;
+    color: var(--color-text-strong);
   }
 
   tr:nth-child(odd) {
-    background-color: #f6f6f6;
+    background-color: var(--color-panel);
   }
 
   th {
-    background-color: #fff;
+    background-color: var(--color-page);
     padding: 4px 10px;
-    border-bottom: 3px solid #ccc;
+    border-bottom: 3px solid var(--color-line-strong);
     font-weight: bold;
     line-height: 20px;
     box-sizing: border-box;
   }
 
   td:not(:last-child) {
-    border-right: solid 1px #ddd;
+    border-right: solid 1px var(--color-line);
   }
 
   td {

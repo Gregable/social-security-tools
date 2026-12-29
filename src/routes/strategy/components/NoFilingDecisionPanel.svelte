@@ -124,15 +124,15 @@ export let variant: NoChoiceVariant = "past-seventy";
     max-width: 720px;
     margin: 1rem auto 2rem;
     padding: 1.5rem 1.75rem;
-    background: #f7f8fd;
+    background: var(--color-panel);
     border-radius: 14px;
-    color: #333;
+    color: var(--color-text);
   }
 
   .no-decision-note h2 {
     margin: 0 0 0.75rem;
     font-size: 1.25rem;
-    color: #060606;
+    color: var(--color-ink);
   }
 
   .no-decision-note p {

@@ -143,8 +143,8 @@ $: if (promptEl && !observer) reportShownWhenSeen(promptEl);
     max-width: min(480px, 90%);
     margin: 1em auto;
     padding: 1em 1.25em;
-    background: #eef6fb;
-    border: 1px solid #c8dce8;
+    background: var(--color-blue-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     text-align: center;
     font-size: 0.9em;
@@ -157,7 +157,7 @@ $: if (promptEl && !observer) reportShownWhenSeen(promptEl);
     background: none;
     border: none;
     font-size: 1.4em;
-    color: #888;
+    color: var(--color-text-faint);
     cursor: pointer;
     padding: 0;
     min-width: auto;
@@ -165,20 +165,20 @@ $: if (promptEl && !observer) reportShownWhenSeen(promptEl);
   }
 
   .dismiss:hover {
-    color: #555;
+    color: var(--color-text-soft);
     background: none;
   }
 
   .heading {
     font-weight: 600;
-    color: #2c5f72;
+    color: var(--color-teal-text);
     margin-bottom: 0.4em;
     font-size: 1.05em;
   }
 
   p {
     margin: 0 0 0.8em 0;
-    color: #555;
+    color: var(--color-text-soft);
     line-height: 1.4;
   }
 
@@ -192,8 +192,8 @@ $: if (promptEl && !observer) reportShownWhenSeen(promptEl);
   .cta {
     display: inline-block;
     padding: 8px 16px;
-    background: #4a90a4;
-    color: #fff;
+    background: var(--color-teal-solid);
+    color: var(--color-on-solid);
     border-radius: 20px;
     text-decoration: none;
     font-weight: 500;
@@ -204,18 +204,18 @@ $: if (promptEl && !observer) reportShownWhenSeen(promptEl);
   }
 
   .cta:hover {
-    background: #2c5f72;
+    background: light-dark(#2c5f72, #00617d);
   }
 
   .secondary {
-    background: #fff;
-    color: #4a90a4;
-    border: 1px solid #4a90a4;
+    background: var(--color-page);
+    color: var(--color-teal-text-bright);
+    border: 1px solid var(--color-teal-line);
   }
 
   .secondary:hover {
-    background: #f0f7fa;
-    color: #2c5f72;
-    border-color: #2c5f72;
+    background: var(--color-panel);
+    color: var(--color-teal-text);
+    border-color: light-dark(#2c5f72, #6195a9);
   }
 </style>

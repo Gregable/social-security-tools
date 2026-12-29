@@ -195,7 +195,7 @@
     outline: none;
   }
   .card-link:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 3px;
   }
 </style>

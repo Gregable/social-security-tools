@@ -139,16 +139,16 @@
     font-size: 14px;
   }
   tr:not(:last-child) {
-    border-bottom: 2px solid #ccc;
+    border-bottom: 2px solid var(--color-line-strong);
   }
   tbody tr:nth-child(odd) {
-    background-color: #e9e9ff;
+    background-color: light-dark(#e9e9ff, #24232e);
   }
   .futureBannerRow {
-    background-color: #fff;
+    background-color: var(--color-page);
     text-align: center;
     font-size: 18px;
-    color: #443378;
+    color: var(--color-purple-text);
     font-weight: bold;
   }
   .workyear {
@@ -176,7 +176,7 @@
     text-align: center;
     padding-left: 14px;
     padding-right: 0px;
-    color: #6b6bbf;
+    color: light-dark(#6b6bbf, #b1b5ff);
   }
   .multiplier {
     text-align: center;
@@ -185,7 +185,7 @@
   .eqsymbol {
     text-align: center;
     padding-right: 0px;
-    color: #6b6bbf;
+    color: light-dark(#6b6bbf, #b1b5ff);
   }
   .indexedearnings {
     text-align: right;
@@ -197,11 +197,11 @@
      * The color for the other columns is 51, 51, 51. By darkening this
      * slightly, we add a little bit of emphasis to the final calculation.
      */
-    color: rgb(10, 10, 10);
+    color: var(--color-ink);
   }
   .top35indicators {
     white-space: nowrap;
-    color: #3b3b7f;
+    color: var(--color-purple-text);
   }
   @media (max-width: 500px) {
     /* Hide age column and some text */

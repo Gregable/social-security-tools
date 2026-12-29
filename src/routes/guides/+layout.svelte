@@ -23,13 +23,13 @@ import './guide-styles.css';
   }
   :global(.guide-page p, .guide-page ul, .guide-page ol, .guide-page pre) {
     font-size: 1.4em;
-    color: #333;
+    color: var(--color-text);
     line-height: 1.6; /* Added for better readability */
   }
   :global(.guide-page p.postdate) {
     margin: 0.4em 0 1.5em 0;
     font-size: 0.8em;
-    color: #666;
+    color: var(--color-text-muted);
   }
   :global(.guide-page figure) {
     margin: 0;
@@ -40,7 +40,7 @@ import './guide-styles.css';
     width: 45%; /* Adjusted for better readability on desktop */
   }
   :global(.guide-page img) {
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-line-strong);
     max-width: 100%; /* Changed from 80vw */
     height: auto;
     /* Rounded edges */

@@ -5,6 +5,7 @@
   import { MonthDate, MonthDuration } from "#lib/month-time.ts";
   import { Recipient } from "#lib/recipient.ts";
   import { onMount } from "svelte";
+  import { onColorsChange } from "#lib/canvas-color.ts";
   import RecipientName from "./RecipientName.svelte";
   import Slider from "./Slider.svelte";
   import WorkAfterFilingNote from "./WorkAfterFilingNote.svelte";
@@ -81,6 +82,7 @@
 
     mounted_ = true;
     render();
+    return onColorsChange(render);
   });
 
   let mouseToggle_: boolean = true;
@@ -391,9 +393,9 @@
     <div style:height="362px"></div>
     <div
       class="selectedDateBox"
-      style:--selected-date-border-color="#337ab7"
-      style:--selected-date-text-color="#337ab7"
-      style:--filing-date-text-color="#337ab7"
+      style:--selected-date-border-color="var(--color-link)"
+      style:--selected-date-text-color="var(--color-link)"
+      style:--filing-date-text-color="var(--color-link)"
       class:hidden={lastMouseX_ <= 0}
     >
       {#if lastMouseX_ > 0}
@@ -473,17 +475,17 @@
   }
   .narrowWarningBox {
     box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -webkit-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -moz-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -o-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     margin: 6px 1em;
     padding: 10px;
   }
@@ -500,7 +502,7 @@
     z-index: 2;
   }
   p.sliderLabel span {
-    background-color: rgba(255, 255, 255, 0.7);
+    background-color: light-dark(rgba(255, 255, 255, 0.7), rgb(23 23 23 / 0.7));
   }
   .slider-box {
     /* Reserve space on canvas left for the dollar labels */

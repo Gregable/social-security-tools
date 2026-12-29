@@ -367,15 +367,15 @@ function formatInputValue(amount: Money): string {
   }
 
   .empty-state {
-    background: #f8f9fa;
-    border-left: 4px solid #1d4f91;
+    background: var(--color-panel);
+    border-left: 4px solid light-dark(#1d4f91, #5a8dd5);
     padding: 1em;
     border-radius: 4px;
   }
 
   .settings-card {
-    background: #f5faff;
-    border: 1px solid #91c2ff;
+    background: var(--color-panel);
+    border: 1px solid light-dark(#91c2ff, #608fc9);
     border-radius: 8px;
     padding: 1.25em 1.5em;
     margin: 1.5em 0;
@@ -384,7 +384,7 @@ function formatInputValue(amount: Money): string {
   .settings-card h3 {
     margin: 0 0 0.75em 0;
     font-size: 1.05em;
-    color: #1d4f91;
+    color: var(--color-steel-text);
   }
 
   .settings-card ul {
@@ -410,8 +410,8 @@ function formatInputValue(amount: Money): string {
 
   .ss-card,
   .adjustment-card {
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
     padding: 1.25em;
   }
@@ -420,12 +420,12 @@ function formatInputValue(amount: Money): string {
   .adjustment-card h3 {
     margin: 0 0 0.75em 0;
     font-size: 1.1em;
-    color: #1d4f91;
+    color: var(--color-steel-text);
   }
 
   .column-note {
     font-size: 0.85em;
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-weight: 400;
     margin-left: 0.35em;
   }
@@ -434,8 +434,8 @@ function formatInputValue(amount: Money): string {
     display: grid;
     gap: 0.75em;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    background: #ffffff;
-    border: 1px solid #e1e4e8;
+    background: var(--color-page);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
     padding: 1em;
   }
@@ -445,12 +445,12 @@ function formatInputValue(amount: Money): string {
     font-size: 0.8em;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 
   .field-value {
     font-weight: 600;
-    color: #1d3557;
+    color: var(--color-heading);
     display: inline-flex;
     flex-direction: column;
     gap: 0.25em;
@@ -459,15 +459,15 @@ function formatInputValue(amount: Money): string {
   .field-value code {
     font-family: "Courier New", monospace;
     font-weight: 600;
-    background: #edf2fb;
+    background: var(--color-blue-panel);
     padding: 0.15em 0.4em;
     border-radius: 4px;
-    color: #1d3557;
+    color: var(--color-heading);
   }
 
   .field-value small {
     font-weight: normal;
-    color: #495057;
+    color: var(--color-text-soft);
     line-height: 1.3;
   }
 
@@ -484,7 +484,7 @@ function formatInputValue(amount: Money): string {
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
     font-weight: 500;
   }

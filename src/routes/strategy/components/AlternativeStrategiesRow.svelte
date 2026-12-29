@@ -119,31 +119,31 @@
   <div class="legend">
     <span class="legend-label">vs optimal:</span>
     <span class="legend-item">
-      <span class="swatch" style="background-color: rgb(0, 100, 0);"></span>
+      <span class="swatch" style="background-color: var(--color-scale-best);"></span>
       Optimal
     </span>
     <span class="legend-item">
-      <span class="swatch" style="background-color: rgb(34, 139, 34);"></span>
+      <span class="swatch" style="background-color: var(--color-scale-close);"></span>
       99%+
     </span>
     <span class="legend-item">
-      <span class="swatch" style="background-color: rgb(100, 170, 50);"></span>
+      <span class="swatch" style="background-color: var(--color-scale-good);"></span>
       95–99%
     </span>
     <span class="legend-item">
-      <span class="swatch" style="background-color: rgb(190, 210, 50);"></span>
+      <span class="swatch" style="background-color: var(--color-scale-fair);"></span>
       90–95%
     </span>
     <span class="legend-item">
-      <span class="swatch" style="background-color: rgb(255, 215, 0);"></span>
+      <span class="swatch" style="background-color: var(--color-scale-low);"></span>
       85–90%
     </span>
     <span class="legend-item">
-      <span class="swatch" style="background-color: rgb(255, 165, 0);"></span>
+      <span class="swatch" style="background-color: var(--color-scale-lower);"></span>
       80–85%
     </span>
     <span class="legend-item">
-      <span class="swatch" style="background-color: rgb(220, 20, 60);"></span>
+      <span class="swatch" style="background-color: var(--color-scale-poor);"></span>
       &lt;80%
     </span>
   </div>
@@ -179,7 +179,7 @@
     min-width: 55px;
     font-weight: 600;
     font-size: 0.85rem;
-    color: #555;
+    color: var(--color-text-soft);
   }
 
   .strategies-row {
@@ -198,7 +198,7 @@
     border-radius: 4px;
     width: 70px;
     box-sizing: border-box;
-    color: #fff;
+    color: var(--color-on-solid);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     transition: transform 0.1s ease;
     cursor: default;
@@ -210,13 +210,13 @@
   }
 
   .strategy-box.optimal {
-    border: 2px solid #ffd700;
-    box-shadow: 0 0 6px rgba(255, 215, 0, 0.6);
+    border: 2px solid light-dark(#ffd700, #484021);
+    box-shadow: 0 0 6px light-dark(rgba(255, 215, 0, 0.6), rgb(152 126 0 / 0.96));
   }
 
   .strategy-box.placeholder {
-    background: #e0e0e0;
-    color: #999;
+    background: light-dark(#e0e0e0, #2c2c2c);
+    color: light-dark(#999, #959595);
     text-shadow: none;
     cursor: help;
   }
@@ -273,14 +273,14 @@
     align-items: center;
     gap: 0.4rem 0.85rem;
     font-size: 0.78rem;
-    color: #4b5563;
-    border-top: 1px solid #eef0f5;
+    color: var(--color-text-soft);
+    border-top: 1px solid var(--color-line);
     padding-top: 0.75rem;
   }
 
   .legend-label {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .legend-item {
@@ -293,7 +293,7 @@
     width: 14px;
     height: 12px;
     border-radius: 2px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgb(108 108 108 / 0.1));
     display: inline-block;
   }
 

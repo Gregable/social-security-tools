@@ -83,14 +83,20 @@ onMount(() => {
     </div>
     <div>
       <div>
-        <img
-          class="hero-image"
-          src="/laptop-piggybank.jpg"
-          width="1134"
-          height="882"
-          alt="Social Security retirement benefits calculator showing estimated monthly payments"
-          title="Social Security benefits calculator"
-        />
+        <picture>
+          <source
+            media="screen and (prefers-color-scheme: dark)"
+            srcset="/laptop-piggybank-dark.webp"
+          />
+          <img
+            class="hero-image"
+            src="/laptop-piggybank.jpg"
+            width="1134"
+            height="882"
+            alt="Social Security retirement benefits calculator showing estimated monthly payments"
+            title="Social Security benefits calculator"
+          />
+        </picture>
       </div>
     </div>
   </div>
@@ -273,12 +279,12 @@ onMount(() => {
     font-family: 'Lato';
     font-size: 14px;
     line-height: 1.42857143;
-    color: #333;
+    color: var(--color-text);
     margin: 0;
   }
 
   a {
-    color: #337ab7;
+    color: var(--color-link);
   }
 
   .hero-sub {
@@ -295,7 +301,7 @@ onMount(() => {
 
   .hero-tagline {
     margin: 0.4em 0 0;
-    color: #449d44;
+    color: var(--color-green-text-bright);
     font-weight: 700;
   }
 
@@ -335,13 +341,13 @@ onMount(() => {
   }
 
   h1 {
-    color: #060606;
+    color: var(--color-ink);
     margin-bottom: 2.8rem;
     font-weight: 700;
   }
 
   .section-label {
-    color: #a8a8a8;
+    color: light-dark(#a8a8a8, #959595);
     letter-spacing: 0.2rem;
     text-transform: uppercase;
     padding: 0px;
@@ -350,13 +356,13 @@ onMount(() => {
   }
 
   .section-title {
-    color: #060606;
+    color: var(--color-ink);
     margin-bottom: 1.2rem;
     font-weight: 700;
   }
 
   p {
-    color: #4b4b4b;
+    color: var(--color-text-soft);
     margin: 0 0 10px;
     padding: 0px;
   }
@@ -378,11 +384,11 @@ onMount(() => {
   }
 
   span#understand {
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   #footer {
-    background-color: #060606;
+    background-color: light-dark(#060606, #060606);
     padding: 10px;
     padding-bottom: 60px;
   }
@@ -396,15 +402,15 @@ onMount(() => {
   }
 
   #footer .section-title {
-    color: #ddd;
+    color: light-dark(#ddd, #959595);
   }
 
   #footer .section-label {
-    color: #888;
+    color: var(--color-text-faint);
   }
 
   #footer p {
-    color: #ccc;
+    color: light-dark(#ccc, #959595);
   }
 
   @media screen and (width > 700px) {

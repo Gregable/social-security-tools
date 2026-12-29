@@ -210,8 +210,8 @@ const faqs: FAQItem[] = [
 
 <style>
   .key-takeaways {
-    background-color: #fff3cd;
-    border: 2px solid #ffc107;
+    background-color: var(--color-amber-panel);
+    border: 2px solid var(--color-amber-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -219,7 +219,7 @@ const faqs: FAQItem[] = [
 
   .key-takeaways h3 {
     margin-top: 0;
-    color: #856404;
+    color: light-dark(#856404, #dcb96a);
     font-size: 1.2em;
   }
 

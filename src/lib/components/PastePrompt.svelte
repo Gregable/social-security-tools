@@ -360,8 +360,8 @@ function skipEarnings() {
   }
 
   .pasteCard {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 12px;
     padding: 1.5em;
     margin-bottom: 1.5em;
@@ -369,19 +369,19 @@ function skipEarnings() {
 
   .pasteCard h3 {
     margin: 0 0 0.25em 0;
-    color: #2c5f72;
+    color: var(--color-teal-text);
     text-align: center;
   }
 
   .subtitle {
     text-align: center;
-    color: #666;
+    color: var(--color-text-muted);
     margin: 0 0 1.25em 0;
     font-size: 0.95em;
   }
 
   .muted {
-    color: #888;
+    color: var(--color-text-faint);
     font-size: 0.9em;
   }
 
@@ -417,7 +417,7 @@ function skipEarnings() {
   .expandoHint {
     margin: 0.5em 0;
     font-size: 0.95em;
-    color: #555;
+    color: var(--color-text-soft);
   }
 
   /* Styled numbered steps */
@@ -436,7 +436,7 @@ function skipEarnings() {
   }
 
   ol.steps li strong {
-    color: #2c5f72;
+    color: var(--color-teal-text);
   }
 
   ol.steps li::before {
@@ -446,8 +446,8 @@ function skipEarnings() {
     top: 0;
     width: 1.75em;
     height: 1.75em;
-    background: #4a90a4;
-    color: white;
+    background: var(--color-teal-solid);
+    color: var(--color-on-solid);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -457,12 +457,12 @@ function skipEarnings() {
   }
 
   ol.steps a {
-    color: #4a90a4;
+    color: var(--color-teal-text-bright);
     font-weight: 500;
   }
 
   ol.steps a:hover {
-    color: #2c5f72;
+    color: var(--color-teal-text);
   }
 
   .pasteArea {
@@ -476,10 +476,10 @@ function skipEarnings() {
   /* Takes the paste box's place, at least as tall, so the eye stays put. */
   .pasteError {
     min-height: 100px;
-    border: 2px solid #d97706;
+    border: 2px solid light-dark(#d97706, #c97321);
     border-radius: 8px;
     padding: 12px;
-    background: #fffbeb;
+    background: var(--color-amber-panel);
     box-sizing: border-box;
     font-size: 16px;
     text-align: center;
@@ -490,7 +490,7 @@ function skipEarnings() {
   }
 
   .warningIcon {
-    color: #d97706;
+    color: light-dark(#d97706, #f5ab70);
     margin-right: 4px;
   }
 
@@ -502,25 +502,25 @@ function skipEarnings() {
     width: 100%;
     height: 100px;
     resize: none;
-    border: 2px dashed #4a90a4;
+    border: 2px dashed var(--color-teal-line);
     border-radius: 8px;
     margin: 0;
     padding: 12px;
     /* 16px or larger stops iOS Safari from zooming in when the box is tapped. */
     font-size: 16px;
-    background: #fff;
+    background: var(--color-page);
     box-sizing: border-box;
   }
 
   textarea:focus {
     outline: none;
-    border-color: #2c5f72;
-    background: #f8fafc;
+    border-color: light-dark(#2c5f72, #6195a9);
+    background: var(--color-panel);
   }
 
   textarea::placeholder {
     text-align: center;
-    color: #888;
+    color: var(--color-text-faint);
     padding-top: 30px;
   }
 
@@ -537,20 +537,20 @@ function skipEarnings() {
     gap: 4px;
     margin-bottom: 12px;
     padding: 8px 12px;
-    background: #e8f4e8;
+    background: var(--color-green-panel);
     border-radius: 6px;
     font-size: 0.85em;
-    color: #2d6a2d;
+    color: light-dark(#2d6a2d, #91d18e);
   }
 
   .privateDataNotice .learnMore {
-    color: #2d6a2d;
+    color: light-dark(#2d6a2d, #91d18e);
     text-decoration: underline;
     margin-left: 4px;
   }
 
   .privateDataNotice .learnMore:hover {
-    color: #1d4a1d;
+    color: light-dark(#1d4a1d, #9ccd99);
   }
 
   video {
@@ -565,7 +565,7 @@ function skipEarnings() {
 
   .expandoContents h4 {
     margin: 1.5em 0 0.5em 0;
-    color: #2c5f72;
+    color: var(--color-teal-text);
   }
 
   .expandoContents h4:first-child {
@@ -590,10 +590,10 @@ function skipEarnings() {
   }
 
   button {
-    background: #4ac15a;
+    background: var(--color-green-solid);
     border: 0 none;
     border-radius: 36px;
-    color: #fff;
+    color: var(--color-on-solid);
     font-size: 14px;
     padding: 2px 0px;
     margin: 5px 0px;
@@ -603,12 +603,12 @@ function skipEarnings() {
 
   button:disabled,
   button:disabled:hover {
-    background: #ccc;
+    background: light-dark(#ccc, #404040);
     cursor: not-allowed;
   }
 
   button:hover {
-    background: #2aa13a;
+    background: var(--color-green-solid-strong);
   }
 
   button ico {
@@ -621,25 +621,25 @@ function skipEarnings() {
     max-width: 480px;
     margin: 1.5em auto;
     padding: 15px 20px;
-    background: #f5f5f5;
-    border: 1px solid #ddd;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     text-align: center;
   }
 
   .skipEarnings p {
     margin: 0 0 12px 0;
-    color: #555;
+    color: var(--color-text-soft);
     font-size: 14px;
   }
 
   .skipButton {
-    background: #6b8e9f;
+    background: var(--color-teal-solid);
     padding: 8px 20px;
   }
 
   .skipButton:hover {
-    background: #4a6d7e;
+    background: light-dark(#4a6d7e, #217191);
   }
 
   /** Desktop **/

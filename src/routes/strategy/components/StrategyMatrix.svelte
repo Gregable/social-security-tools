@@ -204,7 +204,7 @@ function getCellStyle(
   const cell = results.get(i, j);
   if (cell) {
     const filingAge: MonthDuration = cell[`filingAge${recipientIdx + 1}`];
-    const backgroundColor = getMonthYearColor(
+    const color = getMonthYearColor(
       filingAge.asMonths(),
       MonthDuration.initFromYearsMonths({
         years: 62,
@@ -215,7 +215,7 @@ function getCellStyle(
         months: 0,
       }).asMonths()
     );
-    style += `background-color: ${backgroundColor}; `;
+    style += `--cell-light: ${color.light}; --cell-dark: ${color.dark}; `;
   }
 
   let bordersRemoved = 0;
@@ -477,14 +477,14 @@ function handleCellSelect(position: CellPosition) {
 <style>
   .matrix-container {
     margin-top: 1rem;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 1rem;
-    background-color: #ffffff;
+    background-color: var(--color-page);
   }
 
   .recipient-matrix {
-    background-color: #f9fff8;
+    background-color: light-dark(#f9fff8, #1e2820);
   }
 
   .matrix-title {
@@ -496,7 +496,7 @@ function handleCellSelect(position: CellPosition) {
 
   .matrix-title h4 {
     margin: 0;
-    color: #0056b3;
+    color: var(--color-blue-text-strong);
   }
 
   .strategy-grid-container {
@@ -543,7 +543,7 @@ function handleCellSelect(position: CellPosition) {
   }
 
   .recipient-header {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: bold;
     font-size: 0.9rem;
     padding: 0.75rem 0.5rem;
@@ -572,14 +572,14 @@ function handleCellSelect(position: CellPosition) {
   }
 
   .age-header {
-    background-color: #e9ecef;
-    color: #495057;
+    background-color: var(--color-panel-strong);
+    color: var(--color-text-soft);
     font-weight: 600;
     font-size: 0.8rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-line);
     min-width: 0;
     min-height: 0;
     width: 100%;
@@ -595,7 +595,7 @@ function handleCellSelect(position: CellPosition) {
   }
 
   .empty-corner {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     min-width: 2rem;
     min-height: 2rem;
   }
@@ -604,8 +604,8 @@ function handleCellSelect(position: CellPosition) {
   .header-hover-overlay {
     position: fixed;
     z-index: 1000;
-    background: white;
-    border: 1px solid #ccc;
+    background: var(--color-page);
+    border: 1px solid var(--color-line-strong);
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     padding: 0;
@@ -616,12 +616,12 @@ function handleCellSelect(position: CellPosition) {
   }
 
   .overlay-header {
-    background: #f8f9fa;
+    background: var(--color-panel);
     padding: 0.75rem;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
     border-radius: 7px 7px 0 0;
     font-weight: bold;
-    color: #0056b3;
+    color: var(--color-blue-text-strong);
     font-size: 0.95rem;
   }
 
@@ -639,7 +639,7 @@ function handleCellSelect(position: CellPosition) {
   }
 
   .age-range-dash {
-    color: #bbb;
+    color: light-dark(#bbb, #959595);
     font-weight: normal;
   }
 </style>

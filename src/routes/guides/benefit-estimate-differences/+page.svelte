@@ -592,14 +592,14 @@ const faqs: FAQItem[] = [
 
   .rule-table th,
   .rule-table td {
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-line-strong);
     padding: 8px 16px;
     text-align: left;
     vertical-align: top;
   }
 
   .rule-table th {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   @media (max-width: 480px) {
@@ -611,7 +611,7 @@ const faqs: FAQItem[] = [
 
   .table-note {
     font-size: 0.9em;
-    color: #555;
+    color: var(--color-text-soft);
     margin-top: -8px;
   }
 </style>

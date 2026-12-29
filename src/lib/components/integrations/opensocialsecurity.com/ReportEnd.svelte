@@ -136,7 +136,7 @@ function formatPia(person: Recipient | null): string {
   }
 
   .text a {
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
     font-weight: 500;
     display: inline-flex;

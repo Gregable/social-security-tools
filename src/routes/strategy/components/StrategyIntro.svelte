@@ -204,12 +204,12 @@
 
 <style>
   .intro {
-    --rule: #d6dce6;
-    --quiet: #596273;
+    --rule: var(--color-line);
+    --quiet: var(--color-text-soft);
     margin-top: 3.5rem;
     padding: 3.25rem 0 4rem;
-    background: #f4f6fa;
-    color: #4b4b4b;
+    background: var(--color-panel);
+    color: var(--color-text-soft);
   }
 
   /* Above 768px this is the site header's side padding (Header.svelte), so
@@ -229,7 +229,7 @@
   h4 {
     font-family: inherit;
     font-weight: 700;
-    color: #0b0c0c;
+    color: var(--color-ink);
   }
 
   /* Sized like the picker's "Who are we calculating for?", its sibling. */
@@ -286,11 +286,11 @@
     gap: 0.55rem;
     margin: 0 0 0.85rem;
     /* The icon takes this color; the name beside it is set darker. */
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .topic-name {
-    color: #0b0c0c;
+    color: var(--color-ink);
     font-size: 1.05rem;
     font-weight: 700;
   }
@@ -298,7 +298,7 @@
   .example-tag {
     margin-left: auto;
     padding: 0.12rem 0.5rem;
-    border: 1px solid #cfd6e1;
+    border: 1px solid var(--color-line-strong);
     border-radius: 999px;
     color: var(--quiet);
     font-size: 0.62rem;
@@ -310,12 +310,12 @@
   .figure {
     margin: 0 0 1.25rem;
     overflow: hidden;
-    background: #fff;
-    border: 1px solid #dde2ea;
+    background: var(--color-page);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     box-shadow:
-      0 1px 2px rgba(16, 24, 40, 0.05),
-      0 12px 24px -14px rgba(16, 24, 40, 0.22);
+      0 1px 2px light-dark(rgba(16, 24, 40, 0.05), rgb(0 0 0 / 0.13)),
+      0 12px 24px -14px light-dark(rgba(16, 24, 40, 0.22), rgb(0 0 0 / 0.57));
   }
 
   .figure img {
@@ -330,7 +330,7 @@
      overflow: hidden cuts that card off. */
   .figure--answer {
     aspect-ratio: 553 / 226;
-    background: #f7f8fd;
+    background: var(--color-panel);
   }
 
   .figure--wide {
@@ -384,7 +384,7 @@
   /* Darker than the site's usual link blue, which is too faint on the
      band's tint. */
   a {
-    color: #005ea5;
+    color: var(--color-blue-text-strong);
   }
 
   .start {
@@ -394,7 +394,7 @@
 
   .start-label {
     margin: 0 0 0.9rem;
-    color: #0b0c0c;
+    color: var(--color-ink);
     font-size: 1.1rem;
     font-weight: 700;
   }
@@ -411,10 +411,10 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.6rem 1.1rem;
-    background: #fff;
-    border: 2px solid #d5dae3;
+    background: var(--color-page);
+    border: 2px solid var(--color-line);
     border-radius: 8px;
-    color: #0b0c0c;
+    color: var(--color-ink);
     font-family: inherit;
     font-size: 1rem;
     font-weight: 700;
@@ -425,13 +425,13 @@
   }
 
   .start-choice :global(svg) {
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .start-choice:hover,
   .start-choice:focus {
-    border-color: #005ea5;
-    background: #f0f7fc;
+    border-color: light-dark(#005ea5, #4490db);
+    background: var(--color-panel);
     outline: none;
   }
 

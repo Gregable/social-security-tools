@@ -425,8 +425,8 @@ const faqs: FAQItem[] = [
 
 <style>
   .key-takeaways {
-    background-color: #e8f5e9;
-    border: 1px solid #4caf50;
+    background-color: var(--color-green-panel);
+    border: 1px solid var(--color-green-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -434,7 +434,7 @@ const faqs: FAQItem[] = [
 
   .key-takeaways h3 {
     margin-top: 0;
-    color: #2e7d32;
+    color: var(--color-green-text);
     font-size: 1.2em;
   }
 
@@ -449,8 +449,8 @@ const faqs: FAQItem[] = [
   }
 
   .example-box {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 15px 20px;
     margin: 20px 0;
@@ -458,7 +458,7 @@ const faqs: FAQItem[] = [
 
   .example-box h4 {
     margin-top: 0;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .example-box ul {
@@ -476,13 +476,13 @@ const faqs: FAQItem[] = [
   .earnings-table th,
   .earnings-table td {
     padding: 8px 6px;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .earnings-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: 600;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .earnings-table .year {
@@ -503,7 +503,7 @@ const faqs: FAQItem[] = [
   .earnings-table .symbol-x,
   .earnings-table .symbol-eq {
     text-align: center;
-    color: #6b6bbf;
+    color: light-dark(#6b6bbf, #b1b5ff);
     font-weight: 600;
     padding: 8px 10px;
   }
@@ -524,7 +524,7 @@ const faqs: FAQItem[] = [
     padding-left: 4px;
     padding-right: 0;
     font-weight: 500;
-    color: #1a1a1a;
+    color: light-dark(#1a1a1a, #f2f2f2);
   }
 
   .earnings-table .spacer {
@@ -532,16 +532,16 @@ const faqs: FAQItem[] = [
   }
 
   .earnings-table tbody tr:nth-child(odd) {
-    background-color: #f8f9fc;
+    background-color: var(--color-panel);
   }
 
   .earnings-table tbody tr:hover {
-    background-color: #eef2ff;
+    background-color: var(--color-blue-panel);
   }
 
   .highlight-box {
-    background-color: #e3f2fd;
-    border-left: 4px solid #2196f3;
+    background-color: var(--color-blue-panel);
+    border-left: 4px solid var(--color-blue-line);
     padding: 15px 20px;
     margin: 20px 0;
     border-radius: 0 8px 8px 0;
@@ -562,26 +562,26 @@ const faqs: FAQItem[] = [
   .comparison-table td {
     padding: 12px 15px;
     text-align: left;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .comparison-table th {
-    background-color: #f8f9fa;
+    background-color: var(--color-panel);
     font-weight: 600;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .comparison-table tbody tr:hover {
-    background-color: #f8f9fa;
+    background-color: var(--color-panel);
   }
 
   .comparison-table td:first-child {
-    color: #666;
+    color: var(--color-text-muted);
     font-size: 0.9em;
   }
 
   .faq-section h3 {
-    color: #2c3e50;
+    color: var(--color-heading);
     margin-top: 1.5em;
     margin-bottom: 0.5em;
     font-size: 1.1em;

@@ -62,10 +62,10 @@ export let earningsRecords: ReadonlyArray<EarningRecord> = [];
     font-size: 14px;
   }
   tr:not(:last-child) {
-    border-bottom: 2px solid #ccc;
+    border-bottom: 2px solid var(--color-line-strong);
   }
   tbody tr:nth-child(odd) {
-    background-color: #e9e9ff;
+    background-color: light-dark(#e9e9ff, #24232e);
   }
   .workyear {
     text-align: left;
@@ -96,7 +96,7 @@ export let earningsRecords: ReadonlyArray<EarningRecord> = [];
   }
   .maxlabel {
     font-size: 10px;
-    color: #666;
+    color: var(--color-text-muted);
   }
   /* TODO: This may be easier with a grid than a table */
   @media (max-width: 600px) {

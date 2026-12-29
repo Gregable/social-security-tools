@@ -187,7 +187,7 @@ function panelLegend(p: RcpPerson): string {
   }
 
   .howto a {
-    color: #1976d2;
+    color: var(--color-blue-text);
   }
 
   /* Replicas of Chartplotter's Guided Setup button and step tabs, so the
@@ -195,10 +195,10 @@ function panelLegend(p: RcpPerson): string {
   .rcp-button {
     display: inline-block;
     padding: 1px 8px;
-    border: 1px solid #1d4ed8;
+    border: 1px solid light-dark(#1d4ed8, #6189e1);
     border-radius: 8px;
-    background: #2563eb;
-    color: #fff;
+    background: light-dark(#2563eb, #3566ce);
+    color: var(--color-on-solid);
     font-weight: 650;
     white-space: nowrap;
   }
@@ -207,8 +207,8 @@ function panelLegend(p: RcpPerson): string {
     display: inline-block;
     padding: 1px 8px;
     border-radius: 8px;
-    background: #e8f1fb;
-    color: #185a91;
+    background: var(--color-blue-panel);
+    color: var(--color-steel-text);
     font-size: 0.9em;
     font-weight: 600;
     white-space: nowrap;
@@ -237,15 +237,15 @@ function panelLegend(p: RcpPerson): string {
   .rcp-fieldset {
     margin: 0;
     min-width: 0;
-    border: 1px solid #d7e1ea;
+    border: 1px solid var(--color-line);
     border-radius: 10px;
     padding: 12px 14px;
-    background: #fff;
+    background: var(--color-page);
   }
 
   .rcp-fieldset legend {
     padding: 0 6px;
-    color: #173a5e;
+    color: light-dark(#173a5e, #9ac2ed);
     font-weight: 700;
   }
 
@@ -254,7 +254,7 @@ function panelLegend(p: RcpPerson): string {
   }
 
   .text .note {
-    color: #64748b;
+    color: var(--color-text-muted);
     font-size: 0.9em;
     margin: 0.5em 0;
   }

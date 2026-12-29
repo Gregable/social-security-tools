@@ -416,8 +416,8 @@ import GuideByline from "../GuideByline.svelte";
 
 <style>
   .key-takeaways {
-    background-color: #e8f4fd;
-    border: 2px solid #4a90e2;
+    background-color: var(--color-blue-panel);
+    border: 2px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -425,7 +425,7 @@ import GuideByline from "../GuideByline.svelte";
 
   .key-takeaways h3 {
     margin-top: 0;
-    color: #2c5282;
+    color: var(--color-steel-text);
     font-size: 1.2em;
   }
 
@@ -440,8 +440,8 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .warning-box {
-    background-color: #fff3cd;
-    border-left: 4px solid #ffc107;
+    background-color: var(--color-amber-panel);
+    border-left: 4px solid var(--color-amber-line);
     padding: 15px;
     margin: 20px 0;
     border-radius: 4px;

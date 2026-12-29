@@ -499,7 +499,7 @@ schema.tags = [
   .wep-table td {
     padding: 10px 25px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .wep-table th:first-child,
@@ -508,17 +508,17 @@ schema.tags = [
   }
 
   .wep-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: 600;
   }
 
   .wep-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .callout {
-    background-color: #e8f4fd;
-    border: 1px solid #4a90d9;
+    background-color: var(--color-blue-panel);
+    border: 1px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -529,7 +529,7 @@ schema.tags = [
   }
 
   .faq h3 {
-    color: #2c3e50;
+    color: var(--color-heading);
     margin-top: 1.5em;
     margin-bottom: 0.5em;
   }

@@ -1333,9 +1333,9 @@
   .stale-banner {
     margin: 0.75rem auto;
     padding: 0.7rem 0.95rem;
-    background: #fef8ec;
-    border: 1px solid #e8cf9a;
-    color: #7a5606;
+    background: var(--color-amber-panel);
+    border: 1px solid light-dark(#e8cf9a, #4b3e21);
+    color: light-dark(#7a5606, #dfb774);
     border-radius: 6px;
     font-size: 0.9rem;
   }
@@ -1353,7 +1353,7 @@
   }
 
   .page-hero__title {
-    color: #060606;
+    color: var(--color-ink);
     font-family: inherit;
     font-size: 2.5rem;
     font-weight: 900;
@@ -1363,11 +1363,11 @@
   }
 
   .page-hero__title .accent {
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .page-hero__lede {
-    color: #4b4b4b;
+    color: var(--color-text-soft);
     font-family: inherit;
     font-size: 1.125rem;
     line-height: 1.55;
@@ -1378,7 +1378,7 @@
   .page-hero__lede em {
     font-style: normal;
     font-weight: 700;
-    color: #333;
+    color: var(--color-text);
   }
 
   @media (max-width: 640px) {
@@ -1413,7 +1413,7 @@
   }
 
   .tunable-sticky-outer {
-    background: rgba(255, 255, 255, 0.95);
+    background: light-dark(rgba(255, 255, 255, 0.95), rgb(23 23 23 / 0.95));
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     transition:

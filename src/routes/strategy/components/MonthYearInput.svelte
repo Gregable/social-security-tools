@@ -160,7 +160,7 @@
     padding: 0;
     font-weight: 600;
     font-size: 0.9rem;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
   .month-year-label.prominent {
     font-size: 0.95rem;
@@ -175,10 +175,10 @@
     font-size: 1rem;
     line-height: 1.4;
     padding: 0.65rem 0.85rem;
-    border: 1.5px solid #d1d5db;
+    border: 1.5px solid var(--color-line-strong);
     border-radius: 6px;
-    background-color: white;
-    color: #0b0c0c;
+    background-color: var(--color-page);
+    color: var(--color-ink);
     font-family: inherit;
     appearance: none;
     transition:
@@ -200,20 +200,20 @@
   .month-select:focus,
   .year-input:focus {
     outline: none;
-    border-color: #081d88;
-    box-shadow: 0 0 0 3px rgba(8, 29, 136, 0.15);
+    border-color: var(--color-navy-line);
+    box-shadow: 0 0 0 3px light-dark(rgba(8, 29, 136, 0.15), rgb(0 0 0 / 0.39));
   }
   .month-select.invalid,
   .year-input.invalid {
-    border-color: #d4351c;
-    background-color: #fef5f5;
+    border-color: var(--color-red-line);
+    background-color: light-dark(#fef5f5, #2e2121);
   }
   .month-select.invalid:focus,
   .year-input.invalid:focus {
-    box-shadow: 0 0 0 3px rgba(212, 53, 28, 0.15);
+    box-shadow: 0 0 0 3px light-dark(rgba(212, 53, 28, 0.15), rgb(193 95 77 / 0.24));
   }
   .error-message {
-    color: #d4351c;
+    color: var(--color-red-text);
     font-size: 0.85rem;
     margin-top: 0.15rem;
   }

@@ -539,15 +539,15 @@ The calculator also shows you the "cutoff" indexed earnings amount: the
 
 <style>
   .highlight-box {
-    background-color: #f0f8ff;
-    border-left: 4px solid #0066cc;
+    background-color: var(--color-panel);
+    border-left: 4px solid light-dark(#0066cc, #4e8ddf);
     padding: 1rem;
     margin: 1.5rem 0;
   }
 
   .example-box {
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 4px;
     padding: 1rem;
     margin: 1.5rem 0;
@@ -555,12 +555,12 @@ The calculator also shows you the "cutoff" indexed earnings amount: the
 
   .example-box h4 {
     margin-top: 0;
-    color: #333;
+    color: var(--color-text);
   }
 
   .formula-box {
-    background-color: #fff5ee;
-    border: 2px solid #ff8c00;
+    background-color: light-dark(#fff5ee, #2c231b);
+    border: 2px solid var(--color-orange-line);
     border-radius: 4px;
     padding: 1rem;
     margin: 1.5rem 0;
@@ -576,25 +576,25 @@ The calculator also shows you the "cutoff" indexed earnings amount: the
   }
 
   h1 {
-    color: #2c3e50;
-    border-bottom: 3px solid #3498db;
+    color: var(--color-heading);
+    border-bottom: 3px solid var(--color-blue-line);
     padding-bottom: 0.5rem;
   }
 
   h2 {
-    color: #34495e;
+    color: var(--color-heading);
     margin-top: 2rem;
     margin-bottom: 1rem;
   }
 
   h3 {
-    color: #555;
+    color: var(--color-text-soft);
     margin-top: 1.5rem;
     margin-bottom: 0.75rem;
   }
 
   a {
-    color: #3498db;
+    color: var(--color-guide-link);
     text-decoration: none;
   }
 
@@ -612,8 +612,8 @@ The calculator also shows you the "cutoff" indexed earnings amount: the
   }
 
   .indexing-example {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -621,7 +621,7 @@ The calculator also shows you the "cutoff" indexed earnings amount: the
 
   .indexing-example h4 {
     margin-top: 0;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .indexing-example table,
@@ -637,31 +637,31 @@ The calculator also shows you the "cutoff" indexed earnings amount: the
   .aime-table td {
     padding: 10px 12px;
     text-align: left;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .indexing-example th,
   .aime-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: bold;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .indexing-example tbody tr:hover,
   .aime-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .table-note {
     font-size: 0.9em;
-    color: #666;
+    color: var(--color-text-muted);
     font-style: italic;
     margin-top: 10px;
   }
 
   .aime-table {
-    background-color: #f0f8ff;
-    border: 1px solid #4a90e2;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 15px;
     margin: 20px 0;

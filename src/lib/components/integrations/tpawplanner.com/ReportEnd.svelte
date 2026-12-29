@@ -210,7 +210,7 @@ function startHint(entry: TpawIncomeEntry): string {
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
   }
 
@@ -224,7 +224,7 @@ function startHint(entry: TpawIncomeEntry): string {
   }
 
   .you-choice {
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--color-line);
     border-radius: 6px;
     padding: 0.75em 1em;
     margin: 1em 0;
@@ -255,8 +255,8 @@ function startHint(entry: TpawIncomeEntry): string {
 
   .steps {
     margin: 0;
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
     padding: 0.75em 1em;
   }
@@ -269,12 +269,12 @@ function startHint(entry: TpawIncomeEntry): string {
   }
 
   .step + .step {
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--color-line);
   }
 
   .step dt {
     font-weight: 600;
-    color: #495057;
+    color: var(--color-text-soft);
   }
 
   .step dd {
@@ -292,16 +292,16 @@ function startHint(entry: TpawIncomeEntry): string {
 
   .value {
     font-weight: 600;
-    color: #1d3557;
+    color: var(--color-heading);
   }
 
   .hint {
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-size: 0.9em;
   }
 
   .note {
-    color: #495057;
+    color: var(--color-text-soft);
     font-size: 0.95em;
   }
 

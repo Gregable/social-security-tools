@@ -233,12 +233,12 @@
   }
 
   function getColor(percentOfOptimal: number, isOptimal: boolean): string {
-    if (isOptimal) return "rgb(0, 100, 0)";
-    if (percentOfOptimal >= 95) return "rgb(34, 139, 34)";
-    if (percentOfOptimal >= 90) return "rgb(154, 205, 50)";
-    if (percentOfOptimal >= 85) return "rgb(255, 215, 0)";
-    if (percentOfOptimal >= 80) return "rgb(255, 165, 0)";
-    return "rgb(220, 20, 60)";
+    if (isOptimal) return "var(--color-scale-best)";
+    if (percentOfOptimal >= 95) return "var(--color-scale-close)";
+    if (percentOfOptimal >= 90) return "var(--color-scale-fair-green)";
+    if (percentOfOptimal >= 85) return "var(--color-scale-low)";
+    if (percentOfOptimal >= 80) return "var(--color-scale-lower)";
+    return "var(--color-scale-poor)";
   }
 
   // The optimal-cell indices are derived from the recipients' optimal filing
@@ -546,27 +546,27 @@
     <div class="legend">
       <span class="legend-label">NPV vs optimal:</span>
       <span class="legend-item"
-        ><span class="swatch" style:background-color="rgb(0, 100, 0)"></span
+        ><span class="swatch" style:background-color="var(--color-scale-best)"></span
         >Optimal</span
       >
       <span class="legend-item"
-        ><span class="swatch" style:background-color="rgb(34, 139, 34)"></span
+        ><span class="swatch" style:background-color="var(--color-scale-close)"></span
         >95–100%</span
       >
       <span class="legend-item"
-        ><span class="swatch" style:background-color="rgb(154, 205, 50)"></span
+        ><span class="swatch" style:background-color="var(--color-scale-fair-green)"></span
         >90–95%</span
       >
       <span class="legend-item"
-        ><span class="swatch" style:background-color="rgb(255, 215, 0)"></span
+        ><span class="swatch" style:background-color="var(--color-scale-low)"></span
         >85–90%</span
       >
       <span class="legend-item"
-        ><span class="swatch" style:background-color="rgb(255, 165, 0)"></span
+        ><span class="swatch" style:background-color="var(--color-scale-lower)"></span
         >80–85%</span
       >
       <span class="legend-item"
-        ><span class="swatch" style:background-color="rgb(220, 20, 60)"></span
+        ><span class="swatch" style:background-color="var(--color-scale-poor)"></span
         >&lt;80%</span
       >
     </div>
@@ -584,20 +584,20 @@
     text-align: center;
     padding: 1.5rem;
     font-style: italic;
-    color: #666;
+    color: var(--color-text-muted);
   }
 
   .info-panel {
-    background: #fff;
-    border: 1px solid #e5e7eb;
+    background: var(--color-page);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 0.85rem 1rem;
     transition: border-color 0.15s ease;
   }
 
   .info-panel.is-pinned {
-    border-color: #c7a008;
-    box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.4);
+    border-color: light-dark(#c7a008, #ac8700);
+    box-shadow: 0 0 0 1px light-dark(rgba(255, 215, 0, 0.4), rgb(152 126 0 / 0.64));
   }
 
   .info-panel-header {
@@ -610,7 +610,7 @@
   .info-eyebrow {
     font-size: 0.7rem;
     font-weight: 700;
-    color: #6b7280;
+    color: var(--color-text-muted);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -629,7 +629,7 @@
 
   .info-hint-pin {
     font-size: 0.72rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-style: italic;
   }
 
@@ -646,19 +646,19 @@
 
   .info-label {
     font-size: 0.85rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
     font-weight: 500;
   }
 
   .info-value {
     font-size: 0.95rem;
-    color: #060606;
+    color: var(--color-ink);
     font-weight: 600;
   }
 
   .info-delta .info-label {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .delta-amount {
@@ -668,22 +668,22 @@
   }
 
   .delta-loss {
-    color: #b91c1c;
+    color: light-dark(#b91c1c, #ffa095);
   }
 
   .delta-optimal {
-    color: #166534;
+    color: light-dark(#166534, #88d29a);
     font-weight: 700;
   }
 
   .delta-pct {
     font-size: 0.78rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-weight: 500;
   }
 
   .info-hint {
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-style: italic;
     text-align: center;
     padding: 0.5rem 0;
@@ -693,22 +693,22 @@
   .grid-wrapper {
     display: grid;
     overflow: auto;
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-line);
     border-radius: 4px;
     cursor: crosshair;
     align-self: center;
     max-width: 100%;
-    background: #fff;
+    background: var(--color-page);
   }
 
   .corner-cell {
-    background: #e0e0e0;
+    background: light-dark(#e0e0e0, #2c2c2c);
   }
 
   .column-header-cell {
-    background: #f0f0f0;
-    border-right: 1px solid #ddd;
-    border-bottom: 1px solid #ccc;
+    background: var(--color-panel-strong);
+    border-right: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line-strong);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -718,15 +718,15 @@
   }
 
   .column-header-cell.highlighted {
-    background: #558855;
-    color: #fff;
+    background: light-dark(#558855, #497b49);
+    color: var(--color-on-solid);
     font-weight: bold;
   }
 
   .row-header-cell {
-    background: #f0f0f0;
-    border-right: 1px solid #ccc;
-    border-bottom: 1px solid #ddd;
+    background: var(--color-panel-strong);
+    border-right: 1px solid var(--color-line-strong);
+    border-bottom: 1px solid var(--color-line);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -736,25 +736,25 @@
   }
 
   .row-header-cell.highlighted {
-    background: #dd6600;
-    color: #fff;
+    background: light-dark(#dd6600, #b64400);
+    color: var(--color-on-solid);
     font-weight: bold;
   }
 
   .recipient-header {
-    background: #f0f0f0;
+    background: var(--color-panel-strong);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: bold;
     font-size: 0.8rem;
-    color: #333;
+    color: var(--color-text);
   }
 
   .collapsed-note {
     margin: 0;
     font-size: 0.85rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
     line-height: 1.5;
   }
 
@@ -777,7 +777,7 @@
   }
 
   .data-cell.hovered {
-    border: 3px solid #ffffff !important;
+    border: 3px solid light-dark(#ffffff, #424242) !important;
     box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
     z-index: 10;
     position: relative;
@@ -785,8 +785,8 @@
   }
 
   .data-cell.pinned {
-    border: 3px solid #ffd700 !important;
-    box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+    border: 3px solid light-dark(#ffd700, #484021) !important;
+    box-shadow: 0 0 12px light-dark(rgba(255, 215, 0, 0.6), rgb(152 126 0 / 0.96));
     z-index: 15;
     position: relative;
     transform: scale(1.15);
@@ -812,12 +812,12 @@
     align-items: center;
     gap: 0.4rem 0.85rem;
     font-size: 0.78rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
   }
 
   .legend-label {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .legend-item {
@@ -830,7 +830,7 @@
     width: 14px;
     height: 12px;
     border-radius: 2px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgb(108 108 108 / 0.1));
     display: inline-block;
   }
 

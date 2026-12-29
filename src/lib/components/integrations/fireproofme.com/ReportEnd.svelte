@@ -504,7 +504,7 @@ function formatAnnualRaw(amount: Money): string {
   }
 
   .text a {
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
     font-weight: 500;
     display: inline-flex;
@@ -523,8 +523,8 @@ function formatAnnualRaw(amount: Money): string {
   }
 
   .info-note {
-    background: #e3f2fd;
-    border-left: 4px solid #1976d2;
+    background: var(--color-blue-panel);
+    border-left: 4px solid var(--color-blue-line-strong);
     padding: 0.75em 1em;
     margin: 1em 0;
     border-radius: 4px;
@@ -532,8 +532,8 @@ function formatAnnualRaw(amount: Money): string {
   }
 
   .settings-card {
-    background: #f5faff;
-    border: 1px solid #91c2ff;
+    background: var(--color-panel);
+    border: 1px solid light-dark(#91c2ff, #608fc9);
     border-radius: 8px;
     padding: 1.25em 1.5em;
     margin: 1.5em 0;
@@ -542,7 +542,7 @@ function formatAnnualRaw(amount: Money): string {
   .settings-card h3 {
     margin: 0 0 0.75em 0;
     font-size: 1.05em;
-    color: #1d4f91;
+    color: var(--color-steel-text);
   }
 
   .settings-card ul {
@@ -566,12 +566,12 @@ function formatAnnualRaw(amount: Money): string {
   .entry-item h3 {
     margin: 0 0 0.75em 0;
     font-size: 1.1em;
-    color: #1976d2;
+    color: var(--color-blue-text);
   }
 
   .fireproof-card {
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
     padding: 1em;
   }
@@ -597,7 +597,7 @@ function formatAnnualRaw(amount: Money): string {
     font-size: 0.8em;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: #6c757d;
+    color: var(--color-text-muted);
     margin-bottom: 0.25em;
   }
 
@@ -609,13 +609,13 @@ function formatAnnualRaw(amount: Money): string {
 
   .field-value {
     font-weight: 600;
-    color: #1d3557;
+    color: var(--color-heading);
     font-family: 'Courier New', monospace;
   }
 
   .field-hint {
     font-size: 0.85em;
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-weight: normal;
   }
 
@@ -624,16 +624,16 @@ function formatAnnualRaw(amount: Money): string {
     align-items: center;
     justify-content: center;
     padding: 0.25em;
-    background: #1976d2;
-    color: white;
-    border: 1px solid #1565c0;
+    background: var(--color-blue-solid);
+    color: var(--color-on-solid);
+    border: 1px solid light-dark(#1565c0, #4e8ddf);
     border-radius: 0.25rem;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .copy-btn:hover {
-    background: #1565c0;
+    background: var(--color-blue-solid-strong);
     transform: translateY(-1px);
   }
 

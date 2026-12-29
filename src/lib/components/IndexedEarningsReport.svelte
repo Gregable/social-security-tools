@@ -163,7 +163,7 @@ $: totalRecords = records($recipient);
     font-size: calc(min(3.8vw, 20px));
     font-weight: 700;
     letter-spacing: 0.04rem;
-    color: #443378;
+    color: var(--color-purple-text);
   }
   .nowrap {
     white-space: nowrap;

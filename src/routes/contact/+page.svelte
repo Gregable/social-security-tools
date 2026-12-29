@@ -98,14 +98,14 @@ const pageImageAlt = 'Contact the Social Security Calculator developer';
 
   h1 {
     font-size: 2.5em;
-    color: #2c3e50;
-    border-bottom: 3px solid #3498db;
+    color: var(--color-heading);
+    border-bottom: 3px solid var(--color-blue-line);
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
   }
 
   h3 {
-    color: #34495e;
+    color: var(--color-heading);
     margin-top: 2rem;
     margin-bottom: 0.75rem;
   }
@@ -113,7 +113,7 @@ const pageImageAlt = 'Contact the Social Security Calculator developer';
   p,
   ul {
     font-size: 1.4em;
-    color: #333;
+    color: var(--color-text);
     line-height: 1.6;
   }
 
@@ -122,7 +122,7 @@ const pageImageAlt = 'Contact the Social Security Calculator developer';
   }
 
   a {
-    color: #3498db;
+    color: var(--color-guide-link);
     text-decoration: none;
   }
 
