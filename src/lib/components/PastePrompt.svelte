@@ -44,8 +44,8 @@ import { Money } from '#lib/money.ts';
 import { Recipient } from '#lib/recipient.ts';
 import { parsePaste } from '#lib/ssa-parse.ts';
 import { detectWrongSsaPage, type WrongSsaPage } from '#lib/wrong-ssa-page.ts';
-import CopyPasteDemoMp4 from '#lib/videos/copy-paste-demo.mp4';
-import CopyPasteDemoPoster from '#lib/videos/copy-paste-demo-poster.jpg';
+import { COPY_PASTE_DEMO } from '#lib/videos/index.ts';
+import DemoVideo from './DemoVideo.svelte';
 
 // Called with the new Recipient, and how it was entered, after a successful
 // paste, a PIA entry, or a skip.
@@ -228,17 +228,10 @@ function skipEarnings() {
         expandedText="Hide"
         ontoggle={(expanded) => trackHelp('copy_example', expanded)}
       >
-        <video
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          poster={CopyPasteDemoPoster}
-          title="Animation showing a user copying a social security earnings record from ssa.gov."
-        >
-          <source src={CopyPasteDemoMp4} type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={COPY_PASTE_DEMO}
+          alt="Animation showing a user copying a Social Security earnings record from ssa.gov."
+        />
       </Expando>
     </li>
     <li>
@@ -551,12 +544,6 @@ function skipEarnings() {
 
   .privateDataNotice .learnMore:hover {
     color: light-dark(#1d4a1d, #9ccd99);
-  }
-
-  video {
-    width: 100%;
-    aspect-ratio: 576 / 294;
-    border-radius: 4px;
   }
 
   .expandoContents {

@@ -5,12 +5,14 @@ import Header from '#lib/components/Header.svelte';
 import HomeChoice from '#lib/components/HomeChoice.svelte';
 import { latestAnnouncedCola } from '#lib/cola.ts';
 import { activeIntegration } from '#lib/integrations/context.ts';
-import CombinedDemoMp4 from '#lib/videos/combined-demo.mp4';
-import CombinedDemoPoster from '#lib/videos/combined-demo-poster.jpg';
-import CopyPasteDemoMp4 from '#lib/videos/copy-paste-demo.mp4';
-import CopyPasteDemoPoster from '#lib/videos/copy-paste-demo-poster.jpg';
-import StrategyDemoMp4 from '#lib/videos/strategy-demo.mp4';
-import StrategyDemoPoster from '#lib/videos/strategy-demo-poster.jpg';
+import DemoVideo from '#lib/components/DemoVideo.svelte';
+import {
+  COMBINED_DEMO,
+  COPY_PASTE_DEMO,
+  FUTURE_EARNINGS_DEMO,
+  PIA_DEMO,
+  STRATEGY_DEMO,
+} from '#lib/videos/index.ts';
 import {
   WebSiteSchema,
   OrganizationSchema,
@@ -117,20 +119,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="copypaste_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="576"
-          height="294"
-          poster={CopyPasteDemoPoster}
-          title="Animation showing a user copying a social security earnings record from ssa.gov."
-        >
-          <source src={CopyPasteDemoMp4} type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={COPY_PASTE_DEMO}
+          alt="Animation showing a user copying a social security earnings record from ssa.gov."
+        />
       </div>
     </div>
 
@@ -145,22 +137,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="earnings_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="608"
-          height="208"
-          poster="/future-earnings-demo-poster.jpg"
-          title="Animation
-        with two sliders to adjust future earnings years and amount along with
-        corresponding changes to the PIA estimations."
-        >
-          <source src="/future-earnings-demo.mp4" type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={FUTURE_EARNINGS_DEMO}
+          alt="Animation with two sliders to adjust future earnings years and amount along with corresponding changes to the PIA estimations."
+        />
       </div>
     </div>
 
@@ -176,21 +156,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="pia_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="608"
-          height="448"
-          poster="/pia-demo-poster.jpg"
-          title="Animation showing an interaction with the Primary Insurance
-        Amount Bend Points displayed in a chart."
-        >
-          <source src="/pia-demo.mp4" type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={PIA_DEMO}
+          alt="Animation showing an interaction with the Primary Insurance Amount Bend Points displayed in a chart."
+        />
       </div>
     </div>
 
@@ -205,20 +174,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="combined_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="640"
-          height="784"
-          poster={CombinedDemoPoster}
-          title="Animation showing user interacting with a widget that visualizes the effect of different benefit filing start dates."
-        >
-          <source src={CombinedDemoMp4} type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={COMBINED_DEMO}
+          alt="Animation showing user interacting with a widget that visualizes the effect of different benefit filing start dates."
+        />
       </div>
     </div>
 
@@ -235,20 +194,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="strategy_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="840"
-          height="800"
-          poster={StrategyDemoPoster}
-          title="Animation showing the optimal filing age for each combination of death ages changing as a health slider moves."
-        >
-          <source src={StrategyDemoMp4} type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={STRATEGY_DEMO}
+          alt="Animation showing the optimal filing age for each combination of death ages changing as a health slider moves."
+        />
       </div>
     </div>
   </article>
@@ -367,11 +316,6 @@ onMount(() => {
     padding: 0px;
   }
 
-  video {
-    width: 100%;
-    height: auto;
-  }
-
   div.shadow {
     display: inline-block;
     padding: 1px;
@@ -402,7 +346,7 @@ onMount(() => {
   }
 
   #footer .section-title {
-    color: light-dark(#ddd, #959595);
+    color: light-dark(#ddd, #ddd);
   }
 
   #footer .section-label {
@@ -410,7 +354,7 @@ onMount(() => {
   }
 
   #footer p {
-    color: light-dark(#ccc, #959595);
+    color: light-dark(#ccc, #ccc);
   }
 
   @media screen and (width > 700px) {
