@@ -176,7 +176,7 @@
     text-align: center;
     padding-left: 14px;
     padding-right: 0px;
-    color: light-dark(#6b6bbf, #b1b5ff);
+    color: light-dark(#6160b3, #b1b5ff);
   }
   .multiplier {
     text-align: center;
@@ -185,7 +185,7 @@
   .eqsymbol {
     text-align: center;
     padding-right: 0px;
-    color: light-dark(#6b6bbf, #b1b5ff);
+    color: light-dark(#6160b3, #b1b5ff);
   }
   .indexedearnings {
     text-align: right;

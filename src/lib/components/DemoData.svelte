@@ -116,7 +116,7 @@ function loadDemoData() {
   }
 
   button:hover {
-    background: light-dark(#3a7a8e, #1c7992);
+    background: light-dark(#2c5f72, #1c7992);
   }
 
   /** Desktop **/

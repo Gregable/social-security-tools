@@ -40,7 +40,7 @@
     margin-top: 0.5em;
   }
   .higher {
-    color: light-dark(#c75300, #fba67e);
+    color: light-dark(#bb4000, #fba67e);
   }
   .lower {
     color: var(--color-green-text);

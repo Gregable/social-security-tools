@@ -251,7 +251,7 @@ LateFiling.args = {
   isSelected: false,
   cellWidth: 80,
   cellHeight: 60,
-  cellStyle: 'background-color: #228B22;', // Green for late
+  cellStyle: '--cell-light: #a7f1d8; --cell-dark: #0a3d2b;', // Blue-green for late
 };
 LateFiling.parameters = {
   docs: {

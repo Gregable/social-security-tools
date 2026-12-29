@@ -124,7 +124,7 @@ export function renderYearVerticalLines(
     ctx.save();
     ctx.translate(x + 5, ypos);
     ctx.rotate((-90 * Math.PI) / 180);
-    ctx.fillStyle = canvasColor('var(--color-chart-year-text)');
+    ctx.fillStyle = canvasColor('var(--color-chart-axis-text)');
     renderTextInBox(ctx, text, 0, 0);
     ctx.restore();
   }

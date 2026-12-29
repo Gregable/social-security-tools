@@ -175,7 +175,7 @@ $: spouseAnnualSS =
                 </button>
               </td>
             </tr>
-            <tr class={spouse ? '' : 'disabled'}>
+            <tr>
               <td>
                 <p>
                   <strong>Spouse's Social Security:</strong>
@@ -370,7 +370,6 @@ $: spouseAnnualSS =
 
   .mirror-subtitle {
     font-size: 0.9em;
-    opacity: 0.9;
     font-weight: normal;
   }
 
@@ -393,10 +392,6 @@ $: spouseAnnualSS =
 
   .ss-table tbody tr:last-child {
     border-bottom: none;
-  }
-
-  .ss-table tbody tr.disabled {
-    opacity: 0.5;
   }
 
   .ss-table td {

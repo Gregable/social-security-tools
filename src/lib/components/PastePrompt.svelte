@@ -483,7 +483,7 @@ function skipEarnings() {
   }
 
   .warningIcon {
-    color: light-dark(#d97706, #f5ab70);
+    color: light-dark(#bb4000, #f5ab70);
     margin-right: 4px;
   }
 

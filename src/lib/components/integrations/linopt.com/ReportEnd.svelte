@@ -147,7 +147,7 @@ $: spouseYearlySS =
               </div>
             </div>
           {:else}
-            <div class="col-md-6 spouse-field disabled">
+            <div class="col-md-6">
               <div class="form-label">Yearly Social Security - Spouse</div>
               <div class="form-control readonly-field disabled-field">
                 0.000
@@ -174,7 +174,7 @@ $: spouseYearlySS =
               </div>
             </div>
           {:else}
-            <div class="col-md-6 spouse-field disabled">
+            <div class="col-md-6">
               <div class="form-label">
                 Age to Start Social Security - Spouse
               </div>
@@ -442,12 +442,7 @@ $: spouseYearlySS =
   }
 
   .disabled-field {
-    opacity: 0.5;
     color: var(--disabled-color, var(--color-text-muted));
-  }
-
-  .spouse-field.disabled {
-    opacity: 0.6;
   }
 
   @media print {

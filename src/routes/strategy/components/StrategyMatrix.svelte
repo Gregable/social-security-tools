@@ -639,7 +639,7 @@ function handleCellSelect(position: CellPosition) {
   }
 
   .age-range-dash {
-    color: light-dark(#bbb, #959595);
+    color: var(--color-text-faint);
     font-weight: normal;
   }
 </style>
