@@ -16,21 +16,20 @@ const AXE = readFileSync(
 
 /**
  * Lists the text with less contrast than WCAG AA asks for, also while the
- * pointer is on it. axe-core cannot measure text on a gradient, a picture or a
- * canvas: src/test/quality/colors.test.ts looks after those colors. Changes the
- * page, so take its picture first.
+ * pointer is on it. Cannot see text on a canvas, whose colors are in
+ * src/test/quality/colors.test.ts. Changes the page, so take its picture first.
  *
  * @param {Page} page
  * @returns {Promise<string[]>}
  */
 export async function findFaintText(page) {
   await page.evaluate(AXE);
-  const faint = await measure(page);
   await page.addStyleTag({
     content: '*, ::before, ::after { transition: none !important; }',
   });
+  const faint = await measureBothEnds(page);
   await page.evaluate(hoverEverything);
-  const hovered = await measure(page);
+  const hovered = await measureBothEnds(page);
   return [
     ...faint,
     ...hovered
@@ -40,29 +39,64 @@ export async function findFaintText(page) {
 }
 
 /**
+ * Text on a gradient is hardest to read at one of its ends.
+ *
  * @param {Page} page
  * @returns {Promise<string[]>}
  */
-function measure(page) {
-  return page.evaluate(async () => {
-    const options = {
-      runOnly: ['color-contrast'],
-      // By default, it skips single characters.
-      checks: { 'color-contrast': { options: { ignoreLength: true } } },
-    };
-    const { violations, incomplete } = await window.axe.run(options);
-    const nodesOf = (/** @type {import('axe-core').Result[]} */ results) =>
-      results.flatMap(({ nodes }) => nodes);
-    // It is not sure about text in the very color of its background.
-    const invisible = nodesOf(incomplete).filter(
-      ({ any: [check] }) => check?.data?.messageKey === 'equalRatio'
-    );
-    return [...nodesOf(violations), ...invisible].map(
-      ({ any: [{ data }], target }) =>
-        `${data.fgColor} on ${data.bgColor} is ${data.contrastRatio}:1 at ` +
-        target.join(' ')
-    );
+async function measureBothEnds(page) {
+  const first = await page.evaluate(measure, 0);
+  const last = await page.evaluate(measure, -1);
+  return [...new Set([...first, ...last])];
+}
+
+/**
+ * Runs in the page. Measures it with every gradient in one of its colors,
+ * because axe-core skips text on a gradient.
+ *
+ * @param {number} end index of that color: 0 is the first, -1 the last
+ * @returns {Promise<string[]>}
+ */
+async function measure(end) {
+  const gradients = [
+    .../** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('*')),
+  ].flatMap((element) => {
+    const image = getComputedStyle(element).backgroundImage;
+    if (!image.startsWith('linear-gradient(')) return [];
+    const color = image.match(/rgba?\([^()]*\)/g)?.at(end) ?? '';
+    return [{ element, color, style: element.style.cssText }];
   });
+  for (const { element, color } of gradients) {
+    element.style.setProperty('background', color, 'important');
+  }
+
+  // By default, it also skips single characters, symbols, and text with a
+  // ::before or ::after near it.
+  const everyText = {
+    ignoreLength: true,
+    ignoreUnicode: false,
+    ignorePseudo: true,
+  };
+  const options = {
+    runOnly: ['color-contrast'],
+    checks: { 'color-contrast': { options: everyText } },
+  };
+  const { violations, incomplete } = await window.axe.run(options);
+  for (const { element, style } of gradients) element.style.cssText = style;
+
+  // It reports its own crash as a result that is incomplete.
+  const crash = incomplete.find(({ error }) => error);
+  if (crash) throw new Error(`axe-core failed: ${crash.error?.message}`);
+  const tooFaint = violations.flatMap(({ nodes }) => nodes);
+  // It is not sure about text in the very color of its background.
+  const invisible = incomplete
+    .flatMap(({ nodes }) => nodes)
+    .filter(({ any: [check] }) => check?.data?.messageKey === 'equalRatio');
+  return [...tooFaint, ...invisible].map(
+    ({ any: [{ data }], target }) =>
+      `${data.fgColor} on ${data.bgColor} is ${data.contrastRatio}:1 at ` +
+      target.join(' ')
+  );
 }
 
 /** Runs in the page. Makes every `:hover` rule apply, as strong as before. */

@@ -90,7 +90,7 @@ Standard SvelteKit file-based routing in `src/routes/`:
 - Use `Money.from()` for dollars, `Money.fromCents()` for cents
 - Use `MonthDate.initFromYearsMonths()` or `MonthDuration.initFromYearsMonths()` for dates
 - Use `<RecipientName r={recipient} />` component to display names consistently
-- Colors: the site follows the visitor's light or dark setting. Use a named color from `src/colors.css`, or `light-dark(#light, #dark)` in a component's styles for a one-off; `src/test/quality/colors.test.ts` fails on a color without a dark value, and on text with a contrast below 4.5:1 (WCAG AA) in either mode. In TypeScript and on a canvas use named colors only, through `canvasColor()` for a canvas. Printouts and the embeds stay light
+- Colors: the site follows the visitor's light or dark setting. Use a named color from `src/colors.css`, or `light-dark(#light, #dark)` in a component's styles for a one-off; `src/test/quality/colors.test.ts` fails on a color without a dark value, and on a named text color with a contrast below 4.5:1 (WCAG AA) in either mode. The visual review measures the text on the pages. In TypeScript and on a canvas use named colors only, through `canvasColor()` for a canvas. Printouts and the embeds stay light
 - Pictures on a dark page: give a screenshot of the site the class `screenshot`, which flips its colors, and a black line drawing `line-drawing`. Others are dimmed
 - When updating SSA constants annually, update all related values in `constants.ts`
 

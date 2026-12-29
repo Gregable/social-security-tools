@@ -187,6 +187,7 @@ const texts = names.filter(
     /(^|-)(text|ink|heading|link|person)(-|$)/.test(name) &&
     !/-(solid|line)$|-chart-|^chart-/.test(name)
 );
+const chartTexts = names.filter((name) => /chart-(.*-)?text$/.test(name));
 const panels = [
   'page',
   'panel',
@@ -226,8 +227,8 @@ function rulesIn(file: string): Rule[] {
 
 /**
  * Rules with a background and a text color, their own or, for one that only
- * applies on hover, the color the same element has without it. The visual
- * review measures the rest in the browser, but cannot do so on a gradient.
+ * applies on hover, the color the same element has without it. Finds faint text
+ * in states that no picture of the visual review shows.
  */
 const rulesWithBoth = files.flatMap(rulesIn).flatMap((rule, _i, rules) => {
   const resting = rule.selector.replaceAll(':hover', '');
@@ -243,6 +244,7 @@ const rulesWithBoth = files.flatMap(rulesIn).flatMap((rule, _i, rules) => {
 
 it('finds the colors to check', () => {
   expect(texts).not.toEqual([]);
+  expect(chartTexts).not.toEqual([]);
   expect(solids).not.toEqual([]);
   expect(rulesWithBoth).not.toEqual([]);
 });
@@ -263,15 +265,13 @@ describe.each(['light', 'dark'] as const)('on a %s page', (mode) => {
   });
 
   it.each([
-    ['chart-axis-text', 'page'],
-    ['chart-bend-text', 'page'],
+    ...chartTexts.map((name) => [name, 'page']),
+    // Lines with text in the same color.
     ['chart-own', 'page'],
     ['chart-survivor', 'page'],
     ['chart-mortality', 'page'],
-    // Each person's amounts, and their name on the area of the chart.
-    ['first-chart-text', 'page'],
+    // Each person's name on their area.
     ['first-chart-text', 'first-chart-fill'],
-    ['second-chart-text', 'page'],
     ['second-chart-text', 'second-chart-fill'],
     // The amounts at the edges of the bend point chart.
     ['page', 'chart-earnings'],
