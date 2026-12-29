@@ -94,7 +94,7 @@ const faqs: FAQItem[] = [
   </p>
 
   <figure class="grid-figure">
-    <img
+    <img class="screenshot"
       src={strategyGrid}
       alt="ssa.tools/strategy grid showing expected lifetime benefit for each filing month from age 62 to 70. The optimal filing month is 68 years 3 months at $103,341. Most cells within a year of the optimum are colored dark green, indicating they are within 99% of optimal."
       width="979"
@@ -260,7 +260,7 @@ const faqs: FAQItem[] = [
   }
 
   .grid-figure figcaption {
-    color: #666;
+    color: var(--color-text-muted);
     font-size: 0.9em;
     font-style: italic;
     margin-top: 0.5rem;

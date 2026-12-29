@@ -27,7 +27,7 @@ function push(name: string, before: Pictures, after: Pictures) {
     writePictures(path.join(pictures, 'before'), before),
     writePictures(path.join(pictures, 'after'), after)
   );
-  return { changes, pictures, approval: path.join(root, 'approval') };
+  return { changes, pictures, approval: path.join(root, 'approval.json') };
 }
 
 describe('approval', () => {
@@ -35,7 +35,11 @@ describe('approval', () => {
     const { toReview, alreadyApproved } = splitByApproval(
       push('first', { a: LIGHT, c: LIGHT }, { a: DARK, b: DARK })
     );
-    expect(toReview).toEqual({ changed: ['a'], added: ['b'], removed: ['c'] });
+    expect(toReview).toEqual({
+      changed: ['a.png'],
+      added: ['b.png'],
+      removed: ['c.png'],
+    });
     expect(alreadyApproved).toEqual(NOTHING);
   });
 
@@ -48,9 +52,9 @@ describe('approval', () => {
     );
     expect(toReview).toEqual(NOTHING);
     expect(alreadyApproved).toEqual({
-      changed: ['a'],
-      added: ['b'],
-      removed: ['c'],
+      changed: ['a.png'],
+      added: ['b.png'],
+      removed: ['c.png'],
     });
   });
 
@@ -61,14 +65,14 @@ describe('approval', () => {
       push('second', before, { a: DARK, b: MIDDLE, d: DARK })
     );
     expect(toReview).toEqual({
-      changed: ['b'],
-      added: ['d'],
-      removed: ['e'],
+      changed: ['b.png'],
+      added: ['d.png'],
+      removed: ['e.png'],
     });
     expect(alreadyApproved).toEqual({
-      changed: ['a'],
+      changed: ['a.png'],
       added: [],
-      removed: ['c'],
+      removed: ['c.png'],
     });
   });
 
@@ -78,7 +82,7 @@ describe('approval', () => {
     const { toReview } = splitByApproval(
       push('second', { a: MIDDLE }, { a: DARK })
     );
-    expect(toReview.changed).toEqual(['a']);
+    expect(toReview.changed).toEqual(['a.png']);
   });
 
   it('asks again when a story approved as new turns out to be changed', () => {
@@ -86,6 +90,6 @@ describe('approval', () => {
     const { toReview } = splitByApproval(
       push('second', { a: LIGHT }, { a: DARK })
     );
-    expect(toReview.changed).toEqual(['a']);
+    expect(toReview.changed).toEqual(['a.png']);
   });
 });

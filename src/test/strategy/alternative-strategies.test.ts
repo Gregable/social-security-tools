@@ -12,48 +12,48 @@ import { optimalStrategySingle } from '#lib/strategy/calculations/strategy-calc.
 
 describe('getStrategyColor', () => {
   it('returns dark green for optimal', () => {
-    expect(getStrategyColor(100, true)).toBe('rgb(0, 100, 0)');
+    expect(getStrategyColor(100, true)).toBe('var(--color-scale-best)');
   });
 
   it('returns dark green for optimal even with lower percentage', () => {
     // The optimal flag takes precedence
-    expect(getStrategyColor(50, true)).toBe('rgb(0, 100, 0)');
+    expect(getStrategyColor(50, true)).toBe('var(--color-scale-best)');
   });
 
   it('returns forest green for 99%+ non-optimal', () => {
-    expect(getStrategyColor(99, false)).toBe('rgb(34, 139, 34)');
-    expect(getStrategyColor(99.5, false)).toBe('rgb(34, 139, 34)');
-    expect(getStrategyColor(100, false)).toBe('rgb(34, 139, 34)');
+    expect(getStrategyColor(99, false)).toBe('var(--color-scale-close)');
+    expect(getStrategyColor(99.5, false)).toBe('var(--color-scale-close)');
+    expect(getStrategyColor(100, false)).toBe('var(--color-scale-close)');
   });
 
   it('returns lime green for 95-99%', () => {
-    expect(getStrategyColor(95, false)).toBe('rgb(100, 170, 50)');
-    expect(getStrategyColor(97, false)).toBe('rgb(100, 170, 50)');
-    expect(getStrategyColor(98.9, false)).toBe('rgb(100, 170, 50)');
+    expect(getStrategyColor(95, false)).toBe('var(--color-scale-good)');
+    expect(getStrategyColor(97, false)).toBe('var(--color-scale-good)');
+    expect(getStrategyColor(98.9, false)).toBe('var(--color-scale-good)');
   });
 
   it('returns yellow-green for 90-95%', () => {
-    expect(getStrategyColor(90, false)).toBe('rgb(190, 210, 50)');
-    expect(getStrategyColor(92, false)).toBe('rgb(190, 210, 50)');
-    expect(getStrategyColor(94.9, false)).toBe('rgb(190, 210, 50)');
+    expect(getStrategyColor(90, false)).toBe('var(--color-scale-fair)');
+    expect(getStrategyColor(92, false)).toBe('var(--color-scale-fair)');
+    expect(getStrategyColor(94.9, false)).toBe('var(--color-scale-fair)');
   });
 
   it('returns gold for 85-90%', () => {
-    expect(getStrategyColor(85, false)).toBe('rgb(255, 215, 0)');
-    expect(getStrategyColor(87, false)).toBe('rgb(255, 215, 0)');
-    expect(getStrategyColor(89.9, false)).toBe('rgb(255, 215, 0)');
+    expect(getStrategyColor(85, false)).toBe('var(--color-scale-low)');
+    expect(getStrategyColor(87, false)).toBe('var(--color-scale-low)');
+    expect(getStrategyColor(89.9, false)).toBe('var(--color-scale-low)');
   });
 
   it('returns orange for 80-85%', () => {
-    expect(getStrategyColor(80, false)).toBe('rgb(255, 165, 0)');
-    expect(getStrategyColor(82, false)).toBe('rgb(255, 165, 0)');
-    expect(getStrategyColor(84.9, false)).toBe('rgb(255, 165, 0)');
+    expect(getStrategyColor(80, false)).toBe('var(--color-scale-lower)');
+    expect(getStrategyColor(82, false)).toBe('var(--color-scale-lower)');
+    expect(getStrategyColor(84.9, false)).toBe('var(--color-scale-lower)');
   });
 
   it('returns red for below 80%', () => {
-    expect(getStrategyColor(79.9, false)).toBe('rgb(220, 20, 60)');
-    expect(getStrategyColor(50, false)).toBe('rgb(220, 20, 60)');
-    expect(getStrategyColor(0, false)).toBe('rgb(220, 20, 60)');
+    expect(getStrategyColor(79.9, false)).toBe('var(--color-scale-poor)');
+    expect(getStrategyColor(50, false)).toBe('var(--color-scale-poor)');
+    expect(getStrategyColor(0, false)).toBe('var(--color-scale-poor)');
   });
 });
 

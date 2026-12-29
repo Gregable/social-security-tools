@@ -1,8 +1,9 @@
+import { canvasColor } from '#lib/canvas-color.ts';
 import {
   type ChartLayout,
   dollarLineIncrement,
   renderHorizontalLine,
-  renderTextInWhiteBox,
+  renderTextInBox,
 } from '#lib/components/chart-utils.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDate, MonthDuration } from '#lib/month-time.ts';
@@ -34,7 +35,7 @@ export function renderHorizontalLines(
   const minY = minRenderedYDollars(firstCtx, secondCtx);
 
   ctx.save();
-  ctx.strokeStyle = '#BBB';
+  ctx.strokeStyle = canvasColor('var(--color-chart-grid)');
   ctx.lineWidth = 1;
   ctx.setLineDash([2, 2]);
 
@@ -91,7 +92,7 @@ function renderGapIndicator(
   const gapCenterX = (gapStartX + gapEndX) / 2;
 
   ctx.save();
-  ctx.strokeStyle = '#999';
+  ctx.strokeStyle = canvasColor('var(--color-chart-zero-line)');
   ctx.lineWidth = 1.5;
   ctx.setLineDash([]);
 
@@ -130,7 +131,7 @@ export function renderYearVerticalLines(
   layout: ChartLayout
 ): void {
   ctx.save();
-  ctx.strokeStyle = '#666';
+  ctx.strokeStyle = canvasColor('var(--color-chart-axis-line)');
   ctx.setLineDash([2, 2]);
 
   let [startDate, endDate] = dateRange(recipient, spouse);
@@ -151,8 +152,8 @@ export function renderYearVerticalLines(
     ctx.save();
     ctx.translate(x + 5, ypos);
     ctx.rotate((-90 * Math.PI) / 180);
-    ctx.fillStyle = '#999';
-    renderTextInWhiteBox(ctx, text, 0, 0);
+    ctx.fillStyle = canvasColor('var(--color-chart-year-text)');
+    renderTextInBox(ctx, text, 0, 0);
     ctx.restore();
   };
 
@@ -310,7 +311,7 @@ function renderName(
   const centerY = yMin + regionHeight / 2;
 
   ctx.save();
-  ctx.fillStyle = personCtx.r.colors().dark;
+  ctx.fillStyle = canvasColor(personCtx.r.colors().dark);
   for (let fontHeight = 24; fontHeight >= 10; fontHeight--) {
     ctx.font = `${fontHeight}px Helvetica`;
     const textBox = ctx.measureText(personCtx.r.name);
@@ -341,7 +342,7 @@ export function renderFilingDateBenefitBoxes(
   const minY = minRenderedYDollars(firstCtx, secondCtx);
 
   ctx.save();
-  ctx.strokeStyle = personCtx.r.colors().medium;
+  ctx.strokeStyle = canvasColor(personCtx.r.colors().medium);
   ctx.lineWidth = 2;
   ctx.beginPath();
 
@@ -358,7 +359,7 @@ export function renderFilingDateBenefitBoxes(
   }
   ctx.lineTo(layout.canvasWidth, boxes[boxes.length - 1][1]);
 
-  ctx.fillStyle = personCtx.r.colors().light;
+  ctx.fillStyle = canvasColor(personCtx.r.colors().light);
   ctx.fill();
   ctx.stroke();
   ctx.restore();
@@ -382,7 +383,7 @@ export function renderBenefitLabels(
   const minY = minRenderedYDollars(firstCtx, secondCtx);
 
   ctx.save();
-  ctx.fillStyle = personCtx.r.colors().dark;
+  ctx.fillStyle = canvasColor(personCtx.r.colors().dark);
   ctx.font = '14px Helvetica';
   const fontHeight = 12;
 
@@ -399,9 +400,9 @@ export function renderBenefitLabels(
     let textBox = ctx.measureText(text);
     if (textBox.width + 5 < horizSpace && fontHeight + 10 < vertSpace) {
       if (personCtx.r.first) {
-        renderTextInWhiteBox(ctx, text, boxX + 5, boxY - 5);
+        renderTextInBox(ctx, text, boxX + 5, boxY - 5);
       } else {
-        renderTextInWhiteBox(ctx, text, boxX + 5, boxY + 5 + 12);
+        renderTextInBox(ctx, text, boxX + 5, boxY + 5 + 12);
       }
       continue;
     }
@@ -411,9 +412,9 @@ export function renderBenefitLabels(
     textBox = ctx.measureText(text);
     if (textBox.width + 10 < horizSpace && fontHeight + 10 < vertSpace) {
       if (personCtx.r.first) {
-        renderTextInWhiteBox(ctx, text, boxX + 5, boxY - 5);
+        renderTextInBox(ctx, text, boxX + 5, boxY - 5);
       } else {
-        renderTextInWhiteBox(ctx, text, boxX + 5, boxY + 5 + 12);
+        renderTextInBox(ctx, text, boxX + 5, boxY + 5 + 12);
       }
       continue;
     }
@@ -432,14 +433,14 @@ export function renderBenefitLabels(
     textBox = ctx.measureText(text);
     if (textBox.width + 15 < horizSpace && fontHeight + 15 < vertSpace) {
       if (personCtx.r.first) {
-        renderTextInWhiteBox(
+        renderTextInBox(
           ctx,
           text,
           boxX - 8 - textBox.width,
           boxMaxY - (vertSpace - fontHeight) / 2 - fontHeight
         );
       } else {
-        renderTextInWhiteBox(
+        renderTextInBox(
           ctx,
           text,
           boxX - 8 - textBox.width,
@@ -454,14 +455,14 @@ export function renderBenefitLabels(
     textBox = ctx.measureText(text);
     if (textBox.width + 15 < horizSpace && fontHeight + 15 < vertSpace) {
       if (personCtx.r.first) {
-        renderTextInWhiteBox(
+        renderTextInBox(
           ctx,
           text,
           boxX - 8 - textBox.width,
           boxMaxY - (vertSpace - fontHeight) / 2 - fontHeight
         );
       } else {
-        renderTextInWhiteBox(
+        renderTextInBox(
           ctx,
           text,
           boxX - 8 - textBox.width,
@@ -490,7 +491,7 @@ export function renderTrendline(
   const minY = minRenderedYDollars(firstCtx, secondCtx);
 
   ctx.save();
-  ctx.strokeStyle = personCtx.r.colors().medium;
+  ctx.strokeStyle = canvasColor(personCtx.r.colors().medium);
   ctx.lineWidth = 2;
   ctx.globalAlpha = 0.4;
   ctx.beginPath();
@@ -578,7 +579,7 @@ export function renderSelectedDateVerticalLine(
   const text = `${date.monthName()} ${date.year()}`;
   const textWidth = ctx.measureText(text).width;
 
-  ctx.strokeStyle = '#337ab7';
+  ctx.strokeStyle = canvasColor('var(--color-link)');
   ctx.setLineDash([6, 4]);
   ctx.lineCap = 'butt';
   ctx.lineWidth = 2;
@@ -595,8 +596,8 @@ export function renderSelectedDateVerticalLine(
     const xpos = layout.reservedTop + textWidth - 87;
     ctx.translate(mouseX + 5, xpos);
     ctx.rotate((-90 * Math.PI) / 180);
-    ctx.fillStyle = '#337ab7';
-    renderTextInWhiteBox(ctx, text, 0, 0);
+    ctx.fillStyle = canvasColor('var(--color-link)');
+    renderTextInBox(ctx, text, 0, 0);
     ctx.restore();
   }
 

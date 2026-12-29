@@ -190,7 +190,7 @@ const description = $derived(
   }
 
   .gridline {
-    stroke: #e1e0d9;
+    stroke: var(--color-line);
     stroke-width: 1;
   }
 
@@ -198,7 +198,7 @@ const description = $derived(
   .year-label,
   .zero-mark {
     font-size: 12px;
-    fill: #898781;
+    fill: var(--color-text-faint);
   }
 
   .tick-label {
@@ -206,11 +206,11 @@ const description = $derived(
   }
 
   .bar path {
-    fill: #2a78d6;
+    fill: var(--color-blue-text);
   }
 
   .bar:hover path {
-    fill: #1c5cab;
+    fill: var(--color-blue-text-strong);
   }
 
   .bar .hit {
@@ -220,17 +220,17 @@ const description = $derived(
   .bar-label {
     font-size: 12px;
     font-weight: 600;
-    fill: #52514e;
+    fill: var(--color-text-soft);
   }
 
   .average-line {
-    stroke: #898781;
+    stroke: light-dark(#898781, #6c6c6c);
     stroke-width: 1.5;
     stroke-dasharray: 6 4;
   }
 
   .average-label {
     font-size: 12px;
-    fill: #52514e;
+    fill: var(--color-text-soft);
   }
 </style>

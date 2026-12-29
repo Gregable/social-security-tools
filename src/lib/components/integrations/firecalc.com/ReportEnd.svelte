@@ -305,7 +305,7 @@ $: spouseAnnualSS =
   }
 
   .text a {
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
     font-weight: 500;
     display: inline-flex;
@@ -324,8 +324,8 @@ $: spouseAnnualSS =
   }
 
   .info-note {
-    background: #e3f2fd;
-    border-left: 4px solid #1976d2;
+    background: var(--color-blue-panel);
+    border-left: 4px solid var(--color-blue-line-strong);
     padding: 0.75em 1em;
     margin: 1em 0;
     border-radius: 4px;
@@ -334,23 +334,23 @@ $: spouseAnnualSS =
 
   /* FIRECalc mirror container - lightbox style */
   .firecalc-mirror {
-    background: var(--mirror-outer-bg, #f0f4f8);
-    border: 2px solid var(--mirror-border, #1976d2);
+    background: var(--mirror-outer-bg, var(--color-blue-panel));
+    border: 2px solid var(--mirror-border, var(--color-blue-line-strong));
     border-radius: 8px;
     padding: 0;
     margin: 1.5em 0;
     box-shadow:
       0 4px 6px rgba(0, 0, 0, 0.1),
       0 1px 3px rgba(0, 0, 0, 0.08),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      inset 0 0 0 1px light-dark(rgba(255, 255, 255, 0.5), rgb(0 0 0 / 0.75));
     overflow: hidden;
   }
 
   .mirror-header {
-    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--color-blue-solid) 0%, var(--color-blue-solid-strong) 100%);
+    color: var(--color-on-solid);
     padding: 1rem 1.5rem;
-    border-bottom: 3px solid var(--mirror-border, #0d47a1);
+    border-bottom: 3px solid var(--mirror-border, light-dark(#0d47a1, #578be0));
   }
 
   .mirror-title {
@@ -376,7 +376,7 @@ $: spouseAnnualSS =
 
   /* FIRECalc section styling - mimics FIRECalc's form layout */
   .firecalc-section {
-    background: var(--section-bg, #fff);
+    background: var(--section-bg, var(--color-page));
     padding: 1.5rem;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -388,7 +388,7 @@ $: spouseAnnualSS =
   }
 
   .ss-table tbody tr {
-    border-bottom: 1px solid var(--row-border, #e9ecef);
+    border-bottom: 1px solid var(--row-border, var(--color-line));
   }
 
   .ss-table tbody tr:last-child {
@@ -415,13 +415,13 @@ $: spouseAnnualSS =
   .ss-table > tbody > tr > td > p > strong {
     display: block;
     margin-bottom: 0.25rem;
-    color: var(--label-color, #212529);
+    color: var(--label-color, var(--color-text-strong));
   }
 
   .ss-table .description {
     display: block;
     font-size: 0.9em;
-    color: var(--description-color, #6c757d);
+    color: var(--description-color, var(--color-text-muted));
     line-height: 1.4;
   }
 
@@ -440,10 +440,10 @@ $: spouseAnnualSS =
     padding: 0.375rem 0.5rem;
     text-align: right;
     font-size: 1rem;
-    border: 1px solid var(--input-border, #ced4da);
+    border: 1px solid var(--input-border, var(--color-line-strong));
     border-radius: 0.25rem;
-    background-color: var(--input-bg, #f8f9fa);
-    color: var(--input-color, #495057);
+    background-color: var(--input-bg, var(--color-panel));
+    color: var(--input-color, var(--color-text-soft));
     font-family: 'Courier New', monospace;
     font-weight: 600;
   }
@@ -454,9 +454,9 @@ $: spouseAnnualSS =
     justify-content: center;
     padding: 0.375rem;
     margin-left: 0.5rem;
-    background: var(--copy-btn-bg, #1976d2);
-    color: var(--copy-btn-color, white);
-    border: 1px solid var(--copy-btn-border, #1565c0);
+    background: var(--copy-btn-bg, var(--color-blue-solid));
+    color: var(--copy-btn-color, var(--color-on-solid));
+    border: 1px solid var(--copy-btn-border, light-dark(#1565c0, #4e8ddf));
     border-radius: 0.25rem;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -464,7 +464,7 @@ $: spouseAnnualSS =
   }
 
   .copy-btn:hover {
-    background: var(--copy-btn-hover-bg, #1565c0);
+    background: var(--copy-btn-hover-bg, var(--color-blue-solid-strong));
     transform: translateY(-1px);
   }
 
@@ -484,7 +484,7 @@ $: spouseAnnualSS =
 
   .starting-cell {
     white-space: nowrap;
-    color: var(--text-color, #212529);
+    color: var(--text-color, var(--color-text-strong));
     text-align: right;
     width: 1%;
     padding-right: 0 !important;
@@ -535,8 +535,8 @@ $: spouseAnnualSS =
   }
 
   .caveats {
-    background: #f8f9fa;
-    border-left: 4px solid #1976d2;
+    background: var(--color-panel);
+    border-left: 4px solid var(--color-blue-line-strong);
     padding: 1em;
     margin: 1.5em 0;
     border-radius: 4px;
@@ -545,7 +545,7 @@ $: spouseAnnualSS =
   .caveats h3 {
     margin: 0 0 0.5em 0;
     font-size: 1em;
-    color: #1976d2;
+    color: var(--color-blue-text);
   }
 
   .caveats ul {
@@ -560,13 +560,13 @@ $: spouseAnnualSS =
   @media print {
     .firecalc-mirror {
       box-shadow: none;
-      border: 2px solid #000;
+      border: 2px solid light-dark(#000, #6c6c6c);
     }
 
     .mirror-header {
-      background: #f0f0f0;
-      color: #000;
-      border-bottom: 2px solid #000;
+      background: var(--color-panel-strong);
+      color: var(--color-ink);
+      border-bottom: 2px solid light-dark(#000, #6c6c6c);
     }
   }
 </style>

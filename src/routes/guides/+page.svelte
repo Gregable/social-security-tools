@@ -737,7 +737,7 @@ function postDate(slug: GuideSlug): string {
   }
   ul.guides > li > span.postdate {
     float: right;
-    color: #666;
+    color: var(--color-text-muted);
     font-size: 0.9em;
     margin-left: 30px;
     vertical-align: text-top;

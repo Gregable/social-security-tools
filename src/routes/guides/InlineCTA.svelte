@@ -99,13 +99,19 @@ onMount(() => {
         <h4 class="calc-badge">Free Calculator</h4>
       </div>
       <div class="calc-left-bottom">
-        <img
-          src="/laptop-piggybank.jpg"
-          width="800"
-          height="534"
-          class="calc-image"
-          alt="Laptop with piggybank representing Social Security retirement planning"
-        />
+        <picture>
+          <source
+            media="screen and (prefers-color-scheme: dark)"
+            srcset="/laptop-piggybank-dark.webp"
+          />
+          <img
+            src="/laptop-piggybank.jpg"
+            width="800"
+            height="534"
+            class="calc-image"
+            alt="Laptop with piggybank representing Social Security retirement planning"
+          />
+        </picture>
       </div>
       <div class="calc-right">
         <div class="calc-text">
@@ -186,8 +192,8 @@ onMount(() => {
   }
 
   .calc-card {
-    background: linear-gradient(135deg, #f0faf0 0%, #e2f5e2 100%);
-    border: 2px solid #5cb85c;
+    background: linear-gradient(135deg, light-dark(#f0faf0, #1e2820) 0%, var(--color-green-panel) 100%);
+    border: 2px solid var(--color-green-line);
     border-radius: 8px;
     padding-left: 20px;
     cursor: pointer;
@@ -221,9 +227,9 @@ onMount(() => {
   }
 
   .inline-cta.calculator:hover .calc-card {
-    border-color: #449d44;
-    background: linear-gradient(135deg, #e2f5e2 0%, #d4ebd4 100%);
-    box-shadow: 0 6px 20px rgba(92, 184, 92, 0.15);
+    border-color: light-dark(#449d44, #52a151);
+    background: linear-gradient(135deg, var(--color-green-panel) 0%, light-dark(#d4ebd4, #223427) 100%);
+    box-shadow: 0 6px 20px light-dark(rgba(92, 184, 92, 0.15), rgb(74 148 74 / 0.24));
   }
 
   .calc-card p,
@@ -254,9 +260,9 @@ onMount(() => {
   }
 
   .calc-title {
-    color: #449d44;
+    color: var(--color-green-text-bright);
     text-decoration: underline;
-    text-decoration-color: rgba(68, 157, 68, 0.5);
+    text-decoration-color: light-dark(rgba(68, 157, 68, 0.5), rgb(144 209 141 / 0.5));
     text-underline-offset: 3px;
     margin: 0.5em 0;
     font-size: 1.5em;
@@ -265,14 +271,14 @@ onMount(() => {
   }
 
   .inline-cta.calculator:hover .calc-title {
-    color: #3a8a3a;
-    text-decoration-color: rgba(58, 138, 58, 0.8);
+    color: light-dark(#3a8a3a, #90d18d);
+    text-decoration-color: light-dark(rgba(58, 138, 58, 0.8), rgb(144 209 141 / 0.8));
     transform: translateX(2px);
   }
 
   .calc-badge {
-    background: #5cb85c;
-    color: white;
+    background: var(--color-green-solid);
+    color: var(--color-on-solid);
     padding: 4px 8px;
     border-radius: 4px;
     font-size: 0.9em;
@@ -300,7 +306,7 @@ onMount(() => {
   }
 
   .calc-text p {
-    color: #333;
+    color: var(--color-text);
   }
 
   .calc-text li {
@@ -308,17 +314,17 @@ onMount(() => {
   }
 
   .calc-inline-link {
-    color: #449d44;
+    color: var(--color-green-text-bright);
     text-decoration: underline;
-    text-decoration-color: rgba(68, 157, 68, 0.5);
+    text-decoration-color: light-dark(rgba(68, 157, 68, 0.5), rgb(144 209 141 / 0.5));
     text-underline-offset: 2px;
     font-weight: 500;
     transition: all 0.3s ease;
   }
 
   .inline-cta.calculator:hover .calc-inline-link {
-    color: #3a8a3a;
-    text-decoration-color: rgba(58, 138, 58, 0.8);
+    color: light-dark(#3a8a3a, #90d18d);
+    text-decoration-color: light-dark(rgba(58, 138, 58, 0.8), rgb(144 209 141 / 0.8));
   }
 
   .calc-cta-section {
@@ -327,8 +333,8 @@ onMount(() => {
   }
 
   .calc-cta-button {
-    background: linear-gradient(135deg, #5cb85c 0%, #449d44 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--color-green-solid) 0%, var(--color-green-solid-strong) 100%);
+    color: var(--color-on-solid);
     padding: 12px 24px;
     border-radius: 6px;
     font-weight: bold;
@@ -360,7 +366,7 @@ onMount(() => {
   .inline-cta.calculator:hover .calc-cta-button {
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-    background: linear-gradient(135deg, #449d44 0%, #3a8a3a 100%);
+    background: linear-gradient(135deg, var(--color-green-solid-strong) 0%, light-dark(#3a8a3a, #308131) 100%);
   }
 
   .inline-cta.calculator:hover .calc-cta-button::before {
@@ -369,17 +375,17 @@ onMount(() => {
 
   .calc-mobile-title {
     display: none;
-    color: #449d44;
+    color: var(--color-green-text-bright);
     font-size: 1.4em;
     font-weight: bold;
     text-decoration: underline;
-    text-decoration-color: rgba(68, 157, 68, 0.5);
+    text-decoration-color: light-dark(rgba(68, 157, 68, 0.5), rgb(144 209 141 / 0.5));
     text-underline-offset: 2px;
   }
 
   .calc-mobile-badge {
-    background: #5cb85c;
-    color: white;
+    background: var(--color-green-solid);
+    color: var(--color-on-solid);
     padding: 2px 6px;
     border-radius: 3px;
     font-size: 0.7em;

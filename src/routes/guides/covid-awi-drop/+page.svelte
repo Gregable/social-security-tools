@@ -91,11 +91,11 @@ schema.tags = ['COVID-19', 'Social Security', 'Wage Index', 'Pandemic Impact'];
     law, you attain an age the day before your standard birthday.
   </p>
   <p>The resulting earnings table will look like this:</p>
-  <img
+  <img class="screenshot"
     src={CovidEarningsImage}
     style:margin="2em auto 2em auto"
     style:display="block"
-    style:border="1px solid black"
+    style:border="1px solid"
     alt="Earnings table screenshot"
   />
   <p>
@@ -107,11 +107,11 @@ schema.tags = ['COVID-19', 'Social Security', 'Wage Index', 'Pandemic Impact'];
     of the values in the "Indexed Earnings" column divided by 12 to get from
     annual to monthly. The calculation is a little further down the page:
   </p>
-  <img
+  <img class="screenshot"
     src={CovidAimeImage}
     style:margin="2em auto 2em auto"
     style:display="block"
-    style:border="1px solid black"
+    style:border="1px solid"
     alt="AIME calculation resulting in $4,375"
   />
   <p>
@@ -140,7 +140,7 @@ schema.tags = ['COVID-19', 'Social Security', 'Wage Index', 'Pandemic Impact'];
           >Multiplier (year X) =</td
         >
         <td
-          style:border-bottom="1px solid black"
+          style:border-bottom="1px solid"
           style:padding="6px"
           style:text-align="center">AWI (year 2020)</td
         >
@@ -161,7 +161,7 @@ schema.tags = ['COVID-19', 'Social Security', 'Wage Index', 'Pandemic Impact'];
           >Indexed Earnings (year X) =</td
         >
         <td
-          style:border-bottom="1px solid black"
+          style:border-bottom="1px solid"
           style:padding="6px"
           style:text-align="center"
           >Taxed Earnings (year X) x
@@ -221,21 +221,21 @@ schema.tags = ['COVID-19', 'Social Security', 'Wage Index', 'Pandemic Impact'];
     First, let's see what the calculator predicts as the PIA if there was not a
     covid related drop:
   </p>
-  <img
+  <img class="screenshot"
     src={CovidPiaImage}
     style:margin="2em auto 2em auto"
     style:display="block"
-    style:border="1px solid black"
+    style:border="1px solid"
     alt="PIA without covid, predicted at $1,977.60"
   />
 
   <p>
     Next, adjust both the AIME and the bendpoints downward by 9.1%:
-    <img
+    <img class="screenshot"
       src={CovidPia2Image}
       style:margin="2em auto 2em auto"
       style:display="block"
-      style:border="1px solid black"
+      style:border="1px solid"
       alt="PIA with covid, predicted at $1,798.40"
     />
     Going from $1,977.60 to $1,798.40 is a 9.06% drop, very similar to the 9.1% number

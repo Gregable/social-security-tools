@@ -10,6 +10,6 @@
   :global(body) {
     margin: 0;
     padding: 0;
-    background: #ffffff;
+    background: var(--color-page);
   }
 </style>

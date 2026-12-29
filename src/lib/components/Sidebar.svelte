@@ -309,10 +309,10 @@ $: if (mainColumn && observer) {
     margin-top: 0;
     position: relative;
     display: block;
-    color: #0088cc;
+    color: light-dark(#0088cc, #76c7ff);
     text-decoration: none;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-    border: 1px solid #e5e5e5;
+    text-shadow: 0 1px 0 light-dark(rgba(255, 255, 255, 0.5), rgb(0 0 0 / 0.75));
+    border: 1px solid var(--color-line);
     padding: 8px 14px;
     margin: 0 0 -1px;
     display: block;
@@ -321,14 +321,17 @@ $: if (mainColumn && observer) {
   }
   li.active,
   li.active.sponsor {
-    background-color: #0088cc;
-    color: #fff;
-    border-color: #0088cc;
+    background-color: light-dark(#0088cc, #0074b7);
+    color: var(--color-on-solid);
+    border-color: light-dark(#0088cc, #2295d9);
   }
   li.sponsor {
-    background-color: aliceblue;
+    background-color: var(--color-blue-panel);
   }
   .integration-icon {
+    /* Some icons are dark and see-through. */
+    background: light-dark(transparent, #e9ecef);
+    border-radius: 2px;
     width: 14px;
     height: 14px;
     vertical-align: middle;

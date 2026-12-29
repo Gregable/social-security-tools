@@ -298,8 +298,8 @@ const faqs: FAQItem[] = [
 
 <style>
   .key-takeaways {
-    background-color: #e8f5e9;
-    border: 1px solid #4caf50;
+    background-color: var(--color-green-panel);
+    border: 1px solid var(--color-green-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -307,7 +307,7 @@ const faqs: FAQItem[] = [
 
   .key-takeaways h3 {
     margin-top: 0;
-    color: #2e7d32;
+    color: var(--color-green-text);
     font-size: 1.2em;
   }
 
@@ -322,8 +322,8 @@ const faqs: FAQItem[] = [
   }
 
   .example-box {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 15px 20px;
     margin: 20px 0;
@@ -331,7 +331,7 @@ const faqs: FAQItem[] = [
 
   .example-box h4 {
     margin-top: 0;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .example-box .calculation {
@@ -346,8 +346,8 @@ const faqs: FAQItem[] = [
   }
 
   .formula-box {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -368,7 +368,7 @@ const faqs: FAQItem[] = [
   }
 
   .numerator {
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid light-dark(#333, #6c6c6c);
     padding-bottom: 2px;
   }
 
@@ -380,12 +380,12 @@ const faqs: FAQItem[] = [
     margin-top: 12px;
     margin-bottom: 0;
     font-size: 0.9em;
-    color: #666;
+    color: var(--color-text-muted);
   }
 
   .highlight-box {
-    background-color: #e3f2fd;
-    border-left: 4px solid #2196f3;
+    background-color: var(--color-blue-panel);
+    border-left: 4px solid var(--color-blue-line);
     padding: 15px 20px;
     margin: 20px 0;
     border-radius: 0 8px 8px 0;
@@ -396,7 +396,7 @@ const faqs: FAQItem[] = [
   }
 
   .faq-section h3 {
-    color: #2c3e50;
+    color: var(--color-heading);
     margin-top: 1.5em;
     margin-bottom: 0.5em;
     font-size: 1.1em;

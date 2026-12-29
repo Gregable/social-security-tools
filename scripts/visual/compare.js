@@ -9,7 +9,7 @@ import path from 'node:path';
 import { PNG } from 'pngjs';
 
 /**
- * @typedef {object} Changes names of pictures, without their extension
+ * @typedef {object} Changes file names of pictures
  * @property {string[]} changed
  * @property {string[]} added
  * @property {string[]} removed
@@ -19,30 +19,21 @@ import { PNG } from 'pngjs';
 const TOLERANCE = 1;
 
 /**
- * @param {string} directory
- * @param {string} name
- * @returns {string}
- */
-export function pictureFile(directory, name) {
-  return path.join(directory, `${name}.png`);
-}
-
-/**
  * @param {string} before directory of pictures
  * @param {string} after directory of pictures
  * @returns {Changes}
  */
 export function comparePictures(before, after) {
-  const old = pictureNames(before);
-  const current = pictureNames(after);
+  const old = picturesIn(before);
+  const current = picturesIn(after);
   return {
     changed: current.filter(
-      (name) =>
-        old.includes(name) &&
-        !samePicture(pictureFile(before, name), pictureFile(after, name))
+      (file) =>
+        old.includes(file) &&
+        !samePicture(path.join(before, file), path.join(after, file))
     ),
-    added: current.filter((name) => !old.includes(name)),
-    removed: old.filter((name) => !current.includes(name)),
+    added: current.filter((file) => !old.includes(file)),
+    removed: old.filter((file) => !current.includes(file)),
   };
 }
 
@@ -57,6 +48,8 @@ export function samePicture(one, other) {
   }
   const [oneFile, otherFile] = [readFileSync(one), readFileSync(other)];
   if (oneFile.equals(otherFile)) return true;
+  // JPEG spreads a difference over its surroundings, so any one counts.
+  if (path.extname(one) !== '.png') return false;
   const [a, b] = [PNG.sync.read(oneFile), PNG.sync.read(otherFile)];
   return (
     a.width === b.width &&
@@ -69,7 +62,7 @@ export function samePicture(one, other) {
  * @param {Changes} changes
  * @returns {string[]}
  */
-export function changedNames({ changed, added, removed }) {
+export function changedFiles({ changed, added, removed }) {
   return [...changed, ...added, ...removed];
 }
 
@@ -77,9 +70,14 @@ export function changedNames({ changed, added, removed }) {
  * @param {string} directory
  * @returns {string[]}
  */
-function pictureNames(directory) {
-  return readdirSync(directory)
-    .filter((file) => path.extname(file) === '.png')
-    .map((file) => path.basename(file, '.png'))
-    .sort();
+function picturesIn(directory) {
+  return readdirSync(directory).filter(isPicture).sort();
+}
+
+/**
+ * @param {string} file
+ * @returns {boolean}
+ */
+export function isPicture(file) {
+  return ['.png', '.jpg', '.webp'].includes(path.extname(file));
 }

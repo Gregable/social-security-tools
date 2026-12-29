@@ -46,7 +46,7 @@ schema.tags = ['Life Expectancy', 'Social Security', 'Mortality', 'Actuarial'];
   <h1>{title}</h1>
   <GuideByline {publishDate} {updateDate} />
   <figure class="hero-float">
-    <img src={lifeTable} width="512" height="512" alt="" loading="lazy" />
+    <img class="screenshot" src={lifeTable} width="512" height="512" alt="" loading="lazy" />
   </figure>
 
   <p>

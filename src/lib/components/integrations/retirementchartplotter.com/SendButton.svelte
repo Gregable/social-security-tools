@@ -117,17 +117,17 @@ async function deliver(h: RcpHandoff): Promise<boolean> {
   .send {
     margin: 1em 0;
     padding: 12px 14px;
-    border: 1px solid #d7e1ea;
+    border: 1px solid var(--color-line);
     border-radius: 10px;
-    background: #f5f9fd;
+    background: var(--color-panel);
   }
 
   button {
     padding: 6px 14px;
-    border: 1px solid #1d4ed8;
+    border: 1px solid light-dark(#1d4ed8, #6189e1);
     border-radius: 8px;
-    background: #2563eb;
-    color: #fff;
+    background: light-dark(#2563eb, #3566ce);
+    color: var(--color-on-solid);
     font: inherit;
     font-weight: 650;
     cursor: pointer;
@@ -140,7 +140,7 @@ async function deliver(h: RcpHandoff): Promise<boolean> {
 
   .status {
     margin: 0.5em 0 0;
-    color: #334155;
+    color: var(--color-heading);
     font-size: 0.9em;
   }
 </style>

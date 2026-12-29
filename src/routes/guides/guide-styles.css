@@ -2,15 +2,15 @@
 /* This provides consistent styling across all guide pages */
 
 .highlight-box {
-  background-color: #f0f8ff;
-  border-left: 4px solid #0066cc;
+  background-color: var(--color-panel);
+  border-left: 4px solid light-dark(#0066cc, #4e8ddf);
   padding: 1rem;
   margin: 1.5rem 0;
 }
 
 .example-box {
-  background-color: #f9f9f9;
-  border: 1px solid #ddd;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-line);
   border-radius: 4px;
   padding: 1rem;
   margin: 1.5rem 0;
@@ -18,12 +18,12 @@
 
 .example-box h4 {
   margin-top: 0;
-  color: #333;
+  color: var(--color-text);
 }
 
 .formula-box {
-  background-color: #fff5ee;
-  border: 2px solid #ff8c00;
+  background-color: light-dark(#fff5ee, #2c231b);
+  border: 2px solid var(--color-orange-line);
   border-radius: 4px;
   padding: 1rem;
   margin: 1.5rem 0;
@@ -39,7 +39,7 @@
 }
 
 .postdate {
-  color: #666;
+  color: var(--color-text-muted);
   font-style: italic;
   margin-bottom: 2rem;
 }
@@ -56,25 +56,25 @@
 }
 
 .guide-page h1 {
-  color: #2c3e50;
-  border-bottom: 3px solid #3498db;
+  color: var(--color-heading);
+  border-bottom: 3px solid var(--color-blue-line);
   padding-bottom: 0.5rem;
 }
 
 .guide-page h2 {
-  color: #34495e;
+  color: var(--color-heading);
   margin-top: 2rem;
   margin-bottom: 1rem;
 }
 
 .guide-page h3 {
-  color: #555;
+  color: var(--color-text-soft);
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
 }
 
 .guide-page a {
-  color: #3498db;
+  color: var(--color-guide-link);
   text-decoration: none;
 }
 
@@ -99,8 +99,8 @@
 }
 
 .guide-page blockquote {
-  background-color: #f8f9fa;
-  border-left: 4px solid #007bff;
+  background-color: var(--color-panel);
+  border-left: 4px solid light-dark(#007bff, #518ce0);
   padding: 1rem;
   margin: 1.5rem 0;
   font-style: italic;
@@ -114,13 +114,13 @@
 
 /* Interactive widgets embedded in guides (earnings test, taxable benefits) */
 .guide-widget {
-  background-color: #f8fafc;
-  border: 1px solid #cbd5e1;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-line-strong);
   border-radius: 8px;
   padding: 1.25rem 1.5rem;
   margin: 1.5rem 0;
   font-size: 1.1em;
-  color: #333;
+  color: var(--color-text);
 }
 
 .guide-widget h3 {
@@ -131,7 +131,7 @@
 .guide-widget .widget-intro {
   font-size: 1em;
   margin: 0 0 1rem 0;
-  color: #555;
+  color: var(--color-text-soft);
 }
 
 .guide-widget .widget-inputs {
@@ -155,16 +155,16 @@
 .guide-widget .widget-field select {
   font: inherit;
   padding: 0.4rem 0.6rem;
-  border: 1px solid #94a3b8;
+  border: 1px solid light-dark(#94a3b8, #7f8da2);
   border-radius: 4px;
-  background: #fff;
+  background: var(--color-page);
   max-width: 14em;
 }
 
 .guide-widget .widget-field input:focus-visible,
 .guide-widget .widget-field select:focus-visible,
 .guide-widget .widget-choice input:focus-visible {
-  outline: 3px solid #3498db;
+  outline: 3px solid var(--color-blue-line);
   outline-offset: 1px;
 }
 
@@ -191,12 +191,12 @@
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 0.35rem 1rem;
-  border-top: 1px solid #cbd5e1;
+  border-top: 1px solid var(--color-line-strong);
   padding-top: 1rem;
 }
 
 .guide-widget .widget-results dt {
-  color: #555;
+  color: var(--color-text-soft);
 }
 
 .guide-widget .widget-results dd {
@@ -211,7 +211,7 @@
 
 .guide-widget .widget-note {
   font-size: 0.85em;
-  color: #555;
+  color: var(--color-text-soft);
   margin: 1rem 0 0 0;
 }
 

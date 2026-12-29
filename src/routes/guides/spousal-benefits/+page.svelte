@@ -464,8 +464,8 @@ const faqs: FAQItem[] = [
 
 <style>
   .requirements-box {
-    background-color: #fff3e0;
-    border: 1px solid #ff9800;
+    background-color: var(--color-amber-panel);
+    border: 1px solid var(--color-orange-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -473,7 +473,7 @@ const faqs: FAQItem[] = [
 
   .requirements-box h3 {
     margin-top: 0;
-    color: #e65100;
+    color: var(--color-orange-text);
   }
 
   .requirements-box ol {
@@ -489,8 +489,8 @@ const faqs: FAQItem[] = [
   }
 
   .callout {
-    background-color: #e8f4fd;
-    border: 1px solid #4a90d9;
+    background-color: var(--color-blue-panel);
+    border: 1px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -498,7 +498,7 @@ const faqs: FAQItem[] = [
 
   .callout h3 {
     margin-top: 0;
-    color: #2a6db0;
+    color: light-dark(#2a6db0, #85c3ff);
   }
 
   .callout p {
@@ -514,12 +514,12 @@ const faqs: FAQItem[] = [
 
   .reduction-table th,
   .reduction-table td {
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-line-strong);
     padding: 8px 16px;
     text-align: left;
   }
 
   .reduction-table th {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 </style>

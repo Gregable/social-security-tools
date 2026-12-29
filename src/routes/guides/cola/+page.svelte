@@ -461,8 +461,8 @@ const faqs: FAQItem[] = [
 
 <style>
   .headline-box {
-    background-color: #fff3e0;
-    border: 1px solid #ff9800;
+    background-color: var(--color-amber-panel);
+    border: 1px solid var(--color-orange-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -470,7 +470,7 @@ const faqs: FAQItem[] = [
 
   .headline-box h3 {
     margin-top: 0;
-    color: #e65100;
+    color: var(--color-orange-text);
   }
 
   .headline-box p {
@@ -491,13 +491,13 @@ const faqs: FAQItem[] = [
 
   .cola-table th,
   .cola-table td {
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-line-strong);
     padding: 8px 24px;
     text-align: left;
   }
 
   .cola-table th {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .full-history {
@@ -512,6 +512,6 @@ const faqs: FAQItem[] = [
 
   .footnote {
     font-size: 0.9em;
-    color: #555;
+    color: var(--color-text-soft);
   }
 </style>

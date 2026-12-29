@@ -82,8 +82,8 @@
   }
 
   .pia-display {
-    background-color: #f5f5f5;
-    border-left: 4px solid #007acc;
+    background-color: var(--color-panel);
+    border-left: 4px solid var(--color-blue-line-strong);
     padding: 1rem;
     margin: 1.5rem 0;
     border-radius: 4px;
@@ -93,7 +93,7 @@
     margin-top: 0;
     margin-bottom: 1rem;
     font-size: 1.2rem;
-    color: #333;
+    color: var(--color-text);
   }
 
   .pia-values {
@@ -117,16 +117,16 @@
   .pia-value {
     font-size: 1.3rem;
     font-weight: 600;
-    color: #007acc;
+    color: var(--color-blue-text);
     font-family: "Courier New", monospace;
   }
 
   .pia-note {
     margin: 0;
     font-size: 0.9rem;
-    color: #666;
+    color: var(--color-text-muted);
     font-style: italic;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--color-line);
     padding-top: 0.75rem;
   }
 </style>

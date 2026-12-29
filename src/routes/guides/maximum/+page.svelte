@@ -390,8 +390,8 @@ import GuideByline from "../GuideByline.svelte";
 
 <style>
   .max-benefit-box {
-    background-color: #e8f4fd;
-    border: 2px solid #4a90e2;
+    background-color: var(--color-blue-panel);
+    border: 2px solid var(--color-blue-line);
     border-radius: 12px;
     padding: 25px;
     margin: 25px 0;
@@ -401,20 +401,20 @@ import GuideByline from "../GuideByline.svelte";
   .max-benefit-box h3 {
     margin: 0 0 10px 0;
     font-size: 1.1em;
-    color: #2c5282;
+    color: var(--color-steel-text);
   }
 
   .max-amount {
     font-size: 2.5em;
     font-weight: bold;
     margin: 10px 0;
-    color: #2c5282;
+    color: var(--color-steel-text);
   }
 
   .max-note {
     margin: 0;
     font-size: 0.95em;
-    color: #555;
+    color: var(--color-text-soft);
   }
 
   .filing-age-table,
@@ -435,28 +435,28 @@ import GuideByline from "../GuideByline.svelte";
   .history-table td {
     padding: 12px 15px;
     text-align: left;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .filing-age-table th,
   .history-table th {
-    background-color: #f8f9fa;
+    background-color: var(--color-panel);
     font-weight: bold;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .filing-age-table tbody tr:hover,
   .history-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .max-row {
-    background-color: #d4edda;
+    background-color: var(--color-green-panel);
     font-weight: bold;
   }
 
   .fra-row {
-    background-color: #fff3cd;
+    background-color: var(--color-amber-panel);
     font-style: italic;
   }
 

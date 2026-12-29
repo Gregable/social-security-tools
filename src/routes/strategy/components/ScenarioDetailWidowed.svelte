@@ -254,7 +254,7 @@
     gap: 1rem;
     padding-bottom: 0.5rem;
     margin-bottom: 0.6rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .section-kicker {
@@ -263,23 +263,23 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--color-text-muted);
   }
 
   .scenario-summary {
     margin: 0 0 1.25rem;
     font-size: 1rem;
     line-height: 1.5;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .scenario-summary strong {
-    color: #081d88;
+    color: var(--color-navy-text);
     font-weight: 700;
   }
 
   .scenario-summary .prob {
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-size: 0.85rem;
   }
 
@@ -287,7 +287,7 @@
     flex: 0 0 auto;
     background: transparent;
     border: none;
-    color: #4b5563;
+    color: var(--color-text-soft);
     padding: 0.25rem 0.4rem;
     border-radius: 4px;
     font-family: inherit;
@@ -302,12 +302,12 @@
 
   .back-btn:hover,
   .back-btn:focus-visible {
-    color: #081d88;
+    color: var(--color-navy-text);
     outline: none;
   }
 
   .back-btn:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 
@@ -319,13 +319,13 @@
     margin: 0 0 0.75rem;
     font-size: 1.05rem;
     font-weight: 700;
-    color: #060606;
+    color: var(--color-ink);
   }
 
   .section-lede {
     margin: 0 0 1rem;
     font-size: 0.9rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
     line-height: 1.5;
   }
 
@@ -353,7 +353,7 @@
 
   .filing-row dt {
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     min-width: 12rem;
   }
 
@@ -361,7 +361,7 @@
     margin: 0;
     font-size: 1.05rem;
     font-weight: 700;
-    color: #060606;
+    color: var(--color-ink);
   }
 
   .npv-card {
@@ -370,8 +370,8 @@
     align-items: center;
     justify-content: center;
     padding: 0.9rem 1.4rem;
-    background: #f0f4ff;
-    border: 1px solid #d6dffb;
+    background: var(--color-blue-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     min-width: 200px;
   }
@@ -382,7 +382,7 @@
     gap: 0.3rem;
     font-size: 0.72rem;
     font-weight: 700;
-    color: #4b4b4b;
+    color: var(--color-text-soft);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -391,7 +391,7 @@
     margin-top: 0.15rem;
     font-size: 1.4rem;
     font-weight: 800;
-    color: #081d88;
+    color: var(--color-navy-text);
     line-height: 1.1;
   }
 
@@ -399,7 +399,7 @@
     margin: 0.25rem 0 0.6rem;
     font-size: 0.95rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .payment-periods {
@@ -414,15 +414,15 @@
     align-items: center;
     padding: 0.45rem 0.65rem;
     border-radius: 4px;
-    border-left: 3px solid #005ea5;
-    background: #f0f8ff;
+    border-left: 3px solid light-dark(#005ea5, #4490db);
+    background: var(--color-panel);
     font-size: 0.88rem;
   }
 
   /* Matches the survivor-benefit line on the chart. */
   .payment-period.survivor {
-    border-left-color: #0f8a63;
-    background: #effaf5;
+    border-left-color: light-dark(#0f8a63, #36a279);
+    background: light-dark(#effaf5, #1c2823);
   }
 
   .period-info {
@@ -433,11 +433,11 @@
 
   .benefit-type {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .period-dates {
-    color: #333;
+    color: var(--color-text);
   }
 
   .benefit-amounts {
@@ -449,29 +449,29 @@
 
   .monthly-amount {
     font-weight: 600;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .annual-amount {
     font-size: 0.78rem;
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 
   .timeline-note {
     margin: 0.6rem 0 0;
     font-size: 0.82rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     line-height: 1.45;
   }
 
   .no-benefits {
     text-align: center;
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-style: italic;
     padding: 1rem;
-    border: 1px dashed #dee2e6;
+    border: 1px dashed var(--color-line);
     border-radius: 4px;
-    background: #f8f9fa;
+    background: var(--color-panel);
   }
 
   .alternatives {
@@ -486,19 +486,19 @@
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--color-text-muted);
     padding: 0.4rem 0.5rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .alternatives td {
     padding: 0.5rem;
-    border-bottom: 1px solid #f0f1f4;
-    color: #1f2937;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-text-strong);
   }
 
   .alternatives td.loss {
-    color: #a1241a;
+    color: light-dark(#a1241a, #ffa192);
     font-weight: 600;
   }
 

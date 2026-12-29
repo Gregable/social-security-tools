@@ -54,7 +54,7 @@ schema.tags = ['Earnings Record', 'Social Security', 'SSA.gov', 'Import Data'];
   </p>
 
   <figure>
-    <img src={ErrorMessageImage} width="443" height="41" alt="Error message" />
+    <img class="screenshot" src={ErrorMessageImage} width="443" height="41" alt="Error message" />
   </figure>
 
   <h2>Data Paste</h2>

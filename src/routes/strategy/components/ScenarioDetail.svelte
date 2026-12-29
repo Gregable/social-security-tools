@@ -288,7 +288,7 @@
     gap: 1rem;
     padding-bottom: 0.5rem;
     margin-bottom: 0.6rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .section-kicker {
@@ -297,23 +297,23 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--color-text-muted);
   }
 
   .scenario-summary {
     margin: 0 0 1.25rem;
     font-size: 1rem;
     line-height: 1.5;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .scenario-summary strong {
-    color: #081d88;
+    color: var(--color-navy-text);
     font-weight: 700;
   }
 
   .scenario-summary .prob {
-    color: #6b7280;
+    color: var(--color-text-muted);
     font-size: 0.85rem;
   }
 
@@ -321,7 +321,7 @@
     flex: 0 0 auto;
     background: transparent;
     border: none;
-    color: #4b5563;
+    color: var(--color-text-soft);
     padding: 0.25rem 0.4rem;
     border-radius: 4px;
     font-family: inherit;
@@ -336,12 +336,12 @@
 
   .back-btn:hover,
   .back-btn:focus-visible {
-    color: #081d88;
+    color: var(--color-navy-text);
     outline: none;
   }
 
   .back-btn:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 
@@ -353,13 +353,13 @@
     margin: 0 0 0.75rem;
     font-size: 1.05rem;
     font-weight: 700;
-    color: #060606;
+    color: var(--color-ink);
   }
 
   .section-lede {
     margin: 0 0 1rem;
     font-size: 0.9rem;
-    color: #4b5563;
+    color: var(--color-text-soft);
     line-height: 1.5;
   }
 
@@ -399,20 +399,20 @@
     margin: 0 0 0.25rem;
     font-size: 0.85rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .filing-age {
     margin: 0;
     font-size: 1.1rem;
     font-weight: 700;
-    color: #060606;
+    color: var(--color-ink);
   }
 
   .filing-date {
     margin: 0;
     font-size: 0.85rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
   }
 
   .npv-card {
@@ -421,8 +421,8 @@
     align-items: center;
     justify-content: center;
     padding: 0.9rem 1.4rem;
-    background: #f0f4ff;
-    border: 1px solid #d6dffb;
+    background: var(--color-blue-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     min-width: 200px;
   }
@@ -433,7 +433,7 @@
     gap: 0.3rem;
     font-size: 0.72rem;
     font-weight: 700;
-    color: #4b4b4b;
+    color: var(--color-text-soft);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -442,7 +442,7 @@
     margin-top: 0.15rem;
     font-size: 1.4rem;
     font-weight: 800;
-    color: #081d88;
+    color: var(--color-navy-text);
     line-height: 1.1;
   }
 
@@ -450,7 +450,7 @@
     margin: 0.25rem 0 0.6rem;
     font-size: 0.95rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--color-text-strong);
   }
 
   .recipients-payments {
@@ -461,7 +461,7 @@
 
   .recipient-payments h5 {
     margin: 0 0 0.5rem 0;
-    color: #1f2937;
+    color: var(--color-text-strong);
     font-size: 0.9rem;
     font-weight: 600;
   }
@@ -483,18 +483,18 @@
   }
 
   .payment-period.personal {
-    border-left-color: #007bff;
-    background-color: #f0f8ff;
+    border-left-color: light-dark(#007bff, #518ce0);
+    background-color: var(--color-panel);
   }
 
   .payment-period.spousal {
-    border-left-color: #fd7e14;
-    background-color: #fff8f0;
+    border-left-color: light-dark(#fd7e14, #cd7030);
+    background-color: light-dark(#fff8f0, #2b231a);
   }
 
   .payment-period.survivor {
-    border-left-color: #6f42c1;
-    background-color: #f8f5ff;
+    border-left-color: light-dark(#6f42c1, #9379d7);
+    background-color: light-dark(#f8f5ff, #26232d);
   }
 
   .period-info {
@@ -505,12 +505,12 @@
 
   .benefit-type {
     font-weight: 600;
-    color: #333;
+    color: var(--color-text);
   }
 
   .period-dates {
     font-size: 0.78rem;
-    color: #666;
+    color: var(--color-text-muted);
     margin-top: 0.15rem;
   }
 
@@ -523,22 +523,22 @@
 
   .monthly-amount {
     font-weight: 600;
-    color: #0056b3;
+    color: var(--color-blue-text-strong);
   }
 
   .annual-amount {
     font-size: 0.78rem;
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 
   .no-benefits {
     text-align: center;
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-style: italic;
     padding: 1rem;
-    border: 1px dashed #dee2e6;
+    border: 1px dashed var(--color-line);
     border-radius: 4px;
-    background: #f8f9fa;
+    background: var(--color-panel);
   }
 
   @media (max-width: 768px) {

@@ -700,25 +700,25 @@ schema.tags = [
   }
 
   .guide-page h1 {
-    color: #2c3e50;
-    border-bottom: 3px solid #3498db;
+    color: var(--color-heading);
+    border-bottom: 3px solid var(--color-blue-line);
     padding-bottom: 0.5rem;
   }
 
   .guide-page h2 {
-    color: #34495e;
+    color: var(--color-heading);
     margin-top: 2rem;
     margin-bottom: 1rem;
   }
 
   .guide-page h3 {
-    color: #555;
+    color: var(--color-text-soft);
     margin-top: 1.5rem;
     margin-bottom: 0.75rem;
   }
 
   .guide-page a {
-    color: #3498db;
+    color: var(--color-guide-link);
     text-decoration: none;
   }
 
@@ -736,8 +736,8 @@ schema.tags = [
   }
 
   pre {
-    background-color: #f5f5f5;
-    border: 1px solid #ddd;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 4px;
     padding: 1em;
     overflow-x: auto;
@@ -746,7 +746,7 @@ schema.tags = [
   }
 
   code {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
     padding: 0.2em 0.4em;
     border-radius: 3px;
     font-family: 'Courier New', monospace;

@@ -383,7 +383,7 @@ fraTable.push({
     max-width: 80%;
     border-collapse: collapse;
     margin: 20px auto;
-    background: white;
+    background: var(--color-page);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
@@ -391,7 +391,7 @@ fraTable.push({
   .fra-table td {
     padding: 10px 25px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .fra-table th:first-child,
@@ -400,17 +400,17 @@ fraTable.push({
   }
 
   .fra-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: 600;
   }
 
   .fra-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .formula-box {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -418,7 +418,7 @@ fraTable.push({
 
   .formula-box h3 {
     margin-top: 0;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .formula-box p {
@@ -426,8 +426,8 @@ fraTable.push({
   }
 
   .calculation-example {
-    background-color: #fff9e6;
-    border: 1px solid #ffc107;
+    background-color: var(--color-amber-panel);
+    border: 1px solid var(--color-amber-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -440,11 +440,11 @@ fraTable.push({
 
   .calculation-example td {
     padding: 8px 12px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .calculation-example .total-row {
-    border-top: 2px solid #2c3e50;
+    border-top: 2px solid light-dark(#2c3e50, #7a8fa3);
     font-weight: bold;
   }
 
@@ -457,7 +457,7 @@ fraTable.push({
     margin-top: 15px;
     margin-bottom: 0;
     font-style: italic;
-    color: #555;
+    color: var(--color-text-soft);
   }
 
   @media (max-width: 600px) {

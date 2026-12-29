@@ -264,8 +264,8 @@ const faqs: FAQItem[] = [
 
 <style>
   .key-takeaways {
-    background-color: #e8f4fd;
-    border: 2px solid #4a90e2;
+    background-color: var(--color-blue-panel);
+    border: 2px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -273,7 +273,7 @@ const faqs: FAQItem[] = [
 
   .key-takeaways h3 {
     margin-top: 0;
-    color: #2c5282;
+    color: var(--color-steel-text);
     font-size: 1.2em;
   }
 
@@ -288,8 +288,8 @@ const faqs: FAQItem[] = [
   }
 
   .example-box {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 15px 20px;
     margin: 20px 0;
@@ -297,7 +297,7 @@ const faqs: FAQItem[] = [
 
   .example-box h4 {
     margin-top: 0;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .example-box p {
@@ -310,7 +310,7 @@ const faqs: FAQItem[] = [
     gap: 8px;
     margin: 20px 0;
     padding: 15px;
-    background-color: #f8f9fa;
+    background-color: var(--color-panel);
     border-radius: 8px;
   }
 
@@ -322,12 +322,12 @@ const faqs: FAQItem[] = [
   }
 
   .earnings-year.current-year {
-    background-color: #d4edda;
+    background-color: var(--color-green-panel);
     font-weight: bold;
   }
 
   .year {
-    color: #666;
+    color: var(--color-text-muted);
   }
 
   .earnings {

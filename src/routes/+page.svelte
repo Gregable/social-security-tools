@@ -5,12 +5,14 @@ import Header from '#lib/components/Header.svelte';
 import HomeChoice from '#lib/components/HomeChoice.svelte';
 import { latestAnnouncedCola } from '#lib/cola.ts';
 import { activeIntegration } from '#lib/integrations/context.ts';
-import CombinedDemoMp4 from '#lib/videos/combined-demo.mp4';
-import CombinedDemoPoster from '#lib/videos/combined-demo-poster.jpg';
-import CopyPasteDemoMp4 from '#lib/videos/copy-paste-demo.mp4';
-import CopyPasteDemoPoster from '#lib/videos/copy-paste-demo-poster.jpg';
-import StrategyDemoMp4 from '#lib/videos/strategy-demo.mp4';
-import StrategyDemoPoster from '#lib/videos/strategy-demo-poster.jpg';
+import DemoVideo from '#lib/components/DemoVideo.svelte';
+import {
+  COMBINED_DEMO,
+  COPY_PASTE_DEMO,
+  FUTURE_EARNINGS_DEMO,
+  PIA_DEMO,
+  STRATEGY_DEMO,
+} from '#lib/videos/index.ts';
 import {
   WebSiteSchema,
   OrganizationSchema,
@@ -83,14 +85,20 @@ onMount(() => {
     </div>
     <div>
       <div>
-        <img
-          class="hero-image"
-          src="/laptop-piggybank.jpg"
-          width="1134"
-          height="882"
-          alt="Social Security retirement benefits calculator showing estimated monthly payments"
-          title="Social Security benefits calculator"
-        />
+        <picture>
+          <source
+            media="screen and (prefers-color-scheme: dark)"
+            srcset="/laptop-piggybank-dark.webp"
+          />
+          <img
+            class="hero-image"
+            src="/laptop-piggybank.jpg"
+            width="1134"
+            height="882"
+            alt="Social Security retirement benefits calculator showing estimated monthly payments"
+            title="Social Security benefits calculator"
+          />
+        </picture>
       </div>
     </div>
   </div>
@@ -111,20 +119,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="copypaste_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="576"
-          height="294"
-          poster={CopyPasteDemoPoster}
-          title="Animation showing a user copying a social security earnings record from ssa.gov."
-        >
-          <source src={CopyPasteDemoMp4} type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={COPY_PASTE_DEMO}
+          alt="Animation showing a user copying a social security earnings record from ssa.gov."
+        />
       </div>
     </div>
 
@@ -139,22 +137,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="earnings_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="608"
-          height="208"
-          poster="/future-earnings-demo-poster.jpg"
-          title="Animation
-        with two sliders to adjust future earnings years and amount along with
-        corresponding changes to the PIA estimations."
-        >
-          <source src="/future-earnings-demo.mp4" type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={FUTURE_EARNINGS_DEMO}
+          alt="Animation with two sliders to adjust future earnings years and amount along with corresponding changes to the PIA estimations."
+        />
       </div>
     </div>
 
@@ -170,21 +156,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="pia_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="608"
-          height="448"
-          poster="/pia-demo-poster.jpg"
-          title="Animation showing an interaction with the Primary Insurance
-        Amount Bend Points displayed in a chart."
-        >
-          <source src="/pia-demo.mp4" type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={PIA_DEMO}
+          alt="Animation showing an interaction with the Primary Insurance Amount Bend Points displayed in a chart."
+        />
       </div>
     </div>
 
@@ -199,20 +174,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="combined_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="640"
-          height="784"
-          poster={CombinedDemoPoster}
-          title="Animation showing user interacting with a widget that visualizes the effect of different benefit filing start dates."
-        >
-          <source src={CombinedDemoMp4} type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={COMBINED_DEMO}
+          alt="Animation showing user interacting with a widget that visualizes the effect of different benefit filing start dates."
+        />
       </div>
     </div>
 
@@ -229,20 +194,10 @@ onMount(() => {
     </section>
     <div>
       <div class="shadow">
-        <video
-          id="strategy_vid"
-          autoplay
-          playsinline
-          loop
-          muted
-          disableRemotePlayback
-          width="840"
-          height="800"
-          poster={StrategyDemoPoster}
-          title="Animation showing the optimal filing age for each combination of death ages changing as a health slider moves."
-        >
-          <source src={StrategyDemoMp4} type="video/mp4" />
-        </video>
+        <DemoVideo
+          demo={STRATEGY_DEMO}
+          alt="Animation showing the optimal filing age for each combination of death ages changing as a health slider moves."
+        />
       </div>
     </div>
   </article>
@@ -273,12 +228,12 @@ onMount(() => {
     font-family: 'Lato';
     font-size: 14px;
     line-height: 1.42857143;
-    color: #333;
+    color: var(--color-text);
     margin: 0;
   }
 
   a {
-    color: #337ab7;
+    color: var(--color-link);
   }
 
   .hero-sub {
@@ -295,7 +250,7 @@ onMount(() => {
 
   .hero-tagline {
     margin: 0.4em 0 0;
-    color: #449d44;
+    color: var(--color-green-text-bright);
     font-weight: 700;
   }
 
@@ -335,13 +290,13 @@ onMount(() => {
   }
 
   h1 {
-    color: #060606;
+    color: var(--color-ink);
     margin-bottom: 2.8rem;
     font-weight: 700;
   }
 
   .section-label {
-    color: #a8a8a8;
+    color: light-dark(#a8a8a8, #959595);
     letter-spacing: 0.2rem;
     text-transform: uppercase;
     padding: 0px;
@@ -350,20 +305,15 @@ onMount(() => {
   }
 
   .section-title {
-    color: #060606;
+    color: var(--color-ink);
     margin-bottom: 1.2rem;
     font-weight: 700;
   }
 
   p {
-    color: #4b4b4b;
+    color: var(--color-text-soft);
     margin: 0 0 10px;
     padding: 0px;
-  }
-
-  video {
-    width: 100%;
-    height: auto;
   }
 
   div.shadow {
@@ -378,11 +328,11 @@ onMount(() => {
   }
 
   span#understand {
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   #footer {
-    background-color: #060606;
+    background-color: light-dark(#060606, #060606);
     padding: 10px;
     padding-bottom: 60px;
   }
@@ -396,15 +346,15 @@ onMount(() => {
   }
 
   #footer .section-title {
-    color: #ddd;
+    color: light-dark(#ddd, #ddd);
   }
 
   #footer .section-label {
-    color: #888;
+    color: var(--color-text-faint);
   }
 
   #footer p {
-    color: #ccc;
+    color: light-dark(#ccc, #ccc);
   }
 
   @media screen and (width > 700px) {

@@ -278,7 +278,7 @@ import GuideByline from "../GuideByline.svelte";
   .benefit-table td {
     padding: 10px 25px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .benefit-table th:first-child,
@@ -287,12 +287,12 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .benefit-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: 600;
   }
 
   .benefit-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   @media (max-width: 600px) {

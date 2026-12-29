@@ -93,7 +93,7 @@ import GuideByline from "../GuideByline.svelte";
   </div>
 
   <figure class="hero-image">
-    <img
+    <img class="screenshot"
       src={HeroImage}
       width="628"
       height="579"
@@ -135,7 +135,7 @@ import GuideByline from "../GuideByline.svelte";
   <h2>How Filing Age Affects Spousal Benefits</h2>
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={EarlyFileImage}
       width="636"
       height="575"
@@ -180,7 +180,7 @@ import GuideByline from "../GuideByline.svelte";
   <br class="clear" />
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={LateFileImage}
       width="625"
       height="581"
@@ -213,7 +213,7 @@ import GuideByline from "../GuideByline.svelte";
   <h2>When Both Spouses Have Earnings</h2>
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={HeroImage}
       width="628"
       height="579"
@@ -258,7 +258,7 @@ import GuideByline from "../GuideByline.svelte";
   <h3>When Chris Files Early</h3>
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={EarlyFile100Image}
       width="621"
       height="565"
@@ -291,7 +291,7 @@ import GuideByline from "../GuideByline.svelte";
   <h3>When Chris Files Late</h3>
 
   <figure class="float-right">
-    <img
+    <img class="screenshot"
       src={LateFile100Image}
       width="620"
       height="566"
@@ -416,8 +416,8 @@ import GuideByline from "../GuideByline.svelte";
 
 <style>
   .key-takeaways {
-    background-color: #e8f4fd;
-    border: 2px solid #4a90e2;
+    background-color: var(--color-blue-panel);
+    border: 2px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -425,7 +425,7 @@ import GuideByline from "../GuideByline.svelte";
 
   .key-takeaways h3 {
     margin-top: 0;
-    color: #2c5282;
+    color: var(--color-steel-text);
     font-size: 1.2em;
   }
 
@@ -440,8 +440,8 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .warning-box {
-    background-color: #fff3cd;
-    border-left: 4px solid #ffc107;
+    background-color: var(--color-amber-panel);
+    border-left: 4px solid var(--color-amber-line);
     padding: 15px;
     margin: 20px 0;
     border-radius: 4px;

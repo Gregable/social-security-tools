@@ -147,7 +147,7 @@ $: hasNoBenefit =
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
   }
 
@@ -161,7 +161,7 @@ $: hasNoBenefit =
   }
 
   .link-hint {
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-size: 0.9em;
   }
 </style>

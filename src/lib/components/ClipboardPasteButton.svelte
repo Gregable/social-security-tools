@@ -126,31 +126,31 @@ async function pasteFromClipboard() {
   .clipboardButton {
     width: 100%;
     min-height: 44px;
-    background: #4ac15a;
+    background: var(--color-green-solid);
     border: 0 none;
     border-radius: 36px;
-    color: #fff;
+    color: var(--color-on-solid);
     font-size: 16px;
     font-weight: 600;
     cursor: pointer;
   }
 
   .clipboardButton:hover {
-    background: #2aa13a;
+    background: var(--color-green-solid-strong);
   }
 
   .clipboardStatus.shown {
     margin-top: 8px;
     padding: 8px 12px;
     border-radius: 6px;
-    background: #fffbeb;
-    border: 1px solid #d97706;
+    background: var(--color-amber-panel);
+    border: 1px solid light-dark(#d97706, #c97321);
     font-size: 15px;
   }
 
   .orLine {
     margin: 8px 0 0 0;
-    color: #555;
+    color: var(--color-text-soft);
     font-size: 0.9em;
   }
 </style>

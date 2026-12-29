@@ -44,14 +44,14 @@
   .byline {
     margin: 0.4em 0 1.5em 0;
     font-size: 0.8em;
-    color: #666;
+    color: var(--color-text-muted);
     line-height: 1.5;
   }
   .author {
     display: block;
   }
   .author a {
-    color: #337ab7;
+    color: var(--color-link);
     text-decoration: none;
   }
   .author a:hover {

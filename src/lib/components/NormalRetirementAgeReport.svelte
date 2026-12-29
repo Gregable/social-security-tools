@@ -129,17 +129,17 @@ $: hasGrown = benefit.lessThan(
   }
   .insetTextBox {
     box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -webkit-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -moz-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -o-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     margin: 1em;
     padding: 10px;
   }

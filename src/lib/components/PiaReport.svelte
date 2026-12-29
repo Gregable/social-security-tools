@@ -275,7 +275,7 @@ function oneSignificantDigit(n: number) {
     table.benefitBrackets tr:nth-child(2) td:first-child,
     table.benefitBrackets tr:first-child td:nth-child(2),
     table.benefitBrackets tr:nth-child(2) td:nth-child(2) {
-      border-bottom: 1px solid #d0d0d0;
+      border-bottom: 1px solid var(--color-line-strong);
     }
     table.benefitBrackets tr td:nth-child(2) {
       text-align: right;
@@ -296,17 +296,17 @@ function oneSignificantDigit(n: number) {
 
   .insetTextBox {
     box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -webkit-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -moz-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     -o-box-shadow:
-      inset 0px 0px 10px 0px #ababab,
-      5px 5px 5px 1px #dddddd;
+      inset 0px 0px 10px 0px var(--color-shadow),
+      5px 5px 5px 1px var(--color-shadow-soft);
     margin: 6px 1em 15px 1em;
     padding: 10px;
   }
@@ -322,7 +322,7 @@ function oneSignificantDigit(n: number) {
     font-size: 20px;
     font-weight: 700;
     letter-spacing: 0.04rem;
-    color: #443378;
+    color: var(--color-purple-text);
   }
   .nowrap {
     white-space: nowrap;

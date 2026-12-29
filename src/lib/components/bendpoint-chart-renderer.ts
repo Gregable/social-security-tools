@@ -1,3 +1,4 @@
+import { canvasColor } from '#lib/canvas-color.ts';
 import { Money } from '#lib/money.ts';
 import type { Recipient } from '#lib/recipient.ts';
 import { type BendpointBounds, canvasX, canvasY } from './bendpoint-chart-math';
@@ -175,7 +176,7 @@ export function renderBreakPoints(
   // Some text indicating the slope of the curve along each section delineated
   // by the vertical bars above.
   const textWidth = ctx.measureText('XX%').width / 2;
-  ctx.fillStyle = '#78B';
+  ctx.fillStyle = canvasColor('var(--color-chart-bend-text)');
 
   // Compute the angle at which the chart dimensions are distorting slopes.
   const chartAngle =
@@ -369,7 +370,7 @@ export function renderEarningsPoint(
     /*squaredCorner=*/ 1
   );
 
-  ctx.fillStyle = 'white';
+  ctx.fillStyle = canvasColor('var(--color-page)');
   ctx.fillText(
     // Text on the bottom edge.
     xText,

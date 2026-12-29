@@ -30,8 +30,8 @@
 <style>
   .scenario-info {
     padding: 1em;
-    background: #f5f5f5;
-    border-bottom: 1px solid #ddd;
+    background: var(--color-panel);
+    border-bottom: 1px solid var(--color-line);
     font-family: monospace;
     font-size: 14px;
     margin-bottom: 1em;
@@ -40,9 +40,9 @@
     margin-top: 0.5em;
   }
   .higher {
-    color: #c75300;
+    color: light-dark(#c75300, #fba67e);
   }
   .lower {
-    color: #2e7d32;
+    color: var(--color-green-text);
   }
 </style>

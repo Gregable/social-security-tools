@@ -327,7 +327,7 @@ onDestroy(() => {
       overflow-anchor: none;
       top: 0;
       z-index: 5;
-      background-color: #fff;
+      background-color: var(--color-page);
     }
     .sliders.with-top-bar {
       top: 50px;
@@ -339,7 +339,7 @@ onDestroy(() => {
      */
     div.sticky-shadow {
       height: 2px;
-      background-color: #bbb;
+      background-color: light-dark(#bbb, #404040);
       z-index: 3;
       position: sticky;
       top: 118px;
@@ -349,7 +349,7 @@ onDestroy(() => {
     }
     div.sticky-shadow-cover {
       height: 2px;
-      background-color: #fff;
+      background-color: var(--color-page);
       z-index: 4;
       position: relative;
       top: -2px;
@@ -414,7 +414,7 @@ onDestroy(() => {
   }
 
   .disabled-label {
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 
   .disabled-hint {
@@ -442,7 +442,7 @@ onDestroy(() => {
     position: relative;
     width: 32px;
     height: 18px;
-    background: #d0d4d8;
+    background: light-dark(#d0d4d8, #6c6c6c);
     border-radius: 9px;
     transition: background 0.2s ease;
   }
@@ -453,32 +453,32 @@ onDestroy(() => {
     left: 2px;
     width: 14px;
     height: 14px;
-    background: #fff;
+    background: var(--color-on-solid);
     border-radius: 50%;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     transition: transform 0.2s ease;
   }
   .toggle-input:checked + .toggle-switch {
-    background: #4a90d9;
+    background: light-dark(#4a90d9, #2870b6);
   }
   .toggle-input:checked + .toggle-switch::after {
     transform: translateX(14px);
   }
   .toggle-input:focus + .toggle-switch {
-    box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.3);
+    box-shadow: 0 0 0 2px light-dark(rgba(74, 144, 217, 0.3), rgb(62 131 203 / 0.48));
   }
   .toggle-text {
     font-size: 13px;
-    color: #666;
+    color: var(--color-text-muted);
   }
   .toggle-input:checked ~ .toggle-text {
-    color: #1a4d8c;
+    color: var(--color-steel-text);
     font-weight: 500;
   }
 
   /* Revert confirmation UI */
   .revert-warning {
-    color: #495057;
+    color: var(--color-text-soft);
     font-weight: 500;
     padding: 2px 6px;
     border-radius: 3px;
@@ -486,7 +486,7 @@ onDestroy(() => {
   }
   @keyframes bgFade {
     0% {
-      background-color: rgba(74, 144, 217, 0.3);
+      background-color: light-dark(rgba(74, 144, 217, 0.3), rgb(40 112 182 / 0.3));
     }
     100% {
       background-color: transparent;
@@ -504,17 +504,17 @@ onDestroy(() => {
     border: none;
   }
   .revert-btn.confirm {
-    background: #4a90d9;
-    color: #fff;
+    background: light-dark(#4a90d9, #2870b6);
+    color: var(--color-on-solid);
   }
   .revert-btn.confirm:hover {
-    background: #3a7bc8;
+    background: var(--color-link-solid);
   }
   .revert-btn.cancel {
-    background: #e9ecef;
-    color: #495057;
+    background: var(--color-panel-strong);
+    color: var(--color-text-soft);
   }
   .revert-btn.cancel:hover {
-    background: #dee2e6;
+    background: light-dark(#dee2e6, #404040);
   }
 </style>

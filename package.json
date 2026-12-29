@@ -15,6 +15,7 @@
     "test:ui": "vitest --ui",
     "coverage": "vitest run --coverage",
     "visual": "node scripts/visual/run.js",
+    "record-demos": "node scripts/record-demos.js",
     "quality": "npm run lint && npm run check",
     "setup": "./scripts/setup.sh"
   },

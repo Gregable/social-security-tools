@@ -442,7 +442,7 @@ import GuideByline from "../GuideByline.svelte";
   .benefit-table td {
     padding: 10px 25px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .benefit-table th:first-child,
@@ -451,12 +451,12 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .benefit-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: 600;
   }
 
   .benefit-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .two-column {
@@ -467,15 +467,15 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .count-box {
-    background-color: #ffebee;
-    border: 1px solid #ef5350;
+    background-color: light-dark(#ffebee, #2d2123);
+    border: 1px solid light-dark(#ef5350, #d4665f);
     border-radius: 8px;
     padding: 15px;
   }
 
   .count-box h3 {
     margin-top: 0;
-    color: #c62828;
+    color: light-dark(#c62828, #ffa096);
     font-size: 1em;
   }
 
@@ -484,15 +484,15 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .not-count-box {
-    background-color: #e8f5e9;
-    border: 1px solid #66bb6a;
+    background-color: var(--color-green-panel);
+    border: 1px solid var(--color-green-line);
     border-radius: 8px;
     padding: 15px;
   }
 
   .not-count-box h3 {
     margin-top: 0;
-    color: #2e7d32;
+    color: var(--color-green-text);
     font-size: 1em;
   }
 

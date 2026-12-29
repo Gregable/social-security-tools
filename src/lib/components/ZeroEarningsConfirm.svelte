@@ -89,7 +89,7 @@ function confirmIncomplete() {
   button {
     border: 0 none;
     border-radius: 36px;
-    color: #fff;
+    color: var(--color-on-solid);
     font-size: 18px;
     padding: 12px 30px;
     cursor: pointer;
@@ -97,18 +97,18 @@ function confirmIncomplete() {
   }
 
   button.accurate {
-    background: #6c757d;
+    background: light-dark(#6c757d, #404040);
   }
 
   button.incomplete {
-    background: #007bff;
+    background: light-dark(#007bff, #1d6acd);
   }
 
   button.accurate:hover {
-    background: #5a6268;
+    background: light-dark(#5a6268, #525252);
   }
 
   button.incomplete:hover {
-    background: #0056b3;
+    background: light-dark(#0056b3, #0056b3);
   }
 </style>

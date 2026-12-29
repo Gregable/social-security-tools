@@ -1,4 +1,5 @@
 <script lang="ts">
+import { canvasColor, onColorsChange } from '#lib/canvas-color.ts';
 import { onMount } from 'svelte';
 import { Recipient } from '#lib/recipient.ts';
 import {
@@ -30,6 +31,7 @@ let chartHeight: number = 0;
 onMount(() => {
   updateCanvas();
   mounted = true;
+  return onColorsChange(updateCanvas);
 });
 
 function updateCanvas() {
@@ -86,10 +88,10 @@ function render() {
   ctx.save();
   ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
 
-  ctx.strokeStyle = '#666';
+  ctx.strokeStyle = canvasColor('var(--color-chart-axis-line)');
   renderBoundingBox(ctx, bounds, chartWidth, chartHeight);
   renderBreakPoints(ctx, recipient, bounds, chartWidth, chartHeight);
-  ctx.strokeStyle = '#5cb85c';
+  ctx.strokeStyle = canvasColor('var(--color-chart-earnings)');
 
   renderEarningsPoint(
     ctx,
@@ -102,7 +104,7 @@ function render() {
 
   if (lastMouseX_ > 0) {
     ctx.save();
-    ctx.strokeStyle = '#337ab7';
+    ctx.strokeStyle = canvasColor('var(--color-link)');
     renderEarningsPoint(
       ctx,
       recipient,

@@ -1,3 +1,4 @@
+import { canvasColor } from '#lib/canvas-color.ts';
 import { Money } from '#lib/money.ts';
 import { MonthDuration } from '#lib/month-time.ts';
 
@@ -23,10 +24,10 @@ export interface TickItem {
 }
 
 /**
- * Renders text with a white background box behind it.
+ * Renders text with a box in the page's color behind it.
  * Used for labeling chart axes without overlapping grid lines.
  */
-export function renderTextInWhiteBox(
+export function renderTextInBox(
   ctx: CanvasRenderingContext2D,
   text: string,
   x: number,
@@ -34,9 +35,9 @@ export function renderTextInWhiteBox(
 ): void {
   const textWidth = ctx.measureText(text).width;
 
-  // First, draw the white box.
+  // First, draw the box.
   ctx.save();
-  ctx.fillStyle = '#FFF';
+  ctx.fillStyle = canvasColor('var(--color-page)');
   ctx.fillRect(x - 7, y - 14, textWidth + 14, 18);
   ctx.restore();
 
@@ -62,8 +63,8 @@ export function renderHorizontalLine(
   const text = dollarY.wholeDollars();
 
   ctx.save();
-  ctx.fillStyle = '#AAA';
-  renderTextInWhiteBox(ctx, text, 6, y + 5);
+  ctx.fillStyle = canvasColor('var(--color-chart-dollar-text)');
+  renderTextInBox(ctx, text, 6, y + 5);
   ctx.restore();
 }
 

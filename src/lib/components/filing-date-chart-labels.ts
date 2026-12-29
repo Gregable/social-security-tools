@@ -46,7 +46,7 @@ export const LINE_DASH = [6, 4];
 /** Font of the labels on those two lines. */
 export const LINE_LABEL_FONT = 'bold 14px Helvetica';
 
-// These match the box that renderTextInWhiteBox paints behind 14px text:
+// These match the box that renderTextInBox paints behind 14px text:
 // 14px above the baseline, 4px below it, and 7px beyond each end.
 const ABOVE_BASELINE = 14;
 const BELOW_BASELINE = 4;

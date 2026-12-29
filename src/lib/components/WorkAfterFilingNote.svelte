@@ -82,8 +82,8 @@ $: effects = filingDate ? workAfterFiling($recipient, filingDate) : null;
     max-width: 620px;
     margin: 1em 1em 1.5em;
     padding: 0.75em 1em;
-    border-left: 4px solid #337ab7;
-    background: #eef5fb;
+    border-left: 4px solid var(--color-link-line);
+    background: var(--color-blue-panel);
     line-height: 1.5;
     break-inside: avoid;
   }

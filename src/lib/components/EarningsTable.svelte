@@ -75,10 +75,10 @@ function handleEarningsInput(index: number, year: number, event: Event) {
     font-size: 14px;
   }
   tr:not(:last-child) {
-    border-bottom: 2px solid #ccc;
+    border-bottom: 2px solid var(--color-line-strong);
   }
   tbody tr:nth-child(odd) {
-    background-color: #e9e9ff;
+    background-color: light-dark(#e9e9ff, #24232e);
   }
   .workyear {
     text-align: left;
@@ -102,15 +102,15 @@ function handleEarningsInput(index: number, year: number, event: Event) {
   .earnings-input {
     width: 80px;
     padding: 2px 6px;
-    border: 1px solid #a8c7f5;
+    border: 1px solid light-dark(#a8c7f5, #718eb9);
     border-radius: 3px;
     font-size: 14px;
     text-align: right;
-    background: #fff;
+    background: var(--color-page);
   }
   .earnings-input:focus {
     outline: none;
-    border-color: #4a90d9;
-    box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
+    border-color: var(--color-blue-line);
+    box-shadow: 0 0 0 2px light-dark(rgba(74, 144, 217, 0.2), rgb(62 131 203 / 0.32));
   }
 </style>

@@ -1,5 +1,6 @@
 <script lang="ts">
 import { onMount } from 'svelte';
+import { onColorsChange } from '#lib/canvas-color.ts';
 
 import {
   type ChartLayout,
@@ -85,7 +86,7 @@ const reservedBottom_: number = 8;
 // date.
 let reservedRight_: number = 0;
 
-let blueish_ = '#337ab7';
+let blueish_ = 'var(--color-link)';
 
 function layout(): ChartLayout {
   return {
@@ -106,10 +107,10 @@ onMount(() => {
   mounted_ = true;
   updateCanvas();
 
-  printMediaQuery = window.matchMedia('print');
-  printMediaQuery.addEventListener('change', updateCanvas);
+  // Besides the colors, printing changes the chart's size.
+  const stopRedrawing = onColorsChange(updateCanvas);
   return () => {
-    removeMediaQueryListener();
+    stopRedrawing();
     sliderHint_.dispose();
   };
 });
@@ -134,14 +135,6 @@ function updateCanvas() {
 // size changes:
 let innerWidth: number = 0;
 $: innerWidth && mounted_ && updateCanvas();
-// Similarly, we want to bind to print events so we resize correctly for those
-// too:
-let printMediaQuery: MediaQueryList;
-function removeMediaQueryListener() {
-  if (printMediaQuery) {
-    printMediaQuery.removeEventListener('change', updateCanvas);
-  }
-}
 
 let mouseToggle_: boolean = true;
 // The "Explore Filing Dates" selection is persisted as a date (or null when

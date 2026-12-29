@@ -62,8 +62,8 @@ const heading = $derived(notFound ? 'Page not found' : 'Something went wrong');
 
   h1 {
     font-size: 2.5em;
-    color: #2c3e50;
-    border-bottom: 3px solid #3498db;
+    color: var(--color-heading);
+    border-bottom: 3px solid var(--color-blue-line);
     padding-bottom: 0.5rem;
     margin-bottom: 1rem;
   }
@@ -71,7 +71,7 @@ const heading = $derived(notFound ? 'Page not found' : 'Something went wrong');
   p,
   ul {
     font-size: 1.4em;
-    color: #333;
+    color: var(--color-text);
     line-height: 1.6;
   }
 
@@ -80,7 +80,7 @@ const heading = $derived(notFound ? 'Page not found' : 'Something went wrong');
   }
 
   a {
-    color: #3498db;
+    color: var(--color-guide-link);
     text-decoration: none;
   }
 

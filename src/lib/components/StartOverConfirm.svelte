@@ -88,7 +88,9 @@ function handleClick(event: MouseEvent) {
   }
 
   dialog::backdrop {
-    background: rgba(0, 0, 0, 0.4);
+    /* One value for light and dark: in older browsers, a backdrop does not
+       see the custom properties that a pair becomes. */
+    background: rgba(0, 0, 0, 0.5);
   }
 
   /* Padding is on the content, not the dialog, so that a click anywhere
@@ -123,27 +125,27 @@ function handleClick(event: MouseEvent) {
   }
 
   .secondary {
-    background: #fff;
-    color: #1f4e5c;
-    border: 1px solid #4a90a4;
+    background: var(--color-page);
+    color: light-dark(#1f4e5c, #96c7d7);
+    border: 1px solid var(--color-teal-line);
   }
 
   .secondary:hover {
-    background: #f0f7fa;
+    background: var(--color-panel);
   }
 
   .primary {
-    background: #2f6f82;
-    color: #fff;
-    border: 1px solid #2f6f82;
+    background: light-dark(#2f6f82, #0c7189);
+    color: var(--color-on-solid);
+    border: 1px solid light-dark(#2f6f82, #5896aa);
   }
 
   .primary:hover {
-    background: #25596a;
+    background: light-dark(#25596a, #005d76);
   }
 
   button:focus-visible {
-    outline: 2px solid #1f4e5c;
+    outline: 2px solid light-dark(#1f4e5c, #6594a4);
     outline-offset: 2px;
   }
 </style>

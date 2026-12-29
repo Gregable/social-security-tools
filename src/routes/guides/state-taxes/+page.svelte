@@ -70,7 +70,7 @@ const sponsorCopy: SponsorCopy = {
   <GuideByline {publishDate} {updateDate} />
 
   <figure class="hero-map">
-    <img
+    <img class="screenshot"
       src={HeroImage}
       width="1024"
       height="787"
@@ -459,7 +459,7 @@ const sponsorCopy: SponsorCopy = {
   .benefit-table td {
     padding: 10px 25px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .benefit-table th:first-child,
@@ -468,12 +468,12 @@ const sponsorCopy: SponsorCopy = {
   }
 
   .benefit-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: 600;
   }
 
   .benefit-table tbody tr:hover {
-    background-color: #f5f5f5;
+    background-color: var(--color-panel);
   }
 
   .state-grid {
@@ -494,13 +494,13 @@ const sponsorCopy: SponsorCopy = {
 
   .state-grid .note {
     font-size: 0.9em;
-    color: #666;
+    color: var(--color-text-muted);
     font-style: italic;
     margin-top: 10px;
   }
 
   .faq h3 {
-    color: #2c3e50;
+    color: var(--color-heading);
     margin-top: 1.5em;
     margin-bottom: 0.5em;
   }

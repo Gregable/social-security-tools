@@ -1,8 +1,15 @@
+export interface MonthYearColor {
+  /** CSS color for a light page. */
+  light: string;
+  /** CSS color for a dark page. */
+  dark: string;
+}
+
 export function getMonthYearColor(
   currentMonths: number,
   minMonths: number,
   maxMonths: number
-): string {
+): MonthYearColor {
   // Normalize monthsSinceEpoch to a 0-1 range
   const totalMonthsRange = maxMonths - minMonths;
   let normalizedMonths = 0;
@@ -20,5 +27,11 @@ export function getMonthYearColor(
   // Using a sine wave or similar to create more distinct bands
   const lightness = 80 + (Math.sin(normalizedMonths * Math.PI * 2) * 7.5 + 7.5); // 80% to 95%
 
-  return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+  // The same bands, from 15% to 21.75%, dark enough for light text.
+  const darkLightness = 15 + (lightness - 80) * 0.45;
+
+  return {
+    light: `hsl(${hue}, ${saturation}%, ${lightness}%)`,
+    dark: `hsl(${hue}, ${saturation * 0.75}%, ${darkLightness}%)`,
+  };
 }

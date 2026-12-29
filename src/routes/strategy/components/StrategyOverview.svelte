@@ -262,14 +262,14 @@
   .strategy-overview-container {
     margin-top: 2rem;
     padding: 1.5rem;
-    border: 1px solid #007bff;
+    border: 1px solid light-dark(#007bff, #518ce0);
     border-radius: 8px;
-    background-color: #f8fbff;
+    background-color: var(--color-panel);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   }
 
   .strategy-overview-container h3 {
-    color: #0056b3;
+    color: var(--color-blue-text-strong);
     margin: 0 0 1.5rem 0;
     text-align: center;
     font-size: 1.3rem;
@@ -291,21 +291,21 @@
   .summary-table td {
     padding: 0.5rem 0.75rem;
     text-align: left;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .summary-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: bold;
-    color: #495057;
+    color: var(--color-text-soft);
     text-align: center;
   }
 
   .summary-table .row-label {
     font-weight: 600;
-    color: #0056b3;
-    background-color: #f8f9fa;
-    border-right: 1px solid #e0e0e0;
+    color: var(--color-blue-text-strong);
+    background-color: var(--color-panel);
+    border-right: 1px solid var(--color-line);
   }
 
   .summary-table td:not(.row-label) {
@@ -314,25 +314,25 @@
 
   .probability {
     font-size: 0.8rem;
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 
   .npv-display {
     text-align: center;
     padding: 1rem;
-    background-color: #e7f3ff;
-    border: 1px solid #b3d9ff;
+    background-color: var(--color-blue-panel);
+    border: 1px solid light-dark(#b3d9ff, #2b4258);
     border-radius: 6px;
     font-size: 1.1rem;
-    color: #0056b3;
+    color: var(--color-blue-text-strong);
   }
 
   /* Payment Timeline */
   .payment-timeline h4 {
-    color: #0056b3;
+    color: var(--color-blue-text-strong);
     margin: 0 0 1rem 0;
     font-size: 1.1rem;
-    border-bottom: 1px solid #d0d0d0;
+    border-bottom: 1px solid var(--color-line-strong);
     padding-bottom: 0.5rem;
   }
 
@@ -344,7 +344,7 @@
 
   .recipient-payments h5 {
     margin: 0 0 0.75rem 0;
-    color: #495057;
+    color: var(--color-text-soft);
     font-size: 1rem;
     font-weight: 600;
   }
@@ -366,18 +366,18 @@
   }
 
   .payment-period.personal {
-    border-left-color: #007bff;
-    background-color: #f0f8ff;
+    border-left-color: light-dark(#007bff, #518ce0);
+    background-color: var(--color-panel);
   }
 
   .payment-period.spousal {
-    border-left-color: #fd7e14;
-    background-color: #fff8f0;
+    border-left-color: light-dark(#fd7e14, #cd7030);
+    background-color: light-dark(#fff8f0, #2b231a);
   }
 
   .payment-period.survivor {
-    border-left-color: #6f42c1;
-    background-color: #f8f5ff;
+    border-left-color: light-dark(#6f42c1, #9379d7);
+    background-color: light-dark(#f8f5ff, #26232d);
   }
 
   .period-info {
@@ -388,12 +388,12 @@
 
   .benefit-type {
     font-weight: 600;
-    color: #333;
+    color: var(--color-text);
   }
 
   .period-dates {
     font-size: 0.8rem;
-    color: #666;
+    color: var(--color-text-muted);
     margin-top: 0.2rem;
   }
 
@@ -406,22 +406,22 @@
 
   .monthly-amount {
     font-weight: 600;
-    color: #0056b3;
+    color: var(--color-blue-text-strong);
   }
 
   .annual-amount {
     font-size: 0.8rem;
-    color: #6c757d;
+    color: var(--color-text-muted);
   }
 
   .no-benefits {
     text-align: center;
-    color: #6c757d;
+    color: var(--color-text-muted);
     font-style: italic;
     padding: 1rem;
-    border: 1px dashed #dee2e6;
+    border: 1px dashed var(--color-line);
     border-radius: 4px;
-    background-color: #f8f9fa;
+    background-color: var(--color-panel);
   }
 
   /* Mobile responsive */

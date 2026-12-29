@@ -13,14 +13,14 @@
     padding: 6px 10px;
     font-size: 11px;
     line-height: 1.2;
-    color: #6b7280;
+    color: var(--color-text-muted);
     text-decoration: none;
     text-align: left;
     background: transparent;
   }
 
   .embed-footer:hover {
-    color: #1f2937;
+    color: var(--color-text-strong);
     text-decoration: underline;
   }
 </style>

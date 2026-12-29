@@ -644,16 +644,16 @@ import GuideByline from "../GuideByline.svelte";
 
 <style>
   .highlight-box {
-    background-color: #f0f8ff;
-    border-left: 4px solid #4a90e2;
+    background-color: var(--color-panel);
+    border-left: 4px solid var(--color-blue-line);
     padding: 15px;
     margin: 20px 0;
     border-radius: 4px;
   }
 
   .formula-box {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -661,7 +661,7 @@ import GuideByline from "../GuideByline.svelte";
 
   .formula-box h3 {
     margin-top: 0;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .bendpoint-formula {
@@ -673,7 +673,7 @@ import GuideByline from "../GuideByline.svelte";
 
   .bendpoint-formula li {
     padding: 8px 0;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .bendpoint-formula li:last-child {
@@ -681,8 +681,8 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .calculation-example {
-    background-color: #fff9e6;
-    border: 1px solid #ffc107;
+    background-color: var(--color-amber-panel);
+    border: 1px solid var(--color-amber-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -695,11 +695,11 @@ import GuideByline from "../GuideByline.svelte";
 
   .calculation-example td {
     padding: 8px 12px;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .calculation-example .total-row {
-    border-top: 2px solid #2c3e50;
+    border-top: 2px solid light-dark(#2c3e50, #7a8fa3);
     font-weight: bold;
   }
 
@@ -709,8 +709,8 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .aime-table {
-    background-color: #f0f8ff;
-    border: 1px solid #4a90e2;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 15px;
     margin: 20px 0;
@@ -726,17 +726,17 @@ import GuideByline from "../GuideByline.svelte";
   .aime-table td {
     padding: 10px 12px;
     text-align: left;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .aime-table th {
-    background-color: #e9ecef;
+    background-color: var(--color-panel-strong);
     font-weight: bold;
-    color: #2c3e50;
+    color: var(--color-heading);
   }
 
   .aime-table tbody tr:hover {
-    background-color: #e8f4fd;
+    background-color: var(--color-blue-panel);
   }
 
   .chart-wrapper {
@@ -745,8 +745,8 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .insight-box {
-    background-color: #e8f5e8;
-    border-left: 4px solid #28a745;
+    background-color: var(--color-green-panel);
+    border-left: 4px solid light-dark(#28a745, #49a257);
     padding: 15px;
     margin: 20px 0;
     border-radius: 4px;
@@ -754,12 +754,12 @@ import GuideByline from "../GuideByline.svelte";
 
   .insight-box h4 {
     margin-top: 0;
-    color: #155724;
+    color: light-dark(#155724, #90d097);
   }
 
   .key-takeaways {
-    background-color: #e8f4fd;
-    border: 2px solid #4a90e2;
+    background-color: var(--color-blue-panel);
+    border: 2px solid var(--color-blue-line);
     border-radius: 8px;
     padding: 20px;
     margin: 20px 0;
@@ -767,7 +767,7 @@ import GuideByline from "../GuideByline.svelte";
 
   .key-takeaways h3 {
     margin-top: 0;
-    color: #2c5282;
+    color: var(--color-steel-text);
     font-size: 1.2em;
   }
 
@@ -783,7 +783,7 @@ import GuideByline from "../GuideByline.svelte";
   }
 
   .faq-section h3 {
-    color: #2c3e50;
+    color: var(--color-heading);
     margin-top: 1.5em;
     margin-bottom: 0.5em;
     font-size: 1.1em;

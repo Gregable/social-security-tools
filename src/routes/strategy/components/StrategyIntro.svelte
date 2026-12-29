@@ -20,10 +20,15 @@
     type StrategyMode,
   } from "#lib/strategy/ui/index.ts";
   import assumptionsPanel from "../images/assumptions-panel.png";
+  import assumptionsPanelDark from "../images/assumptions-panel-dark.png";
   import coupleRecommendation from "../images/couple-recommendation.png";
+  import coupleRecommendationDark from "../images/couple-recommendation-dark.png";
   import singleDeathAgeChart from "../images/single-death-age-chart.png";
+  import singleDeathAgeChartDark from "../images/single-death-age-chart-dark.png";
   import singleRecommendation from "../images/single-recommendation.png";
+  import singleRecommendationDark from "../images/single-recommendation-dark.png";
   import widowedRecommendation from "../images/widowed-recommendation.png";
+  import widowedRecommendationDark from "../images/widowed-recommendation-dark.png";
   import ModeIcon from "./ModeIcon.svelte";
 
   export let onselect: (mode: StrategyMode) => void;
@@ -46,14 +51,20 @@
           <span class="example-tag">Example</span>
         </p>
         <figure class="figure figure--answer">
-          <img
-            src={singleRecommendation}
-            width="553"
-            height="169"
-            loading="lazy"
-            decoding="async"
-            alt="Example recommendation for one person: file in December 2032, at age 68 years 3 months."
-          />
+          <picture>
+            <source
+              media="screen and (prefers-color-scheme: dark)"
+              srcset={singleRecommendationDark}
+            />
+            <img
+              src={singleRecommendation}
+              width="553"
+              height="191"
+              loading="lazy"
+              decoding="async"
+              alt="Example recommendation for one person: file in January 2033, at age 68 years 4 months."
+            />
+          </picture>
         </figure>
         <h4>A recommended filing month</h4>
         <p>
@@ -72,14 +83,20 @@
           <span class="example-tag">Example</span>
         </p>
         <figure class="figure figure--answer">
-          <img
-            src={coupleRecommendation}
-            width="553"
-            height="179"
-            loading="lazy"
-            decoding="async"
-            alt="Example recommendation for a couple: Alex, the higher earner, files in April 2035 at age 70, and Chris files in September 2028 at age 62 and 1 month."
-          />
+          <picture>
+            <source
+              media="screen and (prefers-color-scheme: dark)"
+              srcset={coupleRecommendationDark}
+            />
+            <img
+              src={coupleRecommendation}
+              width="553"
+              height="201"
+              loading="lazy"
+              decoding="async"
+              alt="Example recommendation for a couple: Alex, the higher earner, files in April 2035 at age 70, and Chris files in September 2028 at age 62 and 1 month."
+            />
+          </picture>
         </figure>
         <h4>A filing month for each spouse</h4>
         <p>
@@ -98,14 +115,20 @@
           <span class="example-tag">Example</span>
         </p>
         <figure class="figure figure--answer">
-          <img
-            src={widowedRecommendation}
-            width="553"
-            height="214"
-            loading="lazy"
-            decoding="async"
-            alt="Example recommendation for a widow: start the survivor benefit in November 2026 at age 60 and 6 months, then her own retirement benefit in May 2036 at age 70."
-          />
+          <picture>
+            <source
+              media="screen and (prefers-color-scheme: dark)"
+              srcset={widowedRecommendationDark}
+            />
+            <img
+              src={widowedRecommendation}
+              width="553"
+              height="236"
+              loading="lazy"
+              decoding="async"
+              alt="Example recommendation for a widow: start the survivor benefit in January 2027 at age 60 and 6 months, then her own retirement benefit in July 2036 at age 70."
+            />
+          </picture>
         </figure>
         <h4>A start month for each benefit</h4>
         <p>
@@ -125,14 +148,20 @@
           <span class="example-tag">Example</span>
         </p>
         <figure class="figure figure--wide">
-          <img
-            src={singleDeathAgeChart}
-            width="801"
-            height="412"
-            loading="lazy"
-            decoding="async"
-            alt="Chart of the best filing age for each possible age of death: about 62 for deaths before 81, rising in steps to 70 for deaths after about 88, next to the chance of having died by each age."
-          />
+          <picture>
+            <source
+              media="screen and (prefers-color-scheme: dark)"
+              srcset={singleDeathAgeChartDark}
+            />
+            <img
+              src={singleDeathAgeChart}
+              width="801"
+              height="401"
+              loading="lazy"
+              decoding="async"
+              alt="Chart of the best filing age for each possible age of death: about 62 for deaths before 81, rising in steps to 70 for deaths after about 88, next to the chance of having died by each age."
+            />
+          </picture>
         </figure>
         <h4>Averaged over possible ages of death</h4>
         <p>
@@ -152,14 +181,20 @@
           <span class="example-tag">Example</span>
         </p>
         <figure class="figure figure--wide figure--panel">
-          <img
-            src={assumptionsPanel}
-            width="497"
-            height="304"
-            loading="lazy"
-            decoding="async"
-            alt="The optimizer's assumption controls: a health slider set to average, and a discount rate field with buttons for the 20-year Treasury rate and two stock market rates."
-          />
+          <picture>
+            <source
+              media="screen and (prefers-color-scheme: dark)"
+              srcset={assumptionsPanelDark}
+            />
+            <img
+              src={assumptionsPanel}
+              width="497"
+              height="304"
+              loading="lazy"
+              decoding="async"
+              alt="The optimizer's assumption controls: a health slider set to average, and a discount rate field with buttons for the 20-year Treasury rate and two stock market rates."
+            />
+          </picture>
         </figure>
         <h4>Health and discount rate</h4>
         <p>
@@ -204,12 +239,12 @@
 
 <style>
   .intro {
-    --rule: #d6dce6;
-    --quiet: #596273;
+    --rule: var(--color-line);
+    --quiet: var(--color-text-soft);
     margin-top: 3.5rem;
     padding: 3.25rem 0 4rem;
-    background: #f4f6fa;
-    color: #4b4b4b;
+    background: var(--color-panel);
+    color: var(--color-text-soft);
   }
 
   /* Above 768px this is the site header's side padding (Header.svelte), so
@@ -229,7 +264,7 @@
   h4 {
     font-family: inherit;
     font-weight: 700;
-    color: #0b0c0c;
+    color: var(--color-ink);
   }
 
   /* Sized like the picker's "Who are we calculating for?", its sibling. */
@@ -286,11 +321,11 @@
     gap: 0.55rem;
     margin: 0 0 0.85rem;
     /* The icon takes this color; the name beside it is set darker. */
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .topic-name {
-    color: #0b0c0c;
+    color: var(--color-ink);
     font-size: 1.05rem;
     font-weight: 700;
   }
@@ -298,7 +333,7 @@
   .example-tag {
     margin-left: auto;
     padding: 0.12rem 0.5rem;
-    border: 1px solid #cfd6e1;
+    border: 1px solid var(--color-line-strong);
     border-radius: 999px;
     color: var(--quiet);
     font-size: 0.62rem;
@@ -310,12 +345,12 @@
   .figure {
     margin: 0 0 1.25rem;
     overflow: hidden;
-    background: #fff;
-    border: 1px solid #dde2ea;
+    background: var(--color-page);
+    border: 1px solid var(--color-line);
     border-radius: 8px;
     box-shadow:
-      0 1px 2px rgba(16, 24, 40, 0.05),
-      0 12px 24px -14px rgba(16, 24, 40, 0.22);
+      0 1px 2px light-dark(rgba(16, 24, 40, 0.05), rgb(0 0 0 / 0.13)),
+      0 12px 24px -14px light-dark(rgba(16, 24, 40, 0.22), rgb(0 0 0 / 0.57));
   }
 
   .figure img {
@@ -330,7 +365,7 @@
      overflow: hidden cuts that card off. */
   .figure--answer {
     aspect-ratio: 553 / 226;
-    background: #f7f8fd;
+    background: var(--color-panel);
   }
 
   .figure--wide {
@@ -384,7 +419,7 @@
   /* Darker than the site's usual link blue, which is too faint on the
      band's tint. */
   a {
-    color: #005ea5;
+    color: var(--color-blue-text-strong);
   }
 
   .start {
@@ -394,7 +429,7 @@
 
   .start-label {
     margin: 0 0 0.9rem;
-    color: #0b0c0c;
+    color: var(--color-ink);
     font-size: 1.1rem;
     font-weight: 700;
   }
@@ -411,10 +446,10 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.6rem 1.1rem;
-    background: #fff;
-    border: 2px solid #d5dae3;
+    background: var(--color-page);
+    border: 2px solid var(--color-line);
     border-radius: 8px;
-    color: #0b0c0c;
+    color: var(--color-ink);
     font-family: inherit;
     font-size: 1rem;
     font-weight: 700;
@@ -425,13 +460,13 @@
   }
 
   .start-choice :global(svg) {
-    color: #081d88;
+    color: var(--color-navy-text);
   }
 
   .start-choice:hover,
   .start-choice:focus {
-    border-color: #005ea5;
-    background: #f0f7fc;
+    border-color: light-dark(#005ea5, #4490db);
+    background: var(--color-panel);
     outline: none;
   }
 

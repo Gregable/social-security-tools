@@ -188,7 +188,7 @@
     gap: 1rem;
     padding-bottom: 0.5rem;
     margin-bottom: 0.6rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-line);
   }
 
   .share-row {
@@ -201,8 +201,8 @@
 
   .share-btn {
     background: transparent;
-    border: 1px solid #d1d5db;
-    color: #4b5563;
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-text-soft);
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
     font-family: inherit;
@@ -216,19 +216,19 @@
   }
   .share-btn:hover,
   .share-btn:focus-visible {
-    color: #081d88;
-    border-color: #081d88;
+    color: var(--color-navy-text);
+    border-color: var(--color-navy-line);
     outline: none;
   }
   .share-btn:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
 
   .share-disclosure {
     margin: 0;
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
     line-height: 1.45;
   }
 
@@ -243,16 +243,16 @@
     box-sizing: border-box;
     margin-top: 0.35rem;
     padding: 0.35rem 0.5rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--color-line-strong);
     border-radius: 4px;
     font-family: inherit;
     font-size: 0.85rem;
-    color: #0b0c0c;
+    color: var(--color-ink);
   }
 
   .share-error {
     font-size: 0.8rem;
-    color: #d4351c;
+    color: var(--color-red-text);
     line-height: 1.45;
   }
 
@@ -262,14 +262,14 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #6b7280;
+    color: var(--color-text-muted);
   }
 
   .edit-btn {
     flex: 0 0 auto;
     background: transparent;
     border: none;
-    color: #4b5563;
+    color: var(--color-text-soft);
     padding: 0.25rem 0.4rem;
     border-radius: 4px;
     font-family: inherit;
@@ -283,11 +283,11 @@
   }
   .edit-btn:hover,
   .edit-btn:focus-visible {
-    color: #081d88;
+    color: var(--color-navy-text);
     outline: none;
   }
   .edit-btn:focus-visible {
-    outline: 2px solid #081d88;
+    outline: 2px solid var(--color-navy-line);
     outline-offset: 2px;
   }
   .edit-arrow {
@@ -317,10 +317,10 @@
   }
   .name {
     font-weight: 700;
-    color: #0b0c0c;
+    color: var(--color-ink);
   }
   .details {
-    color: #4b5563;
+    color: var(--color-text-soft);
   }
 
   @media (max-width: 768px) {

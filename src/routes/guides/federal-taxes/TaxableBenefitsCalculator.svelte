@@ -184,20 +184,20 @@ const untaxed = $derived(dollars(benefitsValue).sub(result.taxable));
     display: flex;
     height: 14px;
     margin: 1rem 0 0.4rem 0;
-    background: #cde2fb;
+    background: light-dark(#cde2fb, #233040);
     border-radius: 4px;
     overflow: hidden;
   }
 
   .share-taxable {
-    background: #2a78d6;
-    border-right: 2px solid #f8fafc;
+    background: var(--color-blue-solid);
+    border-right: 2px solid light-dark(#f8fafc, #424242);
     box-sizing: border-box;
   }
 
   .share-legend {
     font-size: 0.85em;
-    color: #555;
+    color: var(--color-text-soft);
     margin: 0;
     display: flex;
     flex-wrap: wrap;
@@ -213,11 +213,11 @@ const untaxed = $derived(dollars(benefitsValue).sub(result.taxable));
   }
 
   .share-key-taxable {
-    background: #2a78d6;
+    background: var(--color-blue-solid);
   }
 
   .share-key-untaxed {
-    background: #cde2fb;
+    background: light-dark(#cde2fb, #233040);
     margin-left: 0.6rem;
   }
 </style>

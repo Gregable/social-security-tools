@@ -99,8 +99,8 @@ $: hasNoBenefit = people.every((p) => p.pia.cents() === 0);
 
   .figures {
     margin: 1em 0;
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
     border-radius: 6px;
     padding: 0.75em 1em;
   }
@@ -113,12 +113,12 @@ $: hasNoBenefit = people.every((p) => p.pia.cents() === 0);
   }
 
   .figure + .figure {
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--color-line);
   }
 
   .figure dt {
     font-weight: 600;
-    color: #495057;
+    color: var(--color-text-soft);
   }
 
   .figure dd {
@@ -127,11 +127,11 @@ $: hasNoBenefit = people.every((p) => p.pia.cents() === 0);
 
   .value {
     font-weight: 600;
-    color: #1d3557;
+    color: var(--color-heading);
   }
 
   .born {
-    color: #6c757d;
+    color: var(--color-text-muted);
     margin-left: 0.5em;
   }
 
@@ -139,7 +139,7 @@ $: hasNoBenefit = people.every((p) => p.pia.cents() === 0);
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
-    color: #1976d2;
+    color: var(--color-blue-text);
     text-decoration: none;
   }
 

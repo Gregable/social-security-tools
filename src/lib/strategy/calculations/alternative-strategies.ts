@@ -24,13 +24,13 @@ export function getStrategyColor(
   percentOfOptimal: number,
   isOptimal: boolean
 ): string {
-  if (isOptimal) return 'rgb(0, 100, 0)'; // Dark green for optimal
-  if (percentOfOptimal >= 99) return 'rgb(34, 139, 34)'; // Forest green (very close)
-  if (percentOfOptimal >= 95) return 'rgb(100, 170, 50)'; // Lime green
-  if (percentOfOptimal >= 90) return 'rgb(190, 210, 50)'; // Yellow-green (more yellow)
-  if (percentOfOptimal >= 85) return 'rgb(255, 215, 0)'; // Gold
-  if (percentOfOptimal >= 80) return 'rgb(255, 165, 0)'; // Orange
-  return 'rgb(220, 20, 60)'; // Red
+  if (isOptimal) return 'var(--color-scale-best)';
+  if (percentOfOptimal >= 99) return 'var(--color-scale-close)';
+  if (percentOfOptimal >= 95) return 'var(--color-scale-good)';
+  if (percentOfOptimal >= 90) return 'var(--color-scale-fair)';
+  if (percentOfOptimal >= 85) return 'var(--color-scale-low)';
+  if (percentOfOptimal >= 80) return 'var(--color-scale-lower)';
+  return 'var(--color-scale-poor)';
 }
 
 /**

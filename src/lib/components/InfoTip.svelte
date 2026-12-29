@@ -89,7 +89,7 @@
     background: none;
     border: none;
     padding: 0;
-    color: #9ca3af;
+    color: light-dark(#9ca3af, #959595);
     cursor: help;
     display: inline-flex;
     align-items: center;
@@ -100,7 +100,7 @@
   }
   .info-trigger:hover,
   .info-trigger:focus-visible {
-    color: #081d88;
+    color: var(--color-navy-text);
     outline: none;
   }
   .info-bubble {
@@ -108,8 +108,8 @@
     bottom: calc(100% + 10px);
     left: 50%;
     transform: translateX(-50%);
-    background: #0b1130;
-    color: #f3f4f6;
+    background: light-dark(#0b1130, #414f84);
+    color: var(--color-on-solid);
     padding: 0.6rem 0.8rem;
     border-radius: 6px;
     font-size: 0.82rem;
@@ -117,7 +117,7 @@
     line-height: 1.45;
     width: max-content;
     max-width: 260px;
-    box-shadow: 0 4px 14px rgba(11, 17, 48, 0.18);
+    box-shadow: 0 4px 14px light-dark(rgba(11, 17, 48, 0.18), rgb(0 0 0 / 0.47));
     z-index: 20;
     text-align: left;
   }
@@ -139,15 +139,15 @@
     left: 50%;
     transform: translateX(-50%);
     border: 5px solid transparent;
-    border-top-color: #0b1130;
+    border-top-color: light-dark(#0b1130, #414f84);
   }
   .info-bubble :global(a) {
-    color: #a5b4fc;
+    color: light-dark(#a5b4fc, #aab9ff);
     text-decoration: underline;
   }
   .info-bubble :global(a:hover),
   .info-bubble :global(a:focus-visible) {
-    color: #c7d2fe;
+    color: light-dark(#c7d2fe, #b1bce7);
   }
   @media (max-width: 500px) {
     .info-bubble {
