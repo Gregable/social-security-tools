@@ -20,8 +20,8 @@ import {
 } from '#lib/url-hydrate.ts';
 import * as constants from '#lib/constants.ts';
 import AgeRequest from './AgeRequest.svelte';
+import CalculatorLandingSponsor from './CalculatorLandingSponsor.svelte';
 import DemoData from './DemoData.svelte';
-import MobileDesktopPrompt from './MobileDesktopPrompt.svelte';
 import PasteApology from './PasteApology.svelte';
 import PasteConfirm from './PasteConfirm.svelte';
 import PastePrompt from './PastePrompt.svelte';
@@ -101,6 +101,12 @@ let recipientNameFromHash: string | null = null;
 let spouseNameFromHash: string | null = null;
 
 $: allowSpouseFlow = ($activeIntegration?.maxHouseholdMembers ?? 2) > 1;
+
+// The sponsor shows on the first person's entry screen, never to
+// partner-integration visitors (as in the report). The page is prerendered
+// without an integration, so an integration visitor sees it until the
+// integration is read on mount.
+$: showSponsor = isRecipient && !$activeIntegration;
 
 let spouseName: string = 'Spouse';
 
@@ -415,15 +421,19 @@ function handleSpouseQuestion(detail: {
     {/if}
   {/if}
   {#if mode === Mode.INITIAL}
-    {#if isRecipient}
+    {#if showSponsor}
+      <div class="startChoices">
+        <DemoData ondemo={handleDemo} paired />
+        <CalculatorLandingSponsor layout="card" />
+      </div>
+    {:else if isRecipient}
       <DemoData ondemo={handleDemo} />
     {/if}
     <PastePrompt onpaste={handlePaste} isSpouse={!isRecipient} name={isRecipient ? '' : spouseName} />
-    {#if isRecipient}
-      <!-- After the instructions so the task comes first on phones (the prompt
-           only renders on narrow screens). The demo stays above them as the
-           option for people not ready to fetch their record. -->
-      <MobileDesktopPrompt />
+    {#if showSponsor}
+      <!-- After the instructions so the task comes first on phones, the only
+           screens that show this line. -->
+      <CalculatorLandingSponsor layout="line" />
     {/if}
   {:else if mode === Mode.PASTE_CONFIRMATION}
     <PasteConfirm
@@ -458,6 +468,24 @@ function handleSpouseQuestion(detail: {
 </div>
 
 <style>
+  /* Demo and sponsor cards side by side, as wide as the paste card. */
+  .startChoices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+    max-width: min(700px, 90%);
+    margin: 1.5em auto 2em auto;
+  }
+
+  /* Phones hide the sponsor card (it becomes a line at the bottom), so
+     the demo card alone keeps its usual width. */
+  @media screen and (max-width: 700px) {
+    .startChoices {
+      grid-template-columns: 1fr;
+      max-width: min(480px, 90%);
+    }
+  }
+
   .results-ready {
     text-align: center;
     color: light-dark(#2d6a2d, #91d18e);

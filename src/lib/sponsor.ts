@@ -3,14 +3,16 @@ import type { OutboundDestination } from './analytics/outbound';
 /**
  * The site's current paid sponsor. The calculator sponsor box and guide
  * CTAs link to `url`, the guides in CHAT_TRIAL_GUIDES also link to
- * `chatUrl`, the homepage links only to `chatUrl`, and all report
- * analytics under `destination`. Swapping sponsors means updating this
- * object (dropping or replacing `chatUrl`), adding the new destination to
+ * `chatUrl`, the calculator's data entry screen links to both, the
+ * homepage links only to `chatUrl`, and all report analytics under
+ * `destination`. Swapping sponsors means updating this object (dropping
+ * or replacing `chatUrl`), adding the new destination to
  * OutboundDestination, revising DEFAULT_SPONSOR_COPY and the copy written
  * into each guide that shows the sponsor CTA (`sponsorCopy`, plus
  * `applySponsorCopy` on guides with a second card; grep for SponsorCopy
  * under src/routes/guides), and revising the remaining hard-coded text in
- * SponsorAd, Sponsor, HomeChoice, and guide-footer.
+ * SponsorAd, Sponsor, HomeChoice, CalculatorLandingSponsor, and
+ * guide-footer.
  */
 export interface SponsorConfig {
   readonly name: string;
