@@ -90,7 +90,8 @@
       return new MonthDurationRange(filedAge, filedAge);
     }
     // As in the optimizers, this includes the months a claim can still be
-    // backdated to, or their answer might not have a cell.
+    // backdated to, or their answer might not have a cell. The answer for
+    // someone with a $0 PIA can still be past the end: see optimalIndex.
     const startingAge = earliestFiling(recipient, currentDate);
     const maxAge70 = MonthDuration.initFromYearsMonths({
       years: 70,
@@ -249,13 +250,12 @@
    * death. Their last cell then stands for it, and is worth the same.
    */
   function optimalIndex(
-    recipientIndex: 0 | 1,
+    recipient: Recipient,
+    optimalAge: MonthDuration,
     range: MonthDurationRange
   ): number {
-    const index =
-      optimalFilingAges[recipientIndex].asMonths() -
-      range.getStart().asMonths();
-    const pia = recipients[recipientIndex].pia().primaryInsuranceAmount();
+    const index = optimalAge.asMonths() - range.getStart().asMonths();
+    const pia = recipient.pia().primaryInsuranceAmount();
     return pia.cents() === 0 ? Math.min(index, range.getLength() - 1) : index;
   }
 
@@ -264,8 +264,16 @@
   // could miss rounding differences between solver paths.
   $: optimalIndices = (() => {
     if (!filingAgeRange1 || !filingAgeRange2) return [-1, -1] as const;
-    const i = optimalIndex(0, filingAgeRange1);
-    const j = optimalIndex(1, filingAgeRange2);
+    const i = optimalIndex(
+      recipients[0],
+      optimalFilingAges[0],
+      filingAgeRange1
+    );
+    const j = optimalIndex(
+      recipients[1],
+      optimalFilingAges[1],
+      filingAgeRange2
+    );
     if (i < 0 || j < 0) return [-1, -1] as const;
     if (i >= filingAgeRange1.getLength() || j >= filingAgeRange2.getLength()) {
       return [-1, -1] as const;

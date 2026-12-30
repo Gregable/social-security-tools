@@ -138,15 +138,28 @@ it('no result for a zero-PIA spouse files before the earner', () => {
   expect(early).toEqual([]);
 });
 
-it('the recommendation matches the exact calculation', () => {
+it.each([
+  { spouseFirst: false, filed: false },
+  { spouseFirst: false, filed: true },
+  { spouseFirst: true, filed: false },
+  { spouseFirst: true, filed: true },
+])('matches the exact calculation: %o', ({ spouseFirst, filed }) => {
   // One death age each keeps the exact, slow version affordable.
-  const couple: [Recipient, Recipient] = [person(2500, 1964), person(0, 1966)];
   const deaths: DeathProbability[] = [{ age: 85, probability: 1 }];
-  const [fast] = expectedNPVCoupleOptimized(couple, NOW, RATE, [
-    deaths,
-    deaths,
-  ]);
-  const [exact] = expectedNPVCouple(couple, NOW, RATE, [deaths, deaths]);
+  const filedAt = filed
+    ? MonthDate.initFromYearsMonths({ years: 2026, months: 5 })
+    : null;
+  const earner = person(2500, 1965);
+  const spouse = person(0, 1961);
+  const couple: [Recipient, Recipient] = spouseFirst
+    ? [spouse, earner]
+    : [earner, spouse];
+  const alreadyFiled: AlreadyFiled = spouseFirst
+    ? [filedAt, null]
+    : [null, filedAt];
+  const [[fast], [exact]] = [expectedNPVCoupleOptimized, expectedNPVCouple].map(
+    (calculate) => calculate(couple, NOW, RATE, [deaths, deaths], alreadyFiled)
+  );
   expect(fast.filingAges.map((age) => age.asMonths())).toEqual(
     exact.filingAges.map((age) => age.asMonths())
   );

@@ -10,9 +10,9 @@ export type CoupleFilingAges = [MonthDuration, MonthDuration];
  * The ages at which a couple's benefits start, for the ages they file at.
  *
  * The two only differ for a dependent with a $0 PIA who files before the
- * earner. They have no benefit of their own, so nothing starts for them until
- * the earner files, and every earlier filing age is worth the same. The
- * optimizers would report the first of those tied ages; this gives the one to
+ * earner. They have no benefit of their own, so while the earner lives nothing
+ * starts for them until the earner files, and the model values every earlier
+ * filing age the same. The optimizers would report the first of those tied ages; this gives the one to
  * show instead. It can be past 70, for a dependent older than the earner.
  *
  * A dependent recorded in `alreadyFiled` keeps their age: their filing month

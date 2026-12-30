@@ -2,8 +2,12 @@ import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { currentMonthDate } from '#lib/components/recommended-filing-card.ts';
 import { Money } from '#lib/money.ts';
-import { MonthDuration } from '#lib/month-time.ts';
+import { MonthDate, MonthDuration } from '#lib/month-time.ts';
 import type { Recipient } from '#lib/recipient.ts';
+import {
+  type AlreadyFiled,
+  NOT_FILED,
+} from '#lib/strategy/calculations/already-filed.ts';
 import { optimalStrategyCoupleFast } from '#lib/strategy/calculations/optimal-strategy-fast.ts';
 import AlternativeStrategiesGrid from '../../routes/strategy/components/AlternativeStrategiesGrid.svelte';
 import { createRecipient } from '../helpers/strategy-mocks';
@@ -52,7 +56,8 @@ describe('AlternativeStrategiesGrid', () => {
   async function render(
     recipients: [Recipient, Recipient],
     deathYears1 = 85,
-    deathYears2 = 85
+    deathYears2 = 85,
+    alreadyFiled: AlreadyFiled = NOT_FILED
   ) {
     const deathAge1 = new MonthDuration(deathYears1 * 12);
     const deathAge2 = new MonthDuration(deathYears2 * 12);
@@ -63,7 +68,8 @@ describe('AlternativeStrategiesGrid', () => {
         recipients[1].birthdate.dateAtLayAge(deathAge2),
       ],
       currentMonthDate(),
-      0.025
+      0.025,
+      alreadyFiled
     );
     const target = document.createElement('div');
     document.body.appendChild(target);
@@ -77,6 +83,7 @@ describe('AlternativeStrategiesGrid', () => {
         optimalNPV: Money.fromCents(cents),
         optimalFilingAges: [age1, age2],
         displayAsAges: true,
+        alreadyFiled,
       },
     });
     cleanup = () => {
@@ -127,35 +134,56 @@ describe('AlternativeStrategiesGrid', () => {
     );
   });
 
-  describe('a spouse with no benefit of their own', () => {
-    /** Alex, who does best to file near 70, and Chris, three years older. */
-    function olderSpouse(): [Recipient, Recipient] {
-      return [
-        createRecipient({ birthYear: 1964, birthDay: 15, piaAmount: 2500 }),
-        createRecipient({
-          birthYear: 1961,
-          birthDay: 15,
-          piaAmount: 0,
-          name: 'Chris',
-          markFirst: false,
-          markSecond: true,
-        }),
-      ];
+  describe.each([
+    { order: 'second', spouseFirst: false },
+    { order: 'first', spouseFirst: true },
+  ])('a spouse with no benefit of their own, $order', ({ spouseFirst }) => {
+    /**
+     * Alex, who does best to file near 70 and dies at 100, and Chris, three
+     * years older, who has a $0 PIA.
+     */
+    function renderCouple(
+      chrisDeathYears: number,
+      chrisFiledAt: MonthDate | null = null
+    ) {
+      const alex = createRecipient({
+        birthYear: 1964,
+        birthDay: 15,
+        piaAmount: 2500,
+        markFirst: !spouseFirst,
+        markSecond: spouseFirst,
+      });
+      const chris = createRecipient({
+        birthYear: 1961,
+        birthDay: 15,
+        piaAmount: 0,
+        name: 'Chris',
+        markFirst: spouseFirst,
+        markSecond: !spouseFirst,
+      });
+      return spouseFirst
+        ? render([chris, alex], chrisDeathYears, 100, [chrisFiledAt, null])
+        : render([alex, chris], 100, chrisDeathYears, [null, chrisFiledAt]);
     }
 
     it('marks a best cell that starts past 70, and names that age', async () => {
-      const target = await render(olderSpouse(), 100, 76);
-      const text = optimalCellText(target);
+      const text = optimalCellText(await renderCouple(76));
       expect(text).toContain('Alex Age 69 and 9 months');
       expect(text).toContain('Chris Age 72 and 9 months');
       expect(text).toContain('Optimal · $');
     });
 
     it('says they never file when they die before the other files', async () => {
-      const target = await render(olderSpouse(), 100, 72);
-      const text = optimalCellText(target);
+      const text = optimalCellText(await renderCouple(72));
       expect(text).toContain('Alex Age 70');
       expect(text).toContain('Chris Does not file');
+      expect(text).toContain('Optimal · $');
+    });
+
+    it('names the age they filed at when they already have', async () => {
+      const filedAt = MonthDate.initFromYearsMonths({ years: 2026, months: 2 });
+      const text = optimalCellText(await renderCouple(76, filedAt));
+      expect(text).toContain('Chris Age 65');
       expect(text).toContain('Optimal · $');
     });
   });

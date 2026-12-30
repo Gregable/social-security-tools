@@ -792,7 +792,7 @@ describe('Zero-PIA optimizer', () => {
       optimalStrategyCoupleOptimized,
       optimalStrategyCoupleFast,
     ]) {
-      const [earnerAge, depAge] = optimize(
+      const [earnerAge, depAge, cents] = optimize(
         [earner, dependent],
         finalDates,
         FAR_PAST,
@@ -800,6 +800,16 @@ describe('Zero-PIA optimizer', () => {
       );
       expect(earnerAge.asMonths()).toBe(70 * 12);
       expect(depAge.asMonths()).toBe(75 * 12);
+      // The ages reported are worth what the optimizer says they are.
+      expect(
+        strategySumCentsCouple(
+          [earner, dependent],
+          finalDates,
+          FAR_PAST,
+          NO_DISCOUNT,
+          [earnerAge, depAge]
+        )
+      ).toBeCloseTo(cents, 0);
     }
   });
 

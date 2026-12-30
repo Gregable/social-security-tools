@@ -227,8 +227,9 @@ function firstDeathFrom(epochs: Int32Array, epoch: number): number {
  *
  * Results are sorted descending by NPV. `filingAges` is indexed in the
  * original recipient order (not earner/dependent order) — `filingAges[0]`
- * is for `recipients[0]`. A dependent with a $0 PIA is reported as filing no
- * earlier than the earner, so several results can name the same pair.
+ * is for `recipients[0]`. A dependent with a $0 PIA who has not filed yet is
+ * reported as filing no earlier than the earner, so several results can name
+ * the same pair.
  * Validated against the exact version by 1,000 golden test cases in
  * `expected-npv-couple-goldens.test.ts`.
  *
@@ -597,7 +598,8 @@ export function expectedNPVCoupleOptimized(
 
       let dFile = dSsaBirth + fd;
       if (depZeroPia && dFile < eFile) dFile = eFile;
-      // Report the month that was valued, as `startingAges` does.
+      // Report the month that was valued, unless the dep has already filed, as
+      // `startingAges` does.
       const fdReported =
         alreadyFiled[dependentIndex] === null ? dFile - dSsaBirth : fd;
 
