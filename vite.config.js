@@ -89,9 +89,34 @@ const viteHeaderPlugin = {
   },
 };
 
+/**
+ * Answers /api/treasury-rate in development with the function Cloudflare Pages
+ * runs on the site.
+ *
+ * @type {import('vite').Plugin}
+ */
+const treasuryRatePlugin = {
+  name: 'treasury rate function',
+  configureServer: (server) => {
+    server.middlewares.use('/api/treasury-rate', async (_req, res, next) => {
+      try {
+        const { onRequestGet } = await server.ssrLoadModule(
+          '/functions/api/treasury-rate.ts'
+        );
+        const response = await onRequestGet();
+        res.statusCode = response.status;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(await response.text());
+      } catch (error) {
+        next(error);
+      }
+    });
+  },
+};
+
 /** @type {import('vitest/config').ViteUserConfig} */
 const config = {
-  plugins: [viteHeaderPlugin, sveltekit(kitConfig)],
+  plugins: [viteHeaderPlugin, treasuryRatePlugin, sveltekit(kitConfig)],
   server: {
     // Allow additional hosts via VITE_ALLOWED_HOST env var (e.g., for ngrok testing)
     allowedHosts: env.VITE_ALLOWED_HOST ? [env.VITE_ALLOWED_HOST] : [],

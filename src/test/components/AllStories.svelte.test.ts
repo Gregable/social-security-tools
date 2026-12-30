@@ -80,8 +80,8 @@ async function answerFromStatic(url: URL): Promise<Response> {
  * Stands in for the network. A request to the page's own origin is answered
  * from static/, as Storybook's `staticDirs` answers it. A request for a file
  * that is not there, or to any other origin, fails the story even when the
- * component copes with it: the preview has already answered the Treasury and
- * FRED rate requests, and no story should need anything else.
+ * component copes with it: the preview has already answered the Treasury
+ * rate request, and no story should need anything else.
  */
 function staticFilesOnly(input: RequestInfo | URL): Promise<Response> {
   const href = input instanceof Request ? input.url : input.toString();

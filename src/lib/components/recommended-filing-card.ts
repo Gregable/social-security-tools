@@ -30,17 +30,23 @@ export const DEFAULT_DISCOUNT_RATE = 0.025;
 /**
  * The discount rate the card computed with, and where it came from, so the
  * card's copy can say "the current 20-year Treasury rate" only when that is
- * actually true.
+ * actually true, and say so when that rate could not be loaded.
  */
 export interface DiscountRateAssumption {
   readonly rate: number;
-  readonly source: 'treasury' | 'default';
+  readonly source: 'treasury' | 'default' | 'unavailable';
 }
 
-/** The assumption used before the Treasury fetch resolves and whenever it fails. */
+/** The assumption used until the Treasury fetch resolves. */
 export const DEFAULT_DISCOUNT_RATE_ASSUMPTION: DiscountRateAssumption = {
   rate: DEFAULT_DISCOUNT_RATE,
   source: 'default',
+};
+
+/** The assumption used once the Treasury fetch has failed. */
+export const UNAVAILABLE_DISCOUNT_RATE_ASSUMPTION: DiscountRateAssumption = {
+  rate: DEFAULT_DISCOUNT_RATE,
+  source: 'unavailable',
 };
 
 /**
@@ -70,13 +76,13 @@ export function formatDiscountRatePercent(rate: number): string {
 /**
  * Loads the current 20-year Treasury real yield, the same rate the strategy
  * optimizer preselects. Never throws: on any failure, or a rate outside the
- * range the optimizer accepts, it returns the default assumption so the card
- * can still render.
+ * range the optimizer accepts, it returns the default rate, marked as
+ * unavailable, so the card can still render.
  */
 export async function loadDiscountRateAssumption(): Promise<DiscountRateAssumption> {
   try {
     const data = await fetchRecommendedDiscountRate();
-    if (!data.success) return DEFAULT_DISCOUNT_RATE_ASSUMPTION;
+    if (!data.success) return UNAVAILABLE_DISCOUNT_RATE_ASSUMPTION;
     const rate = roundToOptimizerPrecision(data.rate);
     if (
       !Number.isFinite(rate) ||
@@ -87,14 +93,14 @@ export async function loadDiscountRateAssumption(): Promise<DiscountRateAssumpti
         'RecommendedFilingCard: fetched discount rate outside optimizer range, using default',
         data.rate
       );
-      return DEFAULT_DISCOUNT_RATE_ASSUMPTION;
+      return UNAVAILABLE_DISCOUNT_RATE_ASSUMPTION;
     }
     return { rate, source: 'treasury' };
   } catch (e) {
     // fetchRecommendedDiscountRate is documented never to throw, so reaching
     // here is a bug rather than a routine network fallback.
     console.error('RecommendedFilingCard: unexpected discount rate failure', e);
-    return DEFAULT_DISCOUNT_RATE_ASSUMPTION;
+    return UNAVAILABLE_DISCOUNT_RATE_ASSUMPTION;
   }
 }
 

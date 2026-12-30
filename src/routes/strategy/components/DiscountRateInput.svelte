@@ -1,7 +1,7 @@
 <script lang="ts">
-import { onMount } from 'svelte';
+import { onDestroy, onMount } from 'svelte';
 import InfoTip from '#lib/components/InfoTip.svelte';
-import { getRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
+import { fetchRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
 
 export let discountRatePercent: number;
 /**
@@ -16,30 +16,43 @@ export let onValidityChange: ((isValid: boolean) => void) | undefined =
   undefined;
 
 let highlightInput = false;
-let treasuryRate: number = 2.5; // Default value
+/** Only a loaded rate may be shown as the Treasury rate, never the default. */
+let treasuryStatus: 'loading' | 'loaded' | 'failed' = 'loading';
+let treasuryRate: number | null = null;
+let destroyed = false;
 let isValid = true;
 let errorMessage = '';
 
-$: presetRates = [
-  {
-    label: `20-year Treasury rate (${treasuryRate}%)`,
-    shortLabel: `${treasuryRate}%`,
-    value: treasuryRate,
-  },
+const STOCK_PRESETS = [
   { label: 'US Stock 10y expected (3.5%)', shortLabel: '3.5%', value: 3.5 },
   { label: 'US Stock historical (7%)', shortLabel: '7%', value: 7 },
 ];
+$: presetRates =
+  treasuryRate === null
+    ? STOCK_PRESETS
+    : [
+        {
+          label: `20-year Treasury rate (${treasuryRate}%)`,
+          shortLabel: `${treasuryRate}%`,
+          value: treasuryRate,
+        },
+        ...STOCK_PRESETS,
+      ];
+
+onDestroy(() => {
+  destroyed = true;
+});
 
 onMount(async () => {
-  try {
-    // getRecommendedDiscountRate returns the rate as a decimal (e.g., 0.038 for 3.8%)
-    const rate = await getRecommendedDiscountRate();
-    treasuryRate = parseFloat((rate * 100).toFixed(2));
-    if (!isUserSet) handleDiscountRateChange(treasuryRate);
-  } catch (error) {
-    console.error('Failed to fetch recommended discount rate:', error);
-    // Keep default 2.5% if fetch fails.
-  }
+  // The rate is a decimal (e.g., 0.038 for 3.8%), and the default on failure.
+  const { rate, success } = await fetchRecommendedDiscountRate();
+  // The bindings still reach the page after this input is gone, and a newer
+  // input may have loaded the rate since.
+  if (destroyed) return;
+  const percent = parseFloat((rate * 100).toFixed(2));
+  if (success) treasuryRate = percent;
+  treasuryStatus = success ? 'loaded' : 'failed';
+  if (!isUserSet) handleDiscountRateChange(percent);
 });
 
 // Handle discount rate changes
@@ -104,6 +117,12 @@ $: validateDiscountRate(discountRatePercent);
       />
       <span class="rate-suffix" aria-hidden="true">%</span>
     </div>
+    {#if treasuryStatus === 'loading'}
+      <button type="button" class="preset-button" disabled>
+        <span class="preset-full">20-year Treasury rate (loading)</span>
+        <span class="preset-short">Loading</span>
+      </button>
+    {/if}
     {#each presetRates as preset}
       <button
         type="button"
@@ -121,6 +140,12 @@ $: validateDiscountRate(discountRatePercent);
   </div>
   {#if !isValid && errorMessage}
     <span class="error-message">{errorMessage}</span>
+  {/if}
+  {#if treasuryStatus === 'failed' && !isUserSet}
+    <p class="rate-notice" role="status">
+      Couldn't load the current 20-year Treasury rate, so this uses
+      {discountRatePercent}%. You can enter a different rate.
+    </p>
   {/if}
 </div>
 
@@ -206,6 +231,12 @@ $: validateDiscountRate(discountRatePercent);
     font-size: 0.85rem;
   }
 
+  .rate-notice {
+    margin: 0;
+    color: var(--color-red-text);
+    font-size: 0.85rem;
+  }
+
   .preset-button {
     padding: 0.35rem 0.7rem;
     font-size: 0.82rem;
@@ -221,7 +252,11 @@ $: validateDiscountRate(discountRatePercent);
       color 0.15s ease;
   }
 
-  .preset-button:hover {
+  .preset-button:disabled {
+    cursor: default;
+  }
+
+  .preset-button:hover:enabled {
     border-color: var(--color-navy-line);
     color: var(--color-navy-text);
     background-color: var(--color-panel);
@@ -264,6 +299,9 @@ $: validateDiscountRate(discountRatePercent);
   .discount-rate.is-compact .preset-button {
     padding: 0.3rem 0.55rem;
     font-size: 0.8rem;
+  }
+  .discount-rate.is-compact .rate-notice {
+    display: none;
   }
   .discount-rate.is-compact .preset-full {
     display: none;

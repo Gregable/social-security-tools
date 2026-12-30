@@ -1,8 +1,6 @@
 // Data fetching functions
 export {
-  fetchFredDFII20Yield,
-  fetchLatest20YearTreasuryYield,
   fetchRecommendedDiscountRate,
-  getRecommendedDiscountRate,
+  TREASURY_RATE_URL,
   type TreasuryYieldData,
 } from './treasury-yields.js';

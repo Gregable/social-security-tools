@@ -378,6 +378,10 @@
               discountRateAssumption.rate
             )}) as the discount rate and blended life expectancy. Open the
             optimizer to adjust.
+          {:else if discountRateAssumption.source === "unavailable"}
+            The current 20-year Treasury rate couldn't be loaded, so this uses
+            a {formatDiscountRatePercent(discountRateAssumption.rate)} discount
+            rate and blended life expectancy. Open the optimizer to adjust.
           {:else}
             Based on default assumptions — a {formatDiscountRatePercent(
               discountRateAssumption.rate
