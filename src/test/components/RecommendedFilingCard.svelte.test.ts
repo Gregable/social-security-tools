@@ -1,6 +1,7 @@
 /**
- * When the calculator's recommendation card loads its life tables: whenever
- * something they depend on changes, and not for each change to the earnings.
+ * When the calculator's recommendation card loads its life tables (whenever
+ * something they depend on changes, and not for each change to the earnings),
+ * and what it says about its discount rate.
  */
 
 import { flushSync, mount, unmount } from 'svelte';
@@ -31,13 +32,12 @@ function recipient(pia: number, birthMonth: number): Recipient {
   return r;
 }
 
-describe('the life tables of the recommendation card', () => {
+describe('the recommendation card', () => {
   let cleanup: (() => void) | null = null;
 
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 9, 20) });
     vi.mocked(fetchRecommendedDiscountRate).mockResolvedValue({
-      date: '2026-09-10',
       rate: 0.031,
       success: true,
     });
@@ -79,12 +79,12 @@ describe('the life tables of the recommendation card', () => {
         now.toString(),
       ]);
 
-  it('are for the current month', () => {
+  it('has life tables that are for the current month', () => {
     render(recipient(2000, 3));
     expect(loads()).toEqual([[3, 'Oct 2026']]);
   });
 
-  it('are loaded again for another birth month in the same year', () => {
+  it('has life tables that are loaded again for another birth month in the same year', () => {
     const show = render(recipient(2000, 3));
     show(recipient(2000, 11));
     expect(loads()).toEqual([
@@ -93,7 +93,7 @@ describe('the life tables of the recommendation card', () => {
     ]);
   });
 
-  it('are loaded again once the month is over', () => {
+  it('has life tables that are loaded again once the month is over', () => {
     const show = render(recipient(2000, 3));
     vi.setSystemTime(new Date(2026, 10, 1));
     show(recipient(2100, 3));
@@ -103,9 +103,26 @@ describe('the life tables of the recommendation card', () => {
     ]);
   });
 
-  it('are kept when only the benefit changes', () => {
+  it('has life tables that are kept when only the benefit changes', () => {
     const show = render(recipient(2000, 3));
     show(recipient(2100, 3));
     expect(loads()).toHaveLength(1);
   });
+
+  it.each([
+    [true, 'Based on the current 20-year Treasury rate (3.1%)'],
+    [false, "Treasury rate couldn't be loaded, so this uses a 2.5%"],
+  ])(
+    'names its discount rate when loading it gives %s',
+    async (success, copy) => {
+      vi.mocked(fetchRecommendedDiscountRate).mockResolvedValue({
+        rate: success ? 0.031 : 0.025,
+        success,
+      });
+      render(recipient(2000, 3));
+      await vi.waitFor(() =>
+        expect(document.body.textContent?.replace(/\s+/g, ' ')).toContain(copy)
+      );
+    }
+  );
 });

@@ -1,7 +1,7 @@
 <script lang="ts">
 import { onMount } from 'svelte';
 import InfoTip from '#lib/components/InfoTip.svelte';
-import { getRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
+import { fetchRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
 
 export let discountRatePercent: number;
 /**
@@ -17,29 +17,29 @@ export let onValidityChange: ((isValid: boolean) => void) | undefined =
 
 let highlightInput = false;
 let treasuryRate: number = 2.5; // Default value
+/** The rate could not be loaded, so `treasuryRate` is only the default. */
+let treasuryRateFailed = false;
 let isValid = true;
 let errorMessage = '';
 
+$: treasuryPreset = {
+  label: `20-year Treasury rate (${treasuryRate}%)`,
+  shortLabel: `${treasuryRate}%`,
+  value: treasuryRate,
+};
 $: presetRates = [
-  {
-    label: `20-year Treasury rate (${treasuryRate}%)`,
-    shortLabel: `${treasuryRate}%`,
-    value: treasuryRate,
-  },
+  // Without the current rate, nothing here may be called the Treasury rate.
+  ...(treasuryRateFailed ? [] : [treasuryPreset]),
   { label: 'US Stock 10y expected (3.5%)', shortLabel: '3.5%', value: 3.5 },
   { label: 'US Stock historical (7%)', shortLabel: '7%', value: 7 },
 ];
 
 onMount(async () => {
-  try {
-    // getRecommendedDiscountRate returns the rate as a decimal (e.g., 0.038 for 3.8%)
-    const rate = await getRecommendedDiscountRate();
-    treasuryRate = parseFloat((rate * 100).toFixed(2));
-    if (!isUserSet) handleDiscountRateChange(treasuryRate);
-  } catch (error) {
-    console.error('Failed to fetch recommended discount rate:', error);
-    // Keep default 2.5% if fetch fails.
-  }
+  // The rate is a decimal (e.g., 0.038 for 3.8%), and the default on failure.
+  const { rate, success } = await fetchRecommendedDiscountRate();
+  treasuryRate = parseFloat((rate * 100).toFixed(2));
+  treasuryRateFailed = !success;
+  if (!isUserSet) handleDiscountRateChange(treasuryRate);
 });
 
 // Handle discount rate changes
@@ -121,6 +121,12 @@ $: validateDiscountRate(discountRatePercent);
   </div>
   {#if !isValid && errorMessage}
     <span class="error-message">{errorMessage}</span>
+  {/if}
+  {#if treasuryRateFailed && !isUserSet}
+    <p class="rate-notice" role="status">
+      Couldn't load the current 20-year Treasury rate, so this uses
+      {discountRatePercent}%. You can enter a different rate.
+    </p>
   {/if}
 </div>
 
@@ -206,6 +212,12 @@ $: validateDiscountRate(discountRatePercent);
     font-size: 0.85rem;
   }
 
+  .rate-notice {
+    margin: 0;
+    color: var(--color-red-text);
+    font-size: 0.85rem;
+  }
+
   .preset-button {
     padding: 0.35rem 0.7rem;
     font-size: 0.82rem;
@@ -264,6 +276,9 @@ $: validateDiscountRate(discountRatePercent);
   .discount-rate.is-compact .preset-button {
     padding: 0.3rem 0.55rem;
     font-size: 0.8rem;
+  }
+  .discount-rate.is-compact .rate-notice {
+    display: none;
   }
   .discount-rate.is-compact .preset-full {
     display: none;

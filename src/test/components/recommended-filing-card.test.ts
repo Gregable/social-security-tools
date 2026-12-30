@@ -7,11 +7,11 @@ import {
   buildStrategyUrl,
   currentMonthDate,
   DEFAULT_DISCOUNT_RATE,
-  DEFAULT_DISCOUNT_RATE_ASSUMPTION,
   formatDiscountRatePercent,
   loadDeathDistributions,
   loadDiscountRateAssumption,
   recommendedFromDistributions,
+  UNAVAILABLE_DISCOUNT_RATE_ASSUMPTION,
 } from '#lib/components/recommended-filing-card.ts';
 import type { DeathProbability } from '#lib/life-tables.ts';
 import { Money } from '#lib/money.ts';
@@ -79,7 +79,6 @@ describe('loadDiscountRateAssumption', () => {
 
   it('uses the fetched 20-year Treasury rate when the fetch succeeds', async () => {
     vi.mocked(fetchRecommendedDiscountRate).mockResolvedValue({
-      date: '2026-09-10',
       rate: 0.031,
       success: true,
     });
@@ -91,7 +90,6 @@ describe('loadDiscountRateAssumption', () => {
 
   it('rounds to two decimal places of a percent, as the optimizer does', async () => {
     vi.mocked(fetchRecommendedDiscountRate).mockResolvedValue({
-      date: '2026-09-10',
       rate: 0.031249,
       success: true,
     });
@@ -107,28 +105,25 @@ describe('loadDiscountRateAssumption', () => {
     'falls back to the default when the fetched rate (%s) is outside the optimizer range',
     async (rate) => {
       vi.mocked(fetchRecommendedDiscountRate).mockResolvedValue({
-        date: '2026-09-10',
         rate,
         success: true,
       });
 
       const got = await loadDiscountRateAssumption();
 
-      expect(got).toEqual(DEFAULT_DISCOUNT_RATE_ASSUMPTION);
+      expect(got).toEqual(UNAVAILABLE_DISCOUNT_RATE_ASSUMPTION);
     }
   );
 
   it('falls back to the default rate when every source fails', async () => {
     vi.mocked(fetchRecommendedDiscountRate).mockResolvedValue({
-      date: '2026-09-10',
       rate: 0.025,
       success: false,
-      error: 'network down',
     });
 
     const got = await loadDiscountRateAssumption();
 
-    expect(got).toEqual({ rate: DEFAULT_DISCOUNT_RATE, source: 'default' });
+    expect(got).toEqual(UNAVAILABLE_DISCOUNT_RATE_ASSUMPTION);
   });
 
   it('falls back to the default rate when the fetch throws', async () => {
@@ -138,7 +133,7 @@ describe('loadDiscountRateAssumption', () => {
 
     const got = await loadDiscountRateAssumption();
 
-    expect(got).toEqual({ rate: DEFAULT_DISCOUNT_RATE, source: 'default' });
+    expect(got).toEqual(UNAVAILABLE_DISCOUNT_RATE_ASSUMPTION);
   });
 });
 

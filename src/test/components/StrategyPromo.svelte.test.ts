@@ -37,7 +37,6 @@ describe('StrategyPromo', () => {
 
   beforeEach(() => {
     vi.mocked(fetchRecommendedDiscountRate).mockResolvedValue({
-      date: '2026-09-10',
       rate: 0.031,
       success: true,
     });

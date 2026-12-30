@@ -445,6 +445,11 @@ async function record(scene, colorScheme, origin, browser) {
       !/^fonts\.(googleapis|gstatic)\.com$/.test(url.hostname),
     (route) => route.abort()
   );
+  // On the site a Cloudflare function answers this. A fixed rate keeps the
+  // recordings the same from one day to the next.
+  await context.route(`${origin}/api/treasury-rate`, (route) =>
+    route.fulfill({ json: { date: '2026-12-29', ratePercent: 2.5 } })
+  );
   const page = await context.newPage();
   await page.clock.setFixedTime(TODAY);
   await page.goto(`${origin}${scene.url}`, { waitUntil: 'networkidle' });

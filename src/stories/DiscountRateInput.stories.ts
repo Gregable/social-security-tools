@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/sveltekit';
 import { action } from 'storybook/actions';
+import { TREASURY_RATE_URL } from '#lib/strategy/data/index.ts';
 import DiscountRateInput from '../routes/strategy/components/DiscountRateInput.svelte';
 
 const meta: Meta<typeof DiscountRateInput> = {
@@ -120,6 +121,31 @@ InvalidHighRate.parameters = {
     description: {
       story:
         'Invalid state showing error for rate exceeding maximum (50%). Such high rates are unrealistic.',
+    },
+  },
+};
+
+// The Treasury rate could not be loaded
+export const TreasuryRateUnavailable = Template.bind({});
+TreasuryRateUnavailable.args = {
+  discountRatePercent: 2.5,
+  onValidityChange: action('onValidityChange'),
+};
+TreasuryRateUnavailable.beforeEach = () => {
+  const fetchWithRate = globalThis.fetch;
+  globalThis.fetch = async (input, init) =>
+    input === TREASURY_RATE_URL
+      ? new Response(null, { status: 502 })
+      : fetchWithRate(input, init);
+  return () => {
+    globalThis.fetch = fetchWithRate;
+  };
+};
+TreasuryRateUnavailable.parameters = {
+  docs: {
+    description: {
+      story:
+        'The current Treasury rate could not be loaded: a message says so, and the Treasury button is left out.',
     },
   },
 };

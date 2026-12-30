@@ -4,7 +4,10 @@ import { flushSync, mount, unmount } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDeathProbabilityDistribution } from '#lib/life-tables.ts';
 import { MonthDate } from '#lib/month-time.ts';
-import { getRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
+import {
+  fetchRecommendedDiscountRate,
+  type TreasuryYieldData,
+} from '#lib/strategy/data/index.ts';
 import { buildStrategyHash } from '#lib/url-params.ts';
 import StrategyPage from '../../routes/strategy/+page.svelte';
 import { installInertCanvas } from '../helpers/inert-canvas';
@@ -33,12 +36,12 @@ vi.mock('#lib/life-tables.ts', async (importOriginal) => {
 });
 vi.mock('#lib/strategy/data/index.ts', async (importOriginal) => ({
   ...(await importOriginal<typeof import('#lib/strategy/data/index.ts')>()),
-  getRecommendedDiscountRate: vi.fn(),
+  fetchRecommendedDiscountRate: vi.fn(),
 }));
 installInertCanvas();
 
-/** The Treasury rate the page fetches, as a decimal and as it is shown. */
-const TREASURY_RATE = 0.0312;
+/** The Treasury rate the page fetches, and that rate as it is shown. */
+const TREASURY_RATE: TreasuryYieldData = { rate: 0.0312, success: true };
 const TREASURY_PERCENT = '3.12';
 
 const SINGLE = { isSingle: true, pia1: 2000, dob1: '1964-06-15' } as const;
@@ -87,7 +90,7 @@ describe('/strategy', () => {
       ok: true,
       json: async () => JSON.parse(await readFile(`static${url}`, 'utf8')),
     }));
-    vi.mocked(getRecommendedDiscountRate).mockResolvedValue(TREASURY_RATE);
+    vi.mocked(fetchRecommendedDiscountRate).mockResolvedValue(TREASURY_RATE);
     // The chart maps a click to a death age by its place in the canvas.
     vi.spyOn(
       HTMLCanvasElement.prototype,
@@ -284,8 +287,8 @@ describe('/strategy', () => {
     });
 
     it('keeps a typed rate when a slow Treasury request lands', async () => {
-      const { promise, resolve: land } = deferred<number>();
-      vi.mocked(getRecommendedDiscountRate).mockReturnValue(promise);
+      const { promise, resolve: land } = deferred<TreasuryYieldData>();
+      vi.mocked(fetchRecommendedDiscountRate).mockReturnValue(promise);
       openForm(SINGLE);
       await continueToResults();
       type('#discountRate', '7');
@@ -299,9 +302,27 @@ describe('/strategy', () => {
       );
     });
 
+    it('says so when the Treasury rate cannot be loaded', async () => {
+      const { promise, resolve: land } = deferred<TreasuryYieldData>();
+      vi.mocked(fetchRecommendedDiscountRate).mockReturnValue(promise);
+      openForm(SINGLE);
+      await continueToResults();
+      expect(has('.rate-notice')).toBe(false);
+
+      land({ rate: 0.025, success: false });
+      await eventually(() => expect(has('.rate-notice')).toBe(true));
+      expect(text('.rate-notice')).toContain('so this uses 2.5%');
+      expect(rate()).toBe('2.5');
+      // No button may pass the default off as the Treasury rate.
+      expect(text('.discount-rate-row')).not.toContain('Treasury');
+
+      type('#discountRate', '3');
+      expect(has('.rate-notice')).toBe(false);
+    });
+
     it('keeps a typed rate when a request from before Edit lands', async () => {
-      const { promise, resolve: land } = deferred<number>();
-      vi.mocked(getRecommendedDiscountRate).mockReturnValueOnce(promise);
+      const { promise, resolve: land } = deferred<TreasuryYieldData>();
+      vi.mocked(fetchRecommendedDiscountRate).mockReturnValueOnce(promise);
       openForm(SINGLE);
       await continueToResults();
       click('Edit recipient info');
@@ -385,8 +406,8 @@ describe('/strategy', () => {
     });
 
     it('follows the Treasury rate after Edit drops a rate over 50', async () => {
-      const { promise, resolve: land } = deferred<number>();
-      vi.mocked(getRecommendedDiscountRate).mockReturnValueOnce(promise);
+      const { promise, resolve: land } = deferred<TreasuryYieldData>();
+      vi.mocked(fetchRecommendedDiscountRate).mockReturnValueOnce(promise);
       openForm(SINGLE);
       await continueToResults();
       type('#discountRate', '60');
