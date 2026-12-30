@@ -31,10 +31,11 @@ const SOURCE_TIMEOUT_MS = 5000;
 const MAX_AGE_DAYS = 10;
 
 /**
- * Rates outside this are treated as a broken source. The yield was below 0%
- * for part of 2020-2022, but the optimizer does not accept a negative rate.
+ * A rate has to be above the first and at most the second, or the source is
+ * treated as broken. 0 is what a placeholder looks like. The yield was below
+ * 0% for part of 2020-2022, but the optimizer does not accept a negative rate.
  */
-const MIN_PERCENT = 0;
+const ABOVE_PERCENT = 0;
 const MAX_PERCENT = 10;
 
 function isoDate(date: Date): string {
@@ -69,16 +70,19 @@ function fredSource(now: Date): Source {
   };
 }
 
-/** In the order they are tried. */
+/**
+ * In the order they are tried. This month has no Treasury file until its
+ * first business day is over. FRED comes before last month's file, because
+ * later in the month FRED's rate is the newer of the two.
+ */
 function sources(now: Date): Source[] {
   const lastMonth = new Date(
     Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)
   );
   return [
     treasurySource(now),
-    // The current month has no file until its first business day is over.
-    treasurySource(lastMonth),
     fredSource(now),
+    treasurySource(lastMonth),
   ];
 }
 
@@ -91,7 +95,7 @@ function newestRate(csv: string, source: Source): TreasuryRate {
   const [header, ...rows] = csv
     .trim()
     .split('\n')
-    .map((line) => line.trim().split(','));
+    .map((line) => line.split(',').map((cell) => cell.trim()));
   const columns = header.map((name) => name.replaceAll('"', ''));
   const dateIndex = columns.indexOf(source.dateColumn);
   const rateIndex = columns.indexOf(source.rateColumn);
@@ -103,10 +107,13 @@ function newestRate(csv: string, source: Source): TreasuryRate {
     // FRED lists holidays without a rate.
     if (row[rateIndex] === '') continue;
     const date = source.toIsoDate(row[dateIndex]);
-    const ratePercent = Number(row[rateIndex]);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('malformed date');
-    if (!Number.isFinite(ratePercent)) throw new Error('malformed rate');
-    if (newest === null || date > newest.date) newest = { date, ratePercent };
+    if (!/^-?\d+(\.\d+)?$/.test(row[rateIndex])) {
+      throw new Error('malformed rate');
+    }
+    if (newest === null || date > newest.date) {
+      newest = { date, ratePercent: Number(row[rateIndex]) };
+    }
   }
   if (newest === null) throw new Error('no rates');
   return newest;
@@ -115,8 +122,12 @@ function newestRate(csv: string, source: Source): TreasuryRate {
 async function fetchRate(source: Source, now: Date): Promise<TreasuryRate> {
   const response = await fetch(source.url, {
     signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
-    // Lets Cloudflare answer from its cache instead of asking the source.
-    cf: { cacheEverything: true, cacheTtl: CACHE_SECONDS },
+    // Lets Cloudflare answer from its cache instead of asking the source, but
+    // never with an error the source has since recovered from.
+    cf: {
+      cacheEverything: true,
+      cacheTtlByStatus: { '200-299': CACHE_SECONDS, '300-599': -1 },
+    },
   } as RequestInit);
   if (!response.ok) throw new Error(`status ${response.status}`);
 
@@ -126,7 +137,7 @@ async function fetchRate(source: Source, now: Date): Promise<TreasuryRate> {
   if (!(ageDays >= -1 && ageDays <= MAX_AGE_DAYS)) {
     throw new Error(`newest rate is for ${newest.date}`);
   }
-  if (newest.ratePercent < MIN_PERCENT || newest.ratePercent > MAX_PERCENT) {
+  if (newest.ratePercent <= ABOVE_PERCENT || newest.ratePercent > MAX_PERCENT) {
     throw new Error(`implausible rate ${newest.ratePercent}`);
   }
   return newest;

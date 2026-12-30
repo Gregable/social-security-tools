@@ -1,5 +1,5 @@
 <script lang="ts">
-import { onMount } from 'svelte';
+import { onDestroy, onMount } from 'svelte';
 import InfoTip from '#lib/components/InfoTip.svelte';
 import { fetchRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
 
@@ -16,30 +16,43 @@ export let onValidityChange: ((isValid: boolean) => void) | undefined =
   undefined;
 
 let highlightInput = false;
-let treasuryRate: number = 2.5; // Default value
-/** The rate could not be loaded, so `treasuryRate` is only the default. */
-let treasuryRateFailed = false;
+/** Only a loaded rate may be shown as the Treasury rate, never the default. */
+let treasuryStatus: 'loading' | 'loaded' | 'failed' = 'loading';
+let treasuryRate: number | null = null;
+let destroyed = false;
 let isValid = true;
 let errorMessage = '';
 
-$: treasuryPreset = {
-  label: `20-year Treasury rate (${treasuryRate}%)`,
-  shortLabel: `${treasuryRate}%`,
-  value: treasuryRate,
-};
-$: presetRates = [
-  // Without the current rate, nothing here may be called the Treasury rate.
-  ...(treasuryRateFailed ? [] : [treasuryPreset]),
+const STOCK_PRESETS = [
   { label: 'US Stock 10y expected (3.5%)', shortLabel: '3.5%', value: 3.5 },
   { label: 'US Stock historical (7%)', shortLabel: '7%', value: 7 },
 ];
+$: presetRates =
+  treasuryRate === null
+    ? STOCK_PRESETS
+    : [
+        {
+          label: `20-year Treasury rate (${treasuryRate}%)`,
+          shortLabel: `${treasuryRate}%`,
+          value: treasuryRate,
+        },
+        ...STOCK_PRESETS,
+      ];
+
+onDestroy(() => {
+  destroyed = true;
+});
 
 onMount(async () => {
   // The rate is a decimal (e.g., 0.038 for 3.8%), and the default on failure.
   const { rate, success } = await fetchRecommendedDiscountRate();
-  treasuryRate = parseFloat((rate * 100).toFixed(2));
-  treasuryRateFailed = !success;
-  if (!isUserSet) handleDiscountRateChange(treasuryRate);
+  // The bindings still reach the page after this input is gone, and a newer
+  // input may have loaded the rate since.
+  if (destroyed) return;
+  const percent = parseFloat((rate * 100).toFixed(2));
+  if (success) treasuryRate = percent;
+  treasuryStatus = success ? 'loaded' : 'failed';
+  if (!isUserSet) handleDiscountRateChange(percent);
 });
 
 // Handle discount rate changes
@@ -104,6 +117,12 @@ $: validateDiscountRate(discountRatePercent);
       />
       <span class="rate-suffix" aria-hidden="true">%</span>
     </div>
+    {#if treasuryStatus === 'loading'}
+      <button type="button" class="preset-button" disabled>
+        <span class="preset-full">20-year Treasury rate (loading)</span>
+        <span class="preset-short">Loading</span>
+      </button>
+    {/if}
     {#each presetRates as preset}
       <button
         type="button"
@@ -122,7 +141,7 @@ $: validateDiscountRate(discountRatePercent);
   {#if !isValid && errorMessage}
     <span class="error-message">{errorMessage}</span>
   {/if}
-  {#if treasuryRateFailed && !isUserSet}
+  {#if treasuryStatus === 'failed' && !isUserSet}
     <p class="rate-notice" role="status">
       Couldn't load the current 20-year Treasury rate, so this uses
       {discountRatePercent}%. You can enter a different rate.
@@ -233,7 +252,11 @@ $: validateDiscountRate(discountRatePercent);
       color 0.15s ease;
   }
 
-  .preset-button:hover {
+  .preset-button:disabled {
+    cursor: default;
+  }
+
+  .preset-button:hover:enabled {
     border-color: var(--color-navy-line);
     color: var(--color-navy-text);
     background-color: var(--color-panel);

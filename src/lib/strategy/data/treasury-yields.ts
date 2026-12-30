@@ -14,6 +14,15 @@ const TIMEOUT_MS = 20_000;
 const REPORTED_KEY = 'treasuryRateUnavailableReported';
 
 /**
+ * Touches `window.sessionStorage` only when used. A browser that blocks storage
+ * throws at that point, which `claimOncePerSession` handles.
+ */
+const sessionStore: Pick<Storage, 'getItem' | 'setItem'> = {
+  getItem: (key) => window.sessionStorage.getItem(key),
+  setItem: (key, value) => window.sessionStorage.setItem(key, value),
+};
+
+/**
  * Result of a 20-year Treasury real-yield lookup.
  */
 export interface TreasuryYieldData {
@@ -29,10 +38,10 @@ interface TreasuryRateResponse {
   ratePercent: number;
 }
 
-/** Never throws: a browser that blocks storage throws on touching it. */
+/** Never throws. */
 function reportUnavailable(status: number | null): void {
   try {
-    if (!claimOncePerSession(window.sessionStorage, REPORTED_KEY)) return;
+    if (!claimOncePerSession(sessionStore, REPORTED_KEY)) return;
     const properties: TreasuryRateUnavailableProperties = { status };
     posthog.capture(TREASURY_RATE_UNAVAILABLE, properties);
   } catch (error) {

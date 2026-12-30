@@ -308,6 +308,9 @@ describe('/strategy', () => {
       openForm(SINGLE);
       await continueToResults();
       expect(has('.rate-notice')).toBe(false);
+      // Not yet the Treasury rate either, so it has no number to pick.
+      expect(button('20-year Treasury rate').disabled).toBe(true);
+      expect(text('.discount-rate-row')).not.toContain('2.5%');
 
       land({ rate: 0.025, success: false });
       await eventually(() => expect(has('.rate-notice')).toBe(true));
@@ -318,6 +321,20 @@ describe('/strategy', () => {
 
       type('#discountRate', '3');
       expect(has('.rate-notice')).toBe(false);
+    });
+
+    it('keeps the loaded rate when a request from before Edit fails', async () => {
+      const { promise, resolve: land } = deferred<TreasuryYieldData>();
+      vi.mocked(fetchRecommendedDiscountRate).mockReturnValueOnce(promise);
+      openForm(SINGLE);
+      await continueToResults();
+      click('Edit recipient info');
+      await continueToResults();
+      await eventually(() => expect(rate()).toBe(TREASURY_PERCENT));
+
+      land({ rate: 0.025, success: false });
+      await wait(50);
+      expect(rate()).toBe(TREASURY_PERCENT);
     });
 
     it('keeps a typed rate when a request from before Edit lands', async () => {

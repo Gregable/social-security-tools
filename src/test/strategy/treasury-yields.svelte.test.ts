@@ -1,10 +1,8 @@
 import posthog from 'posthog-js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TREASURY_RATE_UNAVAILABLE } from '#lib/analytics/treasury-rate.ts';
-import {
-  fetchRecommendedDiscountRate,
-  TREASURY_RATE_URL,
-} from '#lib/strategy/data/index.ts';
+import { fetchRecommendedDiscountRate } from '#lib/strategy/data/index.ts';
+import { onRequestGet } from '../../../functions/api/treasury-rate.ts';
 
 vi.mock('posthog-js', () => ({ default: { capture: vi.fn() } }));
 
@@ -33,7 +31,7 @@ describe('fetchRecommendedDiscountRate', () => {
     const { rate, success } = await fetchRecommendedDiscountRate();
     expect(success).toBe(true);
     expect(rate).toBeCloseTo(0.0314, 10);
-    expect(mockFetch.mock.calls[0][0]).toBe(TREASURY_RATE_URL);
+    expect(mockFetch.mock.calls[0][0]).toBe('/api/treasury-rate');
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 
@@ -54,6 +52,36 @@ describe('fetchRecommendedDiscountRate', () => {
       TREASURY_RATE_UNAVAILABLE,
       { status }
     );
+  });
+
+  it("understands the function's answer", async () => {
+    const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    const [year, month, day] = yesterday.toISOString().slice(0, 10).split('-');
+    const csv = `Date,"20 YR"\n${month}/${day}/${year},3.14\n`;
+    mockFetch.mockImplementation(async (url: string) =>
+      url === '/api/treasury-rate' ? onRequestGet() : new Response(csv)
+    );
+    const { rate, success } = await fetchRecommendedDiscountRate();
+    expect(success).toBe(true);
+    expect(rate).toBeCloseTo(0.0314, 10);
+  });
+
+  it('gives up on a request that hangs', async () => {
+    vi.spyOn(AbortSignal, 'timeout').mockReturnValue(AbortSignal.abort());
+    mockFetch.mockImplementation(async (_, init: RequestInit) => {
+      init.signal?.throwIfAborted();
+      return new Promise(() => {});
+    });
+    expect(await fetchRecommendedDiscountRate()).toEqual(DEFAULT);
+  });
+
+  it('reports the outage when the browser blocks storage', async () => {
+    vi.spyOn(window, 'sessionStorage', 'get').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    mockFetch.mockRejectedValue(new TypeError('network'));
+    expect(await fetchRecommendedDiscountRate()).toEqual(DEFAULT);
+    expect(posthog.capture).toHaveBeenCalledTimes(1);
   });
 
   it('reports an outage once per session', async () => {
