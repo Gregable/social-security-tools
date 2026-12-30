@@ -2,7 +2,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it, vi } from 'vitest';
 import { SPONSOR } from '#lib/sponsor.ts';
 
-// Guides and the homepage are prerendered at build time, so whatever the
+// The pages with chat links are prerendered at build time, so whatever the
 // server render puts in a chat link is shared by every reader. A ref made
 // there would be one code for everyone, and sheet rows could no longer be
 // told apart. This file is in the unit project so Svelte uses its server
@@ -22,6 +22,9 @@ const { default: GuideFooter } = await import(
 );
 const { default: HomeChoice } = await import(
   '../lib/components/HomeChoice.svelte'
+);
+const { default: CalculatorLandingSponsor } = await import(
+  '../lib/components/CalculatorLandingSponsor.svelte'
 );
 
 describe('prerendered chat links', () => {
@@ -44,4 +47,13 @@ describe('prerendered chat links', () => {
     expect(body).toContain(`href="${SPONSOR.chatUrl}"`);
     expect(body).not.toContain('params=');
   });
+
+  it.each(['card', 'line'] as const)(
+    "carry no ref in the %s on the calculator's data entry screen",
+    (layout) => {
+      const { body } = render(CalculatorLandingSponsor, { props: { layout } });
+      expect(body).toContain(`href="${SPONSOR.chatUrl}"`);
+      expect(body).not.toContain('params=');
+    }
+  );
 });

@@ -3,14 +3,16 @@ import type { OutboundDestination } from './analytics/outbound';
 /**
  * The site's current paid sponsor. The calculator sponsor box and guide
  * CTAs link to `url`, the guides in CHAT_TRIAL_GUIDES also link to
- * `chatUrl`, the homepage links only to `chatUrl`, and all report
- * analytics under `destination`. Swapping sponsors means updating this
- * object (dropping or replacing `chatUrl`), adding the new destination to
+ * `chatUrl`, the calculator's data entry screen links to both, the
+ * homepage links only to `chatUrl`, and all report analytics under
+ * `destination`. Swapping sponsors means updating this object (dropping
+ * or replacing `chatUrl`), adding the new destination to
  * OutboundDestination, revising DEFAULT_SPONSOR_COPY and the copy written
  * into each guide that shows the sponsor CTA (`sponsorCopy`, plus
  * `applySponsorCopy` on guides with a second card; grep for SponsorCopy
  * under src/routes/guides), and revising the remaining hard-coded text in
- * SponsorAd, Sponsor, HomeChoice, and guide-footer.
+ * SponsorAd, Sponsor, HomeChoice, CalculatorLandingSponsor, guide-footer,
+ * and the sponsor's sidebar label on the calculator page.
  */
 export interface SponsorConfig {
   readonly name: string;
@@ -20,8 +22,9 @@ export interface SponsorConfig {
   readonly destination: OutboundDestination;
   /**
    * The sponsor's hosted chat page, linked beside the scheduling link on
-   * the guides in CHAT_TRIAL_GUIDES and alone on the homepage. Leaving it
-   * unset turns chat off everywhere and hides the homepage sponsor.
+   * the guides in CHAT_TRIAL_GUIDES and on the calculator's data entry
+   * screen, and alone on the homepage. Leaving it unset turns chat off
+   * everywhere and hides the homepage sponsor.
    * Always a page we link to, never a widget script: a third-party script
    * on ssa.tools could read the earnings and birthdates the privacy guide
    * promises stay in the browser. Placements add a ref

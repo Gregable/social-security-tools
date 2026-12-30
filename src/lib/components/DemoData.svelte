@@ -12,6 +12,7 @@
     ondemo: Called when the user selects a demo record. The argument contains
       { recipient: Recipient, spouse: ?Recipient } with parsed earning records
       and birthdates.
+    paired: Whether the card sits in a row beside another card.
 
 -->
 
@@ -27,6 +28,9 @@ import { parsePaste } from '#lib/ssa-parse.ts';
 export let ondemo:
   | ((detail: { recipient: Recipient; spouse: Recipient | null; demoType?: string }) => void)
   | undefined = undefined;
+
+/** Sits in a row beside another card, which sets its width. */
+export let paired = false;
 
 /**
  * Repeats the last year's earnings through last year, so that a sample record
@@ -67,7 +71,7 @@ function loadDemoData() {
 }
 </script>
 
-<div class="demoCard">
+<div class="demoCard" class:paired>
   <div class="demoContent">
     <h3>Just exploring?</h3>
     <p class="demoDescription">
@@ -85,6 +89,11 @@ function loadDemoData() {
     border: 2px solid var(--color-teal-line);
     border-radius: 12px;
     padding: 1.5em;
+  }
+
+  .demoCard.paired {
+    margin: 0;
+    max-width: none;
   }
 
   .demoContent {
