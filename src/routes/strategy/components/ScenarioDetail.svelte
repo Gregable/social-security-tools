@@ -29,8 +29,7 @@
    * Per recipient, why they have no filing age left to choose (see
    * `noChoiceReason`), or null. A spouse whose reason is `spousal-only` is
    * shown filing with the other spouse: their spousal benefit cannot start
-   * before the other's benefits, so this scenario's own filing age for them,
-   * which the model caps at 70, says nothing on its own.
+   * before the other's benefits, and there is no reason to wait longer.
    */
   export let noChoiceReasons: NoChoiceReasons = [null, null];
 

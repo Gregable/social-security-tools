@@ -777,34 +777,40 @@ describe('Zero-PIA optimizer', () => {
     expect(bestStrat1.asMonths()).toBe(bestStrat0.asMonths());
   });
 
-  it('bump is capped at SSA age 70 when earner is younger than dep', () => {
-    // Earner is 5 years younger than dep. If earner optimally files at 70,
-    // their filing month maps to a dep age of 75 — which exceeds 70 and is
-    // not a valid filing age. The clamp must cap the reported dep age at 70.
+  it('names the real month for a dep past 70 when the earner files', () => {
+    // The earner is 5 years younger, so when they file at 70 the dep is 75.
+    // Nothing starts for the dep before then: 70 would be 5 years too early.
     const dependent = makeRecipient(0, 1960, 5, 15);
     const earner = makeRecipient(2000, 1965, 5, 15);
-    const earnerDeath = finalDateAtAge(earner, 75);
-    const depDeath = finalDateAtAge(dependent, 100);
+    const finalDates: [MonthDate, MonthDate] = [
+      finalDateAtAge(earner, 75),
+      finalDateAtAge(dependent, 100),
+    ];
 
-    const [bestStrat0, bestStrat1] = optimalStrategyCouple(
-      [earner, dependent],
-      [earnerDeath, depDeath],
-      FAR_PAST,
-      NO_DISCOUNT
-    );
-    const [bestStrat0Fast, bestStrat1Fast] = optimalStrategyCoupleFast(
-      [earner, dependent],
-      [earnerDeath, depDeath],
-      FAR_PAST,
-      NO_DISCOUNT
-    );
-
-    // Whatever the earner does, the dep's reported age must not exceed 70.
-    expect(bestStrat1.asMonths()).toBeLessThanOrEqual(70 * 12);
-    expect(bestStrat1Fast.asMonths()).toBeLessThanOrEqual(70 * 12);
-    // And we expect the bump to have actually fired (earner files at 70).
-    expect(bestStrat0.asMonths()).toBe(70 * 12);
-    expect(bestStrat0Fast.asMonths()).toBe(70 * 12);
+    for (const optimize of [
+      optimalStrategyCouple,
+      optimalStrategyCoupleOptimized,
+      optimalStrategyCoupleFast,
+    ]) {
+      const [earnerAge, depAge, cents] = optimize(
+        [earner, dependent],
+        finalDates,
+        FAR_PAST,
+        NO_DISCOUNT
+      );
+      expect(earnerAge.asMonths()).toBe(70 * 12);
+      expect(depAge.asMonths()).toBe(75 * 12);
+      // The ages reported are worth what the optimizer says they are.
+      expect(
+        strategySumCentsCouple(
+          [earner, dependent],
+          finalDates,
+          FAR_PAST,
+          NO_DISCOUNT,
+          [earnerAge, depAge]
+        )
+      ).toBeCloseTo(cents, 0);
+    }
   });
 
   it('optimized matches non-optimized for zero-PIA couple', () => {

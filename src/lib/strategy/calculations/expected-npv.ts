@@ -58,6 +58,7 @@ import {
   survivorCentsCalc,
 } from './couple-fast-primitives';
 import { classifyEarnerDependent } from './earner-dependent.js';
+import { startingAges } from './starting-ages';
 import {
   calculateMonthlyDiscountRate,
   filingAgeRange,
@@ -226,8 +227,11 @@ function firstDeathFrom(epochs: Int32Array, epoch: number): number {
  *
  * Results are sorted descending by NPV. `filingAges` is indexed in the
  * original recipient order (not earner/dependent order) — `filingAges[0]`
- * is for `recipients[0]`. Validated against the exact version by 1,000
- * golden test cases in `expected-npv-couple-goldens.test.ts`.
+ * is for `recipients[0]`. A dependent with a $0 PIA who has not filed yet is
+ * reported as filing no earlier than the earner, so several results can name
+ * the same pair.
+ * Validated against the exact version by 1,000 golden test cases in
+ * `expected-npv-couple-goldens.test.ts`.
  *
  * @param {AlreadyFiled} alreadyFiled - Per recipient, the month benefits
  *                                      actually started, or null; a filed
@@ -594,6 +598,10 @@ export function expectedNPVCoupleOptimized(
 
       let dFile = dSsaBirth + fd;
       if (depZeroPia && dFile < eFile) dFile = eFile;
+      // Report the month that was valued, unless the dep has already filed, as
+      // `startingAges` does.
+      const fdReported =
+        alreadyFiled[dependentIndex] === null ? dFile - dSsaBirth : fd;
 
       const dfy = depZeroPia ? 0 : dFY[fdI];
       const dpj = depZeroPia ? 0 : dPJ[fdI];
@@ -715,8 +723,10 @@ export function expectedNPVCoupleOptimized(
         }
       }
 
+      const eAge = new MonthDuration(fe);
+      const dAge = new MonthDuration(fdReported);
       results.push({
-        filingAges: [new MonthDuration(f0), new MonthDuration(f1)],
+        filingAges: earnerIndex === 0 ? [eAge, dAge] : [dAge, eAge],
         expectedNPVCents: expNPV,
       });
     }
@@ -812,7 +822,7 @@ export function expectedNPVCouple(
       }
 
       results.push({
-        filingAges: [filingAge0, filingAge1],
+        filingAges: startingAges(recipients, strats, alreadyFiled),
         expectedNPVCents,
       });
     }

@@ -23,7 +23,7 @@ export let displayAsAges: boolean;
  * no information of its own: past 70 or already filed, their filing age is
  * the same in every cell; with no benefit of their own past full retirement
  * age, it only follows the other spouse's filing month (see
- * `clampZeroPiaDepStrategy`).
+ * `startingAges`).
  */
 export let noChoiceReasons: NoChoiceReasons = [null, null];
 

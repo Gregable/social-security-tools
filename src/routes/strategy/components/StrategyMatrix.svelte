@@ -1,4 +1,5 @@
 <script lang="ts">
+import { MAX_BENEFIT_AGE_MONTHS } from '#lib/benefit-rounding.ts';
 import RecipientName from '#lib/components/RecipientName.svelte';
 import type { Money } from '#lib/money.ts';
 import { MonthDuration } from '#lib/month-time.ts';
@@ -189,6 +190,16 @@ $: cellDimensions = rowBuckets.map((_, i) =>
   }))
 );
 
+// The age at the end of the color scale. A spouse with a $0 PIA starts with the
+// other spouse, which can be when they are past 70.
+$: latestAgeMonths = Math.max(
+  MAX_BENEFIT_AGE_MONTHS,
+  ...calculationResults
+    .to2D()
+    .flat()
+    .map((cell) => cell?.[`filingAge${recipientIndex + 1}`]?.asMonths() ?? 0)
+);
+
 // Dependencies are passed as parameters so Svelte's static reactive
 // tracking sees them in the calling $: block. Closure-captured reactive
 // state is invisible to the compiler and won't trigger re-evaluation.
@@ -197,7 +208,8 @@ function getCellStyle(
   j: number,
   results: CalculationResults,
   borderFns: ReturnType<typeof createBorderRemovalFunctions>,
-  recipientIdx: number
+  recipientIdx: number,
+  latestAgeMonths: number
 ): string {
   let style = '';
 
@@ -210,10 +222,7 @@ function getCellStyle(
         years: 62,
         months: 0,
       }).asMonths(),
-      MonthDuration.initFromYearsMonths({
-        years: 70,
-        months: 0,
-      }).asMonths()
+      latestAgeMonths
     );
     style += `--cell-light: ${color.light}; --cell-dark: ${color.dark}; `;
   }
@@ -245,7 +254,14 @@ function getCellStyle(
 
 $: cellStyles = rowBuckets.map((_, i) =>
   colBuckets.map((_, j) =>
-    getCellStyle(i, j, calculationResults, borderRemovalFuncs, recipientIndex)
+    getCellStyle(
+      i,
+      j,
+      calculationResults,
+      borderRemovalFuncs,
+      recipientIndex,
+      latestAgeMonths
+    )
   )
 );
 
