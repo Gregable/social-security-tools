@@ -44,7 +44,6 @@ import {
   benefitCentsAtAge,
   benefitDimesAtAge,
   floorToDollarCents,
-  MAX_BENEFIT_AGE_MONTHS,
 } from '#lib/benefit-rounding.ts';
 import { fullCreditsEpoch } from '#lib/delayed-credits.ts';
 import { type MonthDate, MonthDuration } from '#lib/month-time.ts';
@@ -59,6 +58,7 @@ import {
   survivorCentsCalc,
 } from './couple-fast-primitives';
 import { classifyEarnerDependent } from './earner-dependent.js';
+import { startingAges } from './starting-ages';
 import {
   calculateMonthlyDiscountRate,
   filingAgeRange,
@@ -403,32 +403,10 @@ export function optimalStrategyCoupleFast(
     }
   }
 
-  // Zero-PIA dep can't collect spousal until earner files; multiple
-  // dependent filing ages below earner's produce identical NPV. The loop's
-  // tie-break picks the earliest, which displays a misleading "62y1m". Bump
-  // the reported dep age to match the earner's filing whenever needed.
-  //
-  // Not when the dependent is recorded in `alreadyFiled`: that month is a
-  // fact the user entered, not a tie-break, and expectedNPVCoupleOptimized
-  // reports it unchanged. Bumping it here would make the surfaces disagree.
-  if (depZeroPia && alreadyFiled[dependentIndex] === null) {
-    const bestFE = earnerIndex === 0 ? bestF0 : bestF1;
-    const earnerFileEpoch = eSsaBirth + bestFE;
-    let bestFD = earnerIndex === 0 ? bestF1 : bestF0;
-    const depFileEpoch = dSsaBirth + bestFD;
-    if (depFileEpoch < earnerFileEpoch) {
-      // Cap at SSA age 70 — dep can't file past their max benefit age. This
-      // matters when the earner is younger than the dep and files at 70:
-      // their calendar filing month would map to a dep age above 70.
-      // Clamp into the dependent's own searched range: reporting an age
-      // below dStart would name a filing month they cannot file in.
-      bestFD = Math.max(
-        dStart,
-        Math.min(earnerFileEpoch - dSsaBirth, MAX_BENEFIT_AGE_MONTHS)
-      );
-      if (earnerIndex === 0) bestF1 = bestFD;
-      else bestF0 = bestFD;
-    }
-  }
-  return [new MonthDuration(bestF0), new MonthDuration(bestF1), bestNPV];
+  const bestAges = startingAges(
+    recipients,
+    [new MonthDuration(bestF0), new MonthDuration(bestF1)],
+    alreadyFiled
+  );
+  return [...bestAges, bestNPV];
 }

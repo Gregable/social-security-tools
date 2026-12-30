@@ -48,14 +48,19 @@ describe('AlternativeStrategiesGrid', () => {
     ];
   }
 
-  /** Renders the grid for the optimizer's own answer, both dying at 85. */
-  async function render(recipients: [Recipient, Recipient]) {
-    const deathAge = new MonthDuration(85 * 12);
+  /** Renders the grid for the optimizer's own answer. */
+  async function render(
+    recipients: [Recipient, Recipient],
+    deathYears1 = 85,
+    deathYears2 = 85
+  ) {
+    const deathAge1 = new MonthDuration(deathYears1 * 12);
+    const deathAge2 = new MonthDuration(deathYears2 * 12);
     const [age1, age2, cents] = optimalStrategyCoupleFast(
       recipients,
       [
-        recipients[0].birthdate.dateAtLayAge(deathAge),
-        recipients[1].birthdate.dateAtLayAge(deathAge),
+        recipients[0].birthdate.dateAtLayAge(deathAge1),
+        recipients[1].birthdate.dateAtLayAge(deathAge2),
       ],
       currentMonthDate(),
       0.025
@@ -66,8 +71,8 @@ describe('AlternativeStrategiesGrid', () => {
       target,
       props: {
         recipients,
-        deathAge1: deathAge,
-        deathAge2: deathAge,
+        deathAge1,
+        deathAge2,
         discountRate: 0.025,
         optimalNPV: Money.fromCents(cents),
         optimalFilingAges: [age1, age2],
@@ -120,5 +125,38 @@ describe('AlternativeStrategiesGrid', () => {
     expect(target.querySelector('.collapsed-note')?.textContent).toContain(
       'filing date is'
     );
+  });
+
+  describe('a spouse with no benefit of their own', () => {
+    /** Alex, who does best to file near 70, and Chris, three years older. */
+    function olderSpouse(): [Recipient, Recipient] {
+      return [
+        createRecipient({ birthYear: 1964, birthDay: 15, piaAmount: 2500 }),
+        createRecipient({
+          birthYear: 1961,
+          birthDay: 15,
+          piaAmount: 0,
+          name: 'Chris',
+          markFirst: false,
+          markSecond: true,
+        }),
+      ];
+    }
+
+    it('marks a best cell that starts past 70, and names that age', async () => {
+      const target = await render(olderSpouse(), 100, 76);
+      const text = optimalCellText(target);
+      expect(text).toContain('Alex Age 69 and 9 months');
+      expect(text).toContain('Chris Age 72 and 9 months');
+      expect(text).toContain('Optimal · $');
+    });
+
+    it('says they never file when they die before the other files', async () => {
+      const target = await render(olderSpouse(), 100, 72);
+      const text = optimalCellText(target);
+      expect(text).toContain('Alex Age 70');
+      expect(text).toContain('Chris Does not file');
+      expect(text).toContain('Optimal · $');
+    });
   });
 });

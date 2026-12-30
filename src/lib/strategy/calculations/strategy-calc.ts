@@ -17,6 +17,7 @@ import {
 import { BenefitPeriod, BenefitType } from './benefit-period.js';
 import { classifyEarnerDependent } from './earner-dependent.js';
 import { PersonalBenefitPeriods } from './recipient-personal-benefits.js';
+import { startingAges } from './starting-ages';
 
 /** A couple by role: the higher earner, and the other as their dependent. */
 interface CoupleRoles {
@@ -781,52 +782,6 @@ export function couplePeriods(
 }
 
 /**
- * A $0-PIA dependent cannot collect spousal benefits until the earner files.
- * If the brute-force optimizer recorded a dependent filing age earlier than
- * the earner's, every such pair produces the same NPV as the (matching-earner)
- * pair, so the reported dependent age would be misleading. Bump it forward.
- *
- * A dependent recorded in `alreadyFiled` is left alone: their filing month is
- * a fact the user entered, not a tie-break the optimizer chose, and the
- * expected-NPV path reports it unchanged. Bumping it here would make the two
- * surfaces disagree about when that person filed.
- */
-function clampZeroPiaDepStrategy(
-  recipients: [Recipient, Recipient],
-  best: [MonthDuration, MonthDuration, number],
-  alreadyFiled: AlreadyFiled
-): [MonthDuration, MonthDuration, number] {
-  const { earnerIndex, dependentIndex } = classifyEarnerDependent(recipients);
-  if (alreadyFiled[dependentIndex] !== null) return best;
-  const dependent = recipients[dependentIndex];
-  if (dependent.pia().primaryInsuranceAmount().cents() !== 0) return best;
-
-  const earner = recipients[earnerIndex];
-  const earnerAge = best[earnerIndex] as MonthDuration;
-  const depAge = best[dependentIndex] as MonthDuration;
-  const earnerFile = earner.birthdate.dateAtSsaAge(earnerAge);
-  const depFile = dependent.birthdate.dateAtSsaAge(depAge);
-  if (!depFile.lessThan(earnerFile)) return best;
-
-  // Cap at SSA age 70 — dep can't file past their max benefit age. Matters
-  // when the earner is younger than the dep and files at 70. Floor at the age
-  // the optimizer actually searched: a dependent already past 70 has no age
-  // below that available, so the age-70 cap alone would name a filing month
-  // they cannot file in.
-  const rawAge = dependent.birthdate.ageAtSsaDate(earnerFile).asMonths();
-  const newDepAge = new MonthDuration(
-    Math.max(depAge.asMonths(), Math.min(rawAge, MAX_BENEFIT_AGE_MONTHS))
-  );
-  const result: [MonthDuration, MonthDuration, number] = [
-    best[0],
-    best[1],
-    best[2],
-  ];
-  result[dependentIndex] = newDepAge;
-  return result;
-}
-
-/**
  * Calculates the optimal filing ages for a couple so as to maximize lifetime
  * benefits as returned by strategySumCents
  *
@@ -886,7 +841,8 @@ export function optimalStrategyCouple(
     }
   }
 
-  return clampZeroPiaDepStrategy(recipients, bestStrategy, alreadyFiled);
+  const [age0, age1, bestCents] = bestStrategy;
+  return [...startingAges(recipients, [age0, age1], alreadyFiled), bestCents];
 }
 
 /**
@@ -979,7 +935,8 @@ export function optimalStrategyCoupleOptimized(
     }
   }
 
-  return clampZeroPiaDepStrategy(recipients, bestStrategy, alreadyFiled);
+  const [age0, age1, bestCents] = bestStrategy;
+  return [...startingAges(recipients, [age0, age1], alreadyFiled), bestCents];
 }
 
 /**
