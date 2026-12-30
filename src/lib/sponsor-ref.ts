@@ -19,10 +19,9 @@ const REF_LENGTH = 6;
 const BYTE_LIMIT = 256 - (256 % SPONSOR_REF_ALPHABET.length);
 
 /**
- * A fresh six-character code. Call it on mount, never at render: guides
- * and the homepage are prerendered, so a code made at render would be
- * shared by every reader (see InlineCTA, HomeChoice and
- * sponsor-chat-prerender.test.ts).
+ * A fresh six-character code. Call it on mount, never at render: the pages
+ * that link to the chat are prerendered, so a code made at render would be
+ * shared by every reader (see sponsor-chat-prerender.test.ts).
  */
 export function newSponsorRef(): string {
   let ref = '';

@@ -15,7 +15,7 @@
 
   // Clear the pending "Copied!" reset timer if the component is destroyed
   // before it fires, so the callback can't assign to state on a torn-down
-  // component (matches the timer cleanup in Sidebar).
+  // component.
   onDestroy(() => {
     if (copyTimer) clearTimeout(copyTimer);
   });

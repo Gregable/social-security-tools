@@ -11,8 +11,8 @@ import type { OutboundDestination } from './analytics/outbound';
  * into each guide that shows the sponsor CTA (`sponsorCopy`, plus
  * `applySponsorCopy` on guides with a second card; grep for SponsorCopy
  * under src/routes/guides), and revising the remaining hard-coded text in
- * SponsorAd, Sponsor, HomeChoice, CalculatorLandingSponsor, and
- * guide-footer.
+ * SponsorAd, Sponsor, HomeChoice, CalculatorLandingSponsor, guide-footer,
+ * and the sponsor's sidebar label on the calculator page.
  */
 export interface SponsorConfig {
   readonly name: string;
@@ -22,8 +22,9 @@ export interface SponsorConfig {
   readonly destination: OutboundDestination;
   /**
    * The sponsor's hosted chat page, linked beside the scheduling link on
-   * the guides in CHAT_TRIAL_GUIDES and alone on the homepage. Leaving it
-   * unset turns chat off everywhere and hides the homepage sponsor.
+   * the guides in CHAT_TRIAL_GUIDES and on the calculator's data entry
+   * screen, and alone on the homepage. Leaving it unset turns chat off
+   * everywhere and hides the homepage sponsor.
    * Always a page we link to, never a widget script: a third-party script
    * on ssa.tools could read the earnings and birthdates the privacy guide
    * promises stay in the browser. Placements add a ref
